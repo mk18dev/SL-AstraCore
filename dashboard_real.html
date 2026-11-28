@@ -292,7 +292,21 @@ select:focus,input:focus{outline:none;border-color:var(--gold)}
 .diff-line-num{color:var(--mute);margin-right:.6rem;display:inline-block;min-width:1.6rem;text-align:right;user-select:none}
 .diff-ctx{color:var(--dim);white-space:pre}
 .patch-meta{font-family:"IBM Plex Mono",monospace;font-size:.62rem;color:var(--mute);margin-bottom:.4rem}
-.patch-actions{display:flex;gap:.45rem}
+.patch-actions{display:flex;gap:.45rem;margin-top:.55rem}
+.patch-lbl{display:block;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:.55rem 0 .2rem}
+.patch-ta{
+  width:100%;box-sizing:border-box;background:var(--panel-2);color:var(--text);
+  border:1px solid var(--line);border-radius:var(--r-sm);padding:.4rem .5rem;
+  font-family:"IBM Plex Mono",monospace;font-size:.68rem;line-height:1.5;resize:vertical
+}
+.patch-ta:focus{outline:none;border-color:var(--gold)}
+.patch-risk{
+  display:flex;gap:.9rem;flex-wrap:wrap;margin-top:.5rem;padding:.35rem .55rem;
+  border-radius:var(--r-sm);font-family:"IBM Plex Mono",monospace;font-size:.62rem
+}
+.patch-risk.is-low{background:rgba(91,214,146,.1);color:var(--green)}
+.patch-risk.is-high{background:rgba(255,180,84,.14);color:var(--amber)}
+.patch-ta code{font-family:"IBM Plex Mono",monospace;color:var(--gold)}
 .btn-sm{padding:.32rem .7rem;font-size:.66rem}
 
 /* ── Status row ────────────────────────────────────────── */
@@ -419,7 +433,11 @@ select:focus,input:focus{outline:none;border-color:var(--gold)}
   <section class="panel" aria-label="Repository explorer">
     <div class="plate-hd">
       <span class="plate-title"><span class="plate-index">01</span><span class="plate-name">Explorer</span></span>
-      <span class="plate-actions"><span class="mono" id="explorerCount" style="font-size:.6rem;color:var(--mute)"></span></span>
+      <span class="plate-actions">
+        <span class="mono" id="explorerCount" style="font-size:.6rem;color:var(--mute)"></span>
+        <button class="btn btn-ghost btn-sm" onclick="removeCurrentRepo()"
+                title="Stop indexing this repository and forget it">Remove</button>
+      </span>
     </div>
     <div class="plate-bd" id="explorerBody"><div class="empty">Select a repository to explore its files.</div></div>
   </section>
@@ -466,10 +484,18 @@ select:focus,input:focus{outline:none;border-color:var(--gold)}
   <section class="panel" aria-label="Execution monitor">
     <div class="plate-hd">
       <span class="plate-title"><span class="plate-index">05</span><span class="plate-name">Monitor</span></span>
-      <span id="monitorStatus" style="font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Idle</span>
+      <span class="plate-actions">
+        <button class="btn btn-ghost btn-sm" onclick="replayJournal()"
+                title="Replay the execution journal through the recorded handlers">Replay</button>
+        <span id="monitorStatus" style="font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)">Idle</span>
+      </span>
     </div>
     <div class="plate-bd">
       <table class="step-table"><thead><tr><th>Step</th><th>Source</th></tr></thead><tbody id="stepsBody"></tbody></table>
+      <div class="patch-lbl" style="margin-top:.7rem">Timeline</div>
+      <div id="timelineBody"><div class="empty">No events yet.</div></div>
+      <div class="patch-lbl" style="margin-top:.7rem">Journal</div>
+      <div id="journalBody"><div class="empty">No journal entries yet.</div></div>
     </div>
   </section>
 
@@ -478,22 +504,38 @@ select:focus,input:focus{outline:none;border-color:var(--gold)}
     <div class="plate-bd" id="patchBody"><div class="empty">Open a file in the Explorer to review it.</div></div>
   </section>
 
+  <section class="panel" aria-label="Agent proposal">
+    <div class="plate-hd">
+      <span class="plate-title"><span class="plate-index">07</span><span class="plate-name">Agent Proposal</span></span>
+      <span style="font-size:.6rem;color:var(--mute)">review only · writes nothing</span>
+    </div>
+    <div class="plate-bd">
+      <div class="patch-lbl" style="margin-top:0">Model reply (JSON)</div>
+      <textarea id="agentReply" class="patch-ta" rows="4"
+                placeholder='{"edits":[{"path":"pkg/billing.py","old_text":"...","new_text":"...","reason":"..."}]}'></textarea>
+      <div class="patch-actions">
+        <button class="btn btn-primary btn-sm" onclick="reviewProposal()">Review proposal</button>
+      </div>
+      <div id="agentResult"></div>
+    </div>
+  </section>
+
 </div>
 
 <div class="statusrow">
 
   <section class="panel" aria-label="Runtime status">
-    <div class="plate-hd"><span class="plate-title"><span class="plate-index">07</span><span class="plate-name">Runtime</span></span></div>
+    <div class="plate-hd"><span class="plate-title"><span class="plate-index">08</span><span class="plate-name">Runtime</span></span></div>
     <div class="plate-bd"><div class="stat-grid2" id="runtimeGrid"></div></div>
   </section>
 
   <section class="panel" aria-label="Performance">
-    <div class="plate-hd"><span class="plate-title"><span class="plate-index">08</span><span class="plate-name">Telemetry</span></span></div>
+    <div class="plate-hd"><span class="plate-title"><span class="plate-index">09</span><span class="plate-name">Telemetry</span></span></div>
     <div class="plate-bd"><div class="perf-grid" id="perfGrid"></div></div>
   </section>
 
   <section class="panel" aria-label="Event log">
-    <div class="plate-hd"><span class="plate-title"><span class="plate-index">09</span><span class="plate-name">Signal Log</span></span></div>
+    <div class="plate-hd"><span class="plate-title"><span class="plate-index">10</span><span class="plate-name">Signal Log</span></span></div>
     <div class="plate-bd" id="eventsBody"><div class="empty">Waiting for events…</div></div>
   </section>
 
@@ -670,8 +712,23 @@ async function selectRepo(r){
   $('explorerBody').innerHTML = '<div class="empty">Loading…</div>';
   $('execBody').innerHTML = '<div class="empty">Click a star in the chart to inspect it.</div>';
   selNodeId = null; selectedFile = null;
+  patchState = {file: null, analysis: null};
   $('patchBody').innerHTML = '<div class="empty">Open a file in the Explorer to review it.</div>';
-  await Promise.all([loadExplorer(), loadGraph(), loadExec()]);
+  await Promise.all([loadExplorer(), loadGraph(), loadExec(), loadTimeline(), loadJournal()]);
+}
+
+async function removeCurrentRepo(){
+  if(!curRepo) return;
+  const name = curRepo.name;
+  if(!confirm(`Remove ${name} from the index?\n\nThe repository's files are not touched — only this tool's record of them.`)) return;
+  try{
+    await api('POST', '/api/repos/remove', {path: curRepo.path});
+    curRepo = null;
+    toast(`${name} removed`);
+    await refreshOverview();
+  }catch(e){
+    toast(e.message || 'Could not remove the repository', true);
+  }
 }
 
 // ── Explorer ───────────────────────────────────────────────────────────
@@ -737,21 +794,197 @@ function clickTreeItem(path, isDir){
 }
 
 // ── Patch review ───────────────────────────────────────────────────────
+// Three steps: compose an edit, analyse what it would touch, then apply it.
+// The Apply button stayed disabled until now because composing old_text and
+// new_text needed a surface, and /api/patch/analyze and /api/patch/apply were
+// served but unreachable from the page.
+let patchState = {file: null, analysis: null};
+
 async function loadDiff(filePath){
   if(!curRepo) return;
+  patchState = {file: filePath, analysis: null};
   try{
     const d = await api('GET', `/api/patch/diff?path=${encodeURIComponent(curRepo.path)}&file_path=${encodeURIComponent(filePath)}`);
     const el = $('patchBody');
     if(!d.lines || !d.lines.length){ el.innerHTML = `<div class="empty">${esc(d.message||'Nothing to review.')}</div>`; return; }
+    const body = d.content != null ? d.content : d.lines.map(l=>l.text).join('\n');
     el.innerHTML = `
     <div class="patch-meta">${esc(fileName(d.file))} · ${fmt(d.total)} lines</div>
     <div class="diff-block">${d.lines.slice(0,140).map(l=>`<div class="diff-${l.type==='add'?'add':l.type==='del'?'del':'ctx'}"><span class="diff-line-num">${l.num}</span><span class="diff-${l.type==='add'?'add':l.type==='del'?'del':'ctx'}">${esc(l.text)||' '}</span></div>`).join('')}</div>
+    <label class="patch-lbl" for="patchOld">Find</label>
+    <textarea id="patchOld" class="patch-ta" rows="3" placeholder="the exact text to replace"></textarea>
+    <label class="patch-lbl" for="patchNew">Replace with</label>
+    <textarea id="patchNew" class="patch-ta" rows="3" placeholder="leave empty to delete"></textarea>
+    <div id="patchAnalysis"></div>
     <div class="patch-actions">
-      <button class="btn btn-primary btn-sm" disabled title="Compose old_text/new_text first">Apply patch</button>
-      <button class="btn btn-ghost btn-sm" onclick="loadDiff(selectedFile)">Refresh</button>
+      <button class="btn btn-ghost btn-sm" onclick="analyzePatch()">Analyse</button>
+      <button class="btn btn-primary btn-sm" id="patchApplyBtn" disabled
+              title="Analyse first — the risk score is what you are approving"
+              onclick="applyPatch()">Apply patch</button>
+      <button class="btn btn-ghost btn-sm" onclick="loadDiff(patchState.file)">Refresh</button>
     </div>`;
+    $('patchOld').value = body;
   }catch(e){
     $('patchBody').innerHTML=`<div class="empty">Could not load this file.<br><small>${esc(e.message||'')}</small></div>`;
+  }
+}
+
+function patchEdit(){
+  return {
+    file_path: patchState.file,
+    old_text: $('patchOld').value,
+    new_text: $('patchNew').value,
+  };
+}
+
+async function analyzePatch(){
+  if(!curRepo || !patchState.file) return;
+  const edit = patchEdit();
+  if(!edit.old_text.trim()) return;
+  try{
+    const d = await api('POST', '/api/patch/analyze', {path: curRepo.path, ...edit});
+    patchState.analysis = d;
+    if(d.status === 'error'){
+      $('patchAnalysis').innerHTML =
+        `<div class="patch-meta" style="color:var(--amber)">${esc(d.message||'Could not analyse.')}</div>`;
+      $('patchApplyBtn').disabled = true;
+      return;
+    }
+    const level = d.risk_level || 'low';
+    const risky = level === 'high';
+    const sym = d.ast_diff || {};
+    const impact = d.dependency_impact || {};
+    const names = list => (list && list.length) ? list.join(', ') : 'none';
+    $('patchAnalysis').innerHTML = `
+      <div class="patch-risk ${risky?'is-high':'is-low'}">
+        <span>risk <b>${esc(level)}</b></span>
+        <span>score ${fmt(d.risk_score)}</span>
+        <span>confidence ${Number(d.confidence ?? 0).toFixed(2)}</span>
+        <span>${fmt(impact.downstream ?? 0)} dependents</span>
+      </div>
+      <div class="patch-meta">added ${esc(names(sym.added_symbols))}</div>
+      <div class="patch-meta">removed ${esc(names(sym.removed_symbols))}</div>
+      <div class="patch-meta">modified ${esc(names(sym.modified_symbols))}</div>`;
+    $('patchApplyBtn').disabled = false;
+  }catch(e){
+    $('patchAnalysis').innerHTML =
+      `<div class="patch-meta" style="color:var(--amber)">Analysis failed: ${esc(e.message||'')}</div>`;
+    $('patchApplyBtn').disabled = true;
+  }
+}
+
+async function applyPatch(){
+  if(!curRepo || !patchState.file) return;
+  const btn = $('patchApplyBtn');
+  btn.disabled = true;
+  try{
+    const d = await api('POST', '/api/patch/apply', {path: curRepo.path, ...patchEdit()});
+    toast(d.status === 'applied' ? `Applied ${fileName(patchState.file)}` : (d.message || 'Not applied'), d.status !== 'applied');
+    await loadDiff(patchState.file);
+    await loadContext();
+  }catch(e){
+    toast(e.message || 'Apply failed', true);
+    btn.disabled = false;
+  }
+}
+
+async function findPath(){
+  if(!curRepo || !selNodeId) return;
+  const to = $('pathTarget').value;
+  if(!to){ $('pathResult').innerHTML = ''; return; }
+  try{
+    const d = await api('GET',
+      `/api/graph/path?path=${encodeURIComponent(curRepo.path)}` +
+      `&from_id=${encodeURIComponent(selNodeId)}&to_id=${encodeURIComponent(to)}`);
+    if(d.route === null || d.path === null || !d.path || !d.path.length){
+      $('pathResult').innerHTML = '<div class="patch-meta" style="color:var(--mute)">No import path.</div>';
+      return;
+    }
+    const hops = d.route || d.path;
+    $('pathResult').innerHTML = `
+      <div class="patch-meta">${hops.map(h => esc(typeof h === 'string' ? fileName(h) : (h.name || h.id))).join(' <b>→</b> ')}</div>`;
+  }catch(e){
+    $('pathResult').innerHTML = `<div class="patch-meta" style="color:var(--mute)">${esc(e.message||'')}</div>`;
+  }
+}
+
+async function loadTimeline(){
+  try{
+    const rows = await api('GET', '/api/timeline?limit=12');
+    if(!rows || !rows.length){ $('timelineBody').innerHTML = '<div class="empty">No events yet.</div>'; return; }
+    $('timelineBody').innerHTML = rows.slice().reverse().map(e => `
+      <div class="patch-meta">
+        <b>${esc(e.event)}</b> · ${esc(e.source||'')}
+        ${e.detail ? ' · ' + esc(typeof e.detail === 'string' ? e.detail : JSON.stringify(e.detail).slice(0,80)) : ''}
+      </div>`).join('');
+  }catch(e){
+    $('timelineBody').innerHTML = `<div class="empty">Could not read the timeline.</div>`;
+  }
+}
+
+async function loadJournal(){
+  try{
+    const rows = await api('GET', '/api/executions/journal?limit=10');
+    if(!rows || !rows.length){ $('journalBody').innerHTML = '<div class="empty">No journal entries yet.</div>'; return; }
+    $('journalBody').innerHTML = rows.slice().reverse().map(e => `
+      <div class="patch-meta">
+        <b>#${fmt(e.sequence)}</b> ${esc(e.type||'')}
+        ${e.data && Object.keys(e.data).length ? ' · ' + esc(JSON.stringify(e.data).slice(0,80)) : ''}
+      </div>`).join('');
+  }catch(e){
+    $('journalBody').innerHTML = '<div class="empty">Could not read the journal.</div>';
+  }
+}
+
+async function replayJournal(){
+  try{
+    const d = await api('POST', '/api/executions/replay', {});
+    const n = d.replayed ?? d.count ?? (d.events ? d.events.length : 0);
+    toast(n ? `Replayed ${n} journal entr${n === 1 ? 'y' : 'ies'}` : 'Nothing to replay');
+    await loadJournal();
+  }catch(e){
+    toast(e.message || 'Replay failed', true);
+  }
+}
+
+// ── Agent proposal ──────────────────────────────────────────────────────
+// Reviews a reply from any model against the registered repository. Nothing
+// is written: the endpoint parses the reply, checks each edit against the real
+// file and returns what it would touch. Applying a proposal is the CLI's job,
+// where the proposal is a file you can read first.
+async function reviewProposal(){
+  if(!curRepo) { toast('Register a repository first', true); return; }
+  const reply = $('agentReply').value.trim();
+  if(!reply){ $('agentResult').innerHTML = '<div class="empty">Paste the model\'s reply.</div>'; return; }
+  $('agentResult').innerHTML = '<div class="empty">Reviewing…</div>';
+  try{
+    const d = await api('POST', '/api/agent/propose', {path: curRepo.path, reply});
+    if(d.status !== 'reviewed'){
+      $('agentResult').innerHTML = `
+        <div class="patch-risk is-high"><span>${esc(d.status)}</span></div>
+        ${(d.warnings||[]).map(w=>`<div class="patch-meta">${esc(w)}</div>`).join('')}`;
+      return;
+    }
+    const edits = d.edits || [];
+    $('agentResult').innerHTML = `
+      <div class="patch-risk ${d.risk === 'high' ? 'is-high' : 'is-low'}">
+        <span>risk <b>${esc(d.risk)}</b></span>
+        <span>confidence ${Number(d.confidence ?? 0).toFixed(2)}</span>
+        <span>${fmt(edits.length)} edit(s)</span>
+        <span>${fmt(d.downstream ?? 0)} dependents</span>
+      </div>
+      ${edits.map(e => `
+        <div class="patch-meta">
+          ${esc(e.path)} &nbsp; +${fmt(e.added)} −${fmt(e.removed)} ~${fmt(e.modified)}
+          ${e.reason ? ' · ' + esc(e.reason) : ''}
+        </div>`).join('')}
+      ${(d.warnings||[]).map(w=>`<div class="patch-meta" style="color:var(--amber)">${esc(w)}</div>`).join('')}
+      <div class="patch-meta" style="margin-top:.4rem">
+        Nothing was written. Apply with <code>astra apply</code> after saving the proposal.
+      </div>`;
+  }catch(e){
+    $('agentResult').innerHTML =
+      `<div class="empty">Could not review.<br><small>${esc(e.message||'')}</small></div>`;
   }
 }
 
@@ -1001,7 +1234,9 @@ function renderExecDetails(n){
   <div class="detail-row"><span class="detail-lbl">Constellation</span><span class="detail-val">${esc(curRepo?.name||'—')}</span></div>
   <div class="detail-row"><span class="detail-lbl">Links out</span><span class="detail-val" id="depCount">…</span></div>
   <div class="detail-row"><span class="detail-lbl">Links in</span><span class="detail-val" id="depOnCount">…</span></div>
-  <div id="depLists"></div>`;
+  <div id="depLists"></div>
+  <div id="impactBox"></div>
+  <div id="pathBox"></div>`;
   if(curRepo){
     api('GET', `/api/graph/node?path=${encodeURIComponent(curRepo.path)}&node_id=${encodeURIComponent(n.id)}`)
       .then(d=>{
@@ -1012,6 +1247,34 @@ function renderExecDetails(n){
           `<div class="detail-row" style="display:block"><span class="detail-lbl">Depends on</span><br>${d.dependencies.slice(0,5).map(x=>`<span class="dep-chip" title="${esc(x.id)}">${esc(x.name)}</span>`).join('')||'<span class="detail-val">—</span>'}</div>`+
           `<div class="detail-row" style="display:block"><span class="detail-lbl">Depended on by</span><br>${d.dependents.slice(0,5).map(x=>`<span class="dep-chip" title="${esc(x.id)}">${esc(x.name)}</span>`).join('')||'<span class="detail-val">—</span>'}</div>`;
       }).catch(()=>{});
+    // Blast radius: what an edit to this node reaches. The endpoint existed and
+    // was never called, so "what breaks if I change this?" had no answer here.
+    api('GET', `/api/graph/impact?path=${encodeURIComponent(curRepo.path)}&node_id=${encodeURIComponent(n.id)}&depth=2`)
+      .then(d=>{
+        if(d.error || !d.affected_count) { $('impactBox').innerHTML=''; return; }
+        $('impactBox').innerHTML = `
+          <div class="detail-row" style="display:block">
+            <span class="detail-lbl">Blast radius · ${fmt(d.affected_count)} node(s)</span><br>
+            ${d.affected.slice(0,8).map(a=>`<span class="dep-chip" title="${esc(a.id)}">${esc(a.name)}</span>`).join('')}
+          </div>`;
+      }).catch(()=>{});
+  }
+  $('pathBox').innerHTML = `
+    <div class="detail-row" style="display:block">
+      <span class="detail-lbl">Import path from this node</span>
+      <div style="display:flex;gap:.3rem;margin-top:.25rem">
+        <select id="pathTarget" class="ctx-input" style="margin:0"><option value="">choose a target…</option></select>
+        <button class="btn btn-ghost btn-sm" onclick="findPath()">Find</button>
+      </div>
+      <div id="pathResult"></div>
+    </div>`;
+  if(curRepo && graph.nodes.length){
+    const sel = $('pathTarget');
+    graph.nodes.filter(x => x.id !== selNodeId).slice(0, 60).forEach(x => {
+      const o = document.createElement('option');
+      o.value = x.id; o.textContent = x.name || x.id;
+      sel.appendChild(o);
+    });
   }
 }
 async function loadExec(){
@@ -1069,14 +1332,58 @@ async function loadContext(){
 function renderRuntime(d){
   const m=d.memory_mb||0;
   const backends=[...new Set(repos.map(x=>x.backend||'duckdb'))].join(', ')||'duckdb';
+  // Health used to be the literal string "Healthy", so the row could not report
+  // a problem whatever was true. /api/health is served and was never called.
+  const health = runtimeHealth || {};
+  const healthOk = health.status === 'healthy';
+  const healthClass = healthOk ? 'ok' : 'warn';
+  const healthText = health.status || 'unknown';
+  const healthChecks = Object.entries(health.components || {}).map(([k, v]) =>
+    `<span class="dep-chip">${esc(k)}: ${esc((v && typeof v === 'object') ? (v.status || JSON.stringify(v)) : v)}</span>`
+  ).join('');
   $('runtimeGrid').innerHTML=`
-  <div class="mini-card"><div class="mini-title">Graph Store</div><div class="mini-row"><span class="mini-lbl">Health</span><span class="mini-val ok">Healthy</span></div><div class="mini-row"><span class="mini-lbl">Backend</span><span class="mini-val">${esc(backends)}</span></div></div>
+  <div class="mini-card"><div class="mini-title">Graph Store</div><div class="mini-row"><span class="mini-lbl">Health</span><span class="mini-val ${healthClass}">${esc(healthText)}</span></div><div class="mini-row"><span class="mini-lbl">Backend</span><span class="mini-val">${esc(backends)}</span></div>${healthChecks ? `<div class="mini-row"><span class="mini-lbl">Checks</span><span class="mini-val">${healthChecks}</span></div>` : ''}</div>
   <div class="mini-card"><div class="mini-title">Storage</div><div class="mini-row"><span class="mini-lbl">Nodes</span><span class="mini-val">${fmt(repos.reduce((a,x)=>a+(x.nodes||0),0))}</span></div><div class="mini-row"><span class="mini-lbl">Edges</span><span class="mini-val">${fmt(repos.reduce((a,x)=>a+(x.edges||0),0))}</span></div></div>
   <div class="mini-card" style="grid-column:1/-1"><div class="mini-title">Process Memory</div><div class="mini-row"><span class="mini-lbl">RSS</span><span class="mini-val">${(m/1024).toFixed(2)} GB</span></div><div class="mem-gauge"><div class="mem-fill" style="width:${Math.min(100,m/16384*100)}%"></div></div></div>`;
 }
 
 const perfHistory={parse:[],query:[],context:[]};
 function pushHist(arr,v){ arr.push(v); if(arr.length>24) arr.shift(); }
+
+// runtimeHealth is fetched, not assumed: the Runtime panel used to hardcode
+// "Healthy" while /api/health went uncalled.
+let runtimeHealth = null;
+
+async function loadHealth(){
+  try{
+    runtimeHealth = await api('GET', '/api/health');
+  }catch(e){
+    runtimeHealth = {status: 'unreachable'};
+  }
+  renderRuntime({});
+}
+
+// /api/metrics/snapshot is the whole series; /api/status carries only the
+// latest sample, so the sparklines were one point wide.
+async function loadMetricsSnapshot(){
+  try{
+    const d = await api('GET', '/api/metrics/snapshot');
+    const snaps = Array.isArray(d) ? d : (d && d.snapshots) || [];
+    if(snaps.length) renderPerf({metrics: snaps});
+  }catch(e){ /* the last known series stay on screen */ }
+}
+
+// /api/repos is the canonical list. /api/status carries repos_detail too, so
+// this is the path that keeps the dropdown honest if the two ever disagree.
+async function loadRepoList(){
+  try{
+    const list = await api('GET', '/api/repos');
+    if(!Array.isArray(list) || !list.length) return;
+    repos = list;
+    renderRepoSelect();
+    renderMetrics({repos: repos.length});
+  }catch(e){ /* the status-derived list stands */ }
+}
 function renderPerf(d){
   const raw=d.metrics;
   const snaps=Array.isArray(raw) ? raw : (raw?.snapshots||[]);
@@ -1216,6 +1523,13 @@ loadEvents();
 setInterval(loadEvents, 20000);
 // SSE pushes events live; poll /api/status less often as a fallback only.
 setInterval(loadOverview, 15000);
+// The endpoints below were served but nothing called them, so the Runtime panel
+// reported a hardcoded "Healthy", the Telemetry sparklines held one sample,
+// and the repo dropdown had no independent source. Same cadence as the rest.
+loadHealth();
+setInterval(loadHealth, 15000);
+setInterval(loadMetricsSnapshot, 15000);
+setInterval(loadRepoList, 30000);
 $('ctxQuery').addEventListener('input',()=>{ clearTimeout(ctxTimer); ctxTimer=setTimeout(loadContext,350); });
 </script>
 </body>
