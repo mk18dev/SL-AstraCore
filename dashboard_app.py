@@ -20,6 +20,12 @@ from astra.runtime.health import HealthDiagnostics
 from astra.runtime.telemetry import TelemetryEngine
 from astra.runtime.tracing import Tracer
 from astra.parser.registry import build_default_parser_registry
+from astra.providers import (
+    OpenAICompatibleProvider,
+    ProviderConfigStore,
+    ProviderConfigurationError,
+    ProviderRequestError,
+)
 
 app = FastAPI(title="SL-AstraCore", docs_url="/docs")
 
@@ -57,12 +63,11 @@ def _emit(event_type: str, payload: dict, source: str = "dashboard") -> None:
 # Set ASTRA_TOKEN to pin it; otherwise one is generated per process and printed
 # to the console. ASTRA_DISABLE_AUTH=1 opts out for a trusted single-user setup.
 _ALLOWED_ORIGIN_HOSTS = {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
-_PUBLIC_PATHS = {"/manifest.webmanifest", "/favicon.ico"}
+_PUBLIC_PATHS = {"/", "/manifest.webmanifest", "/favicon.ico"}
 
 
 def _resolve_token() -> tuple[str, bool]:
-    if os.environ.get("ASTRA_DISABLE_AUTH") == "1":
-        return "", False
+    """Authentication is always enabled; ASTRA_DISABLE_AUTH is intentionally ignored."""
     pinned = os.environ.get("ASTRA_TOKEN", "").strip()
     if pinned:
         return pinned, True
@@ -76,7 +81,7 @@ def _bearer_of(request: Request) -> str:
     header = request.headers.get("authorization", "")
     if header.lower().startswith("bearer "):
         return header[7:].strip()
-    return request.query_params.get("token", "")
+    return ""
 
 
 @app.middleware("http")
@@ -84,12 +89,12 @@ async def _guard_requests(request: Request, call_next):
     from fastapi.responses import JSONResponse
 
     path = request.url.path
-    needs_token = _AUTH_REQUIRED and path not in _PUBLIC_PATHS and not path.startswith("/static/")
+    needs_token = path not in _PUBLIC_PATHS and not path.startswith("/static/")
     if needs_token and not secrets.compare_digest(_bearer_of(request), _ACCESS_TOKEN):
-        # The first navigation cannot carry a header, so the shell is returned
-        # with the token in the body, which the SPA reads on load.
-        body = {"detail": "token required", "token": _ACCESS_TOKEN} if path == "/" else {"detail": "invalid or missing token"}
-        return JSONResponse(status_code=401, content=body)
+        return JSONResponse(
+            status_code=401,
+            content={"detail": "invalid or missing bearer token"},
+        )
 
     origin = request.headers.get("origin")
     if origin:
@@ -705,6 +710,119 @@ def web_manifest():
     )
 
 
+def _provider_store() -> ProviderConfigStore:
+    return ProviderConfigStore()
+
+
+@app.get("/api/providers/config")
+def get_provider_config():
+    """Return non-secret provider settings. The API key is never serialized."""
+    config = _provider_store().load()
+    return ProviderConfigStore.public_view(config)
+
+
+@app.post("/api/providers/config")
+def save_provider_config(payload: Optional[dict] = None):
+    """Save provider settings locally; a blank key preserves the stored key."""
+    payload = payload or {}
+    try:
+        config = _provider_store().save(
+            provider=str(payload.get("provider", "openai-compatible")),
+            base_url=str(payload.get("base_url", "https://api.openai.com/v1")),
+            model=str(payload.get("model", "gpt-4o-mini")),
+            api_key=payload.get("api_key"),
+            clear_api_key=bool(payload.get("clear_api_key", False)),
+        )
+    except ProviderConfigurationError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return ProviderConfigStore.public_view(config)
+
+
+@app.post("/api/providers/test")
+async def test_provider_connection():
+    """Perform a minimal live request without returning or logging credentials."""
+    try:
+        config = await run_in_threadpool(_provider_store().load)
+        provider = OpenAICompatibleProvider(config)
+        response = await run_in_threadpool(
+            provider, "Reply with exactly this text and nothing else: ASTRA_PROVIDER_OK"
+        )
+        if "ASTRA_PROVIDER_OK" not in response:
+            raise ProviderRequestError("provider responded, but the test phrase was missing")
+        return {"status": "connected", "provider": config.provider, "model": config.model}
+    except (ProviderConfigurationError, ProviderRequestError) as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@app.post("/api/agent/run")
+async def agent_run(payload: Optional[dict] = None):
+    """Build repository context, call the configured model, and review its patch.
+
+    This endpoint never writes source files. Applying a reviewed edit remains
+    a separate explicit operation through the existing patch/apply route.
+    """
+    from astra.agent.loop import run as run_agent
+
+    payload = payload or {}
+    query = str(payload.get("query", "")).strip()
+    if not query or len(query) > 4000:
+        raise HTTPException(status_code=400, detail="query must contain 1–4000 characters")
+    candidate = str(Path(str(payload.get("path", ""))).resolve())
+    root = _confine_to_registered_repo(candidate)
+    _get_or_create(root)
+
+    try:
+        config = _provider_store().load()
+        provider = OpenAICompatibleProvider(config)
+        budget = payload.get("max_tokens", 8000)
+        try:
+            budget = int(budget)
+        except (TypeError, ValueError):
+            raise HTTPException(status_code=400, detail="max_tokens must be an integer") from None
+        if not 256 <= budget <= 32000:
+            raise HTTPException(status_code=400, detail="max_tokens must be between 256 and 32000")
+
+        pack = await run_in_threadpool(
+            _orchestrator.query_context,
+            root,
+            [],
+            query,
+            budget,
+        )
+        result = await run_in_threadpool(
+            run_agent,
+            query,
+            provider,
+            pack,
+            root,
+        )
+    except (ProviderConfigurationError, ProviderRequestError) as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    return {
+        "status": "reviewed" if result.applies_cleanly else "rejected",
+        "risk": result.risk,
+        "confidence": result.confidence,
+        "downstream": result.downstream,
+        "warnings": list(result.warnings),
+        "context": {
+            "nodes": len(pack.nodes),
+            "tokens": pack.total_tokens,
+            "token_budget": pack.token_budget,
+        },
+        "edits": [
+            {
+                "path": edit.path,
+                "reason": edit.reason,
+                "added": diff.added,
+                "removed": diff.removed,
+                "modified": diff.modified,
+            }
+            for edit, (_path, diff) in zip(result.edits, result.diffs, strict=False)
+        ],
+    }
+
+
 @app.post("/api/agent/propose")
 async def agent_propose(payload: Optional[dict] = None):
     """Answer a question by proposing an edit — without writing anything.
@@ -768,14 +886,20 @@ async def agent_propose(payload: Optional[dict] = None):
     }
 
 
+def _server_host() -> str:
+    """Bind to loopback by default; opt into network exposure explicitly."""
+    return os.environ.get("ASTRA_HOST", "127.0.0.1")
+
+
 if __name__ == "__main__":
     import uvicorn
 
     port = int(os.environ.get("PORT", "8780"))
-    if _AUTH_REQUIRED:
-        # ASCII only: the Windows console defaults to cp1252 and would crash on
-        # a box-drawing arrow or any other non-Latin glyph.
-        print("\n  SL-AstraCore Observatory")
-        print(f"  Open  http://127.0.0.1:{port}/?token={_ACCESS_TOKEN}\n")
-        print("  (set ASTRA_TOKEN to pin it, or ASTRA_DISABLE_AUTH=1 to opt out)\n")
-    uvicorn.run(app, host="0.0.0.0", port=port)
+    print("\n  SL-AstraCore Observatory")
+    print(f"  Open  http://127.0.0.1:{port}/")
+    if not os.environ.get("ASTRA_TOKEN"):
+        print(f"  Access token: {_ACCESS_TOKEN}")
+    else:
+        print("  Access token: loaded from ASTRA_TOKEN")
+    print("  (authentication is always enabled)\n")
+    uvicorn.run(app, host=_server_host(), port=port)

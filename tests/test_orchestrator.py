@@ -231,3 +231,107 @@ def test_gitignore_rules_skip_files(tmp_path):
     names = [Path(f).as_posix() for f in files]
     assert any(f.endswith("keep.py") for f in names)
     assert not any("generated" in f or "vendor" in f for f in names)
+
+
+
+def test_astraignore_and_shared_wildcard_rules_skip_files(tmp_path):
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "keep.py").write_text(MODELS_PY)
+    (tmp_path / "generated").mkdir()
+    (tmp_path / "generated" / "skip.py").write_text(MODELS_PY)
+    (tmp_path / "cache.egg-info").mkdir()
+    (tmp_path / "cache.egg-info" / "metadata.py").write_text(MODELS_PY)
+    (tmp_path / "private.secret").write_text("SECRET = True\n")
+    (tmp_path / ".astraignore").write_text("generated/\n*.secret\n")
+
+    runtime = RuntimeOrchestrator(parser_registry=ParserRegistry())
+    files = runtime._scan_repo_files(str(tmp_path))
+    names = [Path(path).as_posix() for path in files]
+
+    assert any(name.endswith("keep.py") for name in names)
+    assert not any("generated" in name for name in names)
+    assert not any("cache.egg-info" in name for name in names)
+    assert not any(name.endswith("private.secret") for name in names)
+
+
+
+def test_context_graph_cache_invalidates_when_import_target_changes(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "a.py").write_text("from b import target\n", encoding="utf-8")
+    (repo / "b.py").write_text("def target():\n    return 1\n", encoding="utf-8")
+    (repo / "c.py").write_text("def target():\n    return 2\n", encoding="utf-8")
+
+    runtime = RuntimeOrchestrator(
+        metadata_db_path=str(tmp_path / "state" / "runtime.db")
+    )
+    runtime.register_repo(str(repo))
+    first_record = runtime.index_repo(str(repo))
+    first_last_indexed = first_record.last_indexed
+    runtime.query_context(
+        root_path=str(repo),
+        seed_node_ids=[],
+        query_intent="trace the target import",
+        max_tokens=1200,
+    )
+    first_signature, first_graph = runtime._graph_cache[str(repo.resolve())]
+    assert any(
+        edge.type.name == "IMPORTS" and edge.to_node.replace(chr(92), "/").endswith("/b.py")
+        for edge in first_graph.edges
+    )
+
+    (repo / "a.py").write_text("from c import target\n", encoding="utf-8")
+    second_record = runtime.index_repo(str(repo))
+
+    assert second_record.node_count == first_record.node_count
+    assert second_record.edge_count == first_record.edge_count
+    assert second_record.last_indexed != first_last_indexed
+
+    runtime.query_context(
+        root_path=str(repo),
+        seed_node_ids=[],
+        query_intent="trace the target import",
+        max_tokens=1200,
+    )
+    second_signature, second_graph = runtime._graph_cache[str(repo.resolve())]
+
+    assert second_signature != first_signature
+    assert second_graph is not first_graph
+    assert any(
+        edge.type.name == "IMPORTS" and edge.to_node.replace(chr(92), "/").endswith("/c.py")
+        for edge in second_graph.edges
+    )
+    assert not any(
+        edge.type.name == "IMPORTS" and edge.to_node.replace(chr(92), "/").endswith("/b.py")
+        for edge in second_graph.edges
+    )
+
+
+
+def test_seeded_context_pack_includes_source_and_obeys_budget(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    source = repo / "main.py"
+    source.write_text(
+        "def target():\n    return 42\n\n" + "\n".join(
+            f"VALUE_{index} = {index}" for index in range(100)
+        ),
+        encoding="utf-8",
+    )
+    runtime = RuntimeOrchestrator(
+        metadata_db_path=str(tmp_path / "state" / "runtime.db")
+    )
+    runtime.register_repo(str(repo))
+    runtime.index_repo(str(repo))
+
+    pack = runtime.query_context(
+        root_path=str(repo),
+        seed_node_ids=[f"file:{source.resolve()}"],
+        query_intent="inspect target function",
+        max_tokens=160,
+    )
+
+    assert pack.nodes
+    assert any("def target" in node.snippet for node in pack.nodes)
+    assert all(node.relevance_score > 0 for node in pack.nodes)
+    assert pack.total_tokens <= pack.token_budget == 160

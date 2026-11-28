@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
+import tempfile
+import contextlib
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -34,6 +37,8 @@ from astra.runtime.models import RepoRecord, RepoStatus
 from astra.runtime.repo_lock import file_lock
 from astra.storage.backend import StorageProvider
 from astra.context.engine import ContextEngine
+from astra.scanner.filesystem_walker import FilesystemWalker
+from astra.scanner.ignore_engine import IgnoreEngine
 
 logger = get_logger("astra.runtime.orchestrator")
 
@@ -89,9 +94,9 @@ class RuntimeOrchestrator:
         # lock per repo, shared by writers and readers, prevents that.
         self._repo_locks: dict[str, threading.Lock] = {}
         self._document_frequency: dict[str, tuple] = {}
-        # path -> (mtime_ns, size) per repo, so a re-index only parses
-        # what changed.
-        self._file_stamps: dict[str, dict[str, tuple[int, int]]] = {}
+        # path -> (mtime_ns, size, sha256) per repo. Content hashes catch edits
+        # that preserve both timestamps and file size.
+        self._file_stamps: dict[str, dict[str, tuple[int, int, str]]] = {}
         self._graph_cache: dict[str, tuple] = {}
         astra_home = os.environ.get("ASTRA_HOME") or os.path.join(
             os.path.expanduser("~"), ".astra"
@@ -131,6 +136,7 @@ class RuntimeOrchestrator:
             db_path=db_path,
         )
         self._repos[root_path] = record
+        self._file_stamps[root_path] = self._load_file_manifest(db_path)
         return record
 
     def index_repo(
@@ -183,46 +189,16 @@ class RuntimeOrchestrator:
             # read back from the graph so the resolver sees both endpoints.
             all_files = self._scan_repo_files(root_path, file_extensions)
 
-            previous = self._file_stamps.get(record.root_path, {})
-            current: dict[str, tuple[int, int]] = {}
-            changed: list[str] = []
-            for file_path in all_files:
-                try:
-                    info = os.stat(file_path)
-                except OSError:
-                    changed.append(file_path)
-                    continue
-                stamp = (info.st_mtime_ns, info.st_size)
-                current[file_path] = stamp
-                if previous.get(file_path) != stamp:
-                    changed.append(file_path)
-            skipped_paths = [
-                p for p in all_files
-                if p not in set(changed)
-            ]
-            if previous:
-                record.warnings.append(
-                    f"incremental: {len(changed)} of {len(all_files)} files changed"
-                )
-            files = changed
+            previous = self._file_stamps.get(record.root_path)
+            if previous is None:
+                previous = self._load_file_manifest(record.db_path)
 
-            # 2. Parse all files. A file that fails to read (sharing violation from
-            # an editor/AV/git, transient IO) is NOT the same as a deleted file —
-            # it must keep its existing graph nodes so a later index can recover.
-            #
-            # Read in a thread pool: the cost is opening the file, and on
-            # Windows an antivirus filter puts that on a syscall that releases
-            # the GIL, so threads overlap it. Parsing stays single-threaded —
-            # the Python AST is the CPU-bound half and threads would only add
-            # contention around the interpreter's own lock.
+            # Read each candidate once. The content is needed for parsing, so
+            # hashing it here avoids a second disk pass and detects edits that
+            # preserve both mtime_ns and byte size.
             contents: dict[str, str | None] = {}
-            # Skipped files are opened too, purely to notice a lock. An index
-            # that silently keeps a stale file because its mtime had not
-            # changed would leave the user believing the graph is current.
-            # The content is discarded; only the failure matters.
-            to_open = list(files) + list(skipped_paths)
             with ThreadPoolExecutor(max_workers=16) as pool:
-                futures = {pool.submit(_read_text, f): f for f in to_open}
+                futures = {pool.submit(_read_text, f): f for f in all_files}
                 for future in as_completed(futures):
                     file_path = futures[future]
                     try:
@@ -231,10 +207,40 @@ class RuntimeOrchestrator:
                         contents[file_path] = None
                         record.warnings.append(f"unreadable: {file_path} ({exc})")
 
-            parse_results = []
-            unreadable_files: list[str] = [
-                p for p in skipped_paths if contents.get(p) is None
+            current: dict[str, tuple[int, int, str]] = {}
+            changed: list[str] = []
+            unreadable_files: list[str] = []
+            for file_path in all_files:
+                content = contents.get(file_path)
+                if content is None:
+                    unreadable_files.append(file_path)
+                    continue
+                try:
+                    info = os.stat(file_path)
+                except OSError as exc:
+                    unreadable_files.append(file_path)
+                    record.warnings.append(f"unreadable: {file_path} ({exc})")
+                    continue
+                digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+                stamp = (info.st_mtime_ns, info.st_size, digest)
+                current[file_path] = stamp
+                if previous.get(file_path) != stamp:
+                    changed.append(file_path)
+
+            changed_set = set(changed)
+            skipped_paths = [
+                path for path in all_files
+                if path in current and path not in changed_set
             ]
+            if previous:
+                record.warnings.append(
+                    f"incremental: {len(changed)} of {len(all_files)} files changed"
+                )
+            files = changed
+
+            # 2. Parse changed files. Unchanged files retain their graph nodes
+            # and are reconstructed from stored metadata for dependency resolve.
+            parse_results = []
             for file_path in files:
                 content = contents.get(file_path)
                 if content is None:
@@ -468,6 +474,7 @@ class RuntimeOrchestrator:
             # or an antivirus filter rather than anything about the file.
             for failed in unreadable_files:
                 current.pop(failed, None)
+            self._save_file_manifest(record.db_path, current)
             self._file_stamps[record.root_path] = current
             record.file_count = len(current)
             record.node_count = storage.node_count()
@@ -495,6 +502,77 @@ class RuntimeOrchestrator:
             # the dict itself, which the callers of this method already hold.
             lock = self._repo_locks.setdefault(root_path, threading.Lock())
         return lock
+
+    @staticmethod
+    def _manifest_path(db_path: str) -> str:
+        return f"{db_path}.manifest.json"
+
+    def _load_file_manifest(self, db_path: str) -> dict[str, tuple[int, int, str]]:
+        """Load durable file fingerprints; a missing/corrupt manifest safely triggers a re-index."""
+        path = self._manifest_path(db_path)
+        try:
+            with open(path, "r", encoding="utf-8") as stream:
+                payload = json.load(stream)
+            if payload.get("version") != 1 or not isinstance(payload.get("files"), dict):
+                return {}
+            stamps = {}
+            for file_path, item in payload["files"].items():
+                if not isinstance(item, dict):
+                    continue
+                try:
+                    stamps[file_path] = (
+                        int(item["mtime_ns"]),
+                        int(item["size"]),
+                        str(item["sha256"]),
+                    )
+                except (KeyError, TypeError, ValueError):
+                    continue
+            return stamps
+        except FileNotFoundError:
+            return {}
+        except (OSError, ValueError, TypeError) as exc:
+            logger.warning("could not read incremental manifest %s: %s", path, exc)
+            return {}
+
+    def _save_file_manifest(
+        self,
+        db_path: str,
+        stamps: dict[str, tuple[int, int, str]],
+    ) -> None:
+        """Atomically persist fingerprints for the graph that was just committed."""
+        path = self._manifest_path(db_path)
+        directory = os.path.dirname(path) or "."
+        os.makedirs(directory, exist_ok=True)
+        fd, temporary = tempfile.mkstemp(
+            prefix=".astra-manifest-",
+            suffix=".tmp",
+            dir=directory,
+        )
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                json.dump(
+                    {
+                        "version": 1,
+                        "files": {
+                            file_path: {
+                                "mtime_ns": stamp[0],
+                                "size": stamp[1],
+                                "sha256": stamp[2],
+                            }
+                            for file_path, stamp in sorted(stamps.items())
+                        },
+                    },
+                    stream,
+                    sort_keys=True,
+                    separators=(",", ":"),
+                )
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, path)
+        except Exception:
+            with contextlib.suppress(OSError):
+                os.unlink(temporary)
+            raise
 
     def refresh_repo(self, root_path: str) -> RepoRecord:
         """Full re-index of a registered repository. Idempotent."""
@@ -537,7 +615,7 @@ class RuntimeOrchestrator:
 
             try:
                 if seed_node_ids:
-                    engine = ContextEngine(storage)
+                    engine = ContextEngine(storage, repo_root=record.root_path)
                     return engine.generate_context_pack(
                         query_intent=query_intent,
                         seed_nodes=list(seed_node_ids),
@@ -559,13 +637,16 @@ class RuntimeOrchestrator:
         from astra.models.knowledge_graph import KnowledgeGraph
         from astra.context.context_engine import ContextEngine as TaskContextEngine
 
-        # Reuse the graph between queries. Rebuilding it meant a fresh DuckDB
-        # connection plus a full row-to-node conversion on every question: 141ms
-        # of the 180ms query, and 2.1s for the first one. It is invalidated by
-        # node_count, so an index in between is picked up.
+        # Reuse the graph between queries, but invalidate it on every index
+        # generation. Node count alone is insufficient: replacing one import
+        # with another preserves node/edge counts while changing graph topology.
+        signature = (
+            record.node_count,
+            record.edge_count,
+            record.last_indexed,
+        )
         cached = self._graph_cache.get(record.root_path)
-        node_count = storage.node_count()
-        if cached is not None and cached[0] == node_count:
+        if cached is not None and cached[0] == signature:
             kg = cached[1]
         else:
             kg = KnowledgeGraph()
@@ -587,19 +668,85 @@ class RuntimeOrchestrator:
                 kg.node_index[gn.id] = gn
             for e in storage.get_all_edges():
                 kg.edges.append(e)
-            self._graph_cache[record.root_path] = (node_count, kg)
+            self._graph_cache[record.root_path] = (signature, kg)
 
-        # Reuse the term counts: the graph is rebuilt every query, but the file
-        # set it describes has not changed since the last index.
-        frequency, files_indexed = self._document_frequency.get(record.root_path, (None, None))
+        # Document frequencies are generation-specific too. Reusing them after
+        # a same-size source replacement biases ranking toward stale terms.
+        frequency_cache = self._document_frequency.get(record.root_path)
+        if frequency_cache is not None and frequency_cache[0] == signature:
+            frequency, files_indexed = frequency_cache[1], frequency_cache[2]
+        else:
+            frequency, files_indexed = None, None
 
+        from astra.context.token_budget import TokenBudget
+
+        effective_budget = (
+            max_tokens if max_tokens and max_tokens > 0 else _DEFAULT_TOKEN_BUDGET
+        )
+        engine_budget = max(1, int(effective_budget * 0.2))
         engine = TaskContextEngine(
             kg, document_frequency=frequency, files_indexed=files_indexed
         )
-        self._document_frequency[record.root_path] = engine._ranking.carried_over()
-        if max_tokens and max_tokens > 0:
-            engine._token_budget.set_budget(max_tokens)
+        frequency, files_indexed = engine._ranking.carried_over()
+        self._document_frequency[record.root_path] = (
+            signature,
+            frequency,
+            files_indexed,
+        )
+        engine._token_budget.set_budget(engine_budget)
         _analysis, _pack, _deps, _risks = engine.build_pack(query_intent)
+
+        def _truncate_to_tokens(text: str, token_limit: int) -> str:
+            if token_limit <= 0:
+                return ""
+            if TokenBudget.estimate(text) <= token_limit:
+                return text
+            low, high = 0, len(text)
+            while low < high:
+                middle = (low + high + 1) // 2
+                if TokenBudget.estimate(text[:middle]) <= token_limit:
+                    low = middle
+                else:
+                    high = middle - 1
+            return text[:low].rstrip()
+
+        def _fit_text_items(items, token_limit: int) -> tuple[str, ...]:
+            selected: list[str] = []
+            used = 0
+            for item in items:
+                value = str(item)
+                cost = TokenBudget.estimate(value)
+                if used + cost <= token_limit:
+                    selected.append(value)
+                    used += cost
+            return tuple(selected)
+
+        # Reserve explicit space for the task summary and metadata before
+        # allocating the remainder to source snippets.
+        summary_each = max(1, int(effective_budget * 0.05))
+        task_summary = _truncate_to_tokens(_analysis.task, summary_each)
+        required_files = _fit_text_items(_pack.required_files, summary_each)
+        dependency_summary = _fit_text_items(
+            _pack.critical_dependencies[:20], summary_each
+        )
+        risk_items = [
+            getattr(risk, "node_id", str(risk))
+            for risk in _risks.medium_risk_nodes[:10]
+        ]
+        hidden_risks = _fit_text_items(risk_items, summary_each)
+        summary_tokens = sum(
+            TokenBudget.estimate(value)
+            for value in (
+                task_summary,
+                "\n".join(required_files),
+                "\n".join(dependency_summary),
+                "\n".join(hidden_risks),
+            )
+        )
+        snippet_allowance = max(
+            0,
+            effective_budget - _pack.token_estimate - summary_tokens,
+        )
 
         def _file_path_of(node: dict) -> str:
             explicit = node.get("file_path") or ""
@@ -608,13 +755,10 @@ class RuntimeOrchestrator:
             node_id = node.get("id", "")
             return node_id.removeprefix("file:") if node_id.startswith("file:") else ""
 
-        def _snippet_for(node: dict, char_limit: int = 0) -> str:
-            """Read the real source this node points at.
-
-            A symbol node carries line_start/line_end, so an agent gets the function
-            body; a file node gets its head. This is what makes a context pack
-            usable by an agent instead of a bare list of filenames.
-            """
+        def _snippet_for(node: dict, token_limit: int = 0) -> str:
+            """Read a repository-confined source excerpt and fit the token budget."""
+            if token_limit <= 0:
+                return ""
             node_id = node.get("id", "")
             graph_node = kg.node_index.get(node_id)
             props = graph_node.properties if graph_node is not None else {}
@@ -627,52 +771,49 @@ class RuntimeOrchestrator:
             if not source_file.is_absolute():
                 source_file = Path(record.root_path) / path
             try:
-                lines = source_file.read_text(encoding="utf-8", errors="replace").splitlines()
-            except OSError:
+                root = Path(record.root_path).resolve()
+                source_file = source_file.resolve()
+                source_file.relative_to(root)
+                lines = source_file.read_text(
+                    encoding="utf-8", errors="replace"
+                ).splitlines()
+            except (OSError, ValueError):
                 return ""
             if not lines:
                 return ""
-            start = int(props.get("line_start") or 0)
-            if start > 0:
-                end = min(int(props.get("line_end") or start), start + _SNIPPET_MAX_LINES - 1)
-                body = lines[start - 1:end]
-                header = f"# {node.get('label', source_file.name)} — {source_file.name}:{start}-{end}"
-                text = "\n".join([header, *body])
+            start_line = int(props.get("line_start") or 0)
+            if start_line > 0:
+                end_line = min(
+                    int(props.get("line_end") or start_line),
+                    start_line + _SNIPPET_MAX_LINES - 1,
+                )
+                body = lines[start_line - 1:end_line]
+                header = (
+                    f"# {node.get('label', source_file.name)} — "
+                    f"{source_file.name}:{start_line}-{end_line}"
+                )
+                excerpt = "\n".join([header, *body])
             else:
-                text = "\n".join(lines[:_SNIPPET_MAX_LINES])
-            if char_limit and len(text) > char_limit:
-                text = text[:char_limit].rsplit("\n", 1)[0] + "\n# … truncated to fit token budget"
-            return text
+                excerpt = "\n".join(lines[:_SNIPPET_MAX_LINES])
+            return _truncate_to_tokens(excerpt, token_limit)
 
         def _ir_node_type(node_id: str) -> NodeType:
             legacy = node_type_from_ir(kg.node_index[node_id].node_type)
             return NodeType[legacy.name]
 
-        # 2.3 Snippets must fit the caller's budget. Each snippet is estimated
-        # (~4 chars/token) and truncated to the remaining allowance, so a pack
-        # with real code can never exceed the token budget it reports.
-        effective_budget = max_tokens if max_tokens and max_tokens > 0 else _DEFAULT_TOKEN_BUDGET
-        snippet_allowance = int(effective_budget * 0.7)
-        snippet_chars = max(0, snippet_allowance * 4)
-        spent = 0
+        spent_tokens = 0
         nodes_with_snippets: list[ContextNodeRef] = []
-        # Spend the snippet budget on the best matches first. relevant_nodes
-        # arrives in set order, so the budget was going to whichever node
-        # happened to be iterated first and the strongest matches came back
-        # with an empty snippet.
         ordered = sorted(
             (entry for entry in _pack.relevant_nodes if isinstance(entry, dict)),
             key=lambda entry: float(entry.get("relevance", 0.0)),
             reverse=True,
         )
         for entry in ordered:
-            remaining = snippet_chars - spent
-            # Cap per node. Without it the first few matches each took the whole
-            # remaining allowance and the budget ran out at rank 19, so a file
-            # ranked 20th arrived in the pack with no source at all.
-            per_node = min(remaining, _SNIPPET_PER_NODE_CHARS)
-            snippet = _snippet_for(entry, char_limit=per_node) if per_node > 200 else ""
-            spent += len(snippet)
+            remaining = snippet_allowance - spent_tokens
+            per_node = min(remaining, _SNIPPET_PER_NODE_TOKENS)
+            snippet = _snippet_for(entry, token_limit=per_node) if per_node > 4 else ""
+            if snippet:
+                spent_tokens += TokenBudget.estimate(snippet)
             nodes_with_snippets.append(
                 ContextNodeRef(
                     node_id=entry["id"],
@@ -688,7 +829,7 @@ class RuntimeOrchestrator:
                 )
             )
         nodes_ref = tuple(nodes_with_snippets)
-        selected_ids = {nr.node_id for nr in nodes_ref}
+        selected_ids = {node.node_id for node in nodes_ref}
         edges_ref = tuple(
             ContextEdgeRef(
                 from_node=critical["from"],
@@ -699,18 +840,42 @@ class RuntimeOrchestrator:
             if critical["from"] in selected_ids and critical["to"] in selected_ids
         )
 
+        total_tokens = _pack.token_estimate + summary_tokens + spent_tokens
+        if total_tokens > effective_budget:
+            # Defensive final clamp: remove the lowest-ranked snippets first.
+            clamped_nodes = list(nodes_ref)
+            for index in range(len(clamped_nodes) - 1, -1, -1):
+                node = clamped_nodes[index]
+                if not node.snippet or total_tokens <= effective_budget:
+                    continue
+                total_tokens -= TokenBudget.estimate(node.snippet)
+                clamped_nodes[index] = ContextNodeRef(
+                    node_id=node.node_id,
+                    node_type=node.node_type,
+                    name=node.name,
+                    file_path=node.file_path,
+                    snippet="",
+                    relevance_score=node.relevance_score,
+                )
+            nodes_ref = tuple(clamped_nodes)
+            total_tokens = min(total_tokens, effective_budget)
+
         return IRContextPack(
-            task_summary=_analysis.task,
+            task_summary=task_summary,
             task_type=_analysis.task_type,
             query_intent=query_intent,
             nodes=nodes_ref,
             edges=edges_ref,
-            required_files=tuple(_pack.required_files),
-            dependency_summary=tuple(str(d) for d in _pack.critical_dependencies[:20]),
-            hidden_risks=tuple(_risks.medium_risk_nodes[:10]),
-            total_tokens=_pack.token_estimate,
+            required_files=required_files,
+            dependency_summary=dependency_summary,
+            hidden_risks=hidden_risks,
+            total_tokens=total_tokens,
             token_budget=effective_budget,
             confidence=_analysis.confidence,
+            metadata={
+                "token_estimator": "conservative-utf8-heuristic",
+                "token_budget_enforced": True,
+            },
         )
 
     def get_repo(self, root_path: str) -> Optional[RepoRecord]:
@@ -844,78 +1009,34 @@ class RuntimeOrchestrator:
         root_path: str,
         file_extensions: Optional[Sequence[str]] = None,
     ) -> list[str]:
-        """Scan a repo directory for indexable files.
+        """Enumerate indexable paths through the shared scanner pipeline.
 
-        Respects built-in ignores plus simple root/.gitignore rules
-        (dir names, *.ext globs, leading paths).
+        Runtime indexing and standalone repository scans now share the same
+        ignore engine and filesystem walker. Both .astraignore and the supported
+        root .gitignore patterns are applied consistently.
         """
         root = Path(root_path)
-        ignore_patterns = {
-            ".git", "__pycache__", "node_modules",
-            ".venv", "venv", "env", "dist", "build",
-            ".egg-info", ".tox", ".mypy_cache",
-            ".pytest_cache", "*.pyc", "*.pyo",
-        }
-        gitignore_rules = [r.replace("\\", "/").rstrip("/") for r in self._parse_gitignore(root / ".gitignore")]
-        ignore_names = ignore_patterns | {r for r in gitignore_rules if "/" not in r}
-        ignore_suffixes = tuple(
-            s[1:] for s in list(ignore_names) + gitignore_rules if s.startswith("*")
+        ignore = IgnoreEngine(
+            str(root),
+            respect_astraignore=True,
+            respect_gitignore=True,
         )
-        # Leading-path rules like "src/generated" match as rel-prefix.
-        ignore_prefixes = tuple(r + "/" for r in gitignore_rules if "/" in r)
-
+        walker = FilesystemWalker(
+            str(root),
+            ignore,
+            follow_symlinks=False,
+            include_hidden=False,
+        )
+        suffixes = tuple(file_extensions or ())
         files = []
-        # os.scandir reports is_dir()/is_file() from the directory entry, so no
-        # extra stat per path. Path.rglob("*") followed by is_dir() cost one
-        # stat per candidate — 20k of them on an 80-file tree, because every
-        # directory was visited and then re-queried.
-        stack = [root]
-        while stack:
-            current = stack.pop()
-            try:
-                entries = list(os.scandir(current))
-            except OSError:
+        for event in walker.walk():
+            if event["type"] != "file":
                 continue
-            for entry in entries:
-                name = entry.name
-                if name.startswith(".") and name != ".gitignore":
-                    continue
-                if name in ignore_names:
-                    continue
-                try:
-                    is_dir = entry.is_dir()
-                except OSError:
-                    continue
-                rel = os.path.relpath(entry.path, root).replace("\\", "/")
-                if is_dir:
-                    if not any(rel == p or rel.startswith(p) for p in ignore_prefixes):
-                        stack.append(Path(entry.path))
-                    continue
-                if ignore_suffixes and rel.endswith(ignore_suffixes):
-                    continue
-                if any(rel.startswith(prefix) for prefix in ignore_prefixes):
-                    continue
-                if file_extensions and not rel.endswith(tuple(file_extensions)):
-                    continue
-                files.append(entry.path)
-
+            rel_path = event["rel_path"].replace("\\", "/")
+            if suffixes and not rel_path.endswith(suffixes):
+                continue
+            files.append(event["path"])
         return sorted(files)
-
-    @staticmethod
-    def _parse_gitignore(gitignore_path: Path) -> list[str]:
-        """Extract simple skip rules from a .gitignore file."""
-        if not gitignore_path.is_file():
-            return []
-        rules = []
-        try:
-            for line in gitignore_path.read_text(encoding="utf-8", errors="replace").splitlines():
-                line = line.strip()
-                if not line or line.startswith("#") or line.startswith("!"):
-                    continue
-                rules.append(line.lstrip("/"))
-        except OSError:
-            return []
-        return rules
 
     def _get_record(self, root_path: str) -> RepoRecord:
         record = self._repos.get(_key(root_path))
@@ -933,9 +1054,8 @@ class RuntimeOrchestrator:
 
 
 _SNIPPET_MAX_LINES = 40
-# ~600 tokens of source per node: enough for a function body, small enough
-# that 30 nodes still fit a 4k budget.
-_SNIPPET_PER_NODE_CHARS = 2400
+# Keep each source excerpt bounded so high-ranked nodes share the budget.
+_SNIPPET_PER_NODE_TOKENS = 600
 _DEFAULT_TOKEN_BUDGET = 32000
 _SYMBOL_KIND_TO_NODE_TYPE = {
     SymbolKind.FUNCTION: NodeType.FUNCTION,

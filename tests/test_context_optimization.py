@@ -7,6 +7,8 @@ Verifies:
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 from astra.context.token_budget import TokenBudget
 from astra.context.ranking import Ranking
 from astra.context.context_engine import ContextEngine
@@ -25,23 +27,22 @@ class MockKnowledgeGraph:
 
 def test_token_budget_enforcement():
     """TokenBudget correctly caps total tokens.
-    TokenBudget estimates: tokens = max(1, len(text) // 4).
-    So 200 chars = 50 tokens, 300 chars = 75 tokens. 50+75=125 > 100.
+    ASCII text is conservatively estimated at three characters per token.
     """
     budget = TokenBudget(max_budget=100)
-    texts = ["a" * 200, "b" * 200, "c" * 200]
+    texts = ["a" * 150, "b" * 150, "c" * 150]
     included = []
     for t in texts:
         if budget.reserve("id", t):
             included.append(t)
-    # 200 chars = 50 tokens each. 50+50=100 fits, third fails.
+    # 150 chars = 50 tokens each. 50+50=100 fits, third fails.
     assert len(included) == 2
 
 
 def test_token_budget_reset():
     """TokenBudget resets correctly."""
     budget = TokenBudget(max_budget=100)
-    budget.reserve("a", "x" * 200)
+    budget.reserve("a", "x" * 150)
     budget.reset()
     assert budget.used == 0
 
@@ -49,9 +50,9 @@ def test_token_budget_reset():
 def test_token_budget_can_fit():
     """TokenBudget.can_fit works correctly."""
     budget = TokenBudget(max_budget=100)
-    budget.reserve("a", "x" * 200)  # 50 tokens
-    assert budget.can_fit("y" * 80)
-    assert not budget.can_fit("z" * 204)  # 50+51=101 > 100
+    budget.reserve("a", "x" * 150)  # 50 tokens
+    assert budget.can_fit("y" * 120)  # 50+40=90
+    assert not budget.can_fit("z" * 153)  # 50+51=101 > 100
 
 
 def test_ranking_order():
@@ -93,3 +94,69 @@ def test_context_engine_runs():
     budget.reserve("node1", "file main.py FILE")
     budget.reserve("node2", "class Greeter CLASS")
     assert budget.used > 0
+
+
+
+def test_token_estimate_handles_non_ascii_text_conservatively():
+    assert TokenBudget.estimate("سلام") == 4
+    assert TokenBudget.estimate("a" * 100) == 34
+
+
+
+def test_hard_budget_drops_oversized_seed_and_keeps_later_fitting_nodes():
+    engine = ContextEngine(knowledge_graph=MockKnowledgeGraph())
+    engine._token_budget.set_budget(10)
+    pack = SimpleNamespace(
+        relevant_nodes=[
+            {
+                "id": "seed",
+                "label": "x" * 60,
+                "type": "FILE",
+                "relevance_score": 1.0,
+            },
+            {
+                "id": "small",
+                "label": "a",
+                "type": "FILE",
+                "relevance_score": 0.5,
+            },
+            {
+                "id": "small2",
+                "label": "b",
+                "type": "FILE",
+                "relevance_score": 0.4,
+            },
+        ],
+        metadata={"seed_ids": ["seed"]},
+        required_files=[],
+        token_estimate=0,
+    )
+
+    engine._enforce_token_budget(pack)
+
+    assert pack.token_estimate <= 10
+    assert [node["id"] for node in pack.relevant_nodes] == ["small", "small2"]
+
+
+
+def test_context_engine_estimates_and_validates_pack_contracts():
+    engine = ContextEngine(knowledge_graph=MockKnowledgeGraph())
+    pack = SimpleNamespace(
+        relevant_nodes=[
+            {"id": "a", "label": "alpha.py", "type": "FILE"},
+            {"id": "a", "label": "duplicate", "type": "FILE"},
+            {"id": "b", "label": "beta.py", "type": "FILE"},
+        ],
+        required_files=["b.py", "a.py", "b.py"],
+        critical_dependencies=[{"from": "a", "to": "b"}],
+        relevant_concepts=["auth", "auth", "billing"],
+        conflicts_to_watch=["c1", "c1", "c2"],
+    )
+    estimated = engine._estimate_tokens(pack)
+    assert estimated > 0
+
+    engine._validate(pack)
+    assert [node["id"] for node in pack.relevant_nodes] == ["a", "b"]
+    assert pack.required_files == ["a.py", "b.py"]
+    assert set(pack.relevant_concepts) == {"auth", "billing"}
+    assert set(pack.conflicts_to_watch) == {"c1", "c2"}
