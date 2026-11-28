@@ -1,17 +1,18 @@
-"""Measure what the suite exercises, with sys.settrace.
+"""Measure test coverage with a small standard-library line tracer.
 
-trace.Trace's localtrace hook is a no-op on this interpreter, so the
-measurement uses sys.settrace directly and filters by filename. No
-third-party dependency — coverage is not installable here.
+The report is diagnostic rather than a substitute for branch-aware coverage.
+It intentionally has no third-party runtime dependency.
 """
 
 import ast
 import json
 import sys
+import threading
 from pathlib import Path
 
-ROOT = Path("F:" + chr(92) + "SL-AstraCore")
-PACKAGE = str(ROOT / "astra")
+ROOT = Path(__file__).resolve().parent
+PACKAGE = (ROOT / "astra").resolve()
+MIN_COVERAGE_PERCENT = 95.0
 
 
 def executable_lines(path: Path) -> set:
@@ -19,22 +20,36 @@ def executable_lines(path: Path) -> set:
     tree = ast.parse(path.read_text(encoding="utf-8", errors="replace"))
     lines = set()
     for node in ast.walk(tree):
-        if isinstance(node, ast.stmt):
-            if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
-                if isinstance(node.value.value, str):
-                    continue  # a docstring, not code
-            lines.add(node.lineno)
+        if not isinstance(node, ast.stmt):
+            continue
+        if (
+            isinstance(node, ast.Expr)
+            and isinstance(node.value, ast.Constant)
+            and isinstance(node.value.value, str)
+        ):
+            continue  # a docstring, not code
+        lines.add(node.lineno)
     return lines
 
 
 class Collector:
-    def __init__(self, package):
-        self.package = package
-        self.hits = {}
+    def __init__(self, package: Path):
+        self.package = package.resolve()
+        self.hits: dict[Path, set[int]] = {}
+        self._path_cache: dict[str, Path | None] = {}
 
-    def tracer(self, frame, event, arg):
-        filename = frame.f_code.co_filename
-        if not filename.startswith(self.package):
+    def tracer(self, frame, event, _arg):
+        raw_filename = frame.f_code.co_filename
+        if raw_filename not in self._path_cache:
+            try:
+                filename = Path(raw_filename).resolve()
+                filename.relative_to(self.package)
+                self._path_cache[raw_filename] = filename
+            except (OSError, ValueError):
+                self._path_cache[raw_filename] = None
+
+        filename = self._path_cache[raw_filename]
+        if filename is None:
             return None
         if event == "line":
             self.hits.setdefault(filename, set()).add(frame.f_lineno)
@@ -46,11 +61,17 @@ def measure():
 
     collector = Collector(PACKAGE)
     previous = sys.gettrace()
+    previous_thread = threading.gettrace()
+    threading.settrace(collector.tracer)
     sys.settrace(collector.tracer)
     try:
-        pytest.main([str(ROOT / "tests"), "-q", "--tb=no", "-p", "no:cacheprovider"])
+        exit_code = pytest.main([str(ROOT / "tests"), "-q", "--tb=no", "-p", "no:cacheprovider"])
     finally:
         sys.settrace(previous)
+        threading.settrace(previous_thread)
+
+    if int(exit_code) != 0:
+        raise SystemExit(int(exit_code))
 
     per_file = {}
     total_exec = total_hit = 0
@@ -58,7 +79,7 @@ def measure():
         if "__pycache__" in path.parts:
             continue
         executable = executable_lines(path)
-        hit = collector.hits.get(str(path), set()) & executable
+        hit = collector.hits.get(path.resolve(), set()) & executable
         per_file[str(path.relative_to(ROOT))] = {
             "executable": len(executable),
             "covered": len(hit),
@@ -101,3 +122,13 @@ if __name__ == "__main__":
         print(f"  {name}")
 
     (ROOT / "coverage-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+
+    if total["percent"] < MIN_COVERAGE_PERCENT:
+        print(
+            f"Coverage gate failed: {total['percent']}% is below "
+            f"the required {MIN_COVERAGE_PERCENT:.1f}%",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
+
+    print(f"Coverage gate passed: minimum {MIN_COVERAGE_PERCENT:.1f}%")

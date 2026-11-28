@@ -8,7 +8,7 @@
 
 Scan → Parse → Graph → Enrich → Context Packs, behind a live star-chart dashboard.
 
-[![Tests](https://img.shields.io/badge/tests-281%20passed-brightgreen)](#quality)
+[![CI](https://github.com/Mk18dev/SL-AstraCore/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mk18dev/SL-AstraCore/actions/workflows/ci.yml)
 [![mypy](https://img.shields.io/badge/mypy-clean-blue)](#quality)
 [![ruff](https://img.shields.io/badge/ruff-clean-blue)](#quality)
 [![Python](https://img.shields.io/badge/python-3.11+-informational)](https://www.python.org)
@@ -33,7 +33,8 @@ every import a constellation line, patterns and conflicts are marked in the log.
 - **Persistent knowledge graph** — DuckDB (default) or SQLite, incremental indexing with atomic batch upserts
 - **Graph enrichment** — design-pattern detection (`repository`, `factory`, …), naming-convention analysis and cross-module naming-conflict detection, all wired into the index pipeline
 - **Context engine** — intent analysis, keyword/seed ranking, BFS dependency expansion, hard token budgets
-- **Agent loop** — packs the repository, reviews a model's proposed edit against the real files, and refuses anything unanchored, unparsable or unparsed; applying is a separate, explicit step
+- **Model provider** — configure an OpenAI-compatible chat endpoint from the dashboard (hosted APIs or local Ollama); API keys stay server-side and are never returned by the settings API
+- **Agent loop** — builds repository context, calls the configured model, reviews proposed edits against real files, and refuses unanchored or unparsable changes; applying is a separate, explicit step
 - **Live dashboard** — SSE event stream, interactive canvas star chart, file explorer, patch review, execution monitor, telemetry sparklines
 
 ## Install
@@ -41,7 +42,7 @@ every import a constellation line, patterns and conflicts are marked in the log.
 Requires Python 3.11+.
 
 ```bash
-git clone https://github.com/supremeloki/SL-AstraCore.git
+git clone https://github.com/Mk18dev/SL-AstraCore.git
 cd SL-AstraCore
 pip install -r requirements.txt
 pip install -e .
@@ -56,9 +57,10 @@ docker compose up --build     # dashboard on http://localhost:8780
 ## Quick start
 
 ```bash
-# 1. launch the observatory — it prints a URL containing a one-time token
+# 1. launch the observatory — it prints a local URL and bearer token separately
 python dashboard_app.py
-#   Open  http://127.0.0.1:8780/?token=...
+#   Open  http://127.0.0.1:8780/
+#   Access token: <printed separately in the terminal>
 
 # 2. add a repository from the UI, or use the CLI:
 astra index F:\path\to\repo
@@ -80,15 +82,26 @@ astra propose F:\path\to\repo "why does charge subtract one" \
 astra apply F:\path\to\repo proposal.json
 ```
 
-The same review is `POST /api/agent/propose`, which takes the model's reply and
-returns the diff, the risk, and why anything was rejected. An edit whose
+The same review is `POST /api/agent/propose`, which takes a supplied model
+reply. The dashboard's **Run AI review** action uses the configured provider
+through `POST /api/agent/run`, builds repository context, and returns reviewed
+proposals. Both return diffs, risk, and rejection reasons. An edit whose
 `old_text` is not verbatim in the file it names is refused rather than applied,
 and `astra apply` refuses a proposal whose file changed since the review.
 
-The dashboard mints an access token at startup and requires it on every API
-call, so a page open in the same browser cannot drive it. Pin the token with
-`ASTRA_TOKEN=...`, or set `ASTRA_DISABLE_AUTH=1` on a trusted single-user
-machine to opt out.
+Open **Model settings** in the dashboard to configure an OpenAI-compatible
+endpoint and model ID. Leave the API key field blank to preserve a saved key.
+The key is stored in `~/.astra/providers.json` (or
+`$ASTRA_HOME/providers.json`) with POSIX mode `0600` where supported. It is
+plaintext at rest, never returned by the settings API, and should be protected
+with local filesystem permissions. Remote endpoints require HTTPS; HTTP is
+allowed only for loopback providers such as Ollama.
+
+The dashboard mints an access token at startup and requires a bearer header on
+every API call. The HTML shell is public but never contains the token; paste the
+token printed separately in the terminal when the dashboard prompts. It is kept
+in the current tab's session storage and is never placed in a URL. Pin a stable
+token with `ASTRA_TOKEN=...`; authentication cannot be disabled.
 
 Repository data lives in `~/.astra` (override with the `ASTRA_HOME` environment
 variable). Each repo gets its own deterministic graph database.
@@ -132,34 +145,39 @@ RepositoryScanner → ParserRegistry → ImportResolver → DuckDB/SQLite
 ## Quality
 
 ```bash
-python -m pytest tests/ -q                      # 418 passed, 1 skipped
+python -m pytest tests/ -q
 python -m mypy astra/ dashboard_app.py          # Success: no issues in 96 files
 python -m ruff check astra/ tests/ dashboard_app.py   # All checks passed
 ```
 
-The codebase is type-clean under mypy (0 errors over 96 files) and lint-clean
-under a project-owned ruff ruleset, with CI running both on Python 3.11 and 3.12
-across Linux and Windows. Measured on this repository:
+The codebase is type-clean under mypy and lint-clean under the project Ruff
+ruleset. The last fully verified run (#45082074980) reported 498 passing tests,
+95.3% line coverage (5,176 / 5,434 executable lines), and green checks on Linux,
+Windows and macOS with Python 3.11 and 3.12.
 
-| | |
-|---|---|
-| index 3,000 files | 7.5s (402 files/s) |
-| query | 62ms median |
-| ranking accuracy, 12 real questions | 8/12 first place, 12/12 top three |
-| pack carrying source at a 4k budget | 8 of 13 nodes |
+The required workflow gate includes tests, lint, type checking, wheel
+build/install smoke tests, Docker smoke tests, CodeQL, dependency audit, and a
+minimum 95% line coverage threshold for the `astra/` package.
 
 ### Known limitations
 
 Deliberate, not accidental:
 
 - **Single-user access control.** The dashboard is protected by a per-process
-  token, not by accounts or roles: anyone who can read the URL can use it, and
-  the server binds all interfaces so it is reachable from other machines on the
-  network. Set `ASTRA_TOKEN` to pin the token; there is no TLS, so do not expose
-  it beyond a trusted network.
-- **No provider is wired in.** The agent loop takes the model's reply and
-  reviews it; it never calls one. Running a model is the caller's, because a
-  bundled provider means an API key, a network dependency and a bill.
+  bearer token, not by accounts or roles. Direct launches bind to
+  `127.0.0.1` by default; setting `ASTRA_HOST` explicitly opts into a
+  different bind address. Docker binds to `0.0.0.0` inside the container, so
+  publish it only behind a trusted TLS-terminating proxy and firewall.
+- **Provider scope.** Only OpenAI-compatible chat completions are implemented;
+  native Anthropic/Gemini protocols and model streaming are not.
+- **API key storage.** Provider keys are plaintext at rest in the local config
+  file, protected by POSIX mode `0600` where supported. They are not encrypted.
+- **Estimated token counts.** Context budgets use a conservative UTF-8
+  heuristic, not a model-specific tokenizer; exact provider token counts are
+  not guaranteed.
+- **Branch protection.** The CI gate is green, but GitHub branch-protection
+  settings are not confirmed active. See
+  [the required main-branch settings](docs/BRANCH_PROTECTION.md).
 - **A re-index reads the whole node table.** Unchanged files are not parsed
   again, which makes a re-index with nothing to do about 3x faster than a full
   one, but the write still reads every node, so a run with one changed file
@@ -169,6 +187,14 @@ Deliberate, not accidental:
   finds the file that declares it. The values themselves are not in the graph.
 - **BLIND_MAX depth.** Source nested deeper than ~900 levels (minified
   JavaScript) is skipped by the tree-sitter traversal.
+
+## Project and security documents
+
+- [Implementation status](IMPLEMENTATION_STATUS.md)
+- [Open issues and verified gaps](ISSUES.md)
+- [Contributing and quality policy](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Required main branch protection](docs/BRANCH_PROTECTION.md)
 
 ## License
 
