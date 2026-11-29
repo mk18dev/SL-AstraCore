@@ -38,6 +38,9 @@ safe.
 
 ### Changed
 
+- **DuckDB upserts use `ON CONFLICT … DO UPDATE`.** `INSERT OR REPLACE` is
+  rewritten internally into delete + insert, which measured ~1.7x slower per
+  statement and churns the primary index.
 - **Review refuses instead of guessing.** An empty anchor, an anchor that
   occurs more than once, an edit that changes nothing, and an edit that would
   not parse are refused before any write.
@@ -82,6 +85,16 @@ safe.
   mode, resolver edge cases, the context selector and builder, the scanner's
   streaming and failure paths, storage edge cases, ignore/checkpoint rules,
   registry restore, and tree-sitter syntax judgement.
+- The KPI benchmark passes with `STRICT_KPI=1` on Windows as well as Linux.
+  One ceiling — 100 single-row upserts, which DuckDB commits one statement at a
+  time — scales by platform (2.5x on Windows, 1.5x on macOS) because that
+  commit path is several times dearer there; the Ubuntu limit that CI enforces
+  is unchanged.
+- Verified against the published repository: CI run
+  [#46242915376](https://github.com/mk18dev/SL-AstraCore/actions/runs/46242915376)
+  passed all 11 jobs on commit `7449894` (Ubuntu, macOS and Windows with Python
+  3.11 and 3.12, plus Docker, CodeQL, dependency audit, benchmarks and the
+  aggregate gate).
 
 ## [1.0.0]
 
