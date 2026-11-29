@@ -82,11 +82,12 @@ def test_serve_starts_uvicorn(repo, monkeypatch):
     assert started == {"target": "dashboard_app:app", "host": "127.0.0.1", "port": 9123}
 
 
-def test_serve_defaults_to_port_8000(monkeypatch):
+def test_serve_defaults_to_a_port_that_does_not_collide(monkeypatch):
+    """8780, not 8000: 8000 is the default for everything else on a dev box."""
     ports = []
     monkeypatch.setattr(cli.uvicorn, "run", lambda *a, **k: ports.append(k["port"]))
     cli.main(["serve"])
-    assert ports == [8000]
+    assert ports == [8780]
 
 
 def test_console_main_raises_system_exit_with_the_code(monkeypatch):

@@ -27,12 +27,17 @@ from astra.providers import (
     ProviderRequestError,
 )
 
-app = FastAPI(title="SL-AstraCore", docs_url="/docs")
+app = FastAPI(
+    title="SL-AstraCore",
+    docs_url=None,
+    redoc_url=None,
+    openapi_url="/openapi.json",
+)
 
 # ── Runtime ────────────────────────────────────────────────────────────
-# The default registry wires all 12 language adapters (Python, JS/TS, Markdown
-# plus the tree-sitter set). Hand-rolling one here silently dropped Go/Rust/Java/
-# C/C++/C#/Ruby/PHP from every index the dashboard produced.
+# The default registry wires the Python, JS/TS and Markdown adapters plus the
+# tree-sitter grammars that are installed; hand-rolling one here silently
+# dropped Go/Rust/Java/C/C++/C#/Ruby/PHP from every index the dashboard made.
 _registry = build_default_parser_registry()
 _orchestrator = RuntimeOrchestrator(parser_registry=_registry)
 _metrics = MetricsCollector()
@@ -63,7 +68,7 @@ def _emit(event_type: str, payload: dict, source: str = "dashboard") -> None:
 # Set ASTRA_TOKEN to pin it; otherwise one is generated per process and printed
 # to the console. ASTRA_DISABLE_AUTH=1 opts out for a trusted single-user setup.
 _ALLOWED_ORIGIN_HOSTS = {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
-_PUBLIC_PATHS = {"/", "/manifest.webmanifest", "/favicon.ico"}
+_PUBLIC_PATHS = {"/", "/docs", "/manifest.webmanifest", "/favicon.ico"}
 
 
 def _resolve_token() -> tuple[str, bool]:
@@ -107,6 +112,42 @@ async def _guard_requests(request: Request, call_next):
                 content={"detail": "cross-origin request refused"},
             )
     return await call_next(request)
+
+
+_SECURITY_HEADERS = {
+    # The SPA is one file with inline styles and handlers, so 'unsafe-inline'
+    # is required; everything else is locked to this origin. If the page is
+    # ever split into modules, drop 'unsafe-inline' and use a nonce.
+    "Content-Security-Policy": (
+        "default-src 'self'; "
+        "script-src 'self' 'unsafe-inline'; "
+        "style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data:; "
+        "font-src 'self' data:; "
+        "connect-src 'self'; "
+        "object-src 'none'; "
+        "base-uri 'none'; "
+        "form-action 'self'; "
+        "frame-ancestors 'none'"
+    ),
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+}
+
+
+@app.middleware("http")
+async def _add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    for name, value in _SECURITY_HEADERS.items():
+        response.headers.setdefault(name, value)
+    if request.url.path.startswith("/api/"):
+        response.headers.setdefault("Cache-Control", "no-store")
+    return response
+
 
 
 def _registered_roots() -> list[str]:
@@ -154,6 +195,7 @@ def _get_or_create(path: str):
 @app.get("/api/status")
 def status():
     repos = _orchestrator.list_repos()
+    parser_registry = _orchestrator.parser_registry
     return {
         "status": "healthy",
         "repos": len(repos),
@@ -161,6 +203,13 @@ def status():
         "edges": sum(r.edge_count for r in repos),
         "runtime": "active",
         "memory_mb": _health.system_metrics().get("memory_rss_mb", 0),
+        # Read from the live registry, not a number in the template: the
+        # dashboard used to claim a fixed adapter count that drifted whenever
+        # a language was added.
+        "parsers": {
+            "languages": list(parser_registry.supported_languages()),
+            "extensions": list(parser_registry.supported_extensions()),
+        },
         "repos_detail": [
             {
                 "name": r.name,
@@ -264,14 +313,19 @@ def context_pack(path: str, query: str, max_tokens: int = 8000):
     pack = _orchestrator.query_context(root, seed_node_ids=[], query_intent=query, max_tokens=max_tokens)
     _metrics.increment("context.queries", tags={"repo": root})
     _emit("context_built", {"repo": root, "query": query, "nodes": len(pack.nodes)})
+    # "estimated_tokens" is the pack's own estimated size, not the budget.
+    # Reporting min(total, budget) made an over-budget pack look exactly as
+    # large as the budget, which hid the truncation from the UI.
+    estimated = pack.total_tokens
     return {
         "query_intent": pack.query_intent,
         "task_summary": pack.task_summary,
         "node_count": len(pack.nodes),
         "edge_count": len(pack.edges),
-        "estimated_tokens": min(pack.total_tokens, pack.token_budget) if pack.token_budget else pack.total_tokens,
+        "estimated_tokens": estimated,
         "total_tokens": pack.total_tokens,
         "token_budget": pack.token_budget,
+        "truncated": bool(pack.token_budget and estimated > pack.token_budget),
         "confidence": pack.confidence,
         "score": pack.confidence,
         "required_files": list(pack.required_files)[:30],
@@ -395,7 +449,6 @@ def metrics_snapshot():
 @app.get("/api/explorer")
 def explore_repo(path: str):
     """Filesystem-backed tree for a repo."""
-    import os
     root = str(Path(path).resolve())
     budget = [_EXPLORER_MAX_ENTRIES]
 
@@ -410,7 +463,7 @@ def explore_repo(path: str):
             return {"name": os.path.basename(p), "path": p, "children": None}
         children = []
         for e in entries:
-            if e.startswith(".") or e.startswith("__pycache__") or e == "node_modules":
+            if e.startswith(".") or e == "__pycache__" or e == "node_modules":
                 continue
             if budget[0] <= 0:
                 break
@@ -462,121 +515,151 @@ def patch_diff(path: str, file_path: str = ""):
 
 @app.post("/api/patch/apply")
 async def patch_apply(payload: Optional[dict] = None):
-    """Simple find-and-replace patch (write confined to registered repos)."""
-    import os
+    """Apply one anchored edit with the same guards the agent path uses.
+
+    Review first if the caller has not: an empty anchor, an ambiguous anchor,
+    a file that changed since the fingerprint was taken, or a result that does
+    not parse in its own language is refused. A recovery copy is written to
+    <repo>/.astra/backups before the file is replaced.
+    """
+    from astra.agent.apply import ApplyError, apply_edit
+    from astra.agent.loop import ProposedEdit
+
     payload = payload or {}
-    path = payload.get("path", "")
-    file_path = payload.get("file_path", "")
+    path = str(payload.get("path", ""))
+    file_path = str(payload.get("file_path", ""))
     old_text = payload.get("old_text", "")
     new_text = payload.get("new_text", "")
-    root = str(Path(path).resolve())
-    fp = os.path.join(root, file_path) if file_path and not os.path.isabs(file_path) else file_path
+    expected = payload.get("expected_fingerprint") or None
+
+    root = _confine_to_registered_repo(path)
+    if not file_path:
+        raise HTTPException(status_code=400, detail="file_path is required")
+    if not isinstance(old_text, str) or not isinstance(new_text, str):
+        raise HTTPException(status_code=400, detail="old_text and new_text must be strings")
+
     try:
-        fp = _confine_to_registered_repo(fp)
-    except HTTPException as exc:
-        raise HTTPException(status_code=exc.status_code, detail=str(exc.detail)) from None
-    if not os.path.isfile(fp):
-        return {"status": "error", "message": "not an existing file inside a registered repo"}
-    try:
-        with open(fp, "r", encoding="utf-8", errors="replace") as f:
-            content = f.read()
-        if old_text not in content:
-            return {"status": "error", "message": "old_text not found in file"}
-        new_content = content.replace(old_text, new_text, 1)
-        with open(fp, "w", encoding="utf-8") as f:
-            f.write(new_content)
-        _metrics.increment("patch.applied", tags={"repo": root})
-        _emit("patch_applied", {"file": fp, "repo": root})
-        _journal.log_event("patch_apply", {
-            "file": fp,
-            "repo": root,
-            "old_text": old_text,
-            "new_text": new_text,
-        })
-        return {"status": "applied", "file": fp}
-    except OSError as e:
-        return {"status": "error", "message": str(e)}
+        fingerprint = await run_in_threadpool(
+            apply_edit,
+            ProposedEdit(path=file_path, old_text=old_text, new_text=new_text),
+            root,
+            expected_fingerprint=expected,
+        )
+    except ApplyError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    _metrics.increment("patch.applied", tags={"repo": root})
+    _emit("patch_applied", {"file": file_path, "repo": root})
+    _journal.log_event("patch_apply", {
+        "file": file_path,
+        "repo": root,
+        "old_text": old_text,
+        "new_text": new_text,
+        "fingerprint": fingerprint,
+    })
+    return {"status": "applied", "file": file_path, "fingerprint": fingerprint}
 
 
 @app.post("/api/patch/analyze")
 async def patch_analyze(payload: Optional[dict] = None):
-    """Analyze patch impact: AST diff, dependency impact, risk score, confidence."""
-    import os
+    """Analyze a proposed edit: language-aware diff, dependency impact, risk.
+
+    This is the read-only twin of /api/patch/apply: it enforces the same
+    anchor rules and never writes.
+    """
+    from astra.agent.loop import syntax_error
+    from astra.patch.analyzer import diff_source, read_source, score_risk
+
     payload = payload or {}
-    path = payload.get("path", "")
-    file_path = payload.get("file_path", "")
+    file_path = str(payload.get("file_path", ""))
     old_text = payload.get("old_text", "")
     new_text = payload.get("new_text", "")
-    root = str(Path(path).resolve())
-    fp = os.path.join(root, file_path) if file_path and not os.path.isabs(file_path) else file_path
-    # Confine first, outside the try: this is the security check, and wrapping
-    # it meant a failure inside it came back as an ordinary {"status": "error"}
-    # that looked identical to a bad request.
-    fp = _confine_to_registered_repo(fp)
+    root = _confine_to_registered_repo(str(payload.get("path", "")))
+
+    if not isinstance(old_text, str) or not isinstance(new_text, str):
+        raise HTTPException(status_code=400, detail="old_text and new_text must be strings")
+    if not old_text.strip():
+        raise HTTPException(
+            status_code=400,
+            detail="an empty old_text would replace the whole file; quote the exact code",
+        )
+
+    from astra.core.paths import UnsafeRepositoryPath, resolve_repo_file
+
     try:
-        with open(fp, "r", encoding="utf-8", errors="replace") as f:
-            content = f.read()
+        target = resolve_repo_file(root, file_path)
+    except UnsafeRepositoryPath as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    try:
+        content = read_source(str(target))
+    except OSError as exc:
+        raise HTTPException(status_code=400, detail=f"could not read the file ({exc})") from exc
 
-        # Parse AST for semantic analysis
-        from astra.patch.analyzer import diff_ast, score_risk
+    occurrences = content.count(old_text)
+    if occurrences == 0:
+        raise HTTPException(status_code=400, detail="old_text not found in file")
+    if occurrences > 1:
+        raise HTTPException(
+            status_code=400,
+            detail=f"old_text appears {occurrences} times; include more context",
+        )
 
-        new_content = content.replace(old_text, new_text, 1) if old_text else content
+    new_content = content.replace(old_text, new_text, 1)
+    error = syntax_error(file_path, new_content)
+    if error:
+        raise HTTPException(status_code=400, detail=f"the result does not parse ({error})")
+
+    ast_diff = diff_source(file_path, content, new_content)
+
+    from astra.graph.query_engine import GraphQueryEngine
+    from astra.storage.backend import StorageProvider
+
+    dep_impact: dict = {"upstream": 0, "downstream": 0, "affected_files": []}
+    record = _orchestrator.get_repo(root)
+    if record is not None:
+        storage = StorageProvider(
+            backend=record.storage_backend, db_path=record.db_path
+        ).create()
+        storage.connect()
         try:
-            # Parsed once here. It was parsed again further down to compute the
-            # risk score, so the first result was thrown away and every analyze
-            # cost two parses of both revisions.
-            ast_diff = diff_ast(content, new_content)
-        except SyntaxError:
-            return {"status": "error", "message": "Invalid Python syntax in patch"}
-        added, removed, modified = ast_diff.added, ast_diff.removed, ast_diff.modified
-
-        # Load graph for dependency impact
-        from astra.storage.backend import StorageProvider
-        rec = _orchestrator.get_repo(root) if hasattr(_orchestrator, 'get_repo') else None
-        dep_impact: dict = {"upstream": 0, "downstream": 0, "affected_files": []}
-        if rec:
-            storage = StorageProvider(backend=rec.storage_backend, db_path=rec.db_path).create()
-            storage.connect()
             try:
-                all_nodes = storage.get_all_nodes()
-                all_edges = storage.get_all_edges()
-                # Find nodes in this file
-                file_nodes = [n for n in all_nodes if n.metadata.get('file_path') == fp]
-                for fn in file_nodes:
-                    # Count downstream (dependents)
-                    dependents = [e for e in all_edges if e.from_node == fn.id]
-                    dep_impact["downstream"] += len(dependents)
-                    # Count upstream (dependencies)
-                    dependencies = [e for e in all_edges if e.to_node == fn.id]
-                    dep_impact["upstream"] += len(dependencies)
-            finally:
-                storage.close()
+                analysis = GraphQueryEngine(storage).impact_analysis(
+                    f"file:{target}", depth=2
+                )
+                dep_impact = {
+                    "upstream": 0,
+                    "downstream": max(len(analysis.nodes) - 1, 0),
+                    "affected_files": [
+                        node.name for node in analysis.nodes[:20]
+                    ],
+                }
+            except Exception:  # noqa: BLE001 - the count is advisory
+                dep_impact = {"upstream": 0, "downstream": 0, "affected_files": []}
+        finally:
+            storage.close()
 
-        # Risk scoring
-        report = score_risk(ast_diff, downstream=dep_impact["downstream"])
+    report = score_risk(ast_diff, downstream=dep_impact["downstream"])
 
-        # Semantic diff output
-        diff_lines = []
-        if old_text and new_text:
-            diff_lines.append({"type": "del", "text": old_text[:200]})
-            diff_lines.append({"type": "add", "text": new_text[:200]})
-
-        return {
-            "status": "analyzed",
-            "file": fp,
-            "ast_diff": {
-                "added_symbols": list(added),
-                "removed_symbols": list(removed),
-                "modified_symbols": list(modified),
-            },
-            "dependency_impact": dep_impact,
-            "risk_score": report.score,
-            "confidence": report.confidence,
-            "risk_level": report.level,
-            "diff_preview": diff_lines,
-        }
-    except Exception as e:
-        return {"status": "error", "message": str(e)}
+    return {
+        "status": "analyzed",
+        "file": str(target),
+        "mode": ast_diff.mode,
+        "ast_diff": {
+            "added_symbols": sorted(ast_diff.added),
+            "removed_symbols": sorted(ast_diff.removed),
+            "modified_symbols": sorted(ast_diff.modified),
+            "added_lines": ast_diff.added_lines,
+            "removed_lines": ast_diff.removed_lines,
+        },
+        "dependency_impact": dep_impact,
+        "risk_score": report.score,
+        "confidence": report.confidence,
+        "risk_level": report.level,
+        "diff_preview": [
+            {"type": "del", "text": old_text[:200]},
+            {"type": "add", "text": new_text[:200]},
+        ],
+    }
 
 
 @app.get("/api/timeline")
@@ -683,6 +766,48 @@ async def event_stream(request: Request):
             pass
 
     return EventSourceResponse(event_generator())
+
+
+# ── API index (no Swagger bundle, no external assets, no token needed) ──
+@app.get("/docs", response_class=HTMLResponse, include_in_schema=False)
+def api_docs():
+    """A readable list of every route. Requests still need the bearer token."""
+    import html as html_module
+
+    rows: list[str] = []
+    for route in sorted(app.routes, key=lambda item: getattr(item, "path", "")):
+        path = getattr(route, "path", "")
+        methods = getattr(route, "methods", None)
+        if not path.startswith("/api/"):
+            continue
+        summary = getattr(route, "summary", "") or ""
+        verb = "/".join(sorted(methods - {"HEAD", "OPTIONS"})) if methods else ""
+        rows.append(
+            "<tr><td><code>{verb}</code></td><td><code>{path}</code></td>"
+            "<td>{summary}</td></tr>".format(
+                verb=html_module.escape(verb),
+                path=html_module.escape(path),
+                summary=html_module.escape(summary),
+            )
+        )
+    body = (
+        "<!doctype html><html lang='en'><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+        "<title>SL-AstraCore API</title>"
+        "<style>body{font:14px/1.6 ui-sans-serif,system-ui,sans-serif;margin:2rem;"
+        "color:#1b1b1b}h1{font-size:1.2rem}table{border-collapse:collapse;width:100%}"
+        "td,th{border-bottom:1px solid #ddd;padding:.35rem .6rem;text-align:left}"
+        "code{font-family:ui-monospace,monospace}"
+        "p{max-width:60ch;color:#444}</style>"
+        "<h1>SL-AstraCore API</h1>"
+        "<p>The OpenAPI document is at <code>/openapi.json</code>. Every "
+        "endpoint below requires <code>Authorization: Bearer &lt;token&gt;</code>; "
+        "the token is printed by <code>astra serve</code> or read from "
+        "<code>ASTRA_TOKEN</code>.</p>"
+        "<table><thead><tr><th>Method</th><th>Path</th><th>Summary</th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody></table></html>"
+    )
+    return HTMLResponse(content=body)
 
 
 # ── SPA (read on every request so edits hot-reload) ───────────────────

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "astra"
-version = "1.0.0"
+dynamic = ["version"]
 description = "Repository Cognitive Intelligence Platform — scan a codebase, build a knowledge graph, and ship agent-ready context packs"
 readme = "README.md"
 license = "MIT"
@@ -39,6 +39,11 @@ astra = "astra.cli:console_main"
 [tool.setuptools]
 py-modules = ["dashboard_app"]
 
+[tool.setuptools.dynamic]
+# One source of truth. setuptools reads it from the module's AST, so the
+# package is not imported just to learn its own version.
+version = {attr = "astra.__version__"}
+
 [tool.setuptools.package-data]
 astra = ["../dashboard_real.html", "../static/icons/*.png", "../favicon.ico", "../manifest.webmanifest"]
 
@@ -52,6 +57,11 @@ testpaths = ["tests"]
 [tool.mypy]
 python_version = "3.11"
 warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+no_implicit_optional = true
+strict_equality = true
+check_untyped_defs = true
 
 [[tool.mypy.overrides]]
 module = ["psutil"]

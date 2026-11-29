@@ -139,6 +139,28 @@ def test_hard_budget_drops_oversized_seed_and_keeps_later_fitting_nodes():
 
 
 
+def test_the_hard_budget_keeps_the_most_relevant_non_seed_nodes():
+    engine = ContextEngine(knowledge_graph=MockKnowledgeGraph())
+    engine._token_budget.set_budget(10)
+    pack = SimpleNamespace(
+        relevant_nodes=[
+            # Same size, different relevance: the better one must survive.
+            {"id": "low", "label": "a", "type": "FILE", "relevance": 0.1},
+            {"id": "high", "label": "b", "type": "FILE", "relevance": 0.9},
+            {"id": "mid", "label": "c", "type": "FILE", "relevance": 0.5},
+        ],
+        metadata={"seed_ids": []},
+        required_files=[],
+        token_estimate=0,
+    )
+
+    engine._enforce_token_budget(pack)
+
+    kept = [node["id"] for node in pack.relevant_nodes]
+    assert kept[0] == "high", kept
+    assert "low" not in kept
+
+
 def test_context_engine_estimates_and_validates_pack_contracts():
     engine = ContextEngine(knowledge_graph=MockKnowledgeGraph())
     pack = SimpleNamespace(

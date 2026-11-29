@@ -14,7 +14,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+
+class _RefuseRedirects(HTTPRedirectHandler):
+    """Never forward a bearer token to whatever host a 3xx names."""
+
+    def redirect_request(self, _req, _fp, _code, _msg, _headers, _newurl):
+        return None
 
 
 class ProviderConfigurationError(ValueError):
@@ -23,6 +30,21 @@ class ProviderConfigurationError(ValueError):
 
 class ProviderRequestError(RuntimeError):
     """A provider request failed without exposing credentials."""
+
+
+def urlopen(request: Request, timeout: float):
+    """Open a request through an opener that refuses redirects.
+
+    The provider sends the API key in an ``Authorization`` header, and
+    urllib's default handler follows a 30x to another host and replays that
+    header — handing the key to whoever answered. Redirects are therefore
+    refused rather than followed.
+
+    A module-level function (rather than a ClosureCaller or an inline opener)
+    so a test can substitute it and observe exactly what was sent.
+    """
+    opener = build_opener(_RefuseRedirects())
+    return opener.open(request, timeout=timeout)
 
 
 @dataclass(frozen=True)
@@ -212,6 +234,10 @@ class OpenAICompatibleProvider:
         except HTTPError as exc:
             # Do not forward provider response bodies: they can contain prompt
             # fragments or request metadata. Credentials are never logged.
+            if 300 <= exc.code < 400:
+                raise ProviderRequestError(
+                    "provider attempted a redirect; refusing to forward the request"
+                ) from None
             raise ProviderRequestError(
                 f"provider returned HTTP {exc.code}"
             ) from None

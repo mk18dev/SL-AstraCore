@@ -1,6 +1,7 @@
 import json
 from dataclasses import asdict, is_dataclass
 from enum import Enum
+from typing import Any, cast
 
 
 class ExportEngine:
@@ -23,8 +24,11 @@ class ExportEngine:
     def _convert(self, value):
         if isinstance(value, Enum):
             return value.value
-        if is_dataclass(value):
-            return {k: self._convert(v) for k, v in asdict(value).items()}
+        # is_dataclass() is also true for a dataclass *type*; asdict() needs an
+        # instance. Passing the class was a latent TypeError for any caller
+        # that exported a model class rather than an object of it.
+        if is_dataclass(value) and not isinstance(value, type):
+            return {k: self._convert(v) for k, v in asdict(cast(Any, value)).items()}
         if isinstance(value, list):
             return [self._convert(v) for v in value]
         if isinstance(value, dict):

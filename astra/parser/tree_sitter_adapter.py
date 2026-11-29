@@ -46,8 +46,8 @@ _LANG_EXTENSIONS = {
     "go": (".go",),
     "rust": (".rs",),
     "java": (".java",),
-    "c": (".c", ".h"),
-    "cpp": (".cpp", ".cc", ".cxx", ".hpp", ".hh"),
+    "c": (".c",),
+    "cpp": (".cpp", ".cc", ".cxx", ".hpp", ".hh", ".h"),
     "csharp": (".cs",),
     "ruby": (".rb",),
     "php": (".php",),
@@ -156,6 +156,23 @@ class TreeSitterAdapter:
 
     def can_parse(self, file_path: str) -> bool:
         return file_path.lower().endswith(self.file_extensions)
+
+    def syntax_error(self, _file_path: str, content: str) -> str | None:
+        if self._parser is None:
+            self._parser = _get_parser(self.language)
+        if self._parser is None:
+            return None
+        try:
+            tree = self._parser.parse(content.encode("utf-8"))
+        except Exception as exc:
+            return f"tree-sitter could not parse the file ({type(exc).__name__})"
+        if not tree.root_node.has_error:
+            return None
+        for node in _walk(tree.root_node):
+            if node.type == "ERROR" or node.is_missing:
+                line = node.start_point[0] + 1
+                return f"syntax error near line {line}"
+        return "syntax error"
 
     def parse(self, file_path: str, content: str) -> IRFileParseResult:
         symbols: list[IRSymbol] = []

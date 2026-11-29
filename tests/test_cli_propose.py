@@ -72,6 +72,44 @@ def test_an_unanchored_edit_fails(repo, capsys):
     assert "rejected" in capsys.readouterr().err
 
 
+def test_a_second_run_reuses_the_stored_graph(repo, capsys, monkeypatch):
+    """The registry is durable: a new process must not re-index the repo.
+
+    Before the registry existed, every `astra propose` started with an empty
+    in-memory dict, treated the repo as unknown, and walked the whole tree
+    again.
+    """
+    assert cli.main(["propose", str(repo), "fix it", "--reply", _reply()]) == 0
+
+    from astra.runtime.orchestrator import RuntimeOrchestrator
+
+    def _must_not_reindex(self, *args, **kwargs):
+        raise AssertionError("a registered repository was re-indexed")
+
+    monkeypatch.setattr(RuntimeOrchestrator, "index_repo", _must_not_reindex)
+    assert cli.main(["propose", str(repo), "fix it", "--reply", _reply()]) == 0
+    assert "billing.py" in capsys.readouterr().out
+
+
+def test_refresh_forces_a_reindex(repo, capsys, monkeypatch):
+    assert cli.main(["propose", str(repo), "fix it", "--reply", _reply()]) == 0
+
+    from astra.runtime.orchestrator import RuntimeOrchestrator
+
+    calls = []
+    original = RuntimeOrchestrator.index_repo
+
+    def _count(self, *args, **kwargs):
+        calls.append(args)
+        return original(self, *args, **kwargs)
+
+    monkeypatch.setattr(RuntimeOrchestrator, "index_repo", _count)
+    assert cli.main(
+        ["propose", str(repo), "fix it", "--reply", _reply(), "--refresh"]
+    ) == 0
+    assert calls, "--refresh ignored the stored graph and did not re-index"
+
+
 def test_propose_appears_in_help(capsys):
     with pytest.raises(SystemExit):
         cli.main(["--help"])

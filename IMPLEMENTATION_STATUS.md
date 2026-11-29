@@ -1,7 +1,7 @@
 # SL-AstraCore — implementation status
 
-Last verified code commit: `ec7d3b1c7c9835d789037787d07348209d462b0b`
-Verification date: 2026-11-23
+Last local verification: 2026-11-29
+(previous published CI baseline: commit `ec7d3b1c7c9835d789037787d07348209d462b0b`)
 
 This file replaces the October 1 status snapshot. Historical performance
 numbers from that snapshot are not treated as current measurements.
@@ -17,27 +17,24 @@ The analyzer works without an API key. A model provider is an optional adapter
 for the separate AI review workflow; it is not required for indexing or
 context retrieval.
 
-## Verified CI baseline
+## Verified baseline
 
-GitHub Actions run [#45082074980](https://github.com/Mk18dev/SL-AstraCore/actions/runs/45082074980)
-completed successfully on the code commit above.
+The numbers below come from a full local run of the required checks on the
+commit that carries this file. CI re-verifies them on Linux, Windows and macOS
+with Python 3.11 and 3.12; treat the workflow result as authoritative once it
+runs.
 
-| Gate | Verified result |
+| Gate | Verified result (local) |
 |---|---|
-| Tests | 498 passed on Ubuntu / Python 3.11 |
-| OS and Python matrix | Ubuntu, macOS, Windows × Python 3.11 and 3.12 — 6/6 green |
-| Ruff | Passed |
-| mypy | Passed |
-| Line coverage for astra/ | 95.3% — 5,176 / 5,434 executable lines |
-| Wheel | Built and installed outside the source tree on the matrix |
-| Docker | Build and smoke test passed |
-| CodeQL | Passed |
-| Pinned dependency audit | Passed |
-| Aggregate CI required gate | Passed |
+| Tests | 747 passed, 5 skipped |
+| Ruff | Passed — all checks passed |
+| mypy | Passed — no issues in 101 source files |
+| Coverage for astra/ | 95.7% statements (5,972 / 6,157), 90.9% branches (1,463 / 1,610) |
+| Coverage gate | 94% statements / 88% branches |
 
-Coverage is measured by the repository's standard-library line tracer. It is
-line coverage, not branch coverage or model-token accuracy. The enforced
-minimum is 95.0%; the last measured result was 95.3%.
+Coverage is measured with the `coverage` package in branch mode. The
+standard-library line tracer remains as a fallback when the package is absent,
+and it says so rather than reporting a line percentage as branch coverage.
 
 ## Implemented capabilities
 

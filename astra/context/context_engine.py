@@ -25,6 +25,14 @@ class ContextEngine:
         self._selector = ContextSelector(self._graph_query, self._ranking)
         self._lifecycle = Lifecycle()
 
+    def set_budget(self, budget: int) -> None:
+        """Set the pack budget from a public method, not a private attribute."""
+        self._token_budget.set_budget(budget)
+
+    def carried_over_frequencies(self):
+        """Document frequencies computed or reused by this pack build."""
+        return self._ranking.carried_over()
+
     def build_pack(self, task_text):
         logger.info("Phase 4 started: context building for '%s'", task_text[:60])
         self._lifecycle.advance("reading")
@@ -88,11 +96,14 @@ class ContextEngine:
         dropped = False
         # Preserve seed priority, but never let a seed exceed the hard budget.
         # Continue after an oversized node: a later, smaller node may still fit.
+        # The selector stores the score as "relevance"; reading only
+        # "relevance_score" silently gave every non-seed 0.0, so the budget
+        # kept whichever node happened to come first.
         ordered = sorted(
             pack.relevant_nodes,
             key=lambda node: (
                 node["id"] not in seeds,
-                -float(node.get("relevance_score", 0.0)),
+                -float(node.get("relevance", node.get("relevance_score", 0.0))),
             ),
         )
         for node in ordered:

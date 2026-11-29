@@ -17,7 +17,7 @@ from astra.ir.models import (
 )
 
 
-class ContextEngine:
+class SeededContextEngine:
     """Build a bounded, ranked context pack around explicit graph seed nodes."""
 
     _MAX_DEPTH = 2

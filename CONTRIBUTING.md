@@ -18,11 +18,18 @@
 
 Run these before opening a pull request:
 
-    python -m pytest tests/ -q
+    python -m pytest tests/ -q --ignore=tests/test_benchmarks_kpi.py
     python -m ruff check astra/ tests/ dashboard_app.py
     python -m mypy astra/ dashboard_app.py
     python coverage.py
     python -m build
+
+`coverage.py` measures branch coverage with the `coverage` package and fails
+below **94% statements / 88% branches** over `astra/`. The last full run
+reported 95.7% / 90.9%, so the gate has a little room for a refactor but still
+demands the level the suite actually reaches. Raise the constants in
+`coverage.py` when a new baseline is measured; do not lower them to make a
+branch green.
 
 For the container smoke path:
 

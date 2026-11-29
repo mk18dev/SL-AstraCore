@@ -37,7 +37,8 @@ class GraphQueryEngine:
 
     def find_file(self, file_path: str) -> Optional[IRNode]:
         file_id = f"file:{file_path}"
-        return self._storage.get_node(file_id)
+        node: Optional[IRNode] = self._storage.get_node(file_id)
+        return node
 
     def find_named_symbol(self, name: str, node_type: Optional[NodeType] = None) -> QueryResult:
         matches = self._storage.search_nodes_by_name(name)
@@ -191,10 +192,12 @@ class GraphQueryEngine:
     # ── Aggregation ────────────────────────────────────────
 
     def node_count(self) -> int:
-        return self._storage.node_count()
+        count: int = self._storage.node_count()
+        return count
 
     def edge_count(self) -> int:
-        return self._storage.edge_count()
+        count: int = self._storage.edge_count()
+        return count
 
     def edge_type_summary(self) -> dict[str, int]:
         edges = self._storage.get_all_edges()

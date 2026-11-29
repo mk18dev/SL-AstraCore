@@ -143,9 +143,25 @@ def test_apply_to_is_a_no_op_when_the_anchor_is_missing():
     assert edit.apply_to("original") == "original"
 
 
-def test_apply_to_replaces_one_occurrence():
+def test_apply_to_replaces_a_unique_occurrence():
     edit = ProposedEdit(path="x.py", old_text="a", new_text="b")
-    assert edit.apply_to("a a a") == "b a a"
+    assert edit.apply_to("a") == "b"
+
+
+def test_apply_to_refuses_an_ambiguous_anchor():
+    """Two matches mean the model did not quote enough of the file.
+
+    Replacing the first one used to be the behaviour, which silently rewrote
+    the wrong occurrence; guessing is worse than declining.
+    """
+    edit = ProposedEdit(path="x.py", old_text="a", new_text="b")
+    assert edit.apply_to("a a a") == "a a a"
+
+
+def test_apply_to_refuses_an_empty_anchor():
+    """An empty anchor used to mean "replace the whole file"."""
+    edit = ProposedEdit(path="x.py", old_text="", new_text="b")
+    assert edit.apply_to("original") == "original"
 
 
 def test_downstream_count_reaches_the_risk_score(repo):

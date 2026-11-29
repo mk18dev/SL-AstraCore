@@ -30,6 +30,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p_ctx = sub.add_parser("context", help="Query a context pack for a task")
     p_ctx.add_argument("path", help="Registered repository root path")
     p_ctx.add_argument("query", help="Task description or query intent")
+    p_ctx.add_argument(
+        "--refresh",
+        action="store_true",
+        help="Re-index the repository before querying instead of reusing the stored graph",
+    )
 
     p_propose = sub.add_parser(
         "propose",
@@ -43,6 +48,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="The model's reply, as JSON, or '-' to read it from stdin",
     )
     p_propose.add_argument("--budget", type=int, default=8000, help="Token budget (default 8000)")
+    p_propose.add_argument(
+        "--refresh",
+        action="store_true",
+        help="Re-index the repository before asking, instead of reusing the stored graph",
+    )
     p_propose.add_argument(
         "--emit",
         help="Write the reviewed proposal to this file, for `astra apply`",
@@ -59,7 +69,7 @@ def _build_parser() -> argparse.ArgumentParser:
     )
 
     p_serve = sub.add_parser("serve", help="Start the dashboard server")
-    p_serve.add_argument("--port", type=int, default=8000, help="Port (default 8000)")
+    p_serve.add_argument("--port", type=int, default=8780, help="Port (default 8780)")
     return parser
 
 
@@ -79,12 +89,15 @@ def _propose(path: str, args) -> int:
         reply = candidate.read_text(encoding="utf-8") if candidate.exists() else args.reply
 
     orchestrator = RuntimeOrchestrator()
-    if orchestrator.get_repo(path) is None:
+    record = orchestrator.get_repo(path)
+    if record is None:
         orchestrator.register_repo(path)
         record = orchestrator.index_repo(path)
-        if record.status.value == "failed":
-            print(f"error: {record.error}", file=sys.stderr)
-            return 1
+    elif getattr(args, "refresh", False):
+        record = orchestrator.index_repo(path)
+    if record.status.value == "failed":
+        print(f"error: {record.error}", file=sys.stderr)
+        return 1
 
     pack = orchestrator.query_context(
         path, seed_node_ids=[], query_intent=args.query, max_tokens=args.budget
@@ -238,10 +251,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     existing = orchestrator.get_repo(path)
-    if existing is not None and existing.status.value == "active":
+    if existing is not None and existing.status.value == "active" and not getattr(args, "refresh", False):
         record = existing
     else:
-        orchestrator.register_repo(path)
+        if existing is None:
+            orchestrator.register_repo(path)
         fresh_record = orchestrator.index_repo(path)
         assert fresh_record is not None, "index_repo always returns a RepoRecord"
         record = fresh_record

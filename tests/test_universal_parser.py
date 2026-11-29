@@ -159,7 +159,56 @@ def test_a_structured_config_reports_more_confidence_than_a_flat_one(parser, tmp
     assert parser.parse_file(structured).confidence > parser.parse_file(flat).confidence
 
 
+# ── dependency signals ────────────────────────────────────────────────────
+
+def test_python_calls_become_dependency_signals(parser, tmp_path):
+    meta = write(
+        tmp_path, "x.py", "def run():\n    helper()\n    service.charge()\n",
+        language="python",
+    )
+    parsed = parser.parse_file(meta)
+    calls = {d.target for d in parsed.dependencies if d.signal_type == "call"}
+    assert {"helper", "charge"} <= calls, calls
+
+
+def test_an_import_binds_the_module_not_the_aliases(parser, tmp_path):
+    meta = write(
+        tmp_path, "x.py", "from pkg.helpers import a, b\nimport os\n",
+        language="python",
+    )
+    parsed = parser.parse_file(meta)
+    imports = {d.target for d in parsed.dependencies if d.signal_type == "import"}
+    assert {"pkg.helpers", "os"} <= imports, imports
+
+
+def test_markdown_wiki_links_become_link_signals(parser, tmp_path):
+    meta = write(
+        tmp_path, "notes.md", "# Note\n\nSee [[Other Note|alias]] and [[Plain]].\n",
+        category=FileCategory.KNOWLEDGE, language="markdown",
+    )
+    parsed = parser.parse_file(meta)
+    links = {d.target for d in parsed.dependencies if d.signal_type == "links_to"}
+    assert links == {"Other Note", "Plain"}
+
+
 # ── generic files ─────────────────────────────────────────────────────────
+
+def test_a_binary_file_is_flagged_rather_than_decoded(parser, tmp_path):
+    meta = write(tmp_path, "blob.bin", "not really binary\n")
+    meta.is_binary = True
+    parsed = parser.parse_file(meta)
+    assert parsed.metadata.get("binary") is True
+    assert parsed.confidence <= 0.2
+
+
+def test_a_flat_config_still_yields_its_keys(parser, tmp_path):
+    meta = write(
+        tmp_path, "service.conf", "host = local\nport: 8080\n",
+        category=FileCategory.CONFIG, language="conf",
+    )
+    found = names(parser.parse_file(meta))
+    assert {"host", "port"} <= found, found
+
 
 def test_an_unknown_extension_still_yields_an_element(parser, tmp_path):
     meta = write(tmp_path, "data.xyz", "some content\n")

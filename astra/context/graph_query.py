@@ -1,4 +1,6 @@
 from collections import defaultdict, deque
+from typing import Any
+
 from astra.core.logger import get_logger
 from astra.models.graph_node import NodeType
 
@@ -38,9 +40,9 @@ def _light_stem(word):
 class GraphQuery:
     def __init__(self, knowledge_graph):
         self._kg = knowledge_graph
-        self._adj = None
-        self._reverse_adj = None
-        self._label_index = None
+        self._adj: dict[str, list[tuple[str, Any]]] = {}
+        self._reverse_adj: dict[str, list[tuple[str, Any]]] = {}
+        self._label_index: dict[str, set[str]] = {}
         self._build_indexes()
 
     def _build_indexes(self):
@@ -86,7 +88,7 @@ class GraphQuery:
         """
         kw = keyword.lower()
         stem = _light_stem(kw)
-        matches = set()
+        matches: set[str] = set()
         for token, ids in self._label_index.items():
             if kw in token or (stem and (stem in token or token in stem)):
                 matches.update(ids)
@@ -138,7 +140,7 @@ class GraphQuery:
             for neighbor, edge in adj_map.get(nid, []):
                 if neighbor not in visited:
                     visited[neighbor] = depth + 1
-                    edge_type = getattr(edge, "edge_type", None) or getattr(edge, "type", None)
+                    edge_type: Any = getattr(edge, "edge_type", None) or getattr(edge, "type", None)
                     result.append((neighbor, edge_type.value if hasattr(edge_type, "value") else str(edge_type), depth + 1))
                     queue.append(neighbor)
         return result

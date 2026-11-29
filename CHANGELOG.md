@@ -1,0 +1,88 @@
+# Changelog
+
+All notable changes to this project are recorded here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.1.0] — 2026-11-29
+
+A hardening release. No public API was removed; the dashboard and CLI keep
+their shapes, and the changes below make the existing behaviour honest and
+safe.
+
+### Added
+
+- **Multi-language review.** An edit is now syntax-checked in the language of
+  the file it names — Python via `ast`, JavaScript/TypeScript/TSX, Go, Rust,
+  Java, C, C++, C#, Ruby, PHP and Markdown via tree-sitter, with a text
+  fallback when a grammar is unavailable. C headers are accepted if either the
+  C or C++ grammar accepts them.
+- **Durable repository registry.** `runtime.db` beside the per-repo graphs
+  remembers registered repositories, so a new process no longer re-indexes
+  everything. A failed or corrupt registry degrades to in-memory operation.
+- **Durable edit backups.** Applying a reviewed edit writes a recovery copy
+  under `<repo>/.astra/backups/<stamp>/…` and keeps the last twenty.
+- **Branch coverage gate.** `coverage.py` measures branch coverage with the
+  `coverage` package, writes JSON/TXT reports, and fails below 94% statements
+  or 88% branches. The standard-library tracer remains a line-only fallback and
+  says so.
+- **Local hashing embeddings.** `astra.context.embeddings` provides a small
+  n-gram embedder used as a bounded cosine tie-break in ranking, so a query
+  survives a typo without shipping a model.
+- **Public `/docs` index.** A route listing the API surface is readable without
+  a token; `/openapi.json` stays protected.
+- **Security headers.** CSP, `X-Frame-Options`, `X-Content-Type-Options`,
+  `Referrer-Policy` and COOP/CORP are attached to responses.
+- **`__version__`** on the package, read by `pyproject.toml` as the single
+  source of truth.
+
+### Changed
+
+- **Review refuses instead of guessing.** An empty anchor, an anchor that
+  occurs more than once, an edit that changes nothing, and an edit that would
+  not parse are refused before any write.
+- **Patch endpoints use the safe path** with fingerprints, ambiguity checks and
+  syntax validation, so `POST /api/patch/apply` cannot write a stale or
+  ambiguous edit.
+- **`astra serve` defaults to port 8780**, matching Docker, the README and the
+  dashboard URL.
+- **`astra context` and `astra propose` accept `--refresh`** and reuse the
+  stored graph instead of re-indexing on every invocation.
+- **Indexing keeps less in memory** — only changed file contents are retained;
+  hashes are computed while reading.
+- **Token accounting is honest.** `estimated_tokens` is the pack's own estimate,
+  `token_budget` is the cap, and `truncated` reports when the first exceeds the
+  second. The dashboard labels the number accordingly and reads parser counts
+  from the live registry instead of a hard-coded list.
+- **Provider traffic refuses redirects**, so a bearer key is never replayed to
+  a host named in a 30x response.
+- **The execution journal tolerates corruption** — invalid lines are counted
+  and skipped, and `repair()` rewrites the file without them.
+- **mypy is stricter** (`check_untyped_defs`, `warn_return_any`,
+  `warn_redundant_casts`, no implicit optional, strict equality) and clean over
+  101 files, which surfaced two real bugs: a `Path`/`str` comparison in the
+  import resolver and `asdict()` on non-dataclass types in the export engine.
+
+### Fixed
+
+- Python edits now report `added_lines` / `removed_lines` instead of only
+  symbol names.
+- The context engine no longer shares one budget between the graph walk and the
+  output cap, so later keyword matches survive.
+- A re-index deletes genuinely stale edges while keeping edges that only touch
+  a file this run could not read.
+- Test isolation: the suite uses a per-test `ASTRA_HOME`, so it never reads or
+  writes the real `~/.astra`.
+
+### Tests
+
+- 747 passing, 5 skipped (benchmarks excluded from the test job).
+- 95.7% statement coverage, 90.9% branch coverage over `astra/`.
+- New suites cover the graph mutator and path policy, the patch analyser's line
+  mode, resolver edge cases, the context selector and builder, the scanner's
+  streaming and failure paths, storage edge cases, ignore/checkpoint rules,
+  registry restore, and tree-sitter syntax judgement.
+
+## [1.0.0]
+
+Initial public baseline.

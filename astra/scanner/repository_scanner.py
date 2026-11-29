@@ -1,11 +1,12 @@
 import os
 from collections import deque
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 
 from astra.core.constants import FILE_CATEGORY_MAP, MAX_FILE_SIZE_KB
 from astra.core.logger import get_logger
 from astra.models.file_node import FileCategory
 from astra.models.repository import (
+    FileMetadata,
     RepositoryIndex,
     RepositoryTree,
     ScanFailure,
@@ -69,7 +70,7 @@ class RepositoryScanner:
         if resume:
             self._checkpoint.load_state()
         indexed_count = 0
-        pending = deque()
+        pending: deque[tuple[str, Future]] = deque()
         max_pending = max(1, self._worker_count * 2)
 
         with ThreadPoolExecutor(max_workers=self._worker_count) as executor:
@@ -102,8 +103,8 @@ class RepositoryScanner:
         self._checkpoint.save()
 
     def scan_repository(self, resume=False):
-        files = []
-        failures = []
+        files: list[FileMetadata] = []
+        failures: list[ScanFailure] = []
         stats = StatisticsEngine()
         tree = RepositoryTree(root=self._root)
         metadata = ScanMetadata(
@@ -118,7 +119,7 @@ class RepositoryScanner:
             "skipped_unchanged": 0,
             "changed_paths": [],
         }
-        pending = deque()
+        pending: deque[tuple[str, Future]] = deque()
         indexed_count = 0
         max_pending = max(1, self._worker_count * 2)
 

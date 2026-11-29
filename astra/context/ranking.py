@@ -1,3 +1,4 @@
+from astra.context.embeddings import HashingEmbedder
 from astra.context.stemming import name_stems, stem, stem_set
 from astra.core.logger import get_logger
 from astra.models.graph_node import NodeType
@@ -9,7 +10,7 @@ logger = get_logger("astra.context.ranking")
 # the answer only changes when the file does. Cached by path for the process,
 # because the KnowledgeGraph is rebuilt per query and its node objects are
 # thrown away each time.
-_SOURCE_TERMS_CACHE: dict = {}
+_SOURCE_TERMS_CACHE: dict[str, set[str]] = {}
 _SOURCE_TERMS_CACHE_LIMIT = 4096
 
 # Node types that describe the repo rather than its code.
@@ -18,6 +19,15 @@ _ANALYTIC_TYPES = (NodeType.PATTERN, NodeType.CONFLICT, NodeType.DECISION)
 # The weight table depends only on the task type, never on the node, so it is
 # safe to share across Ranking instances.
 _TYPE_WEIGHT_CACHE: dict = {}
+
+# Node embeddings are derived from the file's vocabulary, which is itself
+# cached by path. Rebuilding the vector for every query cost a full re-embed of
+# the repo per question, so it is cached the same way.
+_VECTOR_CACHE: dict = {}
+_VECTOR_CACHE_LIMIT = 8192
+
+# Below this cosine the hashing vectors share only stop-word-ish trigrams.
+_EMBEDDING_FLOOR = 0.12
 
 
 def _degree(count: int) -> float:
@@ -62,6 +72,12 @@ def _is_prose(node) -> bool:
 
 
 class Ranking:
+    # Class-level defaults: several tests build a Ranking with __new__ to skip
+    # the document-frequency scan, and lazy defaults keep those usable.
+    _embedder = HashingEmbedder()
+    _query_vector: dict[int, float] | None = None
+    _query_key: tuple[str, ...] | None = None
+
     def __init__(self, knowledge_graph, document_frequency=None, files_indexed=None):
         self._kg = knowledge_graph
         self._adj = {}
@@ -149,6 +165,16 @@ class Ranking:
                 # not just the structural part.
                 match *= 0.3
             score += 15.0 * match
+            # A small, capped bonus for semantic overlap the stems missed. Only
+            # above a threshold: the hashing trick gives every pair of English
+            # words a little cosine, and adding that noise to every node would
+            # flatten the ranking rather than sharpen it.
+            similarity = self._embedding_similarity(node, terms)
+            if similarity > _EMBEDDING_FLOOR:
+                bonus = min(2.5, (similarity - _EMBEDDING_FLOOR) * 25.0)
+                if _is_test_file(node) or _is_prose(node):
+                    bonus *= 0.3
+                score += bonus
 
         structural = 0.0
         structural += node.confidence * 1.5
@@ -339,6 +365,40 @@ class Ranking:
         hits = sum(1.0 + min(len(t), 12) / 12.0 for t in wanted if t in haystack)
         return hits / total
 
+    def _embedding_similarity(self, node, terms) -> float:
+        """Cosine similarity between the question and the node's own text.
+
+        A tie-breaker, not a replacement for the lexical score: it catches the
+        cases stems cannot, where the question says "auth" and the code says
+        "authentication", or where a name is misspelt. The weight is small
+        enough (2.5 against the text match's 15) that a file which literally
+        contains the question still wins.
+        """
+        query = self._query_vector_of(terms)
+        if not query:
+            return 0.0
+        path = str(
+            node.metadata.get("file_path", "") or node.properties.get("file_path", "")
+        )
+        key = (path, node.node_type, node.label or "")
+        vector = _VECTOR_CACHE.get(key)
+        if vector is None:
+            parts = [node.label or "", path]
+            if node.node_type == NodeType.FILE:
+                parts.extend(sorted(self._source_terms_of(node)))
+            vector = self._embedder.embed(" ".join(parts))
+            if len(_VECTOR_CACHE) >= _VECTOR_CACHE_LIMIT:
+                _VECTOR_CACHE.clear()
+            _VECTOR_CACHE[key] = vector
+        return max(0.0, min(1.0, self._embedder.cosine(query, vector)))
+
+    def _query_vector_of(self, terms):
+        wanted = tuple(sorted(stem_set(terms))) if terms else ()
+        if self._query_key != wanted:
+            self._query_vector = self._embedder.embed(" ".join(wanted))
+            self._query_key = wanted
+        return self._query_vector
+
     def _name_answers(self, node, terms) -> bool:
         """Does the file's own name answer the question?
 
@@ -371,7 +431,7 @@ class Ranking:
         # anything specific.
         total_files = self._files_indexed
         rarest = min(self._document_frequency.get(word, 0) for word in overlap)
-        return rarest * 4 <= total_files
+        return bool(rarest * 4 <= total_files)
 
     def _compute_exact_symbol_names(self, terms) -> frozenset:
         """Stem sets that some symbol is named exactly. Computed once per rank."""

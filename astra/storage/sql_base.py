@@ -58,7 +58,7 @@ class SqlBackendBase(Protocol):
 
 def _rows(backend: Any, sql: str, params: Sequence[Any] | None = None) -> list[Sequence[Any]]:
     cursor = backend.conn.execute(sql, params) if params is not None else backend.conn.execute(sql)
-    fetched = cursor.fetchall()
+    fetched: list[Sequence[Any]] = cursor.fetchall()
     return fetched
 
 
