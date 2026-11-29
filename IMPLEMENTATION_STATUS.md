@@ -24,13 +24,14 @@ that carries this file, and from the CI run on that commit.
 
 | Gate | Verified result |
 |---|---|
-| Tests (local, Windows, Playwright present) | 758 passed, 5 skipped |
-| Tests (CI matrix job, `ui` deselected) | 757 passed, 5 skipped |
+| Tests (local, Windows, Playwright present) | 870 passed, 5 skipped |
+| Tests (CI matrix job, `ui` deselected) | 869 passed, 5 skipped |
 | Tests (CI matrix) | 9/9 green — Ubuntu, macOS, Windows × Python 3.11, 3.12, 3.13 |
 | Ruff | Passed — all checks passed |
-| mypy | Passed — no issues in 104 source files |
-| Coverage for astra/ | 95.7% statements (5,990 / 6,175), 90.9% branches (1,463 / 1,610) |
+| mypy | Passed — no issues in 105 source files |
+| Coverage for astra/ | 95.7% statements (6,157 / 6,350), 90.9% branches (1,557 / 1,712) |
 | Coverage gate | 94% statements / 88% branches |
+| Graph ground truth | 10 language corpora; symbols, lines, recorded imports, resolved `IMPORTS` edges and `BELONGS_TO` compared for equality |
 | Retrieval quality | MRR 0.94, top-1 0.89 on the gold-set corpus; gated at 0.80 / 0.70 |
 | Browser UI | 1 test, real Chromium, dedicated CI job (canvas pixels, live parser counts, context pack) |
 | Performance KPIs | Passed locally with `STRICT_KPI=1`: batch 100 writes 0.04s, 100 single upserts 0.80s, 50-file context 0.10s, 10-file pipeline 0.15s |
@@ -62,7 +63,10 @@ and it says so rather than reporting a line percentage as branch coverage.
   checkpoint/manifest state.
 - Parser registry and language adapters feeding the repository IR.
 - Import/dependency resolution that preserves ambiguity rather than inventing
-  a unique target when multiple candidates remain.
+  a unique target when multiple candidates remain. Python, JS/TS, Go, Rust,
+  Java, C#, C/C++, Ruby and PHP each resolve by their own rule, and markdown
+  headings and `[[wiki links]]` become nodes and edges instead of being parsed
+  and discarded.
 - Persistent graph/storage backends and source-grounded context retrieval.
 - Ranked context packs with a bounded estimated-token budget.
 - Authenticated local dashboard/API, explicit repository confinement, and

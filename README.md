@@ -29,7 +29,8 @@ every import a constellation line, patterns and conflicts are marked in the log.
 
 ## Features
 
-- **11 parser adapters over 22 file extensions** — Python via `ast`; JavaScript, TypeScript, TSX, Go, Rust, Java, C, C++, C#, Ruby and PHP via tree-sitter; Markdown with wiki-link semantics
+- **11 parser adapters over 22 file extensions** — Python via `ast`; JavaScript, TypeScript, TSX, Go, Rust, Java, C, C++, C#, Ruby and PHP via tree-sitter; Markdown headings become concepts and `[[wiki links]]` become graph edges
+- **Import edges across ten languages** — Python packages and relative imports, JS/TS relative specifiers, and Go, Rust, Java, C#, C/C++, Ruby and PHP each resolved by their own rules. An ambiguous module resolves to nothing rather than to a guess
 - **Persistent knowledge graph** — DuckDB (default) or SQLite, incremental indexing with atomic batch upserts
 - **Graph enrichment** — design-pattern detection (`repository`, `factory`, …), naming-convention analysis and cross-module naming-conflict detection, all wired into the index pipeline
 - **Context engine** — intent analysis, keyword/seed ranking, BFS dependency expansion, hard token budgets
@@ -152,10 +153,10 @@ python coverage.py                              # branch coverage + gate
 ```
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
-ruleset. The last full local run reported **758 passing tests (5 skipped)** with
-the browser test included, of which the matrix CI job runs 757 (it deselects the
-`ui` marker), **95.7% statement coverage** (5,990 / 6,175) and **90.9% branch
-coverage** (1,463 / 1,610) over the `astra/` package.
+ruleset. The last full local run reported **870 passing tests (5 skipped)** with
+the browser test included, of which the matrix CI job runs 869 (it deselects the
+`ui` marker), **95.7% statement coverage** (6,157 / 6,350) and **90.9% branch
+coverage** (1,557 / 1,712) over the `astra/` package.
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,
@@ -176,6 +177,14 @@ Retrieval quality is measured, not assumed: `tests/test_retrieval_quality.py`
 indexes a small corpus where each question has exactly one right file and gates
 on **MRR ≥ 0.80** and **top-1 ≥ 0.70**. The measured numbers are MRR 0.94 and
 top-1 0.89.
+
+Graph shape is fixed per language. `tests/test_graph_ground_truth.py` indexes a
+small corpus for each supported language and compares, against a written
+expectation: the symbols and their line numbers, the import strings the adapter
+recorded, which of them resolved to a file, and that every symbol belongs to the
+file that declares it. The resolved edge set is compared for equality, so a
+fabricated edge fails as loudly as a missing one, and a test asserts that no
+`IMPORTS` edge points at a file the corpus does not contain.
 
 The dashboard is exercised in a real browser, not only through `TestClient`:
 `tests/test_ui_browser.py` starts uvicorn and drives Chromium in CI's `ui` job.
@@ -212,6 +221,16 @@ Deliberate, not accidental:
   finds the file that declares it. The values themselves are not in the graph.
 - **BLIND_MAX depth.** Source nested deeper than ~900 levels (minified
   JavaScript) is skipped by the tree-sitter traversal.
+- **Methods are functions.** The IR has a `METHOD` kind, but the adapters emit
+  `FUNCTION` for a method as well, so a class method and a free function look
+  alike in the graph. The declaring class is recoverable from the line range,
+  not from the node type.
+- **A multi-file Go package stays unresolved.** There is no package node, and
+  linking an import to one arbitrary file of the package would be a guess, so
+  the import is recorded but produces no edge until the package has one file.
+- **Namespaces must be unique to resolve.** Java, C# and PHP resolve an import
+  only when exactly one file matches the namespace path; a namespace that does
+  not mirror the directory layout, or matches several files, stays unresolved.
 
 ## Project and security documents
 

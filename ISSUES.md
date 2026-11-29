@@ -15,6 +15,7 @@ Baseline منتشرشدهٔ قبلی: commit
 | Unified Runtime / ingestion | مسیر ingestion یکپارچه و checkpoint/manifest پایدار اضافه شده |
 | Scanner | ignore rules، شناسه‌های قطعی و incremental state |
 | Parser / IR | registry و adapterها با تست چندپلتفرمی و بررسی syntax چندزبانه |
+| Graph / language resolution | importهای Go، Rust، Java، C#، C/C++، Ruby و PHP با قاعدهٔ هر ecosystem حل می‌شوند؛ headingهای Markdown مفهوم و `[[wiki link]]`ها edge می‌سازند |
 | Import resolver | حفظ ambiguity برای مقصدهای چندگانه |
 | Graph / Storage | گراف و backendهای پایدار با تست‌های تراکنش و دسترسی |
 | Context | ranking، retrieval مبتنی بر سورس و سقف بودجهٔ تخمینی |
@@ -30,11 +31,12 @@ Baseline منتشرشدهٔ قبلی: commit
 
 ## گیت‌های آخرین اجرای کامل
 
-- ۷۵۸ تست موفق و ۵ اسکیپ‌شده روی ویندوز با Playwright نصب‌شده؛ job ماتریسی CI که `ui` را deselect می‌کند ۷۵۷ تست موفق و ۵ اسکیپ دارد
+- ۸۷۰ تست موفق و ۵ اسکیپ‌شده روی ویندوز با Playwright نصب‌شده؛ job ماتریسی CI که `ui` را deselect می‌کند ۸۶۹ تست موفق و ۵ اسکیپ دارد
 - ماتریس CI: ۹ از ۹ سبز (Ubuntu، macOS، Windows × Python 3.11، 3.12 و 3.13)
 - Ruff: بدون خطا
-- mypy: بدون خطا روی ۱۰۴ فایل
-- Coverage (branch): ۵۹۹۰ از ۶۱۷۵ statement معادل ۹۵٫۷٪ و ۱۴۶۳ از ۱۶۱۰ arc معادل ۹۰٫۹٪
+- mypy: بدون خطا روی ۱۰۵ فایل
+- Coverage (branch): ۶۱۵۷ از ۶۳۵۰ statement معادل ۹۵٫۷٪ و ۱۵۵۷ از ۱۷۱۲ arc معادل ۹۰٫۹٪
+- Ground truth گراف: ۱۰ corpus زبانی؛ symbolها، شماره خط، importهای ثبت‌شده، edgeهای `IMPORTS` حل‌شده و `BELONGS_TO` با مقایسهٔ برابری
 - Benchmark KPI با `STRICT_KPI=1`: batch ۱۰۰ گره ۰٫۰۴ ثانیه، ۱۰۰ درج تکی ۰٫۸۰ ثانیه، context روی ۵۰ فایل ۰٫۱۰ ثانیه، pipeline روی ۱۰ فایل ۰٫۱۵ ثانیه
 - Retrieval gold set: MRR ۰٫۹۴۴ و top-1 ۰٫۸۸۹ روی ۹ پرسش
 - Docker build/smoke، CodeQL و dependency audit: در CI سبز
@@ -52,7 +54,7 @@ Baseline منتشرشدهٔ قبلی: commit
 | R4 | Providerهای native و streaming | P2 | فعلاً فقط OpenAI-compatible chat completions پیاده شده |
 | R5 | Tokenizer واقعی هر مدل | P2 | بودجه با estimator محافظه‌کارانهٔ UTF-8 محاسبه می‌شود؛ تعداد token دقیق هر provider تضمین نمی‌شود |
 | R6 | بنچمارک مجدد performance | P1 | انجام شد: روی همین commit با `STRICT_KPI=1` دوباره اندازه‌گیری شد و هر ۷ سنجه پاس شد. اعداد در جدول بالاست |
-| R7 | ماتریس صحت parser و graph relation به تفکیک زبان | P1 | وجود adapter به‌تنهایی اثبات Call/Reference graph کامل نیست؛ fixture و ground-truth مستقل لازم است |
+| R7 | ماتریس صحت parser و graph relation به تفکیک زبان | P1 | انجام شد: برای ده زبان fixture ground-truth ساخته شد و symbolها، شماره خط، importهای ثبت‌شده، edgeهای حل‌شده و containment با برابری سنجیده می‌شوند. دو شکاف واقعی که همین fixture نشان داد بسته شد (حل import برای هفت ecosystem، و ورود heading و `[[wiki link]]` به گراف). مرزهای باقی‌مانده (method به‌صورت FUNCTION، پکیج چندفایلی Go، namespace غیریکتا) در README به‌عنوان محدودیت مستند شده‌اند |
 | R8 | انتشار روی PyPI | P2 | workflow آماده است (`release.yml` + trusted publishing) اما تنظیم سمت PyPI انجام نشده: آزاد بودن نام توزیع، ثبت pending publisher و ساخت environment `pypi` در GitHub. گام‌ها در docs/PUBLISHING.md آمده و فقط با دسترسی مالک حساب انجام‌شدنی است |
 
 ## نکات امنیتی مهم
