@@ -87,7 +87,7 @@ class TaskAnalyzer:
 
     def _detect_domain(self, text, keywords):
         combined = " ".join([text] + keywords).lower()
-        scores = {}
+        scores: dict[str, int] = {}
         for pattern, domain in DOMAIN_PATTERNS:
             matches = pattern.findall(combined)
             if matches:

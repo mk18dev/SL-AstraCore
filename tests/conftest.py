@@ -1,24 +1,33 @@
 """Shared test configuration.
 
-The dashboard mints an access token at import time and refuses requests
-without it. Tests pin a known token and send it, so they exercise the real
-guard rather than switching it off.
+Two jobs, both about isolation and realism:
+
+* ``ASTRA_HOME`` points at a throwaway directory so no test touches the real
+  ``~/.astra`` state (journal, repo registry, backups).
+* The dashboard mints an access token and refuses requests without it. Tests
+  pin a known token and send it, so they exercise the real guard rather than
+  switching it off.
 """
+
+from __future__ import annotations
 
 import os
 import tempfile
 
+if not os.environ.get("ASTRA_HOME"):
+    os.environ["ASTRA_HOME"] = tempfile.mkdtemp(prefix="astra-tests-")
 os.environ.setdefault("ASTRA_TOKEN", "test-token")
 
-# Every orchestrator writes a per-repo DuckDB under ASTRA_HOME. Left unset they
-# share the real ~/.astra, so a test run left 1,700+ databases behind and two
-# runs collided on the same files — DuckDB takes an exclusive lock, which is
-# how the Windows CI job failed. Point it at a throwaway directory instead.
-os.environ.setdefault(
-    "ASTRA_HOME", os.path.join(tempfile.gettempdir(), "astra_pytest_home")
-)
-
 import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def isolated_astra_home(tmp_path, monkeypatch):
+    """A fresh runtime home per test, so a durable registry starts empty."""
+    home = tmp_path / "astra-home"
+    home.mkdir()
+    monkeypatch.setenv("ASTRA_HOME", str(home))
+    yield home
 
 
 @pytest.fixture

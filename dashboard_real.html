@@ -10,9 +10,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/icon-180.png">
 <meta name="theme-color" content="#090c1a">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ─────────────────────────────────────────────────────────────
    SL-AstraCore · Star Atlas instrument panel
@@ -711,6 +708,7 @@ async function loadOverview(){
       if(still) curRepo = still;
     }
     repos = fresh;
+    if(d.parsers) runtimeParsers = d.parsers;
     renderMetrics(d);
     renderRepoSelect();
     renderRuntime(d);
@@ -1354,7 +1352,7 @@ async function loadContext(){
     if(seq !== ctxSeq) return;
     $('ctxStats').style.display='grid';
     $('ctxStats').innerHTML=`
-    <div class="ctx-stat"><div class="ctx-stat-lbl">Tokens</div><div class="ctx-stat-val">${fmt(d.estimated_tokens)}</div></div>
+    <div class="ctx-stat" title="Estimated prompt tokens for the whole pack. The budget is the cap the pack was built against, not a claim about its size."><div class="ctx-stat-lbl">Est. tokens${d.truncated ? ' <span title="The pack exceeded its budget, so lower-ranked content was dropped." style="color:var(--amber)">(trimmed)</span>' : ''}</div><div class="ctx-stat-val">${fmt(d.estimated_tokens)}${d.token_budget ? `<span style="font-size:.62rem;color:var(--dim);font-weight:400"> / ${fmt(d.token_budget)}</span>` : ''}</div></div>
     <div class="ctx-stat"><div class="ctx-stat-lbl">Nodes</div><div class="ctx-stat-val">${fmt(d.node_count)}</div></div>
     <div class="ctx-stat"><div class="ctx-stat-lbl">Edges</div><div class="ctx-stat-val">${fmt(d.edge_count)}</div></div>
     <div class="ctx-stat"><div class="ctx-stat-lbl">Confidence</div><div class="ctx-stat-val">${(d.score??0).toFixed(2)}</div></div>`;
@@ -1390,6 +1388,7 @@ function renderRuntime(d){
   $('runtimeGrid').innerHTML=`
   <div class="mini-card"><div class="mini-title">Graph Store</div><div class="mini-row"><span class="mini-lbl">Health</span><span class="mini-val ${healthClass}">${esc(healthText)}</span></div><div class="mini-row"><span class="mini-lbl">Backend</span><span class="mini-val">${esc(backends)}</span></div>${healthChecks ? `<div class="mini-row"><span class="mini-lbl">Checks</span><span class="mini-val">${healthChecks}</span></div>` : ''}</div>
   <div class="mini-card"><div class="mini-title">Storage</div><div class="mini-row"><span class="mini-lbl">Nodes</span><span class="mini-val">${fmt(repos.reduce((a,x)=>a+(x.nodes||0),0))}</span></div><div class="mini-row"><span class="mini-lbl">Edges</span><span class="mini-val">${fmt(repos.reduce((a,x)=>a+(x.edges||0),0))}</span></div></div>
+  ${(function(){const p=(d&&d.parsers)||runtimeParsers||{};const langs=p.languages||[];const exts=p.extensions||[];if(!langs.length) return '';return `<div class="mini-card"><div class="mini-title">Parsers</div><div class="mini-row"><span class="mini-lbl">Languages</span><span class="mini-val">${langs.length}</span></div><div class="mini-row"><span class="mini-lbl">Extensions</span><span class="mini-val">${exts.length}</span></div><div class="mini-row"><span class="mini-lbl">List</span><span class="mini-val" title="${esc(langs.join(', '))}">${esc(langs.slice(0,3).join(', '))}${langs.length>3?' +'+(langs.length-3):''}</span></div></div>`;})()}
   <div class="mini-card" style="grid-column:1/-1"><div class="mini-title">Process Memory</div><div class="mini-row"><span class="mini-lbl">RSS</span><span class="mini-val">${(m/1024).toFixed(2)} GB</span></div><div class="mem-gauge"><div class="mem-fill" style="width:${Math.min(100,m/16384*100)}%"></div></div></div>`;
 }
 
@@ -1399,6 +1398,9 @@ function pushHist(arr,v){ arr.push(v); if(arr.length>24) arr.shift(); }
 // runtimeHealth is fetched, not assumed: the Runtime panel used to hardcode
 // "Healthy" while /api/health went uncalled.
 let runtimeHealth = null;
+// Reported by /api/status from the live parser registry; kept here so the
+// health refresh (which passes {}) does not blank the panel.
+let runtimeParsers = null;
 
 async function loadHealth(){
   try{

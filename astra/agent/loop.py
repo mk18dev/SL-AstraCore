@@ -19,7 +19,6 @@ caller makes.
 
 from __future__ import annotations
 
-import ast
 import json
 import re
 from dataclasses import dataclass, field
@@ -27,7 +26,7 @@ from typing import Callable, Optional, Protocol
 
 from astra.core.paths import UnsafeRepositoryPath, resolve_repo_file
 from astra.ir.models import IRContextPack
-from astra.patch.analyzer import AstDiff, diff_ast, read_source, score_risk
+from astra.patch.analyzer import AstDiff, diff_source, read_source, score_risk
 
 
 class Model(Protocol):
@@ -46,16 +45,18 @@ class ProposedEdit:
     reason: str = ""
 
     def apply_to(self, source: str) -> str:
-        """The new content, or unchanged when the anchor is not present.
+        """The new content, or unchanged when the anchor is not usable.
 
         A model that quotes the code it was given should be right about it.
         One that paraphrases is not, and silently rewriting a file from a
         paraphrase is how an agent destroys work — so this is a no-op unless
-        the old text appears verbatim.
+        the old text appears exactly once. An empty anchor used to mean
+        "replace the whole file"; that is a rewrite nobody reviewed, so it is
+        a no-op too.
         """
         if not self.old_text:
-            return self.new_text
-        if self.old_text not in source:
+            return source
+        if source.count(self.old_text) != 1:
             return source
         return source.replace(self.old_text, self.new_text, 1)
 
@@ -83,13 +84,25 @@ class EditReview:
 _FENCE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL)
 
 
+def syntax_error(path: str, content: str) -> str | None:
+    """A grammar-level syntax error for the file's language, or None.
+
+    None means either "valid" or "no grammar for this extension"; the caller
+    must not read it as proof of validity for an unsupported language.
+    """
+    from astra.parser.registry import get_parser_registry
+
+    return get_parser_registry().syntax_error(path, content)
+
+
+
 def render_pack(pack: IRContextPack, *, max_chars: int = 24000) -> str:
     """The pack as source text, in the order an agent should read it.
 
     Highest relevance first, and truncated per node so one large file cannot
     consume the whole budget and starve the file that answers the question.
     """
-    from astra.runtime.orchestrator import _SNIPPET_MAX_LINES
+    from astra.runtime.context_builder import _SNIPPET_MAX_LINES
 
     blocks: list[str] = []
     used = 0
@@ -192,10 +205,23 @@ def review(
             warnings.append(f"{edit.path}: could not be read ({exc})")
             continue
 
-        if edit.old_text and edit.old_text not in source:
+        if not edit.old_text.strip():
+            warnings.append(
+                f"{edit.path}: an empty old_text would replace the whole file; "
+                "quote the exact code to change"
+            )
+            continue
+        occurrences = source.count(edit.old_text)
+        if occurrences == 0:
             warnings.append(
                 f"{edit.path}: the quoted code is not in the file, so the edit "
                 "was not applied"
+            )
+            continue
+        if occurrences > 1:
+            warnings.append(
+                f"{edit.path}: the quoted code appears {occurrences} times; "
+                "include more surrounding context so the edit is unambiguous"
             )
             continue
 
@@ -204,14 +230,12 @@ def review(
             warnings.append(f"{edit.path}: the edit changes nothing")
             continue
 
-        try:
-            # Reject anything that does not parse before it is ever proposed.
-            ast.parse(proposed)
-        except SyntaxError as exc:
-            warnings.append(f"{edit.path}: the result does not parse ({exc.msg})")
+        error = syntax_error(edit.path, proposed)
+        if error:
+            warnings.append(f"{edit.path}: the result does not parse ({error})")
             continue
 
-        diff = diff_ast(source, proposed)
+        diff = diff_source(edit.path, source, proposed)
         diffs.append((edit.path, diff))
         count = downstream_counts(edit.path) if downstream_counts else 0
         downstream += count
@@ -250,14 +274,16 @@ def run(
     review; the caller decides.
     """
     prompt = (
-        "You are editing a Python repository. Below is the relevant source.\n"
-        "Propose the smallest change that answers the question.\n\n"
+        "You are editing a repository. Below is the relevant source from it.\n"
+        "Propose the smallest change that answers the question, in whatever\n"
+        "language the named file uses.\n\n"
         "Reply with a single JSON object and nothing else:\n"
         '{"edits": [{"path": "...", "old_text": "...", "new_text": "...", '
         '"reason": "..."}]}\n\n'
         "Rules:\n"
-        "- old_text must appear verbatim in the file you name.\n"
-        "- Change only what the task needs.\n"
+        "- old_text must appear verbatim and exactly once in the file you name.\n"
+        "- Never send an empty old_text: this tool does not rewrite whole files.\n"
+        "- Change only what the task needs, and keep the file's syntax valid.\n"
         "- If no change is needed, reply {\"edits\": []}.\n\n"
         f"QUESTION: {question}\n\n"
         f"{render_pack(pack, max_chars=max_chars)}"

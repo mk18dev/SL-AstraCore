@@ -23,6 +23,9 @@ class MarkdownParserAdapter:
     def can_parse(self, file_path: str) -> bool:
         return any(file_path.endswith(ext) for ext in self.file_extensions)
 
+    def syntax_error(self, _file_path: str, _content: str) -> str | None:
+        return None
+
     def parse(self, file_path: str, content: str) -> IRFileParseResult:
         vault_concepts = []
         errors: list[str] = []

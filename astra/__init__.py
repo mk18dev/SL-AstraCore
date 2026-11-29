@@ -5,7 +5,11 @@ point (the dashboard, the CLI) or the orchestrator they share; the engines
 that were only reachable through AstraCore are gone.
 """
 
-__all__ = ["RuntimeOrchestrator"]
+__all__ = ["RuntimeOrchestrator", "__version__"]
+
+# The single source of truth for the package version; pyproject.toml reads it
+# from here rather than repeating it.
+__version__ = "1.1.0"
 
 
 def __getattr__(name):

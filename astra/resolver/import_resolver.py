@@ -106,7 +106,7 @@ def _common_root(parse_results: Sequence[IRFileParseResult]) -> str | None:
         common = Path(os.path.commonpath([str(p) for p in paths]))
     except ValueError:
         return None
-    if common == common.anchor or common.name == "":
+    if common == Path(common.anchor) or common.name == "":
         return None
     parts = common.parts
     if any(p in ("node_modules", ".venv", "venv", "__pycache__") for p in parts):

@@ -66,6 +66,35 @@ class TestMetricsCollector:
         m.reset()
         assert len(m.export_snapshots()) == 0
 
+    def test_latency_samples_are_capped(self):
+        m = MetricsCollector()
+        m._max_latency_samples = 3
+        for i in range(10):
+            m.record_latency("index", float(i))
+        assert m._latencies["index"] == [7.0, 8.0, 9.0]
+
+    def test_percentiles_of_an_unseen_latency_are_zero(self):
+        m = MetricsCollector()
+        assert m.latency_p50("never") == 0.0
+        assert m.latency_p99("never") == 0.0
+
+    def test_throughput_counts_only_the_window(self):
+        m = MetricsCollector()
+        m.increment("task")
+        assert m.throughput("task", window_seconds=60.0) > 0
+        assert m.throughput("other", window_seconds=60.0) == 0.0
+
+    def test_error_rate_of_an_unseen_name_is_zero(self):
+        m = MetricsCollector()
+        assert m.error_rate("never") == 0.0
+
+    def test_counters_returns_a_copy(self):
+        m = MetricsCollector()
+        m.increment("a")
+        copy = m.counters()
+        copy["a"] = 99
+        assert m.counters()["a"] == 1
+
 
 class TestEventBus:
     def test_subscribe_and_emit(self):

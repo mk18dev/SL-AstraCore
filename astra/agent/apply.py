@@ -5,12 +5,16 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import os
+import shutil
 import stat
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
-from astra.agent.loop import EditReview, ProposedEdit
+from astra.agent.loop import EditReview, ProposedEdit, syntax_error
 from astra.core.paths import UnsafeRepositoryPath, resolve_repo_file
+
+_BACKUP_RETENTION = 20
 
 
 def _fingerprint(text: str) -> str:
@@ -71,11 +75,96 @@ def _atomic_replace(
             staged.unlink()
 
 
+def _checked_update(edit: ProposedEdit, source: str) -> str:
+    """The edited source, or ApplyError for an anchor that is unsafe or stale."""
+    if not edit.old_text.strip():
+        raise ApplyError(
+            f"{edit.path}: an empty old_text would replace the whole file; "
+            "quote the exact code to change"
+        )
+    occurrences = source.count(edit.old_text)
+    if occurrences == 0:
+        raise ApplyError(
+            f"{edit.path}: the quoted code is not in the file, so the edit changes nothing"
+        )
+    if occurrences > 1:
+        raise ApplyError(
+            f"{edit.path}: the quoted code appears {occurrences} times; "
+            "include more surrounding context so the edit is unambiguous"
+        )
+    updated = edit.apply_to(source)
+    if updated == source:
+        raise ApplyError(f"{edit.path}: the edit changes nothing")
+    error = syntax_error(edit.path, updated)
+    if error:
+        raise ApplyError(f"{edit.path}: the result does not parse ({error})")
+    return updated
+
+
+def _durable_backup(root: str, target: Path, content: str, mode: int) -> Path:
+    """Keep a recovery copy under <repo>/.astra/backups before any write.
+
+    The staged copies used for rollback live only as long as the call. This
+    one survives the process, so an edit that looked right in review can still
+    be undone after the review is gone.
+    """
+    repository = Path(root).resolve()
+    try:
+        relative = target.resolve().relative_to(repository)
+    except ValueError as exc:
+        raise ApplyError(f"{target.name}: backup target is outside the repository") from exc
+
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    backup_root = repository / ".astra" / "backups"
+    backup = backup_root / stamp / relative
+    try:
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(
+            backup,
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+            stat.S_IMODE(mode) & 0o700,
+        )
+    except FileExistsError:
+        backup = backup_root / f"{stamp}-{os.getpid()}" / relative
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(
+            backup,
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+            stat.S_IMODE(mode) & 0o700,
+        )
+    except OSError as exc:
+        raise ApplyError(f"{target.name}: could not write a backup ({exc})") from exc
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+    except OSError as exc:
+        raise ApplyError(f"{target.name}: could not write a backup ({exc})") from exc
+
+    _prune_backups(backup_root)
+    return backup
+
+
+def _prune_backups(backup_root: Path) -> None:
+    try:
+        runs = sorted(
+            (entry for entry in backup_root.iterdir() if entry.is_dir() and not entry.is_symlink()),
+            key=lambda entry: entry.name,
+        )
+    except OSError:
+        return
+    for stale in runs[:-_BACKUP_RETENTION]:
+        shutil.rmtree(stale, ignore_errors=True)
+
+
+
 def apply_edit(
     edit: ProposedEdit,
     root: str,
     *,
     expected_fingerprint: str | None = None,
+    keep_backup: bool = True,
 ) -> str:
     """Atomically write one reviewed edit, refusing unsafe or stale paths."""
     try:
@@ -93,9 +182,10 @@ def apply_edit(
             f"{edit.path}: the file changed since it was reviewed; review it again"
         )
 
-    updated = edit.apply_to(source)
-    if updated == source:
-        raise ApplyError(f"{edit.path}: the edit changes nothing")
+    updated = _checked_update(edit, source)
+
+    if keep_backup:
+        _durable_backup(root, path, source, stat.S_IMODE(path.stat().st_mode))
 
     try:
         _atomic_replace(
@@ -163,9 +253,7 @@ def apply_review(
                     f"{edit.path}: the file changed since it was reviewed; review it again"
                 )
 
-        updated = edit.apply_to(item["updated"])
-        if updated == item["updated"]:
-            raise ApplyError(f"{edit.path}: the edit changes nothing")
+        updated = _checked_update(edit, item["updated"])
         item["updated"] = updated
         applied_paths.append(edit.path)
 
@@ -182,7 +270,10 @@ def apply_review(
             item["backup"] = _write_temp_file(
                 target, item["original"], item["mode"], "backup"
             )
-    except OSError as exc:
+            item["durable"] = _durable_backup(
+                root, target, item["original"], item["mode"]
+            )
+    except (OSError, ApplyError) as exc:
         for item in prepared.values():
             for key in ("stage", "backup"):
                 temporary = item[key]

@@ -32,6 +32,13 @@ class PythonParserAdapter:
     def can_parse(self, file_path: str) -> bool:
         return file_path.endswith(".py")
 
+    def syntax_error(self, _file_path: str, content: str) -> str | None:
+        try:
+            ast.parse(content)
+        except SyntaxError as exc:
+            return f"{exc.msg} (line {exc.lineno})"
+        return None
+
     def parse(self, file_path: str, content: str) -> IRFileParseResult:
         symbols: list[IRSymbol] = []
         dependencies: list[IRDependency] = []
