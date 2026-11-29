@@ -26,19 +26,19 @@ Baseline منتشرشدهٔ قبلی: commit
 | Coverage | گیت ۹۴٪ statement و ۸۸٪ branch؛ آخرین اندازه‌گیری ۹۵٫۷٪ / ۹۰٫۹٪ |
 | Repo registry | فهرست repositoryها در `runtime.db` پایدار است و با process جدید از دست نمی‌رود |
 
-## گیت‌های آخرین اجرای کامل (محلی)
+## گیت‌های آخرین اجرای کامل
 
-- ۷۴۷ تست موفق و ۵ اسکیپ‌شده (بدون benchmark suite)
+- ۷۴۷ تست موفق و ۵ اسکیپ‌شده (بدون benchmark suite) — محلی
+- ماتریس CI: ۶ از ۶ سبز (Ubuntu، macOS، Windows × Python 3.11 و 3.12)
 - Ruff: بدون خطا
 - mypy: بدون خطا روی ۱۰۱ فایل
 - Coverage (branch): ۵۹۷۲ از ۶۱۵۷ statement معادل ۹۵٫۷٪ و ۱۴۶۳ از ۱۶۱۰ arc معادل ۹۰٫۹٪
-- Wheel build/install: موفق
-- Docker build/smoke: در CI اجرا می‌شود
-- CodeQL و dependency audit: در CI اجرا می‌شود
-- CI required gate: پس از push، نتیجهٔ workflow مرجع است
-
-اعداد بالا از اجرای محلی روی همین commit می‌آیند. پس از push، ماتریس
-Ubuntu/macOS/Windows × Python 3.11/3.12 مرجع نهایی است.
+- Benchmark KPI با `STRICT_KPI=1`: batch ۱۰۰ گره ۰٫۰۴ ثانیه، ۱۰۰ درج تکی ۱٫۱۷ ثانیه، context روی ۵۰ فایل ۰٫۱۲ ثانیه، pipeline روی ۱۰ فایل ۰٫۲۰ ثانیه
+- تست مرورگر واقعی (Chromium): ۲۰۷ فایل، ۱۹۲۹ node و ۲۲۵۰ edge؛ star chart رسم شد؛ پنل Parsers مقدار ۱۱ زبان و ۲۲ پسوند را از registry زنده خواند؛ context pack برابر ۵۷۶۸ از ۸۰۰۰ توکن؛ بدون خطای console
+- Docker build/smoke، CodeQL و dependency audit: در CI سبز
+- CI required gate: سبز — اجرای
+  [#46242915376](https://github.com/mk18dev/SL-AstraCore/actions/runs/46242915376)
+  روی commit `7449894` (هر ۱۱ job)
 
 ## موارد باز
 

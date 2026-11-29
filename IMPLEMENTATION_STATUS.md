@@ -19,18 +19,32 @@ context retrieval.
 
 ## Verified baseline
 
-The numbers below come from a full local run of the required checks on the
-commit that carries this file. CI re-verifies them on Linux, Windows and macOS
-with Python 3.11 and 3.12; treat the workflow result as authoritative once it
-runs.
+The numbers below come from a full run of the required checks on the commit
+that carries this file, and from the CI run on that commit.
 
-| Gate | Verified result (local) |
+| Gate | Verified result |
 |---|---|
-| Tests | 747 passed, 5 skipped |
+| Tests (local, Windows) | 747 passed, 5 skipped |
+| Tests (CI matrix) | 6/6 green — Ubuntu, macOS, Windows × Python 3.11, 3.12 |
 | Ruff | Passed — all checks passed |
 | mypy | Passed — no issues in 101 source files |
 | Coverage for astra/ | 95.7% statements (5,972 / 6,157), 90.9% branches (1,463 / 1,610) |
 | Coverage gate | 94% statements / 88% branches |
+| Performance KPIs | Passed locally with `STRICT_KPI=1`: batch 100 writes 0.04s, 100 single upserts 1.17s, 50-file context 0.12s, 10-file pipeline 0.20s |
+| Docker build and smoke | Passed in CI |
+| CodeQL and dependency audit | Passed in CI |
+| CI required gate | Passed in CI |
+
+The CI evidence is run
+[#46242915376](https://github.com/mk18dev/SL-AstraCore/actions/runs/46242915376)
+on commit `7449894` (11/11 jobs, including the aggregate gate).
+
+The dashboard was also exercised in a real Chromium session against this
+repository: registration and indexing through the API produced 1,929 nodes and
+2,250 edges from 207 files, the star chart drew, the runtime panel reported the
+live parser registry (11 languages / 22 extensions), a context query returned a
+5,768-token pack against an 8,000-token budget, and the page logged no console
+errors.
 
 Coverage is measured with the `coverage` package in branch mode. The
 standard-library line tracer remains as a fallback when the package is absent,

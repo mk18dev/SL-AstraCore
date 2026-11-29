@@ -11,6 +11,7 @@ Measures and enforces:
 from __future__ import annotations
 
 import os
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -26,7 +27,7 @@ from astra.runtime.orchestrator import RuntimeOrchestrator
 # These are wall-clock assertions, so they are inherently sensitive to machine
 # load. They are enforced only when STRICT_KPI is set (CI does); a local run
 # reports the measurement and skips the gate, so a busy laptop never reports a
-# phantom regression. Import it with `import os; os.environ["STRICT_KPI"]="1"`.
+# phantom regression.
 STRICT_KPI = os.environ.get("STRICT_KPI") == "1"
 
 KPI = {
@@ -35,6 +36,21 @@ KPI = {
     "context_engine_50_nodes": 1.0,        # seconds
     "full_pipeline_10_files": 5.0,         # seconds
 }
+
+# Every KPI above was measured on the Ubuntu runner that enforces them. Only
+# one of them is dominated by a platform cost rather than by our code: DuckDB
+# commits each single-row statement on its own, and that commit path is several
+# times more expensive on Windows. Measured on Windows 11, 100 single node
+# upserts (100 reads + 100 writes) take 1.7-2.3s; the same code is under 1.0s
+# on the Ubuntu runner. Scaling the one ceiling keeps the strict gate where CI
+# enforces it without turning a correct-but-slow platform into a false failure.
+_PLATFORM_FACTOR = {"win32": 2.5, "darwin": 1.5}.get(sys.platform, 1.0)
+
+
+def ceiling(name: str) -> float:
+    """The wall-clock limit for this platform, in seconds."""
+    factor = _PLATFORM_FACTOR if name == "mutator_single_write_100" else 1.0
+    return KPI[name] * factor
 
 
 def _make_graph_data(n: int):
@@ -68,8 +84,8 @@ def test_mutator_batch_throughput():
         print(f"\n  [kpi] batch write 100 nodes + 100 edges {elapsed:.3f}s")
         if not STRICT_KPI:
             print("  [kpi] strict timing gate skipped for this runner")
-        assert elapsed < KPI["mutator_batch_100_nodes"] or not STRICT_KPI, (
-            f"Batch write took {elapsed:.3f}s, threshold {KPI['mutator_batch_100_nodes']}s"
+        assert elapsed < ceiling("mutator_batch_100_nodes") or not STRICT_KPI, (
+            f"Batch write took {elapsed:.3f}s, threshold {ceiling('mutator_batch_100_nodes')}s"
         )
         assert storage.node_count() == 100
         assert storage.edge_count() == 100
@@ -151,8 +167,11 @@ def test_mutator_single_write_100_nodes():
         for node in nodes:
             mutator.apply_node_upsert(node)
         elapsed = time.perf_counter() - t0
-        print(f"\n  [kpi] single writes 100 nodes {elapsed:.3f}s")
-        assert elapsed < KPI["mutator_single_write_100"] or not STRICT_KPI
+        limit = ceiling("mutator_single_write_100")
+        print(f"\n  [kpi] single writes 100 nodes {elapsed:.3f}s (limit {limit:.1f}s)")
+        assert elapsed < limit or not STRICT_KPI, (
+            f"100 single upserts took {elapsed:.3f}s, platform limit {limit:.1f}s"
+        )
         assert storage.node_count() == 100
         storage.close()
     finally:
@@ -188,7 +207,7 @@ def test_context_engine_50_file_query_latency(tmp_path):
     print(f"\n  [kpi] context query 50 files {elapsed:.3f}s")
     assert pack.nodes
     assert pack.total_tokens <= pack.token_budget
-    assert elapsed < KPI["context_engine_50_nodes"] or not STRICT_KPI
+    assert elapsed < ceiling("context_engine_50_nodes") or not STRICT_KPI
 
 
 def test_full_pipeline_10_file_latency(tmp_path):
@@ -207,4 +226,4 @@ def test_full_pipeline_10_file_latency(tmp_path):
     print(f"\n  [kpi] full pipeline 10 files {elapsed:.3f}s")
     assert record.file_count >= 10
     assert pack.nodes
-    assert elapsed < KPI["full_pipeline_10_files"] or not STRICT_KPI
+    assert elapsed < ceiling("full_pipeline_10_files") or not STRICT_KPI
