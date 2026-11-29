@@ -29,6 +29,24 @@ safe.
 - **Local hashing embeddings.** `astra.context.embeddings` provides a small
   n-gram embedder used as a bounded cosine tie-break in ranking, so a query
   survives a typo without shipping a model.
+- **Import edges for every parsed language.** Go, Rust, Java, C#, C/C++, Ruby
+  and PHP imports used to be recorded on the file node and never resolved, so
+  the graph knew an import existed but not where it pointed. Each ecosystem now
+  has its own rule (`astra/resolver/language_paths.py`): Go package suffixes,
+  Rust `crate::`/`mod.rs`, Java and PHP namespace paths, C# namespace
+  directories, and C/C++ includes relative to the including file. Every rule
+  returns an answer only when exactly one file matches.
+- **Markdown reaches the graph.** Headings become concept nodes and
+  `[[wiki links]]` become edges: a link ending in a code extension is a
+  `REFERENCES` edge to that file, anything else is a `LINKS_TO` edge to the
+  matching heading. The regex for this existed but was never applied, and the
+  concepts were never promoted to nodes, so the documented wiki-link behaviour
+  was not in the graph at all.
+- **Ground truth per language.** `tests/test_graph_ground_truth.py` indexes one
+  small corpus for each of the ten supported languages and compares symbols,
+  line numbers, recorded import strings, resolved edges and containment against
+  a written expectation, with equality on the edge set so a fabricated edge
+  fails too.
 - **Retrieval-quality gate.** `tests/test_retrieval_quality.py` indexes a
   ten-file corpus with one known answer per question and fails if mean
   reciprocal rank drops below 0.80 or top-1 below 0.70. Measured on this
@@ -88,6 +106,11 @@ safe.
 
 ### Fixed
 
+- **The import resolver takes the repository root explicitly.** It used to infer
+  a root from the deepest path the parsed files share, which is wrong whenever
+  the corpus is a slice of the tree: two Java files under `com/shop/app` and
+  `com/shop/billing` share `com/shop`, so every relative path was shifted and no
+  import matched. The orchestrator now passes the real root.
 - Python edits now report `added_lines` / `removed_lines` instead of only
   symbol names.
 - The context engine no longer shares one budget between the graph walk and the
@@ -99,12 +122,15 @@ safe.
 
 ### Tests
 
-- 757 passing, 5 skipped in the matrix `test` job (which deselects `ui`);
+- 869 passing, 5 skipped in the matrix `test` job (which deselects `ui`);
   the `ui` job adds the real-browser test, and the `performance` job runs the
   seven KPI benchmarks separately.
-- Measured locally with Playwright present: 758 passed, 5 skipped.
-- 95.7% statement coverage (5,990 / 6,175) and 90.9% branch coverage
-  (1,463 / 1,610) over `astra/`.
+- Measured locally with Playwright present: 870 passed, 5 skipped.
+- 95.7% statement coverage (6,157 / 6,350) and 90.9% branch coverage
+  (1,557 / 1,712) over `astra/`.
+- New suites: per-language graph ground truth, the import-resolution rules for
+  seven ecosystems including their ambiguity cases, and markdown wiki-link
+  semantics.
 - New suites cover the graph mutator and path policy, the patch analyser's line
   mode, resolver edge cases, the context selector and builder, the scanner's
   streaming and failure paths, storage edge cases, ignore/checkpoint rules,

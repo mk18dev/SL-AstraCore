@@ -14,11 +14,13 @@ from typing import Sequence, Optional
 from astra.core.logger import get_logger
 from astra.graph.enrichment import enrich_graph
 from astra.graph.mutator import GraphMutator
+from astra.graph.vault_enricher import resolve_vault_edges
 from astra.ir.models import (
     EdgeType,
     IRContextPack,
     IREdge,
     IRNode,
+    NodeType,
 )
 from astra.storage.backend import StorageBackend
 from astra.parser.registry import build_default_parser_registry, ParserRegistry
@@ -339,7 +341,9 @@ class RuntimeOrchestrator:
                 for result in reconstructed:
                     if result.file_node:
                         path_to_node_id[result.file_node.file_path] = result.file_node.id
-            _, dep_edges = resolve_imports_into_edges(resolution_input)
+            _, dep_edges = resolve_imports_into_edges(
+                resolution_input, root=record.root_path
+            )
             edges_to_upsert = [
                 IREdge(
                     from_node=path_to_node_id[edge.from_node],
@@ -382,6 +386,53 @@ class RuntimeOrchestrator:
                 for node in symbol_nodes
             )
 
+            # 5d. Markdown headings are concepts, and their wiki links are the
+            # only edges a documentation file has. Both used to be parsed and
+            # then dropped: the concepts never became nodes, so a [[link]]
+            # pointed at nothing and the README's "wiki-link semantics" was not
+            # in the graph at all.
+            vault_concepts = [
+                concept
+                for result in parse_results
+                for concept in getattr(result, "vault_concepts", ())
+            ]
+            concept_nodes = []
+            for concept in vault_concepts:
+                file_id = path_to_node_id.get(concept.file_path)
+                if file_id is None:
+                    continue
+                concept_nodes.append(
+                    IRNode(
+                        id=concept.id,
+                        type=NodeType.VAULT_CONCEPT,
+                        name=concept.name,
+                        source="vault",
+                        confidence=concept.confidence,
+                        metadata={
+                            "file_path": concept.file_path,
+                            "file_node_id": file_id,
+                            "concept_type": concept.concept_type.name,
+                            "related_concepts": list(concept.related_concepts),
+                            "linked_code_paths": list(concept.linked_code_paths),
+                            "strength": concept.strength,
+                        },
+                    )
+                )
+            nodes_to_upsert.extend(concept_nodes)
+            edges_to_upsert.extend(
+                IREdge(
+                    from_node=node.id,
+                    to_node=node.metadata["file_node_id"],
+                    type=EdgeType.BELONGS_TO,
+                    weight=0.5,
+                    confidence=node.confidence,
+                )
+                for node in concept_nodes
+            )
+            edges_to_upsert.extend(
+                resolve_vault_edges(vault_concepts, path_to_node_id)
+            )
+
             # 6. Drop nodes for files removed since the last index, cascades
             # edges, then persist everything in one atomic batch. Only a file
             # that could not be read this run is preserved: a file that was
@@ -403,6 +454,18 @@ class RuntimeOrchestrator:
                 for nid in existing_ids
                 if any(nid.startswith(f"{fid}::") for fid in preserved_file_ids)
             }
+            # Concepts are named by file and heading, not by a file:... prefix,
+            # so a skipped markdown file needs its own prefix rule or its
+            # concepts would vanish on the first incremental run.
+            preserved_vault_prefixes = tuple(
+                f"vault:{path}:" for path in (*unreadable_files, *skipped_paths)
+            )
+            if preserved_vault_prefixes:
+                preserved_ids |= {
+                    nid
+                    for nid in existing_ids
+                    if nid.startswith(preserved_vault_prefixes)
+                }
             # Analytic nodes describe the repository rather than one file, so
             # they are not covered by the per-file skip. They are rebuilt on
             # every run that re-parsed anything, and kept when it did not.

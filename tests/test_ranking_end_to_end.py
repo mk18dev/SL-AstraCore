@@ -255,9 +255,11 @@ def self_index():
     try:
         result = orchestrator.index_repo(str(SELF))
     except Exception as exc:  # pragma: no cover - environment dependent
-        pytest.skip(f"could not index the repository: {exc}")
+        # A skip here would turn a broken indexer into a green CI run, which is
+        # exactly the failure this suite exists to catch.
+        pytest.fail(f"could not index the repository: {exc}")
     if result.file_count == 0:
-        pytest.skip("repository is empty")
+        pytest.fail("the repository indexed zero files")
     return orchestrator
 
 
