@@ -37,8 +37,8 @@ Baseline منتشرشدهٔ قبلی: commit
 - تست مرورگر واقعی (Chromium): ۲۰۷ فایل، ۱۹۲۹ node و ۲۲۵۰ edge؛ star chart رسم شد؛ پنل Parsers مقدار ۱۱ زبان و ۲۲ پسوند را از registry زنده خواند؛ context pack برابر ۵۷۶۸ از ۸۰۰۰ توکن؛ بدون خطای console
 - Docker build/smoke، CodeQL و dependency audit: در CI سبز
 - CI required gate: سبز — اجرای
-  [#46242915376](https://github.com/mk18dev/SL-AstraCore/actions/runs/46242915376)
-  روی commit `7449894` (هر ۱۱ job)
+  [#46245484486](https://github.com/mk18dev/SL-AstraCore/actions/runs/46245484486)
+  روی commit `2e63a50` (هر ۱۱ job)
 
 ## موارد باز
 
