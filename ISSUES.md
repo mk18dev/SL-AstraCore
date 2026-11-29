@@ -1,9 +1,9 @@
 # SL-AstraCore — ایرادات و وضعیت واقعی
 
-آخرین baseline تأییدشده: commit
-`ec7d3b1c7c9835d789037787d07348209d462b0b`
+آخرین بررسی محلی: ۲۰۲۶-۱۱-۲۹
 
-تاریخ بررسی: ۱۴۰۵/۰۹/۰۲
+Baseline منتشرشدهٔ قبلی: commit
+`ec7d3b1c7c9835d789037787d07348209d462b0b`
 
 این فایل جایگزین فهرست قدیمی مبتنی بر commit `6040d8e` است. اعداد و
 بنچمارک‌های قبلی بدون اجرای مجدد، معیار وضعیت فعلی نیستند.
@@ -14,29 +14,31 @@
 |---|---|
 | Unified Runtime / ingestion | مسیر ingestion یکپارچه و checkpoint/manifest پایدار اضافه شده |
 | Scanner | ignore rules، شناسه‌های قطعی و incremental state |
-| Parser / IR | registry و adapterها با تست چندپلتفرمی |
+| Parser / IR | registry و adapterها با تست چندپلتفرمی و بررسی syntax چندزبانه |
 | Import resolver | حفظ ambiguity برای مقصدهای چندگانه |
 | Graph / Storage | گراف و backendهای پایدار با تست‌های تراکنش و دسترسی |
 | Context | ranking، retrieval مبتنی بر سورس و سقف بودجهٔ تخمینی |
 | Dashboard / API | احراز هویت bearer، محدودسازی مسیر repository و SSE احرازشده |
 | Model provider | ورود API Key از داشبورد و اتصال OpenAI-compatible |
 | AI review | ساخت context و بررسی پیشنهاد؛ بدون اعمال خودکار فایل |
-| Security | bind محلی پیش‌فرض، CodeQL و pip-audit در CI |
+| Security | bind محلی پیش‌فرض، هدرهای امنیتی، CodeQL و pip-audit در CI |
 | Packaging | ساخت و نصب wheel بیرون از سورس + Docker smoke test |
-| Coverage | حداقل اجباری ۹۵٪؛ آخرین اندازه‌گیری ۹۵٫۳٪ |
+| Coverage | گیت ۹۴٪ statement و ۸۸٪ branch؛ آخرین اندازه‌گیری ۹۵٫۷٪ / ۹۰٫۹٪ |
+| Repo registry | فهرست repositoryها در `runtime.db` پایدار است و با process جدید از دست نمی‌رود |
 
-## گیت‌های آخرین اجرای کامل
+## گیت‌های آخرین اجرای کامل (محلی)
 
-[GitHub Actions run #45082074980](https://github.com/Mk18dev/SL-AstraCore/actions/runs/45082074980)
-
-- ۴۹۸ تست موفق در Ubuntu / Python 3.11
-- ماتریس Ubuntu، macOS و Windows با Python 3.11 و 3.12: هر ۶ ترکیب سبز
-- Ruff و mypy: موفق
-- Coverage: ۵۱۷۶ از ۵۴۳۴ خط اجرایی، معادل ۹۵٫۳٪
+- ۷۴۷ تست موفق و ۵ اسکیپ‌شده (بدون benchmark suite)
+- Ruff: بدون خطا
+- mypy: بدون خطا روی ۱۰۱ فایل
+- Coverage (branch): ۵۹۷۲ از ۶۱۵۷ statement معادل ۹۵٫۷٪ و ۱۴۶۳ از ۱۶۱۰ arc معادل ۹۰٫۹٪
 - Wheel build/install: موفق
-- Docker build/smoke: موفق
-- CodeQL و dependency audit: موفق
-- CI required gate: موفق
+- Docker build/smoke: در CI اجرا می‌شود
+- CodeQL و dependency audit: در CI اجرا می‌شود
+- CI required gate: پس از push، نتیجهٔ workflow مرجع است
+
+اعداد بالا از اجرای محلی روی همین commit می‌آیند. پس از push، ماتریس
+Ubuntu/macOS/Windows × Python 3.11/3.12 مرجع نهایی است.
 
 ## موارد باز
 

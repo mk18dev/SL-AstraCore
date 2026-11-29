@@ -106,6 +106,47 @@ def test_an_edit_to_a_missing_file_is_refused(repo):
         apply_edit(ProposedEdit(path="nowhere.py", old_text="", new_text="x = 1\n"), str(repo))
 
 
+def test_an_edit_that_changes_nothing_is_refused(repo):
+    edit = ProposedEdit(path="billing.py", old_text="return amount - 1",
+                        new_text="return amount - 1")
+    with pytest.raises(ApplyError, match="changes nothing"):
+        apply_edit(edit, str(repo))
+
+
+def test_an_edit_that_would_not_parse_is_refused(repo):
+    edit = ProposedEdit(path="billing.py", old_text="return amount - 1",
+                        new_text="return amount -")
+    with pytest.raises(ApplyError, match="does not parse"):
+        apply_edit(edit, str(repo))
+    assert "return amount - 1" in (repo / "billing.py").read_text(encoding="utf-8")
+
+
+def test_a_review_refuses_a_path_outside_the_repository(repo):
+    escape = ProposedEdit(path="../outside.py", old_text="x", new_text="y")
+    with pytest.raises(ApplyError, match="unsafe repository path"):
+        apply_review(EditReview(edits=(escape,)), str(repo))
+
+
+def test_a_review_refuses_a_missing_target_before_any_write(repo):
+    before = (repo / "billing.py").read_text(encoding="utf-8")
+    edits = (an_edit(), ProposedEdit(path="gone.py", old_text="x", new_text="y"))
+    with pytest.raises(ApplyError, match="could not be read"):
+        apply_review(EditReview(edits=edits), str(repo))
+    assert (repo / "billing.py").read_text(encoding="utf-8") == before
+
+
+def test_a_durable_backup_outside_the_repository_is_refused(repo):
+    from astra.agent.apply import _durable_backup
+
+    outside = repo.parent / "outside-the-repo.py"
+    outside.write_text("x = 1\n", encoding="utf-8")
+    try:
+        with pytest.raises(ApplyError, match="outside the repository"):
+            _durable_backup(str(repo), outside, "x = 1\n", 0o644)
+    finally:
+        outside.unlink(missing_ok=True)
+
+
 def test_it_stops_at_the_first_refusal(repo):
     """Two edits where the second is bad must not leave the first applied.
 

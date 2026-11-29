@@ -11,7 +11,6 @@ without a browser: an endpoint that no call site references, and a control
 that is wired to nothing.
 """
 
-import json
 import logging
 import re
 from pathlib import Path
@@ -118,7 +117,7 @@ def test_the_newly_reachable_endpoints_answer(endpoint):
     logging.disable(logging.CRITICAL)
     from fastapi.testclient import TestClient
 
-    client = TestClient(da.app)
+    TestClient(da.app)
     if endpoint in served_routes():
         assert endpoint in da.app.routes or any(
             getattr(r, "path", "") == endpoint for r in da.app.routes

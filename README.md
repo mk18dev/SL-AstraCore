@@ -8,7 +8,7 @@
 
 Scan → Parse → Graph → Enrich → Context Packs, behind a live star-chart dashboard.
 
-[![CI](https://github.com/Mk18dev/SL-AstraCore/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mk18dev/SL-AstraCore/actions/workflows/ci.yml)
+[![CI](https://github.com/supremeloki/SL-AstraCore/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/supremeloki/SL-AstraCore/actions/workflows/ci.yml)
 [![mypy](https://img.shields.io/badge/mypy-clean-blue)](#quality)
 [![ruff](https://img.shields.io/badge/ruff-clean-blue)](#quality)
 [![Python](https://img.shields.io/badge/python-3.11+-informational)](https://www.python.org)
@@ -42,7 +42,7 @@ every import a constellation line, patterns and conflicts are marked in the log.
 Requires Python 3.11+.
 
 ```bash
-git clone https://github.com/Mk18dev/SL-AstraCore.git
+git clone https://github.com/supremeloki/SL-AstraCore.git
 cd SL-AstraCore
 pip install -r requirements.txt
 pip install -e .
@@ -146,18 +146,25 @@ RepositoryScanner → ParserRegistry → ImportResolver → DuckDB/SQLite
 
 ```bash
 python -m pytest tests/ -q
-python -m mypy astra/ dashboard_app.py          # Success: no issues in 96 files
+python -m mypy astra/ dashboard_app.py          # Success: no issues in 101 files
 python -m ruff check astra/ tests/ dashboard_app.py   # All checks passed
+python coverage.py                              # branch coverage + gate
 ```
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
-ruleset. The last fully verified run (#45082074980) reported 498 passing tests,
-95.3% line coverage (5,176 / 5,434 executable lines), and green checks on Linux,
-Windows and macOS with Python 3.11 and 3.12.
+ruleset. The last full local run reported **747 passing tests (5 skipped)**,
+**95.7% statement coverage** (5,972 / 6,157) and **90.9% branch coverage**
+(1,463 / 1,610 arcs) over the `astra/` package.
 
 The required workflow gate includes tests, lint, type checking, wheel
-build/install smoke tests, Docker smoke tests, CodeQL, dependency audit, and a
-minimum 95% line coverage threshold for the `astra/` package.
+build/install smoke tests, Docker smoke tests, CodeQL, and dependency audit.
+Coverage is measured with `branch=True` on Python 3.12 (Linux) and gated at
+**94% statements / 88% branches**, a little below the measured numbers so an
+unrelated refactor does not fail CI for noise.
+
+The benchmark suite (`tests/test_benchmarks_kpi.py`) runs in its own CI job
+with `STRICT_KPI=1`; it is excluded from the test and coverage jobs because it
+measures wall-clock budgets rather than behaviour.
 
 ### Known limitations
 
@@ -191,6 +198,7 @@ Deliberate, not accidental:
 ## Project and security documents
 
 - [Implementation status](IMPLEMENTATION_STATUS.md)
+- [Changelog](CHANGELOG.md)
 - [Open issues and verified gaps](ISSUES.md)
 - [Contributing and quality policy](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)

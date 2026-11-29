@@ -256,3 +256,66 @@ def test_provider_sanitizes_connection_errors(monkeypatch):
         OpenAICompatibleProvider(ProviderConfig(api_key="secret"))("hello")
     assert "secret transport details" not in str(exc.value)
     assert "secret" not in str(exc.value)
+
+
+def test_a_redirect_is_refused_rather_than_followed(monkeypatch):
+    """The bearer key must never be replayed to the host a 30x names."""
+
+    def fail_urlopen(request, timeout):
+        raise HTTPError(request.full_url, 302, "found", {}, io.BytesIO(b""))
+
+    monkeypatch.setattr("astra.providers.urlopen", fail_urlopen)
+    with pytest.raises(ProviderRequestError, match="redirect"):
+        OpenAICompatibleProvider(ProviderConfig(api_key="secret"))("hello")
+
+
+def test_the_redirect_handler_drops_every_redirect():
+    from astra.providers import _RefuseRedirects
+
+    handler = _RefuseRedirects()
+    assert handler.redirect_request(None, None, 302, "found", {}, "https://evil.example") is None
+
+
+# ── configuration validation ──────────────────────────────────────────────
+
+def test_an_over_long_api_key_is_rejected(tmp_path):
+    store = ProviderConfigStore(tmp_path / "providers.json")
+    with pytest.raises(ProviderConfigurationError, match="too long"):
+        store.save(
+            provider="openai-compatible",
+            base_url="https://api.example.com/v1",
+            model="m",
+            api_key="k" * 4097,
+        )
+
+
+@pytest.mark.parametrize("model", ["", "   ", 7, "m" * 201])
+def test_an_invalid_model_name_is_rejected(tmp_path, model):
+    store = ProviderConfigStore(tmp_path / "providers.json")
+    with pytest.raises(ProviderConfigurationError):
+        store.save(
+            provider="openai-compatible",
+            base_url="https://api.example.com/v1",
+            model=model,
+            api_key="",
+        )
+
+
+@pytest.mark.parametrize("url", [7, "ftp://example.com/v1", "not a url"])
+def test_an_invalid_base_url_is_rejected(tmp_path, url):
+    store = ProviderConfigStore(tmp_path / "providers.json")
+    with pytest.raises(ProviderConfigurationError):
+        store.save(
+            provider="openai-compatible", base_url=url, model="m", api_key=""
+        )
+
+
+def test_a_chat_completions_suffix_is_not_stored(tmp_path):
+    store = ProviderConfigStore(tmp_path / "providers.json")
+    config = store.save(
+        provider="openai-compatible",
+        base_url="https://api.example.com/v1/chat/completions",
+        model="m",
+        api_key="",
+    )
+    assert config.base_url == "https://api.example.com/v1"

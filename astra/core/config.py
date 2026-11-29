@@ -1,5 +1,6 @@
 import copy
 import os
+from typing import Any
 
 from astra.core.constants import ROOT_DIR
 
@@ -63,8 +64,8 @@ class Config:
         return self._simple_yaml(content)
 
     def _simple_yaml(self, content):
-        root = {}
-        stack = [(0, root)]
+        root: dict[str, Any] = {}
+        stack: list[tuple[int, dict[str, Any]]] = [(0, root)]
         for raw_line in content.splitlines():
             if not raw_line.strip() or raw_line.lstrip().startswith("#"):
                 continue
@@ -79,7 +80,7 @@ class Config:
                 stack.pop()
             parent = stack[-1][1]
             if value == "":
-                child = {}
+                child: dict[str, Any] = {}
                 parent[key] = child
                 stack.append((indent + 2, child))
             else:
@@ -115,7 +116,7 @@ class Config:
 
     def _default_get(self, key, default):
         keys = key.split(".")
-        node = _DEFAULTS
+        node: Any = _DEFAULTS
         for k in keys:
             if isinstance(node, dict) and k in node:
                 node = node[k]

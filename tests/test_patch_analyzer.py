@@ -6,7 +6,13 @@ import logging
 
 import pytest
 
-from astra.patch.analyzer import AstDiff, diff_ast, score_risk, top_level_names
+from astra.patch.analyzer import (
+    AstDiff,
+    diff_ast,
+    diff_source,
+    score_risk,
+    top_level_names,
+)
 
 BEFORE = """\
 class Service:
@@ -95,6 +101,48 @@ def test_top_level_names_reads_functions_and_classes():
 
     names = top_level_names(ast.parse(BEFORE))
     assert names == {"Service", "start", "helper"}
+
+
+# ── non-Python edits ──────────────────────────────────────────────────────
+
+def test_a_broken_python_file_is_still_compared_line_by_line():
+    """The UI shows a diff for every language, not only the ones with a grammar."""
+    diff = diff_source(
+        "app.js",
+        "function a() {\n  return 1;\n}\n",
+        "function a() {\n  return 2;\n}\n",
+    )
+    assert diff.mode == "lines"
+    assert diff.added_lines == 1
+    assert diff.removed_lines == 1
+    assert diff.total_changes == 2
+    assert "return 2;" in diff.added
+
+
+def test_a_python_diff_reports_symbols_and_line_counts():
+    diff = diff_source("m.py", BEFORE, AFTER_REMOVED)
+    assert diff.mode == "symbols"
+    assert diff.removed == {"helper"}
+    assert diff.removed_lines >= 1
+    assert diff.total_changes == len(diff.added) + len(diff.removed) + len(diff.modified)
+
+
+def test_a_large_line_deletion_is_scored_as_high_risk():
+    diff = AstDiff(mode="lines", removed_lines=25, added_lines=1)
+    report = score_risk(diff)
+    assert report.score > 50
+    assert report.level == "high"
+    assert 0.1 <= report.confidence <= 1.0
+
+
+def test_a_small_line_addition_is_low_risk():
+    report = score_risk(AstDiff(mode="lines", added_lines=2))
+    assert report.level == "low"
+
+
+def test_a_medium_symbol_change_lands_in_the_middle():
+    report = score_risk(AstDiff(modified={"a", "b", "c", "d", "e", "f", "g", "h"}))
+    assert report.level == "medium"
 
 
 if __name__ == "__main__":

@@ -140,7 +140,7 @@ class ContextSelector:
         direct = []
         upstream = []
         downstream = []
-        cycles = []
+        cycles: list = []
 
         for nid in node_ids:
             up = self._gq.upstream(nid, 1)

@@ -53,6 +53,36 @@ class ParserRegistry:
             return None
         return adapter.parse(file_path, content)
 
+    def syntax_error(self, file_path: str, content: str) -> str | None:
+        """Return a syntax error for a supported file, or None.
+
+        None also means "this adapter has no grammar to judge with". Callers
+        must treat it as unknown rather than as a clean parse.
+        """
+        suffix = os.path.splitext(file_path)[1].lower()
+        if suffix == ".h":
+            for language in ("cpp", "c"):
+                adapter = self._adapters.get(language)
+                validate = getattr(adapter, "syntax_error", None)
+                if adapter is not None and validate is not None:
+                    problem: str | None = validate(file_path, content)
+                    if problem is None:
+                        return None
+            adapter = self._adapters.get("c")
+        else:
+            adapter = self.get_by_file_path(file_path)
+        if adapter is None:
+            return None
+        validate = getattr(adapter, "syntax_error", None)
+        if validate is None:
+            return None
+        error: str | None = validate(file_path, content)
+        return error
+
+    def language_for_path(self, file_path: str) -> str:
+        adapter = self.get_by_file_path(file_path)
+        return adapter.language if adapter is not None else ""
+
     def supported_languages(self) -> tuple[str, ...]:
         return tuple(sorted(self._adapters.keys()))
 
@@ -100,6 +130,14 @@ class _JSTSTreeSitterAdapter:
 
     def can_parse(self, file_path: str) -> bool:
         return file_path.lower().endswith(_TREE_SITTER_JSTS_EXTENSIONS)
+
+    def syntax_error(self, file_path: str, content: str) -> str | None:
+        suffix = os.path.splitext(file_path)[1].lower()
+        adapter = self._ts if suffix == ".ts" or (suffix == ".tsx" and self._tsx is None) else (
+            self._tsx if suffix == ".tsx" else self._js
+        )
+        validate = getattr(adapter, "syntax_error", None)
+        return validate(file_path, content) if validate is not None else None
 
     def parse(self, file_path: str, content: str):
         suffix = os.path.splitext(file_path)[1].lower()

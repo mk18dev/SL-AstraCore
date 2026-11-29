@@ -15,8 +15,6 @@ from astra.core.logger import get_logger
 from astra.graph.enrichment import enrich_graph
 from astra.graph.mutator import GraphMutator
 from astra.ir.models import (
-    ContextEdgeRef,
-    ContextNodeRef,
     EdgeType,
     FileRole,
     IRContextPack,
@@ -29,14 +27,14 @@ from astra.ir.models import (
     NodeType,
     SymbolKind,
 )
-from astra.models.graph_node import GraphNode as GraphNodeModel
 from astra.storage.backend import StorageBackend
 from astra.parser.registry import build_default_parser_registry, ParserRegistry
 from astra.resolver.import_resolver import resolve_imports_into_edges
 from astra.runtime.models import RepoRecord, RepoStatus
 from astra.runtime.repo_lock import file_lock
+from astra.runtime.repo_registry import RepoRegistry
 from astra.storage.backend import StorageProvider
-from astra.context.engine import ContextEngine
+from astra.context.seed_engine import SeededContextEngine
 from astra.scanner.filesystem_walker import FilesystemWalker
 from astra.scanner.ignore_engine import IgnoreEngine
 
@@ -108,6 +106,37 @@ class RuntimeOrchestrator:
         # Ensure runtime metadata directory exists
         os.makedirs(os.path.dirname(self._metadata_db_path), exist_ok=True)
 
+        try:
+            self._registry: RepoRegistry | None = RepoRegistry(self._metadata_db_path)
+        except Exception as exc:  # noqa: BLE001 - a corrupt registry must not stop indexing
+            logger.warning("repository registry unavailable: %s", exc)
+            self._registry = None
+        self._restore_registry()
+
+    def _restore_registry(self) -> None:
+        """Load durable records so a fresh process does not re-index everything."""
+        if self._registry is None:
+            return
+        for record in self._registry.load():
+            if not os.path.isdir(record.root_path):
+                continue
+            if record.status == RepoStatus.ACTIVE and not os.path.exists(record.db_path):
+                record.status = RepoStatus.REGISTERED
+            self._repos[record.root_path] = record
+
+    def _persist(self, record: RepoRecord) -> None:
+        if self._registry is None:
+            return
+        try:
+            self._registry.upsert(record)
+        except Exception as exc:  # noqa: BLE001 - persistence is advisory
+            logger.warning("could not persist repository %s: %s", record.name, exc)
+
+    @property
+    def parser_registry(self) -> ParserRegistry:
+        """The live registry, so a status response reports what is really available."""
+        return self._parser_registry
+
     def register_repo(
         self,
         root_path: str,
@@ -137,6 +166,7 @@ class RuntimeOrchestrator:
         )
         self._repos[root_path] = record
         self._file_stamps[root_path] = self._load_file_manifest(db_path)
+        self._persist(record)
         return record
 
     def index_repo(
@@ -155,7 +185,10 @@ class RuntimeOrchestrator:
         # the file lock serialises processes. DuckDB's own lock is per-process,
         # so two servers or a server and a CLI run both need the file.
         with self._lock_for(root_path), file_lock(record.db_path):
-            return self._index_locked(record, file_extensions)
+            try:
+                return self._index_locked(record, file_extensions)
+            finally:
+                self._persist(record)
 
     def _index_locked(
         self,
@@ -193,39 +226,32 @@ class RuntimeOrchestrator:
             if previous is None:
                 previous = self._load_file_manifest(record.db_path)
 
-            # Read each candidate once. The content is needed for parsing, so
-            # hashing it here avoids a second disk pass and detects edits that
-            # preserve both mtime_ns and byte size.
-            contents: dict[str, str | None] = {}
+            # Read every file once, but keep only the ones that changed. The
+            # previous version held every file's text at once, so a large
+            # repository's index was bounded by its total source size rather
+            # than by its changes. Content is still hashed for all files:
+            # that is what catches an edit which preserves mtime and size.
+            contents: dict[str, str] = {}
+            current: dict[str, tuple[int, int, str]] = {}
+            changed: list[str] = []
+            unreadable_files: list[str] = []
             with ThreadPoolExecutor(max_workers=16) as pool:
                 futures = {pool.submit(_read_text, f): f for f in all_files}
                 for future in as_completed(futures):
                     file_path = futures[future]
                     try:
-                        contents[file_path] = future.result()
+                        content = future.result()
+                        info = os.stat(file_path)
                     except OSError as exc:
-                        contents[file_path] = None
+                        unreadable_files.append(file_path)
                         record.warnings.append(f"unreadable: {file_path} ({exc})")
-
-            current: dict[str, tuple[int, int, str]] = {}
-            changed: list[str] = []
-            unreadable_files: list[str] = []
-            for file_path in all_files:
-                content = contents.get(file_path)
-                if content is None:
-                    unreadable_files.append(file_path)
-                    continue
-                try:
-                    info = os.stat(file_path)
-                except OSError as exc:
-                    unreadable_files.append(file_path)
-                    record.warnings.append(f"unreadable: {file_path} ({exc})")
-                    continue
-                digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
-                stamp = (info.st_mtime_ns, info.st_size, digest)
-                current[file_path] = stamp
-                if previous.get(file_path) != stamp:
-                    changed.append(file_path)
+                        continue
+                    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+                    stamp = (info.st_mtime_ns, info.st_size, digest)
+                    current[file_path] = stamp
+                    if previous.get(file_path) != stamp:
+                        changed.append(file_path)
+                        contents[file_path] = content
 
             changed_set = set(changed)
             skipped_paths = [
@@ -242,12 +268,12 @@ class RuntimeOrchestrator:
             # and are reconstructed from stored metadata for dependency resolve.
             parse_results = []
             for file_path in files:
-                content = contents.get(file_path)
-                if content is None:
+                text = contents.get(file_path)
+                if text is None:
                     unreadable_files.append(file_path)
                     continue
                 try:
-                    result = self._parser_registry.parse(file_path, content)
+                    result = self._parser_registry.parse(file_path, text)
                 except Exception as exc:
                     unreadable_files.append(file_path)
                     record.warnings.append(f"parse failed: {file_path} ({exc})")
@@ -615,7 +641,7 @@ class RuntimeOrchestrator:
 
             try:
                 if seed_node_ids:
-                    engine = ContextEngine(storage, repo_root=record.root_path)
+                    engine = SeededContextEngine(storage, repo_root=record.root_path)
                     return engine.generate_context_pack(
                         query_intent=query_intent,
                         seed_nodes=list(seed_node_ids),
@@ -633,249 +659,15 @@ class RuntimeOrchestrator:
         query_intent: str,
         max_tokens: int | None,
     ) -> IRContextPack:
-        from astra.models.graph_node import node_type_from_ir
-        from astra.models.knowledge_graph import KnowledgeGraph
-        from astra.context.context_engine import ContextEngine as TaskContextEngine
+        from astra.runtime.context_builder import build_task_context_pack
 
-        # Reuse the graph between queries, but invalidate it on every index
-        # generation. Node count alone is insufficient: replacing one import
-        # with another preserves node/edge counts while changing graph topology.
-        signature = (
-            record.node_count,
-            record.edge_count,
-            record.last_indexed,
-        )
-        cached = self._graph_cache.get(record.root_path)
-        if cached is not None and cached[0] == signature:
-            kg = cached[1]
-        else:
-            kg = KnowledgeGraph()
-            for n in storage.get_all_nodes():
-                props = dict(n.metadata or {})
-                file_path = getattr(n, "file_path", "") or props.get("file_path", "")
-                if n.type == NodeType.FILE and not file_path:
-                    file_path = n.id.removeprefix("file:")
-                if file_path:
-                    props["file_path"] = file_path
-                gn = GraphNodeModel(
-                    id=n.id,
-                    label=n.name or n.id,
-                    node_type=node_type_from_ir(n.type),
-                    confidence=n.confidence,
-                    properties=props,
-                )
-                kg.nodes.append(gn)
-                kg.node_index[gn.id] = gn
-            for e in storage.get_all_edges():
-                kg.edges.append(e)
-            self._graph_cache[record.root_path] = (signature, kg)
-
-        # Document frequencies are generation-specific too. Reusing them after
-        # a same-size source replacement biases ranking toward stale terms.
-        frequency_cache = self._document_frequency.get(record.root_path)
-        if frequency_cache is not None and frequency_cache[0] == signature:
-            frequency, files_indexed = frequency_cache[1], frequency_cache[2]
-        else:
-            frequency, files_indexed = None, None
-
-        from astra.context.token_budget import TokenBudget
-
-        effective_budget = (
-            max_tokens if max_tokens and max_tokens > 0 else _DEFAULT_TOKEN_BUDGET
-        )
-        engine_budget = max(1, int(effective_budget * 0.2))
-        engine = TaskContextEngine(
-            kg, document_frequency=frequency, files_indexed=files_indexed
-        )
-        frequency, files_indexed = engine._ranking.carried_over()
-        self._document_frequency[record.root_path] = (
-            signature,
-            frequency,
-            files_indexed,
-        )
-        engine._token_budget.set_budget(engine_budget)
-        _analysis, _pack, _deps, _risks = engine.build_pack(query_intent)
-
-        def _truncate_to_tokens(text: str, token_limit: int) -> str:
-            if token_limit <= 0:
-                return ""
-            if TokenBudget.estimate(text) <= token_limit:
-                return text
-            low, high = 0, len(text)
-            while low < high:
-                middle = (low + high + 1) // 2
-                if TokenBudget.estimate(text[:middle]) <= token_limit:
-                    low = middle
-                else:
-                    high = middle - 1
-            return text[:low].rstrip()
-
-        def _fit_text_items(items, token_limit: int) -> tuple[str, ...]:
-            selected: list[str] = []
-            used = 0
-            for item in items:
-                value = str(item)
-                cost = TokenBudget.estimate(value)
-                if used + cost <= token_limit:
-                    selected.append(value)
-                    used += cost
-            return tuple(selected)
-
-        # Reserve explicit space for the task summary and metadata before
-        # allocating the remainder to source snippets.
-        summary_each = max(1, int(effective_budget * 0.05))
-        task_summary = _truncate_to_tokens(_analysis.task, summary_each)
-        required_files = _fit_text_items(_pack.required_files, summary_each)
-        dependency_summary = _fit_text_items(
-            _pack.critical_dependencies[:20], summary_each
-        )
-        risk_items = [
-            getattr(risk, "node_id", str(risk))
-            for risk in _risks.medium_risk_nodes[:10]
-        ]
-        hidden_risks = _fit_text_items(risk_items, summary_each)
-        summary_tokens = sum(
-            TokenBudget.estimate(value)
-            for value in (
-                task_summary,
-                "\n".join(required_files),
-                "\n".join(dependency_summary),
-                "\n".join(hidden_risks),
-            )
-        )
-        snippet_allowance = max(
-            0,
-            effective_budget - _pack.token_estimate - summary_tokens,
-        )
-
-        def _file_path_of(node: dict) -> str:
-            explicit = node.get("file_path") or ""
-            if explicit:
-                return explicit
-            node_id = node.get("id", "")
-            return node_id.removeprefix("file:") if node_id.startswith("file:") else ""
-
-        def _snippet_for(node: dict, token_limit: int = 0) -> str:
-            """Read a repository-confined source excerpt and fit the token budget."""
-            if token_limit <= 0:
-                return ""
-            node_id = node.get("id", "")
-            graph_node = kg.node_index.get(node_id)
-            props = graph_node.properties if graph_node is not None else {}
-            path = node.get("file_path") or props.get("file_path") or ""
-            if not path and node_id.startswith("file:"):
-                path = node_id.removeprefix("file:")
-            if not path:
-                return ""
-            source_file = Path(path)
-            if not source_file.is_absolute():
-                source_file = Path(record.root_path) / path
-            try:
-                root = Path(record.root_path).resolve()
-                source_file = source_file.resolve()
-                source_file.relative_to(root)
-                lines = source_file.read_text(
-                    encoding="utf-8", errors="replace"
-                ).splitlines()
-            except (OSError, ValueError):
-                return ""
-            if not lines:
-                return ""
-            start_line = int(props.get("line_start") or 0)
-            if start_line > 0:
-                end_line = min(
-                    int(props.get("line_end") or start_line),
-                    start_line + _SNIPPET_MAX_LINES - 1,
-                )
-                body = lines[start_line - 1:end_line]
-                header = (
-                    f"# {node.get('label', source_file.name)} — "
-                    f"{source_file.name}:{start_line}-{end_line}"
-                )
-                excerpt = "\n".join([header, *body])
-            else:
-                excerpt = "\n".join(lines[:_SNIPPET_MAX_LINES])
-            return _truncate_to_tokens(excerpt, token_limit)
-
-        def _ir_node_type(node_id: str) -> NodeType:
-            legacy = node_type_from_ir(kg.node_index[node_id].node_type)
-            return NodeType[legacy.name]
-
-        spent_tokens = 0
-        nodes_with_snippets: list[ContextNodeRef] = []
-        ordered = sorted(
-            (entry for entry in _pack.relevant_nodes if isinstance(entry, dict)),
-            key=lambda entry: float(entry.get("relevance", 0.0)),
-            reverse=True,
-        )
-        for entry in ordered:
-            remaining = snippet_allowance - spent_tokens
-            per_node = min(remaining, _SNIPPET_PER_NODE_TOKENS)
-            snippet = _snippet_for(entry, token_limit=per_node) if per_node > 4 else ""
-            if snippet:
-                spent_tokens += TokenBudget.estimate(snippet)
-            nodes_with_snippets.append(
-                ContextNodeRef(
-                    node_id=entry["id"],
-                    node_type=(
-                        _ir_node_type(entry["id"])
-                        if entry["id"] in kg.node_index
-                        else NodeType.FILE
-                    ),
-                    name=entry.get("label", ""),
-                    file_path=_file_path_of(entry),
-                    snippet=snippet,
-                    relevance_score=float(entry.get("relevance", 1.0)),
-                )
-            )
-        nodes_ref = tuple(nodes_with_snippets)
-        selected_ids = {node.node_id for node in nodes_ref}
-        edges_ref = tuple(
-            ContextEdgeRef(
-                from_node=critical["from"],
-                to_node=critical["to"],
-                edge_type=EdgeType.DEPENDS_ON,
-            )
-            for critical in _pack.critical_dependencies
-            if critical["from"] in selected_ids and critical["to"] in selected_ids
-        )
-
-        total_tokens = _pack.token_estimate + summary_tokens + spent_tokens
-        if total_tokens > effective_budget:
-            # Defensive final clamp: remove the lowest-ranked snippets first.
-            clamped_nodes = list(nodes_ref)
-            for index in range(len(clamped_nodes) - 1, -1, -1):
-                node = clamped_nodes[index]
-                if not node.snippet or total_tokens <= effective_budget:
-                    continue
-                total_tokens -= TokenBudget.estimate(node.snippet)
-                clamped_nodes[index] = ContextNodeRef(
-                    node_id=node.node_id,
-                    node_type=node.node_type,
-                    name=node.name,
-                    file_path=node.file_path,
-                    snippet="",
-                    relevance_score=node.relevance_score,
-                )
-            nodes_ref = tuple(clamped_nodes)
-            total_tokens = min(total_tokens, effective_budget)
-
-        return IRContextPack(
-            task_summary=task_summary,
-            task_type=_analysis.task_type,
-            query_intent=query_intent,
-            nodes=nodes_ref,
-            edges=edges_ref,
-            required_files=required_files,
-            dependency_summary=dependency_summary,
-            hidden_risks=hidden_risks,
-            total_tokens=total_tokens,
-            token_budget=effective_budget,
-            confidence=_analysis.confidence,
-            metadata={
-                "token_estimator": "conservative-utf8-heuristic",
-                "token_budget_enforced": True,
-            },
+        return build_task_context_pack(
+            record,
+            storage,
+            query_intent,
+            max_tokens,
+            graph_cache=self._graph_cache,
+            frequency_cache=self._document_frequency,
         )
 
     def get_repo(self, root_path: str) -> Optional[RepoRecord]:
@@ -883,7 +675,16 @@ class RuntimeOrchestrator:
 
     def remove_repo(self, root_path: str) -> bool:
         """Unregister a repo. Returns False if it was never registered."""
-        record = self._repos.pop(_key(root_path), None)
+        key = _key(root_path)
+        record = self._repos.pop(key, None)
+        self._file_stamps.pop(key, None)
+        self._graph_cache.pop(key, None)
+        self._document_frequency.pop(key, None)
+        if self._registry is not None:
+            try:
+                self._registry.delete(key)
+            except Exception as exc:  # noqa: BLE001 - removal from memory already happened
+                logger.warning("could not remove %s from the registry: %s", key, exc)
         return record is not None
 
     def list_repos(self) -> Sequence[RepoRecord]:
@@ -1053,10 +854,6 @@ class RuntimeOrchestrator:
         return record
 
 
-_SNIPPET_MAX_LINES = 40
-# Keep each source excerpt bounded so high-ranked nodes share the budget.
-_SNIPPET_PER_NODE_TOKENS = 600
-_DEFAULT_TOKEN_BUDGET = 32000
 _SYMBOL_KIND_TO_NODE_TYPE = {
     SymbolKind.FUNCTION: NodeType.FUNCTION,
     SymbolKind.CLASS: NodeType.CLASS,
