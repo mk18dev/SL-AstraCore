@@ -8,6 +8,10 @@ All notable changes to this project are recorded here. The format follows
 
 Dashboard and graph-sample work.
 
+Verified by [CI run 46312181223](https://github.com/mk18dev/SL-AstraCore/actions/runs/46312181223)
+on `c13b84b`: all 15 jobs green, including the real-Chromium UI job. The UI
+rubric and the contrast measurements are in `docs/UI_AUDIT.md`.
+
 ### Added
 
 - **Observatory console redesign.** The single page now has a dark instrument
