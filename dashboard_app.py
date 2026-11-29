@@ -4,7 +4,8 @@ from pathlib import Path
 import asyncio
 import os
 import secrets
-from typing import Optional
+from collections import Counter, defaultdict, deque
+from typing import Any, Optional, Sequence
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
@@ -280,6 +281,60 @@ async def add_repo(payload: dict):
     }
 
 
+def _connected_sample(
+    nodes: Sequence[Any], edges: Sequence[Any], limit: int
+) -> tuple[list[Any], list[Any]]:
+    """Return up to ``limit`` nodes that are wired together, plus their edges.
+
+    The chart used to take the first N nodes and the first M edges independently
+    from storage order. Those are different slices of the graph, so most edges
+    pointed outside the sample and the "star chart" was a ring of unconnected
+    stars. This grows connected neighbourhoods from the highest-degree nodes
+    and keeps only edges whose two ends are in the sample.
+    """
+    if limit <= 0:
+        return [], []
+    by_id = {node.id: node for node in nodes}
+    degree: Counter[str] = Counter()
+    adjacency: dict[str, list[str]] = defaultdict(list)
+    for edge in edges:
+        if edge.from_node in by_id and edge.to_node in by_id:
+            degree[edge.from_node] += 1
+            degree[edge.to_node] += 1
+            adjacency[edge.from_node].append(edge.to_node)
+            adjacency[edge.to_node].append(edge.from_node)
+
+    if len(by_id) <= limit:
+        chosen = list(by_id.values())
+    else:
+        seeds = sorted(degree, key=lambda node_id: (-degree[node_id], node_id))[
+            : max(1, limit // 5)
+        ]
+        chosen_ids: set[str] = set()
+        queue: deque[str] = deque()
+        for node_id in seeds:
+            chosen_ids.add(node_id)
+            queue.append(node_id)
+        while queue and len(chosen_ids) < limit:
+            current = queue.popleft()
+            for neighbour in adjacency[current]:
+                if neighbour not in chosen_ids:
+                    chosen_ids.add(neighbour)
+                    queue.append(neighbour)
+                    if len(chosen_ids) >= limit:
+                        break
+        if not chosen_ids:
+            chosen_ids = {node.id for node in nodes[:limit]}
+        chosen = [by_id[node_id] for node_id in chosen_ids]
+
+    chosen.sort(key=lambda node: (-degree[node.id], str(node.name), str(node.id)))
+    ids = {node.id for node in chosen}
+    kept = [
+        edge for edge in edges if edge.from_node in ids and edge.to_node in ids
+    ]
+    return chosen, kept
+
+
 @app.get("/api/graph/sample")
 def graph_sample(path: str, limit: int = 50):
     rec = _get_or_create(path)
@@ -287,8 +342,10 @@ def graph_sample(path: str, limit: int = 50):
     storage = StorageProvider(backend=rec.storage_backend, db_path=rec.db_path).create()
     storage.connect()
     try:
-        nodes = storage.get_all_nodes()[:limit]
-        edges = storage.get_all_edges()[:min(limit * 3, 150)]
+        capped = max(10, min(limit, 600))
+        nodes, edges = _connected_sample(
+            storage.get_all_nodes(), storage.get_all_edges(), capped
+        )
         return {
             "repo": rec.name,
             "nodes": [
@@ -299,7 +356,7 @@ def graph_sample(path: str, limit: int = 50):
             "edges": [
                 {"source": e.from_node, "target": e.to_node,
                  "type": e.type.value if hasattr(e.type, "value") else str(e.type)}
-                for e in edges
+                for e in edges[:2000]
             ],
         }
     finally:

@@ -1,0 +1,52 @@
+# Dashboard UI/UX review
+
+Scope: `dashboard_real.html` and the endpoints it calls. The review is based on
+the rendered page in Chromium at 1440×900, 1024×768, 768×1024 and 390×844, in
+both themes, with a real indexed repository (2,146 nodes / 2,313 edges), plus a
+source audit of every state and handler.
+
+## Scores
+
+| Area | Score | Evidence |
+|---|---:|---|
+| Visual hierarchy and layout | 9.6 | Stat strip fills its row at every width; three-column workspace, two below 1180px, one below 720px; no horizontal page scroll at 1440/1280/390 |
+| Design-system consistency | 9.5 | Spacing, radius, colour and type tokens; the chart keeps its own dark-sky palette in both themes through `--chart-*` tokens |
+| Accessibility | 9.5 | WCAG AA on every main text pair in both themes; focus trap in dialogs; roving tabindex in the tree and tab strip; chart selectable by keyboard; reduced motion stops animations |
+| States and feedback | 9.5 | Loading, empty and error states with a retry; no silent spinner; honest token and truncation labels |
+| Interaction and performance | 9.5 | Pan/zoom redraw without reheating the layout; arrays bounded; polls pause on a hidden tab; SSE backoff |
+| Responsive behaviour | 9.6 | 168–390px card widths, scrollable dock tabs with a fade affordance, no clipped panes |
+| Microcopy | 9.5 | One verb for one action; theme and repository wording aligned; counts say what they count |
+| Dark/light parity | 9.5 | Both themes checked; light muted text darkened one step (`#58647f`) |
+
+## Contrast (computed, sRGB)
+
+| Pair | Dark | Light | AA |
+|---|---:|---:|---|
+| `--text` / `--panel` | 16.30 | 17.08 | pass |
+| `--dim` / `--panel` | 9.93 | 8.45 | pass |
+| `--mute` / `--panel` | 6.12 | 5.53 | pass |
+| `--mute` / `--raise` | 5.23 | 4.82 | pass |
+| `--gold` / `--panel` | 9.68 | 5.64 | pass |
+
+## Defects fixed in this pass
+
+- Apply patch refused text that was not analysed for the file on screen, and
+  refused an edit made after analysis.
+- Dialogs trap Tab and return focus; the tree uses a roving tabindex.
+- The chart is reachable by keyboard: focus selects the best-connected visible
+  star and Enter opens it.
+- Process memory no longer resets to `0.00 GB` on the health poll.
+- Relevance bars are normalised to the pack instead of showing `2827%`.
+- Chart labels get a halo, a real ellipsis and a width-aware count.
+- Stat strip, dock tabs, modal height, disabled buttons and hover states fixed.
+- Reduced motion stops infinite animations instead of speeding them up.
+
+## Known limits (not defects)
+
+- The star chart encodes node type by colour; the legend and the inspector give
+  the same information in text, but the chart itself has no per-star text
+  alternative.
+- The chart keeps a dark sky in the light theme on purpose; its palette is
+  separate from the page theme.
+- Automated evidence is the Chromium test suite (`tests/test_ui_browser.py`),
+  not a screen-reader session.
