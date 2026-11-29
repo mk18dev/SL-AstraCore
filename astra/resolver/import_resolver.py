@@ -11,20 +11,28 @@ from astra.ir.models import (
     IRDependency,
     IRFileParseResult,
 )
+from astra.resolver.language_paths import resolve_language_import
 
 _JS_EXTS = (".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs")
 
 
 def resolve_imports_into_edges(
     parse_results: Sequence[IRFileParseResult],
+    root: str | None = None,
 ) -> tuple[dict[str, str], Sequence[IREdge]]:
     """
     Resolve import strings to concrete file paths and generate canonical dependency edges.
 
+    `root` is the repository root. Passing it is not a micro-optimisation: the
+    fallback below infers a root from the deepest path every parsed file shares,
+    which is wrong when the corpus is a slice of a tree - two Java files under
+    ``com/shop/app`` and ``com/shop/billing`` share ``com/shop``, not the
+    repository, so every relative path was shifted and no import matched.
+
     Returns:
         (resolved_imports_map, dependency_edges)
     """
-    root_prefix = _common_root(parse_results)
+    root_prefix = root if root is not None else _common_root(parse_results)
     module_to_files: dict[str, set[str]] = {}
     parsed_files: dict[str, str] = {
         _relativize(r.file_node.file_path, root_prefix): r.file_node.file_path
@@ -147,9 +155,19 @@ def _resolve_one_import(
     parsed_files: dict[str, str],
 ) -> str | None:
     target = dep.target_module
+    if not target:
+        return None
 
     if target in parsed_files:
         return parsed_files[target]
+
+    suffix = posixpath.splitext(source_file)[1].lower()
+    if suffix and suffix not in (".py", ".pyi") and suffix not in _JS_EXTS:
+        # Go, Rust, Java, C#, C/C++, Ruby and PHP each name modules their own
+        # way. Before this branch existed their imports were recorded on the
+        # file node and never turned into edges. An empty suffix keeps the
+        # Python fallback below, because callers with no path still expect it.
+        return resolve_language_import(target, source_file, parsed_files)
 
     source_dir = posixpath.dirname(source_file)
 
