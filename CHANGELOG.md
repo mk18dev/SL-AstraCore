@@ -143,8 +143,8 @@ safe.
   because that commit path is several times dearer there; the Ubuntu limit that
   CI enforces is unchanged.
 - Verified against the published repository: CI run
-  [#46260788008](https://github.com/mk18dev/SL-AstraCore/actions/runs/46260788008)
-  passed all 15 jobs on the code commit `e791a52` (Ubuntu, macOS and Windows
+  [#46267048251](https://github.com/mk18dev/SL-AstraCore/actions/runs/46267048251)
+  passed all 15 jobs on the code commit `168d809` (Ubuntu, macOS and Windows
   with Python 3.11, 3.12 and 3.13, plus Docker, CodeQL, dependency audit,
   benchmarks, the real-browser UI job and the aggregate gate).
 
