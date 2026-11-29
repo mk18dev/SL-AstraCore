@@ -40,8 +40,8 @@ that carries this file, and from the CI run on that commit.
 | CI required gate | Passed in CI |
 
 The CI evidence is run
-[#46260788008](https://github.com/mk18dev/SL-AstraCore/actions/runs/46260788008)
-on commit `e791a52`, the code commit this file accompanies: 15/15 jobs,
+[#46267048251](https://github.com/mk18dev/SL-AstraCore/actions/runs/46267048251)
+on commit `168d809`, the code commit this file accompanies: 15/15 jobs,
 including the browser UI job, the 9-cell test matrix (Ubuntu, macOS, Windows ×
 Python 3.11, 3.12, 3.13), the KPI benchmarks and the aggregate gate.
 
