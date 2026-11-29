@@ -32,7 +32,12 @@ TEXT_REPORT = ROOT / "coverage-report.txt"
 # The benchmark suite is a performance KPI check, not a unit test: it spawns
 # subprocesses and waits on wall-clock budgets, so including it in coverage
 # would both slow the run down and count its own harness as covered code.
-IGNORED_TESTS = ("tests/test_benchmarks_kpi.py",)
+IGNORED_TESTS = (
+    # Benchmarks gate timings, not coverage, and are slow on CI runners.
+    "tests/test_benchmarks_kpi.py",
+    # Needs a real browser and its own job; it adds no statement coverage.
+    "tests/test_ui_browser.py",
+)
 
 # Set from a measured run, not aspirational: the last full run reported
 # 95.7% statements and 90.9% of branches. The gate sits a little below that so
