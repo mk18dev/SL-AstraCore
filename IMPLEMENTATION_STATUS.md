@@ -24,13 +24,16 @@ that carries this file, and from the CI run on that commit.
 
 | Gate | Verified result |
 |---|---|
-| Tests (local, Windows) | 747 passed, 5 skipped |
-| Tests (CI matrix) | 6/6 green — Ubuntu, macOS, Windows × Python 3.11, 3.12 |
+| Tests (local, Windows, Playwright present) | 758 passed, 5 skipped |
+| Tests (CI matrix job, `ui` deselected) | 757 passed, 5 skipped |
+| Tests (CI matrix) | 9/9 green — Ubuntu, macOS, Windows × Python 3.11, 3.12, 3.13 |
 | Ruff | Passed — all checks passed |
-| mypy | Passed — no issues in 101 source files |
-| Coverage for astra/ | 95.7% statements (5,972 / 6,157), 90.9% branches (1,463 / 1,610) |
+| mypy | Passed — no issues in 104 source files |
+| Coverage for astra/ | 95.7% statements (5,990 / 6,175), 90.9% branches (1,463 / 1,610) |
 | Coverage gate | 94% statements / 88% branches |
-| Performance KPIs | Passed locally with `STRICT_KPI=1`: batch 100 writes 0.04s, 100 single upserts 1.17s, 50-file context 0.12s, 10-file pipeline 0.20s |
+| Retrieval quality | MRR 0.94, top-1 0.89 on the gold-set corpus; gated at 0.80 / 0.70 |
+| Browser UI | 1 test, real Chromium, dedicated CI job (canvas pixels, live parser counts, context pack) |
+| Performance KPIs | Passed locally with `STRICT_KPI=1`: batch 100 writes 0.04s, 100 single upserts 0.80s, 50-file context 0.10s, 10-file pipeline 0.15s |
 | Docker build and smoke | Passed in CI |
 | CodeQL and dependency audit | Passed in CI |
 | CI required gate | Passed in CI |
@@ -40,12 +43,12 @@ The CI evidence is run
 on commit `2e63a50`, the code commit this file accompanies: 11/11 jobs,
 including the aggregate gate.
 
-The dashboard was also exercised in a real Chromium session against this
-repository: registration and indexing through the API produced 1,929 nodes and
-2,250 edges from 207 files, the star chart drew, the runtime panel reported the
-live parser registry (11 languages / 22 extensions), a context query returned a
-5,768-token pack against an 8,000-token budget, and the page logged no console
-errors.
+The dashboard is now exercised automatically: `tests/test_ui_browser.py`
+starts uvicorn, drives Chromium, and fails if the star chart paints nothing, if
+the runtime panel stops matching `/api/status`, or if the page logs an error.
+The same session against this repository produced 1,929 nodes and 2,250 edges
+from 207 files, the live parser registry (11 languages / 22 extensions) and a
+5,768-token pack against an 8,000-token budget.
 
 Coverage is measured with the `coverage` package in branch mode. The
 standard-library line tracer remains as a fallback when the package is absent,

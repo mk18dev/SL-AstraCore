@@ -16,60 +16,28 @@ from astra.graph.enrichment import enrich_graph
 from astra.graph.mutator import GraphMutator
 from astra.ir.models import (
     EdgeType,
-    FileRole,
     IRContextPack,
-    IRDependency,
     IREdge,
-    IRFileNode,
-    IRFileParseResult,
     IRNode,
-    IRSymbol,
-    NodeType,
-    SymbolKind,
 )
 from astra.storage.backend import StorageBackend
 from astra.parser.registry import build_default_parser_registry, ParserRegistry
 from astra.resolver.import_resolver import resolve_imports_into_edges
 from astra.runtime.models import RepoRecord, RepoStatus
+from astra.runtime.reconstruction import reconstruct_parse_results
 from astra.runtime.repo_lock import file_lock
 from astra.runtime.repo_registry import RepoRegistry
+from astra.runtime.scanning import scan_repo_files
+from astra.runtime.support import (
+    read_text as _read_text,
+    repo_key as _key,
+    symbol_node_id as _symbol_node_id,
+    symbol_node_type as _symbol_node_type,
+)
 from astra.storage.backend import StorageProvider
 from astra.context.seed_engine import SeededContextEngine
-from astra.scanner.filesystem_walker import FilesystemWalker
-from astra.scanner.ignore_engine import IgnoreEngine
 
 logger = get_logger("astra.runtime.orchestrator")
-
-
-def _symbol_kind(raw) -> SymbolKind:
-    """The stored symbol kind, which is a name in metadata, not an enum.
-
-    VARIABLE is the fallback because every SymbolKind member is a concrete
-    thing a parser can find, and an unrecognised name is closer to a variable
-    than to a class.
-    """
-    if isinstance(raw, SymbolKind):
-        return raw
-    try:
-        return SymbolKind[str(raw)]
-    except KeyError:
-        return SymbolKind.VARIABLE
-
-
-def _read_text(path: str) -> str:
-    """Module level so the thread pool does not capture `self` per task."""
-    return Path(path).read_text(encoding="utf-8", errors="replace")
-
-
-def _key(root_path: str) -> str:
-    """The dict key for a repository.
-
-    One spelling per path, so registering a path and then looking it up by a
-    short name, a relative path or a trailing slash finds the same record.
-    Only the Windows runners use 8.3 names in temp paths, so only they hit
-    this — as "Repository not registered" on a repo that was registered.
-    """
-    return str(Path(root_path).resolve())
 
 
 class RuntimeOrchestrator:
@@ -697,113 +665,11 @@ class RuntimeOrchestrator:
     ) -> list:
         """Rebuild lightweight parse results for files this run did not parse.
 
-        The import resolver needs each file's dependency list, and only that.
-        The dependencies were recorded on the symbol nodes when the file was
-        indexed, so they can be read back instead of re-parsing the source —
-        which is the difference between an incremental run and a full one.
-
-        Symbols come back too, because _common_root reads file nodes and the
-        resolver matches module names against them; a result with only a file
-        node and no dependencies would resolve nothing.
+        The work lives in `astra.runtime.reconstruction`; the method stays so
+        the orchestrator's surface does not change and subclasses can still
+        override it.
         """
-        if not paths:
-            return []
-        wanted = {f"file:{p}" for p in paths}
-        by_id = {node.id: node for node in storage.get_all_nodes()}
-        # Storage returns plain IRNode rows; a file is an IRFileNode, which is
-        # a subclass carrying file_path, language and role. Those three live in
-        # metadata once flattened into a row, so read them back from there.
-        def _as_file_node(node):
-            metadata = dict(node.metadata or {})
-            file_path = getattr(node, "file_path", "") or metadata.get("file_path", "")
-            if not file_path:
-                file_path = node.id.removeprefix("file:")
-            language = getattr(node, "language", "") or metadata.get("language", "")
-            role = getattr(node, "role", None)
-            if role is None:
-                try:
-                    role = FileRole(metadata.get("role", FileRole.UNKNOWN.value))
-                except ValueError:
-                    role = FileRole.UNKNOWN
-            return IRFileNode(
-                id=node.id,
-                type=node.type,
-                name=node.name,
-                source=node.source,
-                confidence=node.confidence,
-                file_path=file_path,
-                language=language,
-                role=role,
-                # The recorded import list rides along, and it is the whole
-                # reason this function exists: without it a skipped file
-                # rebuilds no edges and every import touching it disappears.
-                metadata=metadata,
-            )
-
-        file_by_id = {
-            node_id: _as_file_node(node)
-            for node_id, node in by_id.items()
-            if node_id in wanted
-        }
-
-        # Symbols hang off their file through a BELONGS_TO edge; group them so
-        # one pass over the edges serves every file.
-        symbols_by_file: dict[str, list] = {}
-        for edge in storage.get_all_edges():
-            if edge.type != EdgeType.BELONGS_TO or edge.to_node not in wanted:
-                continue
-            symbol = by_id.get(edge.from_node)
-            if symbol is not None:
-                symbols_by_file.setdefault(edge.to_node, []).append(symbol)
-
-        rebuilt: list = []
-        for file_id in wanted:
-            node = file_by_id.get(file_id)
-            if node is None:
-                continue
-            file_path = node.file_path
-            file_metadata = dict(node.metadata or {})
-
-            symbols: list[IRSymbol] = []
-            for symbol in symbols_by_file.get(file_id, ()):
-                properties = dict(symbol.metadata or {})
-                # A stored symbol row is an IRNode; kind and the line numbers
-                # live in metadata once flattened into a graph_nodes row.
-                symbols.append(
-                    IRSymbol(
-                        name=symbol.name,
-                        kind=_symbol_kind(properties.get("kind")),
-                        file_path=file_path,
-                        line_start=int(properties.get("line_start", 0) or 0),
-                        line_end=int(properties.get("line_end", 0) or 0),
-                        parent=properties.get("parent", ""),
-                    )
-                )
-
-            # The import list was recorded on the file node when this file was
-            # indexed; it is what lets its edges be rebuilt without its source.
-            dependencies = [
-                IRDependency(
-                    source_file=file_path,
-                    target_module=entry.get("target_module", ""),
-                    kind=entry.get("kind", ""),
-                    line=int(entry.get("line", 0) or 0),
-                    level=int(entry.get("level", 0) or 0),
-                )
-                for entry in (file_metadata.get("dependencies") or [])
-                if entry.get("target_module")
-            ]
-
-            rebuilt.append(
-                IRFileParseResult(
-                    file_path=file_path,
-                    language=node.language,
-                    file_node=node,
-                    symbols=tuple(symbols),
-                    dependencies=tuple(dependencies),
-                )
-            )
-        return rebuilt
+        return reconstruct_parse_results(storage, paths)
 
     def _scan_repo_files(
         self,
@@ -812,32 +678,11 @@ class RuntimeOrchestrator:
     ) -> list[str]:
         """Enumerate indexable paths through the shared scanner pipeline.
 
-        Runtime indexing and standalone repository scans now share the same
-        ignore engine and filesystem walker. Both .astraignore and the supported
-        root .gitignore patterns are applied consistently.
+        Runtime indexing and standalone repository scans share the same ignore
+        engine and filesystem walker, so .astraignore and the supported root
+        .gitignore patterns apply to both.
         """
-        root = Path(root_path)
-        ignore = IgnoreEngine(
-            str(root),
-            respect_astraignore=True,
-            respect_gitignore=True,
-        )
-        walker = FilesystemWalker(
-            str(root),
-            ignore,
-            follow_symlinks=False,
-            include_hidden=False,
-        )
-        suffixes = tuple(file_extensions or ())
-        files = []
-        for event in walker.walk():
-            if event["type"] != "file":
-                continue
-            rel_path = event["rel_path"].replace("\\", "/")
-            if suffixes and not rel_path.endswith(suffixes):
-                continue
-            files.append(event["path"])
-        return sorted(files)
+        return scan_repo_files(root_path, file_extensions)
 
     def _get_record(self, root_path: str) -> RepoRecord:
         record = self._repos.get(_key(root_path))
@@ -852,26 +697,3 @@ class RuntimeOrchestrator:
         if record.status != RepoStatus.ACTIVE:
             raise RuntimeError(f"Repository not active: {root_path} (status={record.status.value})")
         return record
-
-
-_SYMBOL_KIND_TO_NODE_TYPE = {
-    SymbolKind.FUNCTION: NodeType.FUNCTION,
-    SymbolKind.CLASS: NodeType.CLASS,
-    SymbolKind.METHOD: NodeType.METHOD,
-    SymbolKind.VARIABLE: NodeType.VARIABLE,
-    SymbolKind.CONSTANT: NodeType.CONSTANT,
-    SymbolKind.TYPE_ALIAS: NodeType.CLASS,
-}
-
-
-def _symbol_node_type(symbol: IRSymbol) -> NodeType:
-    return _SYMBOL_KIND_TO_NODE_TYPE.get(symbol.kind, NodeType.FUNCTION)
-
-
-def _symbol_node_id(file_node_id: str, symbol: IRSymbol) -> str:
-    """Stable, collision-resistant id for a symbol node.
-
-    A file can define the same name twice (methods in different classes), so the
-    line number participates in the identity.
-    """
-    return f"{file_node_id}::symbol:{symbol.name}:{symbol.line_start}"

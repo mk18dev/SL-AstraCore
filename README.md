@@ -146,32 +146,40 @@ RepositoryScanner → ParserRegistry → ImportResolver → DuckDB/SQLite
 
 ```bash
 python -m pytest tests/ -q
-python -m mypy astra/ dashboard_app.py          # Success: no issues in 101 files
+python -m mypy astra/ dashboard_app.py          # Success: no issues in 104 files
 python -m ruff check astra/ tests/ dashboard_app.py   # All checks passed
 python coverage.py                              # branch coverage + gate
 ```
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
-ruleset. The last full local run reported **747 passing tests (5 skipped)**,
-**95.7% statement coverage** (5,972 / 6,157) and **90.9% branch coverage**
-(1,463 / 1,610 arcs) over the `astra/` package.
+ruleset. The last full local run reported **758 passing tests (5 skipped)** with
+the browser test included, of which the matrix CI job runs 757 (it deselects the
+`ui` marker), **95.7% statement coverage** (5,990 / 6,175) and **90.9% branch
+coverage** (1,463 / 1,610) over the `astra/` package.
 
-The required workflow gate includes tests, lint, type checking, wheel
-build/install smoke tests, Docker smoke tests, CodeQL, and dependency audit.
-Coverage is measured with `branch=True` on Python 3.12 (Linux) and gated at
-**94% statements / 88% branches**, a little below the measured numbers so an
+The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
+Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,
+a real-Chromium dashboard test, Docker smoke tests, CodeQL, and dependency
+audit. Coverage is measured with `branch=True` on Python 3.12 (Linux) and gated
+at **94% statements / 88% branches**, a little below the measured numbers so an
 unrelated refactor does not fail CI for noise.
 
 The benchmark suite (`tests/test_benchmarks_kpi.py`) runs in its own CI job
 with `STRICT_KPI=1`; it is excluded from the test and coverage jobs because it
 measures wall-clock budgets rather than behaviour. The last local run measured
-0.04s for a 100-node batch, 1.17s for 100 single upserts, 0.12s for a 50-file
-context query and 0.20s for the 10-file pipeline. The single-upsert ceiling is
+0.04s for a 100-node batch, 0.80s for 100 single upserts, 0.10s for a 50-file
+context query and 0.15s for the 10-file pipeline. The single-upsert ceiling is
 scaled on Windows, where DuckDB's per-statement commit is several times more
 expensive; the Linux gate that CI enforces is unchanged.
 
+Retrieval quality is measured, not assumed: `tests/test_retrieval_quality.py`
+indexes a small corpus where each question has exactly one right file and gates
+on **MRR ≥ 0.80** and **top-1 ≥ 0.70**. The measured numbers are MRR 0.94 and
+top-1 0.89.
+
 The dashboard is exercised in a real browser, not only through `TestClient`:
-against this repository it indexed 207 files into 1,929 nodes and 2,250 edges,
+`tests/test_ui_browser.py` starts uvicorn and drives Chromium in CI's `ui` job.
+Against this repository it indexed 207 files into 1,929 nodes and 2,250 edges,
 drew the star chart, read the parser registry from `/api/status` (11 languages,
 22 extensions) and returned a 5,768-token context pack against an 8,000-token
 budget with no console errors.
@@ -211,6 +219,7 @@ Deliberate, not accidental:
 - [Changelog](CHANGELOG.md)
 - [Open issues and verified gaps](ISSUES.md)
 - [Contributing and quality policy](CONTRIBUTING.md)
+- [Releasing and PyPI publishing](docs/PUBLISHING.md)
 - [Security policy](SECURITY.md)
 - [Required main branch protection](docs/BRANCH_PROTECTION.md)
 

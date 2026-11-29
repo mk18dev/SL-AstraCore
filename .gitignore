@@ -25,3 +25,5 @@ dist/
 # Windows Explorer metadata and local scratch output.
 desktop.ini
 .testout.txt
+# Written by tests/test_ui_browser.py; the UI job uploads it as an artifact.
+tests-output-dashboard.png

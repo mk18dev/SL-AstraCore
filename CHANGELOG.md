@@ -29,6 +29,20 @@ safe.
 - **Local hashing embeddings.** `astra.context.embeddings` provides a small
   n-gram embedder used as a bounded cosine tie-break in ranking, so a query
   survives a typo without shipping a model.
+- **Retrieval-quality gate.** `tests/test_retrieval_quality.py` indexes a
+  ten-file corpus with one known answer per question and fails if mean
+  reciprocal rank drops below 0.80 or top-1 below 0.70. Measured on this
+  corpus: MRR 0.94, top-1 0.89. Coverage proved the ranker ran; this proves it
+  ranks.
+- **Real-browser dashboard test.** `tests/test_ui_browser.py` starts uvicorn,
+  drives Chromium through the dashboard, and asserts on painted canvas pixels,
+  the parser counts read from `/api/status`, and a rendered context pack. It is
+  skipped when Playwright is absent and runs in its own `ui` CI job, so the
+  matrix jobs stay browser-free.
+- **Python 3.13** in the CI matrix and in the package classifiers.
+- **PyPI publishing path.** `release.yml` can upload the validated sdist and
+  wheel through PyPI trusted publishing (OIDC, no stored token); see
+  [docs/PUBLISHING.md](docs/PUBLISHING.md) for the one-time setup.
 - **Public `/docs` index.** A route listing the API surface is readable without
   a token; `/openapi.json` stays protected.
 - **Security headers.** CSP, `X-Frame-Options`, `X-Content-Type-Options`,
@@ -63,8 +77,14 @@ safe.
   and skipped, and `repair()` rewrites the file without them.
 - **mypy is stricter** (`check_untyped_defs`, `warn_return_any`,
   `warn_redundant_casts`, no implicit optional, strict equality) and clean over
-  101 files, which surfaced two real bugs: a `Path`/`str` comparison in the
+  104 files, which surfaced two real bugs: a `Path`/`str` comparison in the
   import resolver and `asdict()` on non-dataclass types in the export engine.
+- **`orchestrator.py` is split.** Incremental reconstruction, the filesystem
+  walk and the identifier helpers moved to `astra/runtime/reconstruction.py`,
+  `astra/runtime/scanning.py` and `astra/runtime/support.py`. The class keeps
+  `_scan_repo_files` and `_reconstruct_for_resolution` as thin delegations, so
+  the public surface and subclass hooks are unchanged while the file drops
+  roughly 200 lines.
 
 ### Fixed
 
@@ -79,17 +99,23 @@ safe.
 
 ### Tests
 
-- 747 passing, 5 skipped (benchmarks excluded from the test job).
-- 95.7% statement coverage, 90.9% branch coverage over `astra/`.
+- 757 passing, 5 skipped in the matrix `test` job (which deselects `ui`);
+  the `ui` job adds the real-browser test, and the `performance` job runs the
+  seven KPI benchmarks separately.
+- Measured locally with Playwright present: 758 passed, 5 skipped.
+- 95.7% statement coverage (5,990 / 6,175) and 90.9% branch coverage
+  (1,463 / 1,610) over `astra/`.
 - New suites cover the graph mutator and path policy, the patch analyser's line
   mode, resolver edge cases, the context selector and builder, the scanner's
   streaming and failure paths, storage edge cases, ignore/checkpoint rules,
   registry restore, and tree-sitter syntax judgement.
 - The KPI benchmark passes with `STRICT_KPI=1` on Windows as well as Linux.
-  One ceiling — 100 single-row upserts, which DuckDB commits one statement at a
-  time — scales by platform (2.5x on Windows, 1.5x on macOS) because that
-  commit path is several times dearer there; the Ubuntu limit that CI enforces
-  is unchanged.
+  The last local run measured 0.037s for a 100-node batch, 0.80s for 100 single
+  upserts, 0.10s for a 50-file context query and 0.15s for the 10-file
+  pipeline. One ceiling - 100 single-row upserts, which DuckDB commits one
+  statement at a time - scales by platform (2.5x on Windows, 1.5x on macOS)
+  because that commit path is several times dearer there; the Ubuntu limit that
+  CI enforces is unchanged.
 - Verified against the published repository: CI run
   [#46245484486](https://github.com/mk18dev/SL-AstraCore/actions/runs/46245484486)
   passed all 11 jobs on the code commit `2e63a50` (Ubuntu, macOS and Windows

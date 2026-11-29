@@ -24,17 +24,19 @@ Baseline منتشرشدهٔ قبلی: commit
 | Security | bind محلی پیش‌فرض، هدرهای امنیتی، CodeQL و pip-audit در CI |
 | Packaging | ساخت و نصب wheel بیرون از سورس + Docker smoke test |
 | Coverage | گیت ۹۴٪ statement و ۸۸٪ branch؛ آخرین اندازه‌گیری ۹۵٫۷٪ / ۹۰٫۹٪ |
+| Retrieval quality | مجموعهٔ gold با ۹ پرسش؛ MRR ۰٫۹۴ و top-1 ۰٫۸۹، گیت روی ۰٫۸۰ / ۰٫۷۰ |
+| Browser UI | تست Playwright روی Chromium واقعی در job مستقل CI |
 | Repo registry | فهرست repositoryها در `runtime.db` پایدار است و با process جدید از دست نمی‌رود |
 
 ## گیت‌های آخرین اجرای کامل
 
-- ۷۴۷ تست موفق و ۵ اسکیپ‌شده (بدون benchmark suite) — محلی
-- ماتریس CI: ۶ از ۶ سبز (Ubuntu، macOS، Windows × Python 3.11 و 3.12)
+- ۷۵۸ تست موفق و ۵ اسکیپ‌شده روی ویندوز با Playwright نصب‌شده؛ job ماتریسی CI که `ui` را deselect می‌کند ۷۵۷ تست موفق و ۵ اسکیپ دارد
+- ماتریس CI: ۹ از ۹ سبز (Ubuntu، macOS، Windows × Python 3.11، 3.12 و 3.13)
 - Ruff: بدون خطا
-- mypy: بدون خطا روی ۱۰۱ فایل
-- Coverage (branch): ۵۹۷۲ از ۶۱۵۷ statement معادل ۹۵٫۷٪ و ۱۴۶۳ از ۱۶۱۰ arc معادل ۹۰٫۹٪
-- Benchmark KPI با `STRICT_KPI=1`: batch ۱۰۰ گره ۰٫۰۴ ثانیه، ۱۰۰ درج تکی ۱٫۱۷ ثانیه، context روی ۵۰ فایل ۰٫۱۲ ثانیه، pipeline روی ۱۰ فایل ۰٫۲۰ ثانیه
-- تست مرورگر واقعی (Chromium): ۲۰۷ فایل، ۱۹۲۹ node و ۲۲۵۰ edge؛ star chart رسم شد؛ پنل Parsers مقدار ۱۱ زبان و ۲۲ پسوند را از registry زنده خواند؛ context pack برابر ۵۷۶۸ از ۸۰۰۰ توکن؛ بدون خطای console
+- mypy: بدون خطا روی ۱۰۴ فایل
+- Coverage (branch): ۵۹۹۰ از ۶۱۷۵ statement معادل ۹۵٫۷٪ و ۱۴۶۳ از ۱۶۱۰ arc معادل ۹۰٫۹٪
+- Benchmark KPI با `STRICT_KPI=1`: batch ۱۰۰ گره ۰٫۰۴ ثانیه، ۱۰۰ درج تکی ۰٫۸۰ ثانیه، context روی ۵۰ فایل ۰٫۱۰ ثانیه، pipeline روی ۱۰ فایل ۰٫۱۵ ثانیه
+- Retrieval gold set: MRR ۰٫۹۴۴ و top-1 ۰٫۸۸۹ روی ۹ پرسش
 - Docker build/smoke، CodeQL و dependency audit: در CI سبز
 - CI required gate: سبز — اجرای
   [#46245484486](https://github.com/mk18dev/SL-AstraCore/actions/runs/46245484486)
@@ -49,8 +51,9 @@ Baseline منتشرشدهٔ قبلی: commit
 | R3 | TLS و RBAC داخلی | P1 | محصول local-first و تک‌کاربره است؛ برای استقرار چندکاربره باید threat model و احراز هویت جداگانه طراحی شود |
 | R4 | Providerهای native و streaming | P2 | فعلاً فقط OpenAI-compatible chat completions پیاده شده |
 | R5 | Tokenizer واقعی هر مدل | P2 | بودجه با estimator محافظه‌کارانهٔ UTF-8 محاسبه می‌شود؛ تعداد token دقیق هر provider تضمین نمی‌شود |
-| R6 | بنچمارک مجدد performance | P1 | عددهای قبلی مربوط به baseline قدیمی‌اند؛ باید روی commit فعلی و fixture ثابت دوباره اندازه‌گیری شوند |
+| R6 | بنچمارک مجدد performance | P1 | انجام شد: روی همین commit با `STRICT_KPI=1` دوباره اندازه‌گیری شد و هر ۷ سنجه پاس شد. اعداد در جدول بالاست |
 | R7 | ماتریس صحت parser و graph relation به تفکیک زبان | P1 | وجود adapter به‌تنهایی اثبات Call/Reference graph کامل نیست؛ fixture و ground-truth مستقل لازم است |
+| R8 | انتشار روی PyPI | P2 | workflow آماده است (`release.yml` + trusted publishing) اما تنظیم سمت PyPI انجام نشده: آزاد بودن نام توزیع، ثبت pending publisher و ساخت environment `pypi` در GitHub. گام‌ها در docs/PUBLISHING.md آمده و فقط با دسترسی مالک حساب انجام‌شدنی است |
 
 ## نکات امنیتی مهم
 

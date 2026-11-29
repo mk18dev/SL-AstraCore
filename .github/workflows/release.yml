@@ -8,6 +8,11 @@ on:
         type: boolean
         required: true
         default: false
+      publish_pypi:
+        description: "Also upload the validated wheel and sdist to PyPI (requires the trusted publisher configured on PyPI)"
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -79,3 +84,44 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --generate-notes
+
+  pypi:
+    name: Publish to PyPI
+    if: inputs.publish_pypi
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Trusted publishing: PyPI verifies this workflow's OIDC identity, so no
+    # API token is stored in the repository. The `pypi` environment must exist
+    # in the repository settings and be named as the publisher's environment
+    # on PyPI; see docs/PUBLISHING.md.
+    environment:
+      name: pypi
+      url: https://pypi.org/p/astra
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate release tag and package version
+        env:
+          REF: ${{ github.ref }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          case "$REF" in
+            refs/tags/v*) ;;
+            *) echo "Publishing requires dispatching this workflow on a v* tag." >&2; exit 1 ;;
+          esac
+          VERSION="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          test "$VERSION" = "${REF_NAME#v}" || {
+            echo "Tag $REF_NAME does not match package version $VERSION" >&2
+            exit 1
+          }
+      - name: Download validated distribution
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sl-astracore-release-dist
+          path: dist
+      - name: Upload to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
