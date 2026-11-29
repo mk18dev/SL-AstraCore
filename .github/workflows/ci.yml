@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ["3.11", "3.12"]
+        python-version: ["3.11", "3.12", "3.13"]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -45,7 +45,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          python -m pytest tests/ -q --tb=short -rfE --ignore=tests/test_benchmarks_kpi.py 2>&1 | tee tests-output.txt
+          python -m pytest tests/ -q --tb=short -rfE -m "not ui" --ignore=tests/test_benchmarks_kpi.py 2>&1 | tee tests-output.txt
           code="${PIPESTATUS[0]}"
           echo "pytest exit code: $code"
           exit "$code"
@@ -201,10 +201,33 @@ jobs:
           STRICT_KPI: "1"
         run: python -m pytest tests/test_benchmarks_kpi.py -q -s
 
+  ui:
+    name: browser UI (real Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install pytest types-PyYAML httpx2 playwright
+          python -m pip install -e .
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Drive the dashboard
+        run: python -m pytest tests/test_ui_browser.py -q -s
+
   ci-gate:
     name: CI required gate
     if: always()
-    needs: [test, security, docker, codeql, performance]
+    needs: [test, security, docker, codeql, performance, ui]
     runs-on: ubuntu-latest
     steps:
       - name: Require every upstream job
@@ -214,10 +237,12 @@ jobs:
           DOCKER_RESULT: ${{ needs.docker.result }}
           CODEQL_RESULT: ${{ needs.codeql.result }}
           PERFORMANCE_RESULT: ${{ needs.performance.result }}
+          UI_RESULT: ${{ needs.ui.result }}
         run: |
-          echo "test=$TEST_RESULT security=$SECURITY_RESULT docker=$DOCKER_RESULT codeql=$CODEQL_RESULT performance=$PERFORMANCE_RESULT"
+          echo "test=$TEST_RESULT security=$SECURITY_RESULT docker=$DOCKER_RESULT codeql=$CODEQL_RESULT performance=$PERFORMANCE_RESULT ui=$UI_RESULT"
           test "$TEST_RESULT" = "success"
           test "$SECURITY_RESULT" = "success"
           test "$DOCKER_RESULT" = "success"
           test "$CODEQL_RESULT" = "success" || test "$CODEQL_RESULT" = "skipped"
           test "$PERFORMANCE_RESULT" = "success"
+          test "$UI_RESULT" = "success"
