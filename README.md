@@ -8,7 +8,7 @@
 
 Scan → Parse → Graph → Enrich → Context Packs, behind a live star-chart dashboard.
 
-[![CI](https://github.com/supremeloki/SL-AstraCore/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/supremeloki/SL-AstraCore/actions/workflows/ci.yml)
+[![CI](https://github.com/mk18dev/SL-AstraCore/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mk18dev/SL-AstraCore/actions/workflows/ci.yml)
 [![mypy](https://img.shields.io/badge/mypy-clean-blue)](#quality)
 [![ruff](https://img.shields.io/badge/ruff-clean-blue)](#quality)
 [![Python](https://img.shields.io/badge/python-3.11+-informational)](https://www.python.org)
@@ -42,7 +42,7 @@ every import a constellation line, patterns and conflicts are marked in the log.
 Requires Python 3.11+.
 
 ```bash
-git clone https://github.com/supremeloki/SL-AstraCore.git
+git clone https://github.com/mk18dev/SL-AstraCore.git
 cd SL-AstraCore
 pip install -r requirements.txt
 pip install -e .
