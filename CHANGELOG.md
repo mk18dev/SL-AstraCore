@@ -91,10 +91,10 @@ safe.
   commit path is several times dearer there; the Ubuntu limit that CI enforces
   is unchanged.
 - Verified against the published repository: CI run
-  [#46242915376](https://github.com/mk18dev/SL-AstraCore/actions/runs/46242915376)
-  passed all 11 jobs on commit `7449894` (Ubuntu, macOS and Windows with Python
-  3.11 and 3.12, plus Docker, CodeQL, dependency audit, benchmarks and the
-  aggregate gate).
+  [#46245484486](https://github.com/mk18dev/SL-AstraCore/actions/runs/46245484486)
+  passed all 11 jobs on the code commit `2e63a50` (Ubuntu, macOS and Windows
+  with Python 3.11 and 3.12, plus Docker, CodeQL, dependency audit,
+  benchmarks and the aggregate gate).
 
 ## [1.0.0]
 
