@@ -36,7 +36,7 @@ every import a constellation line, patterns and conflicts are marked in the log.
 - **Context engine** — intent analysis, keyword/seed ranking, BFS dependency expansion, hard token budgets
 - **Model provider** — configure an OpenAI-compatible chat endpoint from the dashboard (hosted APIs or local Ollama); API keys stay server-side and are never returned by the settings API
 - **Agent loop** — builds repository context, calls the configured model, reviews proposed edits against real files, and refuses unanchored or unparsable changes; applying is a separate, explicit step
-- **Live dashboard** — SSE event stream, interactive canvas star chart, file explorer, patch review, execution monitor, telemetry sparklines
+- **Live dashboard** — SSE event stream, interactive canvas star chart, file explorer, patch review, execution monitor, telemetry sparklines, dark and light themes, and keyboard navigation for the explorer, tab strip and chart
 
 ## Install
 
@@ -112,12 +112,38 @@ variable). Each repo gets its own deterministic graph database.
 | Panel | What it shows |
 |---|---|
 | **Explorer** | full filesystem tree of the registered repo |
-| **Star Chart** | knowledge graph as an interactive star map — degree-sized stars, selection reticle, zoom/pan |
+| **Star Chart** | knowledge graph as an interactive star map — degree-sized stars, selection reticle, zoom/pan; the sample is a connected neighbourhood grown from the highest-degree nodes |
 | **Inspector** | spectral breakdown of the selected node: dependencies, dependents |
 | **Context** | live context packs: tokens, nodes, confidence + top-ranked files |
 | **Monitor** | pipeline progress from the SSE stream |
 | **Patch Review** | per-file review with apply/reject actions |
 | **Runtime / Telemetry / Signal Log** | store health, memory gauge, latency sparks, live event feed |
+
+The page has a dark **Observatory console** theme and a light alternative. The
+header toggle is remembered across reloads in `localStorage` (`astra.theme`), and
+an inline head script applies the saved choice before the page paints. Sizes
+step from a 4px rhythm and rendered text is never below 11px; the workspace
+dock shows one panel at a time and the layout reflows to two columns below
+1180px and one below 720px.
+
+The Explorer tree and the panel tab strip are keyboard operable. Tree items are
+`role="treeitem"`: arrows move focus, `←`/`→` collapse and expand a folder, and
+`Enter`/`Space` activate. The tab strip is a `role="tablist"` with a roving
+tabindex — the active tab is the only one in the tab order — and `←`/`→`,
+`Home` and `End` move between tabs. `Ctrl+K` opens the command palette, `1`–`7`
+jump straight to a panel, and `/` focuses the file filter.
+
+The star chart canvas takes focus and carries `role="img"` with a written label:
+arrow keys pan, `+`/`-` zoom and `0` fits the view. Pointer drag pans, the wheel
+zooms around the cursor, and two fingers pinch on touch screens.
+
+The chart no longer draws two unrelated slices of storage. `/api/graph/sample`
+returns a connected subgraph: it seeds from the highest-degree nodes, grows
+neighbourhoods from them, and keeps only edges whose two endpoints are in the
+sample. The node limit is clamped to 10–600 (default 50) and the payload is
+capped at 2,000 edges. Empty and failed panels name the state and the next step
+— "No repository open yet" with an **Add repository** action, or
+"Could not list <repo>" with the underlying message.
 
 ## Architecture
 
@@ -191,7 +217,14 @@ The dashboard is exercised in a real browser, not only through `TestClient`:
 Against this repository it indexed 207 files into 1,929 nodes and 2,250 edges,
 drew the star chart, read the parser registry from `/api/status` (11 languages,
 22 extensions) and returned a 5,768-token context pack against an 8,000-token
-budget with no console errors.
+budget with no console errors. Its assertions also cover every dock panel:
+exactly one is visible and unclipped, the page does not scroll sideways at
+1440, 1280 or 390px, no rendered text is below 11px, and the theme choice
+survives a reload; screenshots are written to `ui-artifacts/`.
+`tests/test_graph_sample.py` pins the chart sample itself: every edge references
+two sampled nodes, the neighbourhood grows from the hub, a graph smaller than
+the limit is returned whole, the result is stable between calls, and a graph
+with no edges still returns nodes.
 
 ### Known limitations
 

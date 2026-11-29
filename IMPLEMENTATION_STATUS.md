@@ -56,6 +56,25 @@ Coverage is measured with the `coverage` package in branch mode. The
 standard-library line tracer remains as a fallback when the package is absent,
 and it says so rather than reporting a line percentage as branch coverage.
 
+## Dashboard changes in the working tree (not yet in a CI run)
+
+The items below are implemented in the working tree and, where noted, covered by
+local tests; they are uncommitted. None is part of the verified baseline above,
+and no CI run is claimed.
+
+| Item | Implementation | Evidence | Status |
+|---|---|---|---|
+| Dark/light theme with persisted toggle | `dashboard_real.html`: `:root` dark palette, `[data-theme="light"]` overrides, inline head script and `applyTheme()` using `localStorage` key `astra.theme`, toggle `#themeToggle` | Browser test clicks the toggle, reloads and asserts `data-theme="light"` persists | Implemented in working tree; not CI-verified |
+| 4px spacing rhythm, 11px minimum text, responsive dock | CSS sizes step from 4px; `@media` breakpoints at 1360, 1180, 900 and 720px; one dock pane visible at a time | Browser test measures one visible pane, no clipping, no sideways scroll at 1440/1280/390px, and no text below 11px | Implemented in working tree; not CI-verified |
+| Keyboard-navigable explorer | Tree items emitted by `treeNodeMarkup` as `role="treeitem"` with `tabindex="0"`; arrow focus movement, Left/Right collapse/expand, Enter/Space activate | `tests/test_ui_browser.py` keyboard palette/panel flow; `tests/test_dashboard_frontend.py` asserts tree markup and that the tree arrow handler moves focus | Implemented in working tree; not CI-verified |
+| Accessible tab strip | `role="tablist"` with roving tabindex (active tab `0`, others `-1`), `aria-selected`, `aria-controls`, Left/Right wrapping, Home/End | Browser test asserts exactly one `aria-selected` tab and one visible pane per tab | Implemented in working tree; not CI-verified |
+| Keyboard, pointer and touch chart | Canvas `#gCanvas` with `tabindex="0"`, `role="img"`, `aria-label`; arrow pan, `+`/`-`/`0`; pointer drag; wheel zoom anchored at cursor; two-finger pinch | Source-level only; the browser test does not simulate wheel or touch | Implemented in working tree; interaction not browser-tested |
+| Connected graph sample | `dashboard_app._connected_sample`: highest-degree seeds, BFS neighbourhood, edges filtered to sampled endpoints; `/api/graph/sample` clamps nodes to 10–600 (default 50) and caps edges at 2,000 | `tests/test_graph_sample.py` (new, untracked); not part of the committed baseline | Implemented in working tree; not CI-verified |
+| Honest empty/error states | Explorer shows "No repository open yet" with an **Add repository** action; load failures render "Could not list <repo>" plus the error message | Source-level only; browser test exercises the populated path | Implemented in working tree; not CI-verified |
+
+Screenshots produced by the browser test are written to `ui-artifacts/`, which is
+untracked; they are local artefacts, not published documentation.
+
 ## Implemented capabilities
 
 - Unified repository ingestion and filesystem scanning, including ignore rules,
