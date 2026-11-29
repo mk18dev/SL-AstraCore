@@ -36,8 +36,9 @@ that carries this file, and from the CI run on that commit.
 | CI required gate | Passed in CI |
 
 The CI evidence is run
-[#46242915376](https://github.com/mk18dev/SL-AstraCore/actions/runs/46242915376)
-on commit `7449894` (11/11 jobs, including the aggregate gate).
+[#46245484486](https://github.com/mk18dev/SL-AstraCore/actions/runs/46245484486)
+on commit `2e63a50`, the code commit this file accompanies: 11/11 jobs,
+including the aggregate gate.
 
 The dashboard was also exercised in a real Chromium session against this
 repository: registration and indexing through the API produced 1,929 nodes and
