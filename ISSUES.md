@@ -39,8 +39,8 @@ Baseline منتشرشدهٔ قبلی: commit
 - Retrieval gold set: MRR ۰٫۹۴۴ و top-1 ۰٫۸۸۹ روی ۹ پرسش
 - Docker build/smoke، CodeQL و dependency audit: در CI سبز
 - CI required gate: سبز — اجرای
-  [#46245484486](https://github.com/mk18dev/SL-AstraCore/actions/runs/46245484486)
-  روی commit `2e63a50` (هر ۱۱ job)
+  [#46260788008](https://github.com/mk18dev/SL-AstraCore/actions/runs/46260788008)
+  روی commit `e791a52` (هر ۱۵ job، شامل job مرورگر واقعی و Python 3.13)
 
 ## موارد باز
 
