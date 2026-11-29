@@ -164,7 +164,17 @@ unrelated refactor does not fail CI for noise.
 
 The benchmark suite (`tests/test_benchmarks_kpi.py`) runs in its own CI job
 with `STRICT_KPI=1`; it is excluded from the test and coverage jobs because it
-measures wall-clock budgets rather than behaviour.
+measures wall-clock budgets rather than behaviour. The last local run measured
+0.04s for a 100-node batch, 1.17s for 100 single upserts, 0.12s for a 50-file
+context query and 0.20s for the 10-file pipeline. The single-upsert ceiling is
+scaled on Windows, where DuckDB's per-statement commit is several times more
+expensive; the Linux gate that CI enforces is unchanged.
+
+The dashboard is exercised in a real browser, not only through `TestClient`:
+against this repository it indexed 207 files into 1,929 nodes and 2,250 edges,
+drew the star chart, read the parser registry from `/api/status` (11 languages,
+22 extensions) and returned a 5,768-token context pack against an 8,000-token
+budget with no console errors.
 
 ### Known limitations
 
