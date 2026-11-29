@@ -175,8 +175,245 @@ def test_the_dashboard_renders_live_data_in_a_real_browser(live_server):
             assert "est. tokens" in stats
             assert "/ 8,000" in stats or "/ 8000" in stats
 
+            # Relevance arrives on the ranker's own scale; the panel must show
+            # a share of the pack, never "2827%".
+            scores = page.eval_on_selector_all(
+                ".tf-score", "els => els.map(e => e.textContent.trim())"
+            )
+            assert scores, "the context pack rendered no file rows"
+            for score in scores:
+                assert 0 <= int(score.rstrip("%")) <= 100, score
+
             page.screenshot(path=str(ROOT / "tests-output-dashboard.png"))
         finally:
             browser.close()
 
     assert console_errors == [], f"the page logged errors: {console_errors}"
+
+
+TABS = [
+    ("context", "tab-context"),
+    ("monitor", "tab-monitor"),
+    ("patch", "tab-patch"),
+    ("proposal", "tab-proposal"),
+    ("runtime", "tab-runtime"),
+    ("telemetry", "tab-telemetry"),
+    ("signals", "tab-signals"),
+]
+
+
+def _open_dashboard(page, base: str, name: str) -> None:
+    page.goto(base + "/docs")
+    page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
+    page.goto(base)
+    playwright_api.expect(page.locator("#repoSelect")).to_contain_text(
+        name, timeout=30000
+    )
+
+
+@pytest.mark.ui
+def test_the_workspace_switches_panels_without_clipping(live_server):
+    """Every panel opens fully, and the layout never spills sideways.
+
+    The page used to stack four panels in a 215px row, so the Proposal panel
+    was sliced in half and the Context call to action sat below the fold. Those
+    are visible defects, so the test measures the rendered boxes instead of
+    trusting the markup.
+    """
+    base, headers = live_server
+    out = ROOT / "ui-artifacts"
+    out.mkdir(exist_ok=True)
+
+    with playwright_api.sync_playwright() as playwright:
+        browser = _launch(playwright.chromium)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors: list[str] = []
+        page.on(
+            "console",
+            lambda message: errors.append(message.text)
+            if message.type == "error"
+            else None,
+        )
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        try:
+            repo = _register_and_wait(page, base, headers)
+            _open_dashboard(page, base, repo["name"])
+            page.wait_for_timeout(1500)
+
+            # Exactly one panel is visible, and it fits inside the dock.
+            for slug, pane_id in TABS:
+                page.click(f"#tabbtn-{slug}")
+                page.wait_for_timeout(200)
+                layout = page.evaluate(
+                    """paneId => {
+                        const dock = document.querySelector('.dock');
+                        const dockBox = dock.getBoundingClientRect();
+                        const panes = [...document.querySelectorAll('.dock-pane')];
+                        const visible = panes.filter(p => !p.hidden);
+                        const pane = document.getElementById(paneId);
+                        const box = pane.getBoundingClientRect();
+                        return {
+                            visible: visible.length,
+                            ids: visible.map(p => p.id),
+                            height: Math.round(box.height),
+                            bottom: Math.round(box.bottom),
+                            dockBottom: Math.round(dockBox.bottom),
+                            tabIndex: [...document.querySelectorAll('.dock-tab')]
+                                .filter(b => b.getAttribute('aria-selected') === 'true').length,
+                        };
+                    }""",
+                    pane_id,
+                )
+                assert layout["visible"] == 1, f"{slug} shows {layout['ids']}"
+                assert layout["tabIndex"] == 1
+                assert layout["height"] >= 120, f"{slug} pane is only {layout['height']}px"
+                assert layout["bottom"] <= layout["dockBottom"] + 2, (
+                    f"{slug} pane overflows the dock by "
+                    f"{layout['bottom'] - layout['dockBottom']}px"
+                )
+                page.screenshot(path=str(out / f"panel-{slug}.png"))
+
+            # Nothing may slide sideways at any working width.
+            for width, height in ((1440, 900), (1280, 800), (390, 844)):
+                page.set_viewport_size({"width": width, "height": height})
+                page.wait_for_timeout(250)
+                over = page.evaluate(
+                    """() => ({
+                        scrollWidth: document.documentElement.scrollWidth,
+                        innerWidth: window.innerWidth,
+                    })"""
+                )
+                assert over["scrollWidth"] <= over["innerWidth"] + 1, (
+                    f"page scrolls sideways at {width}px: {over}"
+                )
+
+            # No readable text may be smaller than 11px.
+            page.set_viewport_size({"width": 1440, "height": 900})
+            page.wait_for_timeout(250)
+            tiny = page.evaluate(
+                """() => {
+                    const bad = [];
+                    document.querySelectorAll('body *').forEach(el => {
+                        const style = getComputedStyle(el);
+                        if (style.display === 'none' || style.visibility === 'hidden') return;
+                        if (el.children.length) return;
+                        const text = el.textContent.trim();
+                        if (!text) return;
+                        const px = parseFloat(style.fontSize);
+                        if (px < 11) bad.push(text.slice(0, 30) + ' @' + px);
+                    });
+                    return bad;
+                }"""
+            )
+            assert tiny == [], f"text below 11px: {tiny}"
+
+            page.screenshot(path=str(out / "final-desktop.png"))
+        finally:
+            browser.close()
+
+    assert errors == [], f"the page logged errors: {errors}"
+
+
+@pytest.mark.ui
+def test_the_shortcuts_palette_and_tree_filters_work(live_server):
+    """The discovery affordances actually do something in a browser."""
+    base, headers = live_server
+    out = ROOT / "ui-artifacts"
+    out.mkdir(exist_ok=True)
+
+    with playwright_api.sync_playwright() as playwright:
+        browser = _launch(playwright.chromium)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors: list[str] = []
+        page.on(
+            "console",
+            lambda message: errors.append(message.text)
+            if message.type == "error"
+            else None,
+        )
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        try:
+            repo = _register_and_wait(page, base, headers)
+            _open_dashboard(page, base, repo["name"])
+            page.wait_for_timeout(1500)
+
+            # Ctrl+K opens the palette; typing filters it; Escape closes it.
+            page.evaluate("document.activeElement && document.activeElement.blur()")
+            page.keyboard.press("Control+k")
+            playwright_api.expect(page.locator("#palette")).to_be_visible(timeout=5000)
+            page.fill("#paletteInput", "patch")
+            page.wait_for_timeout(200)
+            assert page.eval_on_selector_all(".palette-item", "els => els.length") > 0
+            page.screenshot(path=str(out / "palette.png"))
+            page.keyboard.press("Escape")
+            playwright_api.expect(page.locator("#palette")).to_be_hidden()
+
+            # Number keys jump straight to a panel.
+            page.evaluate("document.activeElement && document.activeElement.blur()")
+            page.keyboard.press("5")
+            page.wait_for_timeout(250)
+            assert page.evaluate(
+                "() => !document.getElementById('tab-runtime').hidden"
+            )
+
+            # The explorer starts folded and narrows when filtered.
+            page.click("#tabbtn-context")
+            page.wait_for_timeout(250)
+            all_rows = page.eval_on_selector_all(".tree-item", "els => els.length")
+            page.fill("#explorerFilter", "orchestrator")
+            page.wait_for_timeout(250)
+            filtered = page.eval_on_selector_all(".tree-item", "els => els.length")
+            assert 0 < filtered < all_rows, (
+                f"filter kept {filtered} of {all_rows} rows"
+            )
+            assert page.eval_on_selector_all(".tree-item mark", "els => els.length") > 0
+            page.screenshot(path=str(out / "explorer-filter.png"))
+            page.fill("#explorerFilter", "")
+
+            # Roving tabindex: exactly one row is a Tab stop, not every row.
+            stops = page.eval_on_selector_all(
+                '.tree-item[tabindex="0"]', "els => els.length"
+            )
+            assert stops == 1, f"{stops} tree rows are in the Tab order"
+
+            # The chart is usable from the keyboard alone: focus it and press
+            # Enter to inspect the best-connected star.
+            page.fill("#ctxQuery", "")
+            page.focus("#gCanvas")
+            page.wait_for_timeout(150)
+            page.keyboard.press("Enter")
+            page.wait_for_timeout(400)
+            chosen = page.input_value("#ctxQuery")
+            assert chosen, "Enter on the focused chart selected no node"
+
+            # The add dialog keeps Tab inside and returns focus when it closes.
+            page.click('.topbar button:has-text("Add repository")')
+            page.wait_for_selector("#mAdd.open", timeout=5000)
+            for _ in range(7):
+                page.keyboard.press("Tab")
+            inside = page.evaluate(
+                "() => document.getElementById('mAdd').contains(document.activeElement)"
+            )
+            assert inside, "Tab escaped the modal dialog"
+            page.keyboard.press("Escape")
+            returned = page.evaluate("() => document.activeElement?.textContent || ''")
+            assert "Add repository" in returned, "focus did not return to the trigger"
+
+            # Theme choice survives a reload.
+            page.click("#themeToggle")
+            page.wait_for_timeout(200)
+            assert page.evaluate(
+                "() => document.documentElement.dataset.theme"
+            ) == "light"
+            page.screenshot(path=str(out / "light-theme.png"))
+            page.reload()
+            page.wait_for_timeout(1500)
+            assert page.evaluate(
+                "() => document.documentElement.dataset.theme"
+            ) == "light", "the theme choice did not survive a reload"
+            page.click("#themeToggle")
+            page.wait_for_timeout(200)
+        finally:
+            browser.close()
+
+    assert errors == [], f"the page logged errors: {errors}"

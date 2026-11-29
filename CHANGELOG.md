@@ -4,6 +4,77 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Dashboard and graph-sample work.
+
+### Added
+
+- **Observatory console redesign.** The single page now has a dark instrument
+  theme and a light alternative. The header toggle stores the choice in
+  `localStorage` under `astra.theme`, and an inline head script applies it before
+  paint. Layout steps from a 4px rhythm, rendered text is never below 11px, and
+  the workspace dock shows one panel at a time, reflowing to two columns below
+  1180px and one below 720px.
+- **Keyboard access.** Explorer items are `role="treeitem"` and respond to
+  arrows (focus), `←`/`→` (collapse/expand) and `Enter`/`Space` (activate). The
+  tab strip is a `role="tablist"` with a roving tabindex, wrapping `←`/`→`,
+  `Home` and `End`. The chart canvas is focusable with `role="img"` and a
+  written label; arrows pan, `+`/`-` zoom and `0` fits. `Ctrl+K` opens the
+  command palette, `1`–`7` jump to a panel, and `/` focuses the file filter.
+- **Pointer and touch chart control.** Wheel zoom is anchored at the cursor,
+  pointer drag pans, and a two-finger pinch zooms on touch screens.
+- **Connected graph sample.** `/api/graph/sample` now returns a connected
+  subgraph via `_connected_sample` in `dashboard_app.py`: it seeds from the
+  highest-degree nodes, grows neighbourhoods from them, and keeps only edges
+  whose two endpoints are in the sample. The node limit is clamped to 10–600
+  (default 50) and the payload is capped at 2,000 edges.
+- **Graph-sample tests.** `tests/test_graph_sample.py` checks that edges only
+  reference sampled nodes, that the sample is connected from the hub, that a
+  small graph is returned whole, that the result is stable between calls, and
+  that an edge-less graph still returns nodes.
+
+### Changed
+
+- Empty and failed panels name the state and the next step: the no-repository
+  explorer offers an **Add repository** action, and a load failure appends the
+  underlying error message.
+- `tests/test_ui_browser.py` switches every dock panel and asserts one visible,
+  unclipped pane; checks that the page does not scroll sideways at 1440, 1280
+  and 390px; checks that no rendered text is below 11px; checks that the theme
+  survives a reload; and writes screenshots to `ui-artifacts/`.
+- `tests/test_dashboard_frontend.py` anchors its tree-keyboard assertion on the
+  `treeNodeMarkup` handler and the tree-item `keydown` block, so it no longer
+  passes on an unrelated earlier `ArrowDown` listener.
+
+### Fixed
+
+- **Stale patch text could be applied to another file.** Selecting a second file
+  kept the first file's diff and an enabled **Apply** button until the new
+  response arrived, and the apply path did not check that the text came from the
+  current analysis. The body now clears and disables on selection, responses are
+  sequence-guarded, an edit after analysis forces a fresh one, and apply refuses
+  an analysis of different text.
+- **Modals did not trap Tab.** The add-repository dialog and model settings now
+  cycle focus inside the dialog and return it to the trigger on close.
+- **The file tree was not roving.** Every row was a Tab stop; now exactly one
+  row is, and the arrow keys move that stop.
+- **Process memory showed 0.00 GB twice a cycle.** The health poll rendered with
+  no memory figure and overwrote the status reading; the last real value is kept.
+- **Chart labels collided with stars and with each other.** Names get a dark
+  halo, an ellipsis instead of a mid-word cut, and the label count adapts to the
+  chart width.
+- **Stat strip left a dead column** when the optional warnings card was hidden,
+  and the last-scan value used a different type size; the strip now fills its
+  row evenly.
+- **Dock tabs were unreachable on narrow screens** with mouse only; the strip
+  now shows a scroll affordance and keeps horizontal overscroll contained.
+- **Reduced motion made shimmer and pulse run at 1000 Hz** instead of stopping
+  them.
+- **Light theme's muted text sat on the AA boundary**; it is one step darker.
+- **Clicking a file overwrote a question being typed** in the context field; the
+  automatic value only replaces an empty or page-filled field.
+
 ## [1.1.0] — 2026-11-29
 
 A hardening release. No public API was removed; the dashboard and CLI keep

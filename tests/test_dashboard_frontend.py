@@ -101,17 +101,26 @@ def test_canvas_has_keyboard_pan_and_zoom():
 
 
 def test_tree_is_keyboard_navigable():
-    assert 'tabindex="0"' in _body_of("buildTree"), "tree items are not focusable"
-    assert 'role="treeitem"' in _body_of("buildTree")
+    markup = _body_of("treeNodeMarkup")
+    assert 'role="treeitem"' in markup
+    # Roving tabindex: rows start out of the Tab order and renderExplorer
+    # promotes exactly one, so a 200-file folder is one stop, not 200.
+    assert 'tabindex="-1"' in markup, "tree rows must not each be a Tab stop"
+    render = _body_of("renderExplorer")
+    assert "tabIndex = 0" in render and "tabIndex = -1" in render, "no roving tabindex"
     assert "ArrowDown" in SOURCE and "ArrowUp" in SOURCE, "no arrow-key navigation in the tree"
-    # The old check sliced a fixed 400 characters after the first "keydown" and
-    # OR-ed it against a substring test, so it either passed for any edit or
-    # broke on a CRLF checkout. Assert the arrow handler actually moves focus.
-    arrow_handler = re.search(
-        r"addEventListener\(\s*'keydown'.*?ArrowDown(.*?)\}\)", SOURCE, re.S
+    # The handler must be the one bound to tree items, not any earlier keydown
+    # listener (the palette also answers ArrowDown). Anchor on the tree-item
+    # lookup, then assert it actually moves focus.
+    tree_handler = re.search(
+        r"document\.addEventListener\('keydown'.*?closest\?\.\('\.tree-item'\).*?\n\}\);",
+        SOURCE,
+        re.S,
     )
-    assert arrow_handler, "no arrow-key handler found"
-    assert ".focus()" in arrow_handler.group(1), "the arrow keys never move focus"
+    assert tree_handler, "no keydown handler for tree items"
+    block = tree_handler.group(0)
+    assert "ArrowDown" in block and "ArrowUp" in block, "tree arrows are not handled here"
+    assert ".focus()" in block, "the arrow keys never move focus"
 
 
 def test_modal_manages_focus():
@@ -119,6 +128,33 @@ def test_modal_manages_focus():
     assert "function openAddModal()" in SOURCE
     assert "repoPathInput').focus()" in SOURCE, "opening the modal must move focus into it"
     assert "_addModalReturnFocus" in SOURCE, "closing must return focus to the trigger"
+    assert "function trapFocus" in SOURCE and "openDialog()" in SOURCE, "Tab can leave the dialog"
+
+
+def test_switching_files_clears_the_previous_patch():
+    """A stale diff could be applied to the newly selected path."""
+    body = _body_of("loadDiff")
+    assert "patchSeq" in body, "an old response can overwrite a newer diff"
+    assert "aria-busy" in body
+    head = body.split("await", 1)[0]
+    assert "analysis: null" in head, "the old analysis survives until the response"
+    assert "Loading" in head, "the old body stays on screen while the next file loads"
+
+
+def test_apply_requires_an_analysis_of_the_current_text():
+    body = _body_of("applyPatch")
+    assert "patchState.analysis" in body and "patchState.analyzed" in body
+    assert body.index("patchState.analysis") < body.index("api('POST'")
+
+
+def test_runtime_memory_survives_the_health_refresh():
+    body = _body_of("renderRuntime")
+    assert "lastMemoryMb" in body, "the health poll still blanks the memory reading"
+    assert "d.memory_mb" in body
+
+
+def test_a_file_click_does_not_overwrite_a_typed_question():
+    assert "setContextQuery" in _body_of("selectFile")
 
 
 def test_runtime_stream_uses_bearer_fetch_not_eventsource():
