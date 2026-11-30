@@ -24,8 +24,11 @@ rubric and the contrast measurements are in `docs/UI_AUDIT.md`.
   arrows (focus), `←`/`→` (collapse/expand) and `Enter`/`Space` (activate). The
   tab strip is a `role="tablist"` with a roving tabindex, wrapping `←`/`→`,
   `Home` and `End`. The chart canvas is focusable with `role="img"` and a
-  written label; arrows pan, `+`/`-` zoom and `0` fits. `Ctrl+K` opens the
-  command palette, `1`–`7` jump to a panel, and `/` focuses the file filter.
+  written label; arrows pan, `+`/`-` zoom and `0` fits. `N`/`P` step through the
+  visible stars in degree order and a polite live region reads out each star's
+  name, type and link count; the stepped star is ringed and labelled. `Ctrl+K`
+  opens the command palette, `1`-`7` jump to a panel, and `/` focuses the file
+  filter.
 - **Pointer and touch chart control.** Wheel zoom is anchored at the cursor,
   pointer drag pans, and a two-finger pinch zooms on touch screens.
 - **Connected graph sample.** `/api/graph/sample` now returns a connected
@@ -73,6 +76,10 @@ rubric and the contrast measurements are in `docs/UI_AUDIT.md`.
   row evenly.
 - **Dock tabs were unreachable on narrow screens** with mouse only; the strip
   now shows a scroll affordance and keeps horizontal overscroll contained.
+- **The chart encoded type by colour alone.** The legend and inspector already
+  named the type, but a screen-reader user had no way to reach an individual
+  star. `N`/`P` now walk the visible stars in degree order, a polite live region
+  reads "name, type, N links", and the stepped star gets a ring and a label.
 - **Reduced motion made shimmer and pulse run at 1000 Hz** instead of stopping
   them.
 - **Light theme's muted text sat on the AA boundary**; it is one step darker.
