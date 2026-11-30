@@ -71,7 +71,7 @@ jobs:
             refs/tags/v*) ;;
             *) echo "Publishing requires dispatching this workflow on a v* tag." >&2; exit 1 ;;
           esac
-          VERSION="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          VERSION="$(python scripts/release_version.py)"
           test "$VERSION" = "${REF_NAME#v}" || {
             echo "Tag $REF_NAME does not match package version $VERSION" >&2
             exit 1
@@ -113,7 +113,7 @@ jobs:
             refs/tags/v*) ;;
             *) echo "Publishing requires dispatching this workflow on a v* tag." >&2; exit 1 ;;
           esac
-          VERSION="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          VERSION="$(python scripts/release_version.py)"
           test "$VERSION" = "${REF_NAME#v}" || {
             echo "Tag $REF_NAME does not match package version $VERSION" >&2
             exit 1
