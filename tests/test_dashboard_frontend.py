@@ -100,6 +100,24 @@ def test_canvas_has_keyboard_pan_and_zoom():
     assert "'+'" in body and "'-'" in body, "no keyboard zoom"
 
 
+def test_chart_has_a_text_alternative_per_star():
+    """Colour alone carried the star type; N/P and a live region spell it out."""
+    assert 'id="chartAnnounce"' in SOURCE, "no live region for the selected star"
+    assert 'aria-live="polite"' in SOURCE
+    announce = _body_of("announceStar")
+    assert "starLabel" in announce, "the live region does not use the star label"
+    label = _body_of("starLabel")
+    assert "typeName" in label and "degree" in label, "the announcement omits type or degree"
+    select = _body_of("selectNode")
+    assert "announceStar" in select, "selecting a star does not announce it"
+    body = _body_of("setupCanvas")
+    for key in ("'n'", "'p'"):
+        assert key in body, f"{key} does not step through stars"
+    assert "stepStar" in body, "the keyboard path does not walk the star order"
+    step = _body_of("stepStar")
+    assert "visibleNodes" in step and "hoverNodeId" in step, "N/P ignores the visible stars"
+
+
 def test_tree_is_keyboard_navigable():
     markup = _body_of("treeNodeMarkup")
     assert 'role="treeitem"' in markup
