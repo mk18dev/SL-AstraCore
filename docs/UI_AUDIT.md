@@ -40,12 +40,15 @@ source audit of every state and handler.
 - Chart labels get a halo, a real ellipsis and a width-aware count.
 - Stat strip, dock tabs, modal height, disabled buttons and hover states fixed.
 - Reduced motion stops infinite animations instead of speeding them up.
+- `N`/`P` walk the chart star by star and a polite live region reads each one
+  (name, type, links); the stepped star gets a ring and a label. The selection
+  ring no longer relies on `strokeStyle = "var(--chart-gold)"`, which canvas
+  ignores.
 
 ## Known limits (not defects)
 
-- The star chart encodes node type by colour; the legend and the inspector give
-  the same information in text, but the chart itself has no per-star text
-  alternative.
+- The chart shows a connected sample (up to 600 nodes) rather than the whole
+  graph; the HUD says how many of the repository's nodes are shown.
 - The chart keeps a dark sky in the light theme on purpose; its palette is
   separate from the page theme.
 - Automated evidence is the Chromium test suite (`tests/test_ui_browser.py`),

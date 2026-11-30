@@ -377,10 +377,18 @@ def test_the_shortcuts_palette_and_tree_filters_work(live_server):
             assert stops == 1, f"{stops} tree rows are in the Tab order"
 
             # The chart is usable from the keyboard alone: focus it and press
-            # Enter to inspect the best-connected star.
+            # Enter to inspect the best-connected star. N/P step through the
+            # stars and the live region reads out each one.
             page.fill("#ctxQuery", "")
             page.focus("#gCanvas")
             page.wait_for_timeout(150)
+            page.keyboard.press("n")
+            page.wait_for_timeout(150)
+            said = page.locator("#chartAnnounce").inner_text()
+            assert said and "links" in said, f"N read out no star: {said!r}"
+            page.keyboard.press("p")
+            page.wait_for_timeout(100)
+            assert page.locator("#chartAnnounce").inner_text(), "P announced nothing"
             page.keyboard.press("Enter")
             page.wait_for_timeout(400)
             chosen = page.input_value("#ctxQuery")
