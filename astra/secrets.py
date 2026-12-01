@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import base64
 import contextlib
+import ctypes
 import sys
 from typing import Any
 
@@ -65,8 +66,14 @@ def _dpapi_transform(payload: bytes, *, protect: bool) -> bytes:
         c_uint32,
         cast,
         create_string_buffer,
-        windll,
     )
+
+    # ``ctypes.windll`` is a Windows-only attribute, and mypy checks this file
+    # with the platform of the CI runner, so it is resolved at runtime instead
+    # of being imported by name.
+    windll = getattr(ctypes, "windll", None)
+    if windll is None:
+        raise OSError("Windows data protection is not available on this platform")
 
     class DataBlob(Structure):
         _fields_ = [("cbData", c_uint32), ("pbData", POINTER(c_char))]
