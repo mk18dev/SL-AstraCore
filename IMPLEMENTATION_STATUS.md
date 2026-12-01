@@ -1,7 +1,7 @@
 # SL-AstraCore — implementation status
 
 Last local verification: 2026-12-01
-(previous published CI baseline: commit `ec7d3b1c7c9835d789037787d07348209d462b0b`)
+(latest green CI: run 46755297919 on commit `cda370f`)
 
 This file replaces the October 1 status snapshot. Historical performance
 numbers from that snapshot are not treated as current measurements.

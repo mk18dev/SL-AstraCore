@@ -19,6 +19,10 @@ browser tests passed, coverage 95.4% statements / 90.9% branches, and the strict
 KPI suite passed. Every fix below has a regression test in
 `tests/test_audit_regressions.py` unless another file is named.
 
+Confirmed by [CI run 46755297919](https://github.com/mk18dev/SL-AstraCore/actions/runs/46755297919)
+on `cda370f`: all 15 jobs green, including the Linux, macOS and Windows test
+matrix, the real-Chromium UI job and the strict-KPI benchmarks job.
+
 - **Keys at rest.** New `astra/secrets.py` seals each provider key with the OS
   keyring, then Windows DPAPI, and only falls back to a `0600` file when neither
   exists. `providers.json` is version 2 with an explicit `scheme`, version 1

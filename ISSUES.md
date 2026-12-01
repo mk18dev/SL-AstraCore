@@ -2,6 +2,9 @@
 
 آخرین بررسی محلی: ۲۰۲۶-۱۲-۰۱
 
+Baseline تأییدشدهٔ فعلی: commit `cda370f` با اجرای سبز
+[#46755297919](https://github.com/mk18dev/SL-AstraCore/actions/runs/46755297919)
+
 Baseline منتشرشدهٔ قبلی: commit
 `ec7d3b1c7c9835d789037787d07348209d462b0b`
 
@@ -41,8 +44,8 @@ Baseline منتشرشدهٔ قبلی: commit
 - Retrieval gold set: MRR ۰٫۹۴۴ و top-1 ۰٫۸۸۹ روی ۹ پرسش
 - Docker build/smoke، CodeQL و dependency audit: در CI سبز
 - CI required gate: سبز — اجرای
-  [#46267048251](https://github.com/mk18dev/SL-AstraCore/actions/runs/46267048251)
-  روی commit `168d809` (هر ۱۵ job، شامل job مرورگر واقعی و Python 3.13)
+  [#46755297919](https://github.com/mk18dev/SL-AstraCore/actions/runs/46755297919)
+  روی commit `cda370f` (هر ۱۵ job، شامل job مرورگر واقعی و Python 3.13)
 
 ## فهرست موارد و وضعیت نهایی
 
