@@ -663,6 +663,11 @@ def test_model_settings_save_and_report_where_the_key_lives(live_server):
             state = page.locator("#providerKeyState")
             # Another test in this module may have configured a provider first;
             # both honest openings are acceptable, a blank or stale one is not.
+            # The advice text is a placeholder until the config request answers,
+            # so wait for the dynamic state instead of reading it too early.
+            playwright_api.expect(state).to_have_text(
+                re.compile(r"^(An API key is |No API key saved)"), timeout=10000
+            )
             opening = state.inner_text()
             assert opening.startswith("An API key is ") or "No API key saved" in opening, opening
 

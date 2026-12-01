@@ -57,6 +57,7 @@ def dpapi_available() -> bool:
 def _dpapi_transform(payload: bytes, *, protect: bool) -> bytes:
     """Run CryptProtectData / CryptUnprotectData over raw bytes."""
     # Imported here so this module still imports on Linux and macOS.
+    import ctypes  # noqa: PLC0415
     from ctypes import (  # noqa: PLC0415
         POINTER,
         Structure,
@@ -65,8 +66,13 @@ def _dpapi_transform(payload: bytes, *, protect: bool) -> bytes:
         c_uint32,
         cast,
         create_string_buffer,
-        windll,
     )
+
+    # ``ctypes.windll`` exists only on Windows; looking it up by name keeps
+    # mypy on Linux and macOS from failing the type check for the whole tree.
+    windll: Any = getattr(ctypes, "windll", None)
+    if windll is None:
+        raise OSError("Windows data protection is unavailable on this platform")
 
     class DataBlob(Structure):
         _fields_ = [("cbData", c_uint32), ("pbData", POINTER(c_char))]
