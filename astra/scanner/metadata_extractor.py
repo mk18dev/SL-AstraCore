@@ -3,6 +3,18 @@ import os
 from astra.models.repository import FileKind, FileMetadata
 
 
+def _strip_leading_dot_slash(path: str) -> str:
+    """Remove leading ``./`` segments without eating a leading dot of a name.
+
+    ``str.lstrip("./")`` removes *characters*, not the prefix, so it turned
+    ``.env`` into ``env`` and gave a dotfile the same id as a plain file with
+    the dotless name.
+    """
+    while path.startswith("./"):
+        path = path[2:]
+    return path
+
+
 class MetadataExtractor:
     def __init__(self, root_path, language_detector, binary_detector, hash_engine, max_file_size_kb, hash_algorithm="sha256"):
         self._root = os.path.abspath(root_path)
@@ -48,8 +60,8 @@ class MetadataExtractor:
         ), None
 
     def deterministic_id(self, rel_path):
-        normalized = rel_path.replace("\\", "/").lstrip("./").lower()
-        return self._hash_engine.hash_string(normalized)
+        normalized = _strip_leading_dot_slash(rel_path.replace("\\", "/"))
+        return self._hash_engine.hash_string(normalized.lower())
 
     def _text_profile(self, path, is_binary):
         if is_binary:

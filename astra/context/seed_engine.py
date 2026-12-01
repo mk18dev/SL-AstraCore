@@ -24,9 +24,12 @@ class SeededContextEngine:
     _MAX_NODES = 60
     _MAX_SNIPPET_LINES = 80
 
-    def __init__(self, storage, repo_root: str | None = None):
+    def __init__(self, storage, repo_root: str | None = None, model: str | None = None):
         self.storage = storage
         self.repo_root = Path(repo_root).resolve() if repo_root else None
+        # Kept for the pack-time budget: counting needs the tokenizer hint, and
+        # the budget is built per request because max_tokens is per request.
+        self._model = model
 
     @staticmethod
     def _truncate_to_tokens(text: str, token_limit: int) -> str:
@@ -107,7 +110,7 @@ class SeededContextEngine:
         effective_budget = (
             max_tokens if max_tokens and max_tokens > 0 else MAX_BUDGET
         )
-        budget = TokenBudget(max_budget=effective_budget)
+        budget = TokenBudget(max_budget=effective_budget, model=self._model)
         seed_ids = list(dict.fromkeys(seed_nodes))
         queue = deque((node_id, 0) for node_id in seed_ids)
         discovered: dict[str, tuple[Any, int]] = {}
@@ -254,7 +257,7 @@ class SeededContextEngine:
                 "max_nodes": self._MAX_NODES,
                 "seed_count": len(seed_ids),
                 "selected_seed_count": included_seeds,
-                "token_estimator": "conservative-utf8-heuristic",
+                "token_estimator": budget.counter_name,
                 "token_budget_enforced": True,
             },
         )

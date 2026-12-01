@@ -12,6 +12,51 @@ Verified by [CI run 46312181223](https://github.com/mk18dev/SL-AstraCore/actions
 on `c13b84b`: all 15 jobs green, including the real-Chromium UI job. The UI
 rubric and the contrast measurements are in `docs/UI_AUDIT.md`.
 
+### Hardening — 2026-12-01
+
+Measured on this working tree: 923 non-UI tests passed (4 skipped), 6 real
+browser tests passed, coverage 95.4% statements / 90.9% branches, and the strict
+KPI suite passed. Every fix below has a regression test in
+`tests/test_audit_regressions.py` unless another file is named.
+
+- **Keys at rest.** New `astra/secrets.py` seals each provider key with the OS
+  keyring, then Windows DPAPI, and only falls back to a `0600` file when neither
+  exists. `providers.json` is version 2 with an explicit `scheme`, version 1
+  files migrate on load, and the settings API reports `key_at_rest` so a weaker
+  backend is visible instead of implied.
+- **Streaming.** `OpenAICompatibleProvider.stream()` reads OpenAI-style SSE with
+  a 4 MiB ceiling and refuses redirects and mid-stream errors.
+  `POST /api/agent/stream` emits `context`, `delta`, `review` and `error`, and
+  the AI panel paints deltas as they arrive. A real-Chromium test against a fake
+  streaming provider proves the partial reply is rendered before the review.
+- **Exact token counts.** `TokenBudget`/`ContextEngine` use `tiktoken` when it is
+  installed and the configured model is known; the pack reports the counter name
+  in `token_estimator`, so the UI no longer claims an estimate is exact.
+- **Relative imports.** The Python adapter kept only `node.module`, so
+  `from ..utils import a` resolved to the sibling package and
+  `from . import sibling` was dropped. The dotted form and `level` now reach the
+  resolver.
+- **Incremental analysis.** Enrichment ran only over re-parsed files, so an
+  incremental index deleted repository-wide patterns and conflicts. It now sees
+  every file the run can see, preserves analytic nodes when enrichment yields
+  nothing, and the pattern/conflict graphs are finally populated from stored
+  nodes.
+- **Context packs.** `IRContextPack` now carries `patterns`, `conflicts`,
+  `decisions` and `vault_context`; the selector computed them and the builder
+  threw them away.
+- **Ranking caches.** Vocabulary and embedding caches are invalidated after a
+  successful index, so an edited file stops ranking by its old text.
+- **Realtime stream.** The SSE cursor was `len(deque)`, which freezes once the
+  log is full; it is now monotonic, with stale cursors recovering the retained
+  window instead of stalling.
+- **Input limits.** Request bodies are capped at 16 MiB and patch/reply text at
+  2 M/1 M characters; a non-integer `from_sequence` is a 400, not a 500.
+- **Stable ids.** `lstrip("./")` turned `.env` into `env`; only the real `./`
+  prefix is stripped now.
+- **TLS and protection.** `astra serve --tls-cert/--tls-key` serves HTTPS.
+  Branch protection on `main` is active (force-pushes and deletion blocked,
+  direct pushes still allowed) and was confirmed by reading the GitHub API back.
+
 ### Added
 
 - **Observatory console redesign.** The single page now has a dark instrument

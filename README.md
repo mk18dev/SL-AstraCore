@@ -34,9 +34,9 @@ every import a constellation line, patterns and conflicts are marked in the log.
 - **Persistent knowledge graph** — DuckDB (default) or SQLite, incremental indexing with atomic batch upserts
 - **Graph enrichment** — design-pattern detection (`repository`, `factory`, …), naming-convention analysis and cross-module naming-conflict detection, all wired into the index pipeline
 - **Context engine** — intent analysis, keyword/seed ranking, BFS dependency expansion, hard token budgets
-- **Model provider** — configure an OpenAI-compatible chat endpoint from the dashboard (hosted APIs or local Ollama); API keys stay server-side and are never returned by the settings API
+- **Model provider** - configure an OpenAI-compatible chat endpoint from the dashboard (hosted APIs or local Ollama); the key is never returned by the settings API and is sealed at rest with the OS keyring or Windows DPAPI (a `0600` file only when neither backend exists)
 - **Agent loop** — builds repository context, calls the configured model, reviews proposed edits against real files, and refuses unanchored or unparsable changes; applying is a separate, explicit step
-- **Live dashboard** — SSE event stream, interactive canvas star chart, file explorer, patch review, execution monitor, telemetry sparklines, dark and light themes, and keyboard navigation for the explorer, tab strip and chart
+- **Live dashboard** - SSE event stream, interactive canvas star chart, file explorer, patch review, an AI review panel that paints the model reply as it streams, execution monitor, telemetry sparklines, dark and light themes, and keyboard navigation for the explorer, tab strip and chart
 
 ## Install
 
@@ -67,6 +67,13 @@ python dashboard_app.py
 astra index F:\path\to\repo
 astra context F:\path\to\repo "how does authentication work"
 astra serve --port 8780
+```
+
+Serving beyond loopback? A bearer token over plain HTTP is not a control, so
+TLS is one flag pair away (both halves are required):
+
+```bash
+astra serve --port 8780 --tls-cert cert.pem --tls-key key.pem
 ```
 
 ### Ask a question and get a reviewed edit
@@ -173,16 +180,16 @@ RepositoryScanner → ParserRegistry → ImportResolver → DuckDB/SQLite
 
 ```bash
 python -m pytest tests/ -q
-python -m mypy astra/ dashboard_app.py          # Success: no issues in 104 files
+python -m mypy astra/ dashboard_app.py          # Success: no issues in 106 files
 python -m ruff check astra/ tests/ dashboard_app.py   # All checks passed
 python coverage.py                              # branch coverage + gate
 ```
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
-ruleset. The last full local run reported **870 passing tests (5 skipped)** with
-the browser test included, of which the matrix CI job runs 869 (it deselects the
-`ui` marker), **95.7% statement coverage** (6,157 / 6,350) and **90.9% branch
-coverage** (1,557 / 1,712) over the `astra/` package.
+ruleset. The last full local run reported **923 passing non-browser tests
+(4 skipped)** plus **6 real-Chromium tests**; the matrix CI job runs the 923 (it
+deselects the `ui` marker), **95.4% statement coverage** (6,465 / 6,693) and
+**90.9% branch coverage** (1,654 / 1,820) over the `astra/` package.
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,
@@ -193,9 +200,10 @@ unrelated refactor does not fail CI for noise.
 
 The benchmark suite (`tests/test_benchmarks_kpi.py`) runs in its own CI job
 with `STRICT_KPI=1`; it is excluded from the test and coverage jobs because it
-measures wall-clock budgets rather than behaviour. The last local run measured
-0.04s for a 100-node batch, 0.80s for 100 single upserts, 0.10s for a 50-file
-context query and 0.15s for the 10-file pipeline. The single-upsert ceiling is
+measures wall-clock budgets rather than behaviour. The last local run with
+`STRICT_KPI=1` measured 0.057s for a 100-node batch, 1.08s for 100 single
+upserts, 0.126s cold and 0.06s warm for a 50-file context query, and 0.256s for
+the 10-file pipeline. The single-upsert ceiling is
 scaled on Windows, where DuckDB's per-statement commit is several times more
 expensive; the Linux gate that CI enforces is unchanged.
 
