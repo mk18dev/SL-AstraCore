@@ -43,9 +43,28 @@ def test_log_since_returns_only_new_events():
     assert again == []
 
 
+def test_the_cursor_keeps_advancing_after_the_window_is_full():
+    """The bug this pins: the cursor was len(deque), which stops growing once
+    the deque is full, so after max_log events every poll returned nothing and
+    the realtime panel went permanently silent."""
+    logging.disable(logging.CRITICAL)
+    bus = EventBus(max_log=10)
+    for i in range(50):
+        bus.emit(_event(f"e{i}"))
+
+    assert bus.cursor == 50
+    # A consumer that was already caught up still gets the events that arrive
+    # after the window filled, which is what the old implementation lost.
+    bus.emit(_event("e50"))
+    fresh, cursor = bus.log_since(50)
+    assert [e.event_type for e in fresh] == ["e50"]
+    assert cursor == 51
+
+
 def test_a_cursor_left_past_the_trim_point_does_not_hide_events():
-    """After a flush or a trim the old index is out of range. Returning the
-    whole log is correct; returning nothing would silently stall the stream."""
+    """After a flush or a trim the old cursor is out of range. Returning the
+    whole retained window is correct; returning nothing would silently stall
+    the stream."""
     logging.disable(logging.CRITICAL)
     bus = EventBus(max_log=10)
     for i in range(50):
@@ -53,14 +72,17 @@ def test_a_cursor_left_past_the_trim_point_does_not_hide_events():
 
     new_events, cursor = bus.log_since(999)
     assert len(new_events) == 10
-    assert cursor == 10
+    assert cursor == 50
 
-    # A cursor inside the retained window slices from the current positions.
-    # Indices are not stable across a trim — the deque dropped the front, so
-    # slot 5 now holds e45, not e5 — which is exactly why an out-of-range
-    # cursor has to fall back to the whole window rather than guess.
-    windowed, _ = bus.log_since(5)
+    # A cursor inside the retained window is an absolute position, so it
+    # slices only the events after it.
+    windowed, _ = bus.log_since(45)
     assert [e.event_type for e in windowed] == [f"e{i}" for i in range(45, 50)]
+
+    # A cursor older than the window has lost events; the whole window comes
+    # back once rather than a silently empty response.
+    ancient, _ = bus.log_since(5)
+    assert [e.event_type for e in ancient] == [f"e{i}" for i in range(40, 50)]
 
 
 def test_flush_empties_the_log():
@@ -69,7 +91,11 @@ def test_flush_empties_the_log():
     bus.emit(_event())
     bus.flush()
     assert bus.log() == []
-    assert bus.log_since(0) == ([], 0)
+    # The cursor is monotonic: flushing drops the retained events but must not
+    # rewind the positions a connected consumer has already seen.
+    assert bus.cursor == 1
+    assert bus.log_since(1) == ([], 1)
+    assert bus.log_since(0) == ([], 1)
 
 
 if __name__ == "__main__":

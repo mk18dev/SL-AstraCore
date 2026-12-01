@@ -45,11 +45,13 @@ virtual environment outside the source tree.
 Nothing about PyPI can be configured from this repository, so these steps have
 to be done once by the account owner:
 
-1. **Confirm the distribution name is free.** `pyproject.toml` declares
-   `name = "astra"`. If that name is already taken on PyPI (very likely for a
-   short generic word), either rename it there and here, or publish under a
-   prefix such as `sl-astracore`. The upload fails with `403` if the name is
-   taken and this account does not own it.
+1. **Choose the distribution name.** `pyproject.toml` declares
+   `name = "astra"`. Checked against PyPI on 2026-12-01: `astra` is taken
+   (1.3.0) and so is `astra-core` (0.1.0). `astracore`, `sl-astracore`,
+   `slastra` and `astra-core-platform` were free. Rename `[project].name` to the
+   chosen name (the import package can stay `astra`), then create the pending
+   publisher with that exact name. Publishing under the current `astra` name is
+   not possible without access to the project that owns it.
 2. **Create a pending trusted publisher** on PyPI: *Your projects* → *Publishing*
    → *Add a new pending publisher*, with:
    - PyPI Project Name: the `name` from `pyproject.toml`

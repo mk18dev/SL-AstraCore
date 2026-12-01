@@ -70,5 +70,7 @@ strict_equality = true
 check_untyped_defs = true
 
 [[tool.mypy.overrides]]
-module = ["psutil"]
+# Both are optional at runtime; the code degrades without them and mypy should
+# not demand stubs the project intentionally does not depend on.
+module = ["psutil", "keyring"]
 ignore_missing_imports = true

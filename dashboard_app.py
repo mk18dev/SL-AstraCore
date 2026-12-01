@@ -5,6 +5,7 @@ import asyncio
 import os
 import secrets
 from collections import Counter, defaultdict, deque
+from functools import partial
 from typing import Any, Optional, Sequence
 
 from fastapi import FastAPI, HTTPException, Request
@@ -49,6 +50,13 @@ _tracer = Tracer()
 
 _EXPLORER_MAX_DEPTH = 12
 _EXPLORER_MAX_ENTRIES = 5000
+
+# Bounds for a single request. The dashboard is a local, single-user tool, but
+# "local" is not a defence against a buggy client sending a 500 MB JSON body,
+# and the process would die holding it. 16 MiB still fits a whole-file patch.
+_MAX_BODY_BYTES = 16 * 1024 * 1024
+_MAX_PATCH_TEXT_CHARS = 2_000_000
+_MAX_REPLY_CHARS = 1_000_000
 
 # Journal for execution mutations (patch applies); replayable via /api/executions/replay.
 _astra_home = os.environ.get("ASTRA_HOME") or os.path.join(os.path.expanduser("~"), ".astra")
@@ -101,6 +109,29 @@ async def _guard_requests(request: Request, call_next):
             status_code=401,
             content={"detail": "invalid or missing bearer token"},
         )
+
+    # A body is read into memory before any handler validates its fields, so a
+    # single oversized request could exhaust the process. Refusing on the
+    # declared length is cheap and covers every browser and HTTP client; the
+    # per-field caps in the handlers cover what a chunked body would slip past.
+    declared = request.headers.get("content-length")
+    if declared:
+        try:
+            size = int(declared)
+        except ValueError:
+            return JSONResponse(
+                status_code=400, content={"detail": "invalid Content-Length"}
+            )
+        if size > _MAX_BODY_BYTES:
+            return JSONResponse(
+                status_code=413,
+                content={
+                    "detail": (
+                        f"request body is {size} bytes; the limit is "
+                        f"{_MAX_BODY_BYTES} bytes"
+                    )
+                },
+            )
 
     origin = request.headers.get("origin")
     if origin:
@@ -367,7 +398,13 @@ def graph_sample(path: str, limit: int = 50):
 def context_pack(path: str, query: str, max_tokens: int = 8000):
     root = str(Path(path).resolve())
     _get_or_create(root)
-    pack = _orchestrator.query_context(root, seed_node_ids=[], query_intent=query, max_tokens=max_tokens)
+    pack = _orchestrator.query_context(
+        root,
+        seed_node_ids=[],
+        query_intent=query,
+        max_tokens=max_tokens,
+        model=_configured_model(),
+    )
     _metrics.increment("context.queries", tags={"repo": root})
     _emit("context_built", {"repo": root, "query": query, "nodes": len(pack.nodes)})
     # "estimated_tokens" is the pack's own estimated size, not the budget.
@@ -382,6 +419,10 @@ def context_pack(path: str, query: str, max_tokens: int = 8000):
         "estimated_tokens": estimated,
         "total_tokens": pack.total_tokens,
         "token_budget": pack.token_budget,
+        # Which counter produced the number: an exact tokenizer name, or the
+        # conservative estimate. The panel can say so instead of implying
+        # exactness it does not have.
+        "token_estimator": pack.metadata.get("token_estimator"),
         "truncated": bool(pack.token_budget and estimated > pack.token_budget),
         "confidence": pack.confidence,
         "score": pack.confidence,
@@ -594,6 +635,15 @@ async def patch_apply(payload: Optional[dict] = None):
         raise HTTPException(status_code=400, detail="file_path is required")
     if not isinstance(old_text, str) or not isinstance(new_text, str):
         raise HTTPException(status_code=400, detail="old_text and new_text must be strings")
+    for label, value in (("old_text", old_text), ("new_text", new_text)):
+        if len(value) > _MAX_PATCH_TEXT_CHARS:
+            raise HTTPException(
+                status_code=413,
+                detail=(
+                    f"{label} is {len(value)} characters; the limit is "
+                    f"{_MAX_PATCH_TEXT_CHARS}"
+                ),
+            )
 
     try:
         fingerprint = await run_in_threadpool(
@@ -780,7 +830,17 @@ async def replay_executions(payload: Optional[dict] = None):
         })
 
     if from_sequence is not None:
-        count = engine.replay_from_sequence(int(from_sequence), _collect)
+        try:
+            sequence = int(from_sequence)
+        except (TypeError, ValueError):
+            raise HTTPException(
+                status_code=400, detail="from_sequence must be an integer"
+            ) from None
+        if sequence < 0:
+            raise HTTPException(
+                status_code=400, detail="from_sequence cannot be negative"
+            )
+        count = engine.replay_from_sequence(sequence, _collect)
     else:
         count = engine.replay(_collect)
 
@@ -800,7 +860,10 @@ async def event_stream(request: Request):
     from sse_starlette.sse import EventSourceResponse
 
     async def event_generator():
-        last_idx = len(_event_bus.log())
+        # Start at the absolute cursor, not len(log): after more than max_log
+        # events the two differ, and the stream would replay the retained
+        # window on every new tab.
+        last_idx = _event_bus.cursor
         try:
             while True:
                 if await request.is_disconnected():
@@ -896,6 +959,14 @@ def _provider_store() -> ProviderConfigStore:
     return ProviderConfigStore()
 
 
+def _configured_model() -> str | None:
+    """The configured model id, or None. Token counting must not fail a query."""
+    try:
+        return _provider_store().load().model or None
+    except ProviderConfigurationError:
+        return None
+
+
 @app.get("/api/providers/config")
 def get_provider_config():
     """Return non-secret provider settings. The API key is never serialized."""
@@ -965,11 +1036,14 @@ async def agent_run(payload: Optional[dict] = None):
             raise HTTPException(status_code=400, detail="max_tokens must be between 256 and 32000")
 
         pack = await run_in_threadpool(
-            _orchestrator.query_context,
-            root,
-            [],
-            query,
-            budget,
+            partial(
+                _orchestrator.query_context,
+                root,
+                [],
+                query,
+                budget,
+                model=config.model,
+            )
         )
         result = await run_in_threadpool(
             run_agent,
@@ -996,13 +1070,153 @@ async def agent_run(payload: Optional[dict] = None):
             {
                 "path": edit.path,
                 "reason": edit.reason,
-                "added": diff.added,
-                "removed": diff.removed,
-                "modified": diff.modified,
+                "added": sorted(diff.added),
+                "removed": sorted(diff.removed),
+                "modified": sorted(diff.modified),
             }
             for edit, (_path, diff) in zip(result.edits, result.diffs, strict=False)
         ],
     }
+
+
+@app.post("/api/agent/stream")
+async def agent_stream(payload: Optional[dict] = None):
+    """The same review as /api/agent/run, streamed token by token.
+
+    The model reply is server-sent events: ``context`` once, ``delta`` per
+    content chunk, then either ``review`` (the structured result the panel
+    already knows how to render) or ``error``. Nothing is written to disk.
+    """
+    import json
+
+    from sse_starlette.sse import EventSourceResponse
+    from starlette.concurrency import iterate_in_threadpool
+
+    from astra.agent.loop import build_prompt, parse_edits, review
+
+    payload = payload or {}
+    query = str(payload.get("query", "")).strip()
+    if not query or len(query) > 4000:
+        raise HTTPException(status_code=400, detail="query must contain 1–4000 characters")
+    candidate = str(Path(str(payload.get("path", ""))).resolve())
+    root = _confine_to_registered_repo(candidate)
+    _get_or_create(root)
+
+    budget = payload.get("max_tokens", 8000)
+    try:
+        budget = int(budget)
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=400, detail="max_tokens must be an integer") from None
+    if not 256 <= budget <= 32000:
+        raise HTTPException(status_code=400, detail="max_tokens must be between 256 and 32000")
+
+    try:
+        config = _provider_store().load()
+        provider = OpenAICompatibleProvider(config)
+    except ProviderConfigurationError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+    pack = await run_in_threadpool(
+        partial(
+            _orchestrator.query_context,
+            root,
+            [],
+            query,
+            budget,
+            model=config.model,
+        )
+    )
+    prompt = build_prompt(query, pack)
+
+    def events():
+        yield {
+            "event": "context",
+            "data": json.dumps(
+                {
+                    "nodes": len(pack.nodes),
+                    "tokens": pack.total_tokens,
+                    "token_budget": pack.token_budget,
+                    "model": config.model,
+                }
+            ),
+        }
+        collected: list[str] = []
+        try:
+            for delta in provider.stream(prompt):
+                collected.append(delta)
+                yield {"event": "delta", "data": json.dumps({"text": delta})}
+        except (ProviderConfigurationError, ProviderRequestError) as exc:
+            yield {
+                "event": "error",
+                "data": json.dumps({"detail": str(exc)}),
+            }
+            return
+
+        edits, warnings = parse_edits("".join(collected))
+        if warnings:
+            result = {
+                "status": "rejected",
+                "risk": "unknown",
+                "confidence": 0.0,
+                "downstream": 0,
+                "warnings": list(warnings),
+                "edits": [],
+            }
+        else:
+            reviewed = review(
+                tuple(edits),
+                root,
+                downstream_counts=lambda relative: _dependent_count(root, relative),
+            )
+            result = {
+                "status": "reviewed" if reviewed.applies_cleanly else "rejected",
+                "risk": reviewed.risk,
+                "confidence": reviewed.confidence,
+                "downstream": reviewed.downstream,
+                "warnings": list(reviewed.warnings),
+                "edits": [
+                    {
+                        "path": edit.path,
+                        "reason": edit.reason,
+                        "added": sorted(diff.added),
+                        "removed": sorted(diff.removed),
+                        "modified": sorted(diff.modified),
+                    }
+                    for edit, (_path, diff) in zip(
+                        reviewed.edits, reviewed.diffs, strict=False
+                    )
+                ],
+            }
+        result["context"] = {
+            "nodes": len(pack.nodes),
+            "tokens": pack.total_tokens,
+            "token_budget": pack.token_budget,
+        }
+        yield {"event": "review", "data": json.dumps(result)}
+
+    return EventSourceResponse(iterate_in_threadpool(events()))
+
+
+def _dependent_count(root: str, relative: str) -> int:
+    """How many nodes an edit to this file reaches; advisory, never fatal."""
+    try:
+        from astra.graph.query_engine import GraphQueryEngine
+        from astra.storage.backend import StorageProvider
+
+        rec = _get_or_create(root)
+        storage = StorageProvider(
+            backend=rec.storage_backend, db_path=rec.db_path
+        ).create()
+        storage.connect()
+        try:
+            analysis = GraphQueryEngine(storage).impact_analysis(
+                f"file:{relative}", depth=2
+            )
+            return max(len(analysis.nodes) - 1, 0)
+        finally:
+            storage.close()
+    except Exception:  # noqa: BLE001 - the count is advisory
+        return 0
 
 
 @app.post("/api/agent/propose")
@@ -1020,34 +1234,26 @@ async def agent_propose(payload: Optional[dict] = None):
     payload = payload or {}
     root = _confine_to_registered_repo(str(Path(payload.get("path", "")).resolve()))
     reply = payload.get("reply", "")
+    if not isinstance(reply, str):
+        raise HTTPException(status_code=400, detail="reply must be a string")
+    if len(reply) > _MAX_REPLY_CHARS:
+        raise HTTPException(
+            status_code=413,
+            detail=(
+                f"reply is {len(reply)} characters; the limit is "
+                f"{_MAX_REPLY_CHARS}"
+            ),
+        )
 
     edits, warnings = parse_edits(reply)
     if warnings:
         return {"status": "rejected", "warnings": list(warnings), "edits": []}
 
-    def dependents(relative: str) -> int:
-        """How many nodes an edit to this file reaches. A bad count must not
-        fail the review, so it degrades to zero rather than propagating."""
-        try:
-            rec = _get_or_create(root)
-            from astra.graph.query_engine import GraphQueryEngine
-            from astra.storage.backend import StorageProvider
-
-            storage = StorageProvider(
-                backend=rec.storage_backend, db_path=rec.db_path
-            ).create()
-            storage.connect()
-            try:
-                analysis = GraphQueryEngine(storage).impact_analysis(
-                    f"file:{relative}", depth=2
-                )
-                return max(len(analysis.nodes) - 1, 0)
-            finally:
-                storage.close()
-        except Exception:  # noqa: BLE001 - the count is advisory
-            return 0
-
-    result = review(tuple(edits), root, downstream_counts=dependents)
+    result = review(
+        tuple(edits),
+        root,
+        downstream_counts=lambda relative: _dependent_count(root, relative),
+    )
 
     return {
         "status": "reviewed" if result.applies_cleanly else "rejected",
@@ -1059,9 +1265,9 @@ async def agent_propose(payload: Optional[dict] = None):
             {
                 "path": edit.path,
                 "reason": edit.reason,
-                "added": diff.added,
-                "removed": diff.removed,
-                "modified": diff.modified,
+                "added": sorted(diff.added),
+                "removed": sorted(diff.removed),
+                "modified": sorted(diff.modified),
             }
             for edit, (_path, diff) in zip(result.edits, result.diffs, strict=False)
         ],

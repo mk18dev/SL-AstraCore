@@ -1,3 +1,5 @@
+from typing import Callable
+
 from astra.core.logger import get_logger
 from astra.core.lifecycle import Lifecycle
 from astra.context.task_analyzer import TaskAnalyzer
@@ -11,7 +13,13 @@ logger = get_logger("astra.context.context_engine")
 
 
 class ContextEngine:
-    def __init__(self, knowledge_graph, document_frequency=None, files_indexed=None):
+    def __init__(
+        self,
+        knowledge_graph,
+        document_frequency=None,
+        files_indexed=None,
+        model: str | None = None,
+    ):
         self._kg = knowledge_graph
         self._task_analyzer = TaskAnalyzer()
         self._graph_query = GraphQuery(knowledge_graph)
@@ -20,7 +28,7 @@ class ContextEngine:
             document_frequency=document_frequency,
             files_indexed=files_indexed,
         )
-        self._token_budget = TokenBudget()
+        self._token_budget = TokenBudget(model=model)
         self._strategy_engine = StrategyEngine()
         self._selector = ContextSelector(self._graph_query, self._ranking)
         self._lifecycle = Lifecycle()
@@ -28,6 +36,16 @@ class ContextEngine:
     def set_budget(self, budget: int) -> None:
         """Set the pack budget from a public method, not a private attribute."""
         self._token_budget.set_budget(budget)
+
+    @property
+    def counter_name(self) -> str:
+        """Name of the counter behind token_estimate, for pack metadata."""
+        return self._token_budget.counter_name
+
+    @property
+    def token_counter(self) -> Callable[[str], int]:
+        """The counter itself, for sizing text the budget will later charge."""
+        return self._token_budget.count
 
     def carried_over_frequencies(self):
         """Document frequencies computed or reused by this pack build."""

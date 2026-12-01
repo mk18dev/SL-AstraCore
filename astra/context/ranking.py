@@ -30,6 +30,24 @@ _VECTOR_CACHE_LIMIT = 8192
 _EMBEDDING_FLOOR = 0.12
 
 
+def invalidate_file_caches(*paths: str) -> None:
+    """Forget cached vocabulary and embeddings for `paths` (all when empty).
+
+    Callers that change a file on disk have to call this. Without it the cache
+    keeps scoring a file by the text it had when it was first read, which is
+    invisible until someone restarts the process and the ranking changes.
+    """
+    if paths:
+        wanted = set(paths)
+        for path in wanted:
+            _SOURCE_TERMS_CACHE.pop(path, None)
+        for key in [key for key in _VECTOR_CACHE if key[0] in wanted]:
+            _VECTOR_CACHE.pop(key, None)
+        return
+    _SOURCE_TERMS_CACHE.clear()
+    _VECTOR_CACHE.clear()
+
+
 def _degree(count: int) -> float:
     """log1p so a hub with 178 edges is not 30x a file with 6."""
     import math

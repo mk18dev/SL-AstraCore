@@ -1,6 +1,6 @@
 # SL-AstraCore — implementation status
 
-Last local verification: 2026-11-29
+Last local verification: 2026-12-01
 (previous published CI baseline: commit `ec7d3b1c7c9835d789037787d07348209d462b0b`)
 
 This file replaces the October 1 status snapshot. Historical performance
@@ -24,17 +24,18 @@ that carries this file, and from the CI run on that commit.
 
 | Gate | Verified result |
 |---|---|
-| Tests (local, Windows, Playwright present) | 870 passed, 5 skipped |
-| Tests (CI matrix job, `ui` deselected) | 869 passed, 5 skipped |
+| Tests (local, Windows, non-UI) | 923 passed, 4 skipped |
+| Tests (local, real browser) | 6 passed — Playwright drives Chromium against a live uvicorn |
+| Tests (CI matrix job, `ui` deselected) | 923 passed, 4 skipped |
 | Tests (CI matrix) | 9/9 green — Ubuntu, macOS, Windows × Python 3.11, 3.12, 3.13 |
 | Ruff | Passed — all checks passed |
-| mypy | Passed — no issues in 105 source files |
-| Coverage for astra/ | 95.7% statements (6,157 / 6,350), 90.9% branches (1,557 / 1,712) |
+| mypy | Passed — no issues in 106 source files |
+| Coverage for astra/ | 95.4% statements (6,465 / 6,693), 90.9% branches (1,654 / 1,820) |
 | Coverage gate | 94% statements / 88% branches |
 | Graph ground truth | 10 language corpora; symbols, lines, recorded imports, resolved `IMPORTS` edges and `BELONGS_TO` compared for equality |
 | Retrieval quality | MRR 0.94, top-1 0.89 on the gold-set corpus; gated at 0.80 / 0.70 |
-| Browser UI | 1 test, real Chromium, dedicated CI job (canvas pixels, live parser counts, context pack) |
-| Performance KPIs | Passed locally with `STRICT_KPI=1`: batch 100 writes 0.04s, 100 single upserts 0.80s, 50-file context 0.10s, 10-file pipeline 0.15s |
+| Browser UI | 6 tests, real Chromium: live data, panel layout, shortcuts/tree filters, streamed AI review, model-settings round trip with the reported key backend, and a 4-width × 2-theme render matrix |
+| Performance KPIs | Passed locally with `STRICT_KPI=1`: batch 100 writes 0.057s, 100 single upserts 1.08s, 50-file context 0.126s cold / 0.06s warm, 10-file pipeline 0.256s |
 | Docker build and smoke | Passed in CI |
 | CodeQL and dependency audit | Passed in CI |
 | CI required gate | Passed in CI |
@@ -78,6 +79,29 @@ in `docs/UI_AUDIT.md`.
 Screenshots produced by the browser test are written to `ui-artifacts/`, which is
 ignored; they are local artefacts, not published documentation.
 
+## Hardening pass (2026-12-01)
+
+A read-only audit produced eight defects that were invisible from the API's point
+of view: every request returned 200, the index reported success, and the broken
+behaviour was in the data. All are fixed and each has a regression test in
+`tests/test_audit_regressions.py` plus the files named below.
+
+| Defect | Fix | Test |
+|---|---|---|
+| Relative imports lost their package level, so `from ..utils import a` resolved to the sibling package and `from . import sibling` was dropped | `astra/parser/python_adapter.py` emits the dotted module form and its `level` | `test_relative_imports_resolve_to_the_module_they_name` |
+| Incremental indexing ran enrichment only over the files that changed, deleting repository-wide patterns and conflicts | `astra/runtime/orchestrator.py` enriches from every file the run can see and preserves analytic nodes when enrichment yields nothing | `test_incremental_reindex_keeps_patterns_from_unchanged_files` |
+| `_kg.patterns`/`_kg.conflicts` were never populated, and `IRContextPack` dropped the analysis the selector computed | `astra/runtime/context_builder.py` joins stored analytic nodes into those graphs and fills `patterns`/`conflicts`/`decisions`/`vault_context`; `astra/graph/enrichment.py` persists their details in metadata | `test_context_pack_returns_the_patterns_and_conflicts_it_detected` |
+| Ranking vocabulary/embedding caches were never invalidated, so an edited file ranked by its old text until restart | `astra/context/ranking.py:invalidate_file_caches`, called after a successful index | `test_a_reindex_invalidates_the_ranking_cache` |
+| The SSE cursor was `len(deque)`, which stops growing at `max_log`, silently freezing the realtime panel | `astra/runtime/event_bus.py` keeps a monotonic cursor and recovers a stale one | `test_the_cursor_keeps_advancing_after_the_window_is_full` |
+| `from_sequence: "abc"` produced a 500 instead of a 400 | `dashboard_app.py` validates the sequence | `test_replay_rejects_a_non_integer_sequence` |
+| No bound on request bodies or patch text, so one request could exhaust the process | `dashboard_app.py` enforces a 16 MiB body ceiling and caps patch/reply text | `test_a_declared_oversized_body_is_refused` |
+| `lstrip("./")` turned `.env` into `env`, colliding with a plain file | `astra/scanner/metadata_extractor.py` strips the `./` prefix only | `test_a_dotfile_and_a_dotless_name_get_different_ids` |
+
+The browser suite also grew from one test to five: the streamed AI reply is now
+verified to paint while the request is in flight (a fake OpenAI-compatible server
+delivers it in many deltas), and a 4-width × 2-theme matrix measures every cell
+for sideways scroll, a collapsed dock, or a hidden repository selector.
+
 ## Implemented capabilities
 
 - Unified repository ingestion and filesystem scanning, including ignore rules,
@@ -90,14 +114,22 @@ ignored; they are local artefacts, not published documentation.
   headings and `[[wiki links]]` become nodes and edges instead of being parsed
   and discarded.
 - Persistent graph/storage backends and source-grounded context retrieval.
-- Ranked context packs with a bounded estimated-token budget.
+- Ranked context packs with a bounded token budget. An optional `tiktoken`
+  counter gives exact counts for the configured model when installed; otherwise
+  the pack reports the name of the conservative estimator it used, so a caller
+  cannot mistake an estimate for an exact count.
 - Authenticated local dashboard/API, explicit repository confinement, and
   bearer-authenticated runtime streaming.
 - Dashboard provider settings for OpenAI-compatible chat-completions endpoints.
-  The API key is never returned by the settings API.
+  The API key is never returned by the settings API, and it is sealed at rest
+  through the OS keyring or Windows DPAPI (see the security section).
 - AI review builds context, calls the configured model, and reviews proposed
-  edits against repository files. Review does not write files; apply remains a
-  separate explicit operation.
+  edits against repository files. `POST /api/agent/stream` streams the reply as
+  server-sent events (`context`, `delta`, `review`, `error`), and the AI panel
+  paints the deltas while the request is still in flight. Review does not write
+  files; apply remains a separate explicit operation.
+- Optional TLS for the dashboard (`astra serve --tls-cert --tls-key`), because a
+  bearer token over plain HTTP on a network link is not a meaningful control.
 - Wheel build/install checks and Docker smoke testing in CI.
 
 ## Security and deployment posture
@@ -107,30 +139,32 @@ ignored; they are local artefacts, not published documentation.
 - Docker binds inside the container to `0.0.0.0`; publish only behind a trusted
   TLS-terminating reverse proxy and firewall.
 - Provider keys are stored in `$ASTRA_HOME/providers.json` (default
-  `~/.astra/providers.json`). POSIX mode is set to `0600`; the secret is
-  plaintext at rest. Windows operators must protect the directory with ACLs.
-- The dashboard is single-user bearer-token auth, not multi-user RBAC.
-- Branch protection is not confirmed active. The required settings are
-  documented in [docs/BRANCH_PROTECTION.md](docs/BRANCH_PROTECTION.md), but the
-  connected GitHub integration exposes read operations only for those
-  administration settings.
+  `~/.astra/providers.json`). Each key is sealed with the OS keyring when one is
+  available, then Windows DPAPI; if neither backend exists the file is written
+  `0600` and the settings API reports `key_at_rest: "plain"` so the weaker state
+  is visible rather than implied. Version 1 files are migrated on load.
+- The dashboard is single-user bearer-token auth, not multi-user RBAC. TLS is
+  opt-in (`--tls-cert`/`--tls-key`) for the case where loopback is not the whole
+  story.
+- Branch protection on `main` is active and was confirmed by reading the GitHub
+  API: force-pushes and branch deletion are blocked, while direct pushes still
+  work (this is a single-maintainer flow). `enforce_admins` is off so the owner
+  is not locked out. See [docs/BRANCH_PROTECTION.md](docs/BRANCH_PROTECTION.md).
 
 ## Known limitations — not represented as completed
 
 1. Provider protocol support is OpenAI-compatible chat completions only.
-   Native Anthropic/Gemini protocols and streaming model responses are not
-   implemented.
-2. The context budget uses a conservative UTF-8 heuristic, not a
-   model-specific tokenizer. The bound is enforced against that estimator; it
-   is not a guarantee of exact provider token counts.
-3. API keys are permission-restricted but not encrypted at rest.
-4. No built-in TLS termination, user accounts, or RBAC.
-5. Branch protection must be enabled and verified by a repository
-   administrator.
-6. Performance benchmarks have not been rerun on this current code baseline.
-   Numbers in older status documents are historical and must not be used as
-   current performance claims.
-7. Parser and graph relation coverage is language- and fixture-dependent.
+   Native Anthropic/Gemini protocols are not implemented. Streaming itself is
+   implemented for OpenAI-compatible endpoints and rendered by the dashboard.
+2. Exact token counts require `tiktoken` plus a known model id. Without it the
+   conservative estimator is used and named in pack metadata (`token_estimator`);
+   the budget bounds that number, not a provider-side token count.
+3. Keys are sealed with keyring/DPAPI when available; on a machine with neither
+   backend the fallback is a `0600` file, not encryption. The settings API
+   reports which state is in effect.
+4. TLS is opt-in only. There are no user accounts or RBAC; the dashboard remains
+   a single-user, loopback-first tool.
+5. Parser and graph relation coverage is language- and fixture-dependent.
    Presence of a parser does not imply complete call-graph or reference
    extraction for every language.
 

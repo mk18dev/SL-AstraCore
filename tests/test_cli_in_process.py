@@ -74,12 +74,59 @@ def test_context_reports_more_nodes_than_it_prints(repo, capsys, tmp_path, monke
 def test_serve_starts_uvicorn(repo, monkeypatch):
     started = {}
 
-    def fake_run(target, host, port):
-        started.update(target=target, host=host, port=port)
+    def fake_run(target, host, port, **tls):
+        started.update(target=target, host=host, port=port, **tls)
 
     monkeypatch.setattr(cli.uvicorn, "run", fake_run)
     assert cli.main(["serve", "--port", "9123"]) == 0
-    assert started == {"target": "dashboard_app:app", "host": "127.0.0.1", "port": 9123}
+    assert started == {
+        "target": "dashboard_app:app",
+        "host": "127.0.0.1",
+        "port": 9123,
+        # No certificate pair means plain HTTP, which is the local default.
+        "ssl_certfile": None,
+        "ssl_keyfile": None,
+    }
+
+
+def _cert_pair(tmp_path):
+    cert = tmp_path / "cert.pem"
+    key = tmp_path / "key.pem"
+    cert.write_text("certificate", encoding="utf-8")
+    key.write_text("key", encoding="utf-8")
+    return cert, key
+
+
+def test_serve_with_a_certificate_pair_serves_https(tmp_path, monkeypatch, capsys):
+    cert, key = _cert_pair(tmp_path)
+    started = {}
+    monkeypatch.setattr(
+        cli.uvicorn, "run", lambda target, **kw: started.update(target=target, **kw)
+    )
+    assert cli.main(["serve", "--tls-cert", str(cert), "--tls-key", str(key)]) == 0
+    assert started["ssl_certfile"] == str(cert)
+    assert started["ssl_keyfile"] == str(key)
+    assert "https://127.0.0.1:8780/" in capsys.readouterr().out
+
+
+def test_serve_refuses_half_a_certificate_pair(tmp_path, monkeypatch, capsys):
+    """uvicorn fails deep in the handshake with only one half; refusing here
+    turns that into an error the user can read."""
+    cert, _key = _cert_pair(tmp_path)
+    monkeypatch.setattr(cli.uvicorn, "run", lambda *a, **k: pytest.fail("started"))
+    assert cli.main(["serve", "--tls-cert", str(cert)]) == 2
+    assert "--tls-key" in capsys.readouterr().err
+
+
+def test_serve_refuses_a_certificate_file_that_does_not_exist(tmp_path, monkeypatch, capsys):
+    key = tmp_path / "key.pem"
+    key.write_text("key", encoding="utf-8")
+    monkeypatch.setattr(cli.uvicorn, "run", lambda *a, **k: pytest.fail("started"))
+    missing = tmp_path / "gone.pem"
+    assert cli.main(["serve", "--tls-cert", str(missing), "--tls-key", str(key)]) == 2
+    err = capsys.readouterr().err
+    assert "does not exist" in err
+    assert str(missing) in err
 
 
 def test_serve_defaults_to_a_port_that_does_not_collide(monkeypatch):

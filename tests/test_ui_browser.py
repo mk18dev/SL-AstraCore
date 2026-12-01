@@ -13,13 +13,17 @@ not need a browser. CI runs it in its own job.
 from __future__ import annotations
 
 import contextlib
+import json
+import re
 import os
 import socket
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -94,16 +98,18 @@ def _launch(browser_type):
     return browser_type.launch(headless=True, **({"channel": channel} if channel else {}))
 
 
-def _register_and_wait(page, base: str, headers: dict[str, str]) -> dict:
+def _register_and_wait(page, base: str, headers: dict[str, str], path: str = str(ROOT)) -> dict:
     response = page.request.post(
-        base + "/api/repos/add", headers=headers, data={"path": str(ROOT)}
+        base + "/api/repos/add", headers=headers, data={"path": path}
     )
     assert response.ok, response.text()
+    wanted = os.path.normcase(str(Path(path).resolve()))
     deadline = time.monotonic() + 120
     while time.monotonic() < deadline:
         status = page.request.get(base + "/api/status", headers=headers).json()
         for repo in status.get("repos_detail", []):
-            if repo.get("status") == "active" and repo.get("nodes", 0) > 0:
+            same = os.path.normcase(str(Path(repo.get("path", "")).resolve())) == wanted
+            if same and repo.get("status") == "active" and repo.get("nodes", 0) > 0:
                 return repo
         page.wait_for_timeout(500)
     raise AssertionError("the repository never became active")
@@ -421,6 +427,272 @@ def test_the_shortcuts_palette_and_tree_filters_work(live_server):
             ) == "light", "the theme choice did not survive a reload"
             page.click("#themeToggle")
             page.wait_for_timeout(200)
+        finally:
+            browser.close()
+
+    assert errors == [], f"the page logged errors: {errors}"
+
+
+# ── The AI panel, streamed ────────────────────────────────────────────────
+
+
+class _FakeChatProvider(BaseHTTPRequestHandler):
+    """An OpenAI-compatible endpoint that streams one review as many deltas.
+
+    A real browser is the only way to prove the panel updates *while* the reply
+    arrives; a fake provider is the only way to make that deterministic without
+    a network or a key.
+    """
+
+    reply = json.dumps({"edits": [{
+        "path": "billing.py",
+        "old_text": "    return amount - 1",
+        "new_text": "    return amount",
+        "reason": "remove the off-by-one subtraction",
+    }]})
+    chunks_sent = 0
+
+    def log_message(self, *_args):  # keep the test output readable
+        pass
+
+    def do_POST(self):  # noqa: N802 - BaseHTTPRequestHandler's naming
+        length = int(self.headers.get("content-length") or 0)
+        self.rfile.read(length)
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.end_headers()
+        for start in range(0, len(self.reply), 24):
+            chunk = self.reply[start:start + 24]
+            frame = json.dumps({"choices": [{"delta": {"content": chunk}}]})
+            self.wfile.write(f"data: {frame}\n\n".encode("utf-8"))
+            self.wfile.flush()
+            _FakeChatProvider.chunks_sent += 1
+            # Long enough that the browser can paint a partial reply; short
+            # enough that the test still finishes quickly.
+            time.sleep(0.08)
+        self.wfile.write(b"data: [DONE]\n\n")
+        self.wfile.flush()
+
+
+@pytest.mark.ui
+def test_the_ai_panel_streams_the_reply_before_the_review(live_server, tmp_path):
+    base, headers = live_server
+    repo = tmp_path / "stream-repo"
+    repo.mkdir()
+    source = repo / "billing.py"
+    source.write_text(
+        "def charge(amount):\n    return amount - 1\n", encoding="utf-8"
+    )
+
+    provider = ThreadingHTTPServer(("127.0.0.1", 0), _FakeChatProvider)
+    provider.daemon_threads = True
+    _FakeChatProvider.chunks_sent = 0
+    threading.Thread(target=provider.serve_forever, daemon=True).start()
+    base_url = f"http://127.0.0.1:{provider.server_address[1]}/v1"
+
+    try:
+        with playwright_api.sync_playwright() as playwright:
+            browser = _launch(playwright.chromium)
+            page = browser.new_page(viewport={"width": 1440, "height": 900})
+            errors: list[str] = []
+            page.on(
+                "console",
+                lambda message: errors.append(message.text)
+                if message.type == "error"
+                else None,
+            )
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            try:
+                registered = _register_and_wait(page, base, headers, str(repo))
+                saved = page.request.post(
+                    base + "/api/providers/config",
+                    headers=headers,
+                    data={
+                        "provider": "openai-compatible",
+                        "base_url": base_url,
+                        "model": "test-model",
+                        "api_key": "test-key",
+                    },
+                )
+                assert saved.ok, saved.text()
+
+                _open_dashboard(page, base, registered["name"])
+                # Another test may have registered the project itself first, so
+                # the dashboard's selection is not necessarily this repository.
+                page.select_option("#repoSelect", value=registered["path"])
+                page.wait_for_function(
+                    "path => typeof curRepo !== 'undefined' && curRepo && curRepo.path === path",
+                    arg=registered["path"],
+                )
+                page.fill("#ctxQuery", "fix the off-by-one error in charge")
+                page.click("button:has-text(\"AI review\")")
+
+                # The reply is painted as it arrives: the streaming shell only
+                # exists while the request is in flight.
+                page.wait_for_function(
+                    """() => {
+                        const reply = document.getElementById('agentLiveReply');
+                        return !!reply && reply.textContent.length > 20;
+                    }""",
+                    timeout=30000,
+                )
+                phase = page.locator("#agentPhase").inner_text()
+                assert "test-model" in phase, f"the panel never named the model: {phase!r}"
+
+                playwright_api.expect(page.locator("#agentResult")).to_contain_text(
+                    "Nothing was changed on disk", timeout=30000
+                )
+                result = page.locator("#agentResult").inner_text()
+                assert "reviewed" in result, result
+                assert "billing.py" in result, result
+                assert _FakeChatProvider.chunks_sent > 2, (
+                    "the reply was not actually split into deltas"
+                )
+
+                # Review is not apply: the file on disk is untouched.
+                assert source.read_text(encoding="utf-8") == (
+                    "def charge(amount):\n    return amount - 1\n"
+                )
+                page.screenshot(path=str(tmp_path / "agent-streamed.png"))
+            finally:
+                browser.close()
+
+        assert errors == [], f"the page logged errors: {errors}"
+    finally:
+        provider.shutdown()
+        provider.server_close()
+
+
+@pytest.mark.ui
+def test_four_widths_and_both_themes_render_without_spilling(live_server, tmp_path):
+    """The visual matrix a release is judged on: four working widths, both
+    themes. Each cell is measured, not eyeballed — sideways scroll or a panel
+    that collapses is a failure regardless of how the screenshot looks."""
+    base, headers = live_server
+    artifacts = tmp_path / "ui-matrix"
+    artifacts.mkdir()
+
+    with playwright_api.sync_playwright() as playwright:
+        browser = _launch(playwright.chromium)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        errors: list[str] = []
+        page.on(
+            "console",
+            lambda message: errors.append(message.text)
+            if message.type == "error"
+            else None,
+        )
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        try:
+            repo = _register_and_wait(page, base, headers)
+            _open_dashboard(page, base, repo["name"])
+            page.wait_for_timeout(1200)
+
+            for theme in ("dark", "light"):
+                page.evaluate(
+                    "theme => { document.documentElement.dataset.theme = theme; }",
+                    theme,
+                )
+                page.wait_for_timeout(200)
+                for width in (1920, 1440, 1024, 390):
+                    height = 900 if width >= 1024 else 844
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.wait_for_timeout(300)
+                    metrics = page.evaluate(
+                        """() => {
+                            const dock = document.querySelector('.dock');
+                            const select = document.getElementById('repoSelect');
+                            return {
+                                scrollWidth: document.documentElement.scrollWidth,
+                                innerWidth: window.innerWidth,
+                                dockHeight: dock ? Math.round(dock.getBoundingClientRect().height) : 0,
+                                selectWidth: select ? Math.round(select.getBoundingClientRect().width) : 0,
+                            };
+                        }"""
+                    )
+                    assert metrics["scrollWidth"] <= metrics["innerWidth"] + 1, (
+                        f"{theme} theme scrolls sideways at {width}px: {metrics}"
+                    )
+                    assert metrics["dockHeight"] > 150, (
+                        f"{theme} theme collapsed the dock at {width}px: {metrics}"
+                    )
+                    assert metrics["selectWidth"] > 60, (
+                        f"{theme} theme hid the repository selector at {width}px"
+                    )
+                    page.screenshot(
+                        path=str(artifacts / f"ui-{theme}-{width}.png"),
+                        full_page=True,
+                    )
+
+            # Restore the default so later tests are not affected.
+            page.evaluate("() => { document.documentElement.dataset.theme = 'dark'; }")
+        finally:
+            browser.close()
+
+    assert errors == [], f"the page logged errors: {errors}"
+
+
+@pytest.mark.ui
+def test_model_settings_save_and_report_where_the_key_lives(live_server):
+    """Saving a key must work from the page, and the hint must name the real
+    storage backend. "Saved" alone is not a security property: a plain 0600
+    file and an OS credential store are different promises."""
+    base, headers = live_server
+    errors: list[str] = []
+
+    with playwright_api.sync_playwright() as playwright:
+        browser = _launch(playwright.chromium)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.on(
+            "console",
+            lambda message: errors.append(message.text)
+            if message.type == "error"
+            else None,
+        )
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        try:
+            page.goto(base + "/docs")
+            page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
+            page.goto(base)
+            expect = playwright_api.expect
+            expect(page.locator("#repoSelect")).to_be_visible(timeout=20000)
+
+            page.get_by_role("button", name="Model settings").click()
+            modal = page.locator("#mProvider")
+            expect(modal).to_have_class(re.compile(r"\bopen\b"), timeout=10000)
+            state = page.locator("#providerKeyState")
+            # Another test in this module may have configured a provider first;
+            # both honest openings are acceptable, a blank or stale one is not.
+            opening = state.inner_text()
+            assert opening.startswith("An API key is ") or "No API key saved" in opening, opening
+
+            page.fill("#providerBaseUrl", "https://api.example.com/v1")
+            page.fill("#providerModel", "ui-test-model")
+            page.fill("#providerApiKey", "sk-ui-test-key")
+            page.get_by_role("button", name="Save settings").click()
+            expect(page.locator("#providerMessage")).to_have_text("Settings saved.", timeout=15000)
+
+            # The hint must name the backend the server actually used, because
+            # the server is the authority on that, not the page.
+            config = page.request.get(base + "/api/providers/config", headers=headers).json()
+            assert config["key_present"] is True
+            assert "api_key" not in config, "the settings API leaked the key"
+            scheme = config["key_at_rest"]
+            assert scheme in {"keyring", "dpapi", "plain", "environment"}, scheme
+            hint = state.inner_text()
+            expected = {
+                "keyring": "credential store",
+                "dpapi": "DPAPI",
+                "plain": "owner-only file",
+                "environment": "ASTRA_API_KEY",
+            }[scheme]
+            assert expected in hint, f"{scheme} is stored, but the panel says {hint!r}"
+
+            # Reopening must show the same scheme, not a generic message.
+            page.locator("#mProvider .modal-hd button[aria-label=\"Close\"]").click()
+            page.get_by_role("button", name="Model settings").click()
+            expect(state).to_contain_text(expected, timeout=10000)
+            expect(page.locator("#providerModel")).to_have_value("ui-test-model")
         finally:
             browser.close()
 

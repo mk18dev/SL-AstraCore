@@ -107,3 +107,57 @@ def test_agent_run_reviews_provider_output_without_applying(
     assert source.read_text(encoding="utf-8") == (
         "def charge(amount):\n    return amount - 1\n"
     )
+
+
+def test_agent_stream_emits_deltas_then_the_same_review(
+    auth_client, monkeypatch, tmp_path
+):
+    """The streaming route must produce the run route's review, not a variant."""
+    _save_test_provider(monkeypatch, tmp_path)
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    source = repo / "billing.py"
+    source.write_text(
+        "def charge(amount):\n    return amount - 1\n", encoding="utf-8"
+    )
+
+    reply = json.dumps({"edits": [{
+        "path": "billing.py",
+        "old_text": "return amount - 1",
+        "new_text": "return amount",
+        "reason": "remove off-by-one subtraction",
+    }]})
+
+    class FakeProvider:
+        def __init__(self, config):
+            pass
+
+        def stream(self, prompt):
+            assert "def charge" in prompt
+            # Deliberately split: the client must see the reply arrive in parts.
+            for start in range(0, len(reply), 25):
+                yield reply[start:start + 25]
+
+    monkeypatch.setattr(da, "OpenAICompatibleProvider", FakeProvider)
+    da._orchestrator.register_repo(str(repo))
+
+    response = auth_client.post("/api/agent/stream", json={
+        "path": str(repo),
+        "query": "fix the off by one error in charge",
+        "max_tokens": 2000,
+    })
+    assert response.status_code == 200, response.text
+    body = response.text
+    assert "event: context" in body
+    assert "event: delta" in body
+    assert "event: review" in body
+    review = [
+        json.loads(line[len("data:"):].strip())
+        for line in body.splitlines()
+        if line.startswith("data:") and '"status"' in line
+    ][-1]
+    assert review["status"] == "reviewed", review
+    assert review["edits"][0]["path"] == "billing.py"
+    assert source.read_text(encoding="utf-8") == (
+        "def charge(amount):\n    return amount - 1\n"
+    )

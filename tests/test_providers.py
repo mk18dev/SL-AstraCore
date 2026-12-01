@@ -36,7 +36,9 @@ def test_config_store_masks_secret_and_preserves_blank_key(tmp_path):
         api_key="secret-value",
     )
     assert saved.api_key == "secret-value"
-    assert store.public_view(saved) == {
+    view = store.public_view(saved)
+    assert view.pop("key_at_rest") in {"keyring", "dpapi", "plain"}
+    assert view == {
         "provider": "openai-compatible",
         "base_url": "https://api.example.com/v1",
         "model": "test-model",

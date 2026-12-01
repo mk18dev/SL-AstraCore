@@ -85,15 +85,28 @@ class PythonParserAdapter:
                         )
 
                 elif isinstance(node, ast.ImportFrom):
-                    module = node.module or ""
-                    dependencies.append(
-                        IRDependency(
-                            source_file=file_path,
-                            target_module=module,
-                            kind="import",
-                            line=node.lineno,
+                    # A relative import's level was dropped here, so
+                    # `from ..utils import a` arrived at the resolver as the
+                    # absolute module "utils" and resolved to the wrong file
+                    # (or, for `from . import sibling`, was discarded). Emit
+                    # the dotted form the resolver already understands: one
+                    # dependency per *module*, and one per imported name only
+                    # when there is no module (`from . import x`).
+                    dots = "." * node.level
+                    if node.module:
+                        targets = [dots + node.module]
+                    else:
+                        targets = [dots + alias.name for alias in node.names]
+                    for target in targets:
+                        dependencies.append(
+                            IRDependency(
+                                source_file=file_path,
+                                target_module=target,
+                                kind="import",
+                                line=node.lineno,
+                                level=node.level,
+                            )
                         )
-                    )
 
         except SyntaxError as exc:
             errors.append(str(exc))

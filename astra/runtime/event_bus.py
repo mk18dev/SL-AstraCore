@@ -26,6 +26,10 @@ class EventBus:
         # the dashboard, so an unbounded list grew forever and every poll copied
         # it in full.
         self._event_log: deque[RuntimeEvent] = deque(maxlen=max_log)
+        # A monotonic total, because len() of a bounded deque stops growing:
+        # using it as the cursor made the stream fall permanently silent after
+        # `max_log` events (the cursor equalled the length forever).
+        self._emitted = 0
 
     def subscribe(self, event_type: str, handler: Callable[[RuntimeEvent], None]) -> None:
         self._subscribers[event_type].append(handler)
@@ -35,6 +39,7 @@ class EventBus:
 
     def emit(self, event: RuntimeEvent) -> None:
         self._event_log.append(event)
+        self._emitted += 1
         for handler in self._subscribers.get(event.event_type, ()):
             with contextlib.suppress(Exception):
                 handler(event)
@@ -42,20 +47,27 @@ class EventBus:
     def log(self) -> list[RuntimeEvent]:
         return list(self._event_log)
 
-    def log_since(self, index: int) -> tuple[list[RuntimeEvent], int]:
-        """Events after `index`, plus the new index.
+    @property
+    def cursor(self) -> int:
+        """The absolute position a new consumer should start from."""
+        return self._emitted
 
-        Callers poll this, so it hands back the new cursor instead of making
-        them call len(log()). A cursor at or past the end (the log was trimmed
-        or flushed underneath it) returns the whole retained window once, so
-        the stream recovers instead of stalling.
+    def log_since(self, index: int) -> tuple[list[RuntimeEvent], int]:
+        """Events after absolute cursor `index`, plus the new cursor.
+
+        The cursor counts every event ever emitted, not the length of the
+        retained window. A cursor that has fallen behind the trimmed window (or
+        past the end after a flush) gets the whole retained window once so the
+        stream recovers instead of stalling.
         """
         events = list(self._event_log)
-        if index >= len(events):
-            if index == len(events):
-                return [], index
-            return events, len(events)
-        return events[index:], len(events)
+        window_start = self._emitted - len(events)
+        cursor = self._emitted
+        if index < window_start or index > cursor:
+            return events, cursor
+        if index == cursor:
+            return [], cursor
+        return events[index - window_start:], cursor
 
     def flush(self) -> None:
         self._event_log.clear()

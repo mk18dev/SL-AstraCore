@@ -70,7 +70,36 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_serve = sub.add_parser("serve", help="Start the dashboard server")
     p_serve.add_argument("--port", type=int, default=8780, help="Port (default 8780)")
+    # The dashboard authenticates with a bearer token, which is worthless over
+    # plain HTTP on a network link. TLS is opt-in because a local loopback use
+    # does not need a certificate, and generating one silently would surprise.
+    p_serve.add_argument(
+        "--tls-cert",
+        help="PEM certificate chain; serve HTTPS (requires --tls-key)",
+    )
+    p_serve.add_argument(
+        "--tls-key",
+        help="PEM private key for --tls-cert",
+    )
     return parser
+
+
+def _tls_files(args) -> tuple[str, str] | None:
+    """Validate the TLS pair, or return None for plain HTTP.
+
+    Both halves must be present: uvicorn with only one of them fails deep in
+    the TLS handshake, which looks like a client bug rather than a config one.
+    """
+    cert = getattr(args, "tls_cert", None)
+    key = getattr(args, "tls_key", None)
+    if not cert and not key:
+        return None
+    if not cert or not key:
+        raise ValueError("--tls-cert and --tls-key must be given together")
+    for label, value in (("certificate", cert), ("private key", key)):
+        if not Path(value).is_file():
+            raise ValueError(f"the TLS {label} file does not exist: {value}")
+    return cert, key
 
 
 def _propose(path: str, args) -> int:
@@ -225,14 +254,26 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "serve":
         from dashboard_app import _ACCESS_TOKEN
 
+        try:
+            tls = _tls_files(args)
+        except ValueError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        scheme = "https" if tls else "http"
         print("\nSL-AstraCore Observatory")
-        print(f"Open: http://127.0.0.1:{args.port}/")
+        print(f"Open: {scheme}://127.0.0.1:{args.port}/")
         if os.environ.get("ASTRA_TOKEN"):
             print("Access token: loaded from ASTRA_TOKEN")
         else:
             print(f"Access token: {_ACCESS_TOKEN}")
         print("(authentication is always enabled)\n")
-        uvicorn.run("dashboard_app:app", host=_server_host(), port=args.port)
+        uvicorn.run(
+            "dashboard_app:app",
+            host=_server_host(),
+            port=args.port,
+            ssl_certfile=tls[0] if tls else None,
+            ssl_keyfile=tls[1] if tls else None,
+        )
         return 0
 
     from astra.runtime.orchestrator import RuntimeOrchestrator
