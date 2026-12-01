@@ -28,3 +28,6 @@ desktop.ini
 # Written by tests/test_ui_browser.py; the UI job uploads it as an artifact.
 tests-output-dashboard.png
 ui-artifacts/
+
+# coverage.py's data file; it is a local artefact, not source.
+.coverage
