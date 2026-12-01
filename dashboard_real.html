@@ -2603,6 +2603,7 @@ async function openProviderModal(){
   _providerReturnFocus = document.activeElement;
   mProvider.classList.add('open');
   $('providerMessage').textContent='Loading saved settings…';
+  $('providerKeyState').textContent='Loading saved settings…';
   try{
     const config=await api('GET','/api/providers/config');
     $('providerKind').value=config.provider||'openai-compatible';

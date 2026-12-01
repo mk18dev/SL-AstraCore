@@ -661,8 +661,11 @@ def test_model_settings_save_and_report_where_the_key_lives(live_server):
             modal = page.locator("#mProvider")
             expect(modal).to_have_class(re.compile(r"\bopen\b"), timeout=10000)
             state = page.locator("#providerKeyState")
-            # Another test in this module may have configured a provider first;
-            # both honest openings are acceptable, a blank or stale one is not.
+            # The modal paints before its settings request returns; wait for the
+            # hint to stop saying "Loading saved settings" before judging it.
+            expect(state).to_have_text(
+                re.compile(r"^(An API key is |No API key saved)"), timeout=15000
+            )
             opening = state.inner_text()
             assert opening.startswith("An API key is ") or "No API key saved" in opening, opening
 
