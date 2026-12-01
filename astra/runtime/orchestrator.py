@@ -358,16 +358,30 @@ class RuntimeOrchestrator:
             ]
 
             # 5b. Enrichment: pattern + conflict nodes/edges (best-effort).
+            # Enrichment describes the whole repository, so it must see the
+            # whole repository: feeding it only the files re-parsed this run
+            # made every incremental index shrink the analysis to the handful
+            # of files that changed, silently deleting repository-level
+            # patterns and their edges.
             file_nodes_for_enrichment = [
-                result.file_node for result in parse_results if result.file_node
+                result.file_node
+                for result in resolution_input
+                if result.file_node
             ]
             extra_nodes, extra_edges, enrich_warnings = enrich_graph(file_nodes_for_enrichment)
             record.warnings.extend(enrich_warnings)
+            # A full run with nothing changed re-parses nothing, and a failed
+            # enrichment produced nothing: in both cases the previous analytic
+            # nodes are still the best answer and must not be deleted.
+            analytic_preserved = bool(enrich_warnings) or not files
             fresh_file_ids = {n.id for n in nodes_to_upsert}
+            retained_file_ids = {f"file:{path}" for path in skipped_paths}
             extra_edges = [
                 e for e in extra_edges
                 if e.from_node and e.to_node and (
-                    not e.to_node.startswith("file:") or e.to_node in fresh_file_ids
+                    not e.to_node.startswith("file:")
+                    or e.to_node in fresh_file_ids
+                    or e.to_node in retained_file_ids
                 )
             ]
             nodes_to_upsert.extend(extra_nodes)
@@ -468,12 +482,12 @@ class RuntimeOrchestrator:
                 }
             # Analytic nodes describe the repository rather than one file, so
             # they are not covered by the per-file skip. They are rebuilt on
-            # every run that re-parsed anything, and kept when it did not.
+            # every run that could enrich, from every file the run can see.
             preserved_ids |= {
                 nid
                 for nid in existing_ids
                 if nid.startswith("pattern:") or nid.startswith("conflict:")
-            } if not files else set()
+            } if analytic_preserved else set()
             stale_ids = sorted(existing_ids - fresh_ids - preserved_ids)
 
             # 5d. Edges between surviving nodes also go stale: remove an import
@@ -507,6 +521,12 @@ class RuntimeOrchestrator:
                     edge.from_node in preserved_ids and edge.to_node in preserved_ids
                 )
 
+            def _is_analytic(edge) -> bool:
+                return any(
+                    node_id.startswith(("pattern:", "conflict:"))
+                    for node_id in (edge.from_node, edge.to_node)
+                )
+
             stale_edges = sorted(
                 (e.from_node, e.to_node, e.type)
                 for e in storage.get_all_edges()
@@ -516,6 +536,7 @@ class RuntimeOrchestrator:
                 and not _touches_unreadable(e.from_node)
                 and not _touches_unreadable(e.to_node)
                 and not _between_skipped(e)
+                and not (analytic_preserved and _is_analytic(e))
             )
 
             mutator.apply_batch(
@@ -524,6 +545,13 @@ class RuntimeOrchestrator:
                 edges_to_upsert=edges_to_upsert,
                 edges_to_delete=stale_edges,
             )
+            # The ranker caches each file's vocabulary and embedding by path for
+            # the life of the process. A re-index that changed files must drop
+            # those entries, or a file that just gained the key term keeps
+            # scoring with its old text until the process restarts.
+            from astra.context.ranking import invalidate_file_caches
+
+            invalidate_file_caches()
 
             # 7. Update record
             # A file this run could not read or parse keeps no stamp, so the next
@@ -641,6 +669,7 @@ class RuntimeOrchestrator:
         seed_node_ids: Sequence[str],
         query_intent: str = "",
         max_tokens: int | None = None,
+        model: str | None = None,
     ) -> IRContextPack:
         """Generate a context pack from a registered repo's graph.
 
@@ -672,14 +701,18 @@ class RuntimeOrchestrator:
 
             try:
                 if seed_node_ids:
-                    engine = SeededContextEngine(storage, repo_root=record.root_path)
+                    engine = SeededContextEngine(
+                        storage, repo_root=record.root_path, model=model
+                    )
                     return engine.generate_context_pack(
                         query_intent=query_intent,
                         seed_nodes=list(seed_node_ids),
                         max_tokens=max_tokens,
                     )
 
-                return self._build_task_context_pack(record, storage, query_intent, max_tokens)
+                return self._build_task_context_pack(
+                    record, storage, query_intent, max_tokens, model
+                )
             finally:
                 storage.close()
 
@@ -689,6 +722,7 @@ class RuntimeOrchestrator:
         storage: StorageBackend,
         query_intent: str,
         max_tokens: int | None,
+        model: str | None = None,
     ) -> IRContextPack:
         from astra.runtime.context_builder import build_task_context_pack
 
@@ -699,6 +733,7 @@ class RuntimeOrchestrator:
             max_tokens,
             graph_cache=self._graph_cache,
             frequency_cache=self._document_frequency,
+            model=model,
         )
 
     def get_repo(self, root_path: str) -> Optional[RepoRecord]:

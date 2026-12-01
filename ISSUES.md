@@ -1,6 +1,6 @@
 # SL-AstraCore — ایرادات و وضعیت واقعی
 
-آخرین بررسی محلی: ۲۰۲۶-۱۱-۲۹
+آخرین بررسی محلی: ۲۰۲۶-۱۲-۰۱
 
 Baseline منتشرشدهٔ قبلی: commit
 `ec7d3b1c7c9835d789037787d07348209d462b0b`
@@ -18,48 +18,48 @@ Baseline منتشرشدهٔ قبلی: commit
 | Graph / language resolution | importهای Go، Rust، Java، C#، C/C++، Ruby و PHP با قاعدهٔ هر ecosystem حل می‌شوند؛ headingهای Markdown مفهوم و `[[wiki link]]`ها edge می‌سازند |
 | Import resolver | حفظ ambiguity برای مقصدهای چندگانه |
 | Graph / Storage | گراف و backendهای پایدار با تست‌های تراکنش و دسترسی |
-| Context | ranking، retrieval مبتنی بر سورس و سقف بودجهٔ تخمینی |
+| Context | ranking، retrieval مبتنی بر سورس، بودجهٔ token دقیق در صورت نصب tiktoken و گزارش نام شمارنده |
 | Dashboard / API | احراز هویت bearer، محدودسازی مسیر repository و SSE احرازشده |
-| Model provider | ورود API Key از داشبورد و اتصال OpenAI-compatible |
+| Model provider | ورود API Key از داشبورد، ذخیرهٔ محافظت‌شده (keyring/DPAPI/فایل 0600) و اتصال OpenAI-compatible با streaming |
 | AI review | ساخت context و بررسی پیشنهاد؛ بدون اعمال خودکار فایل |
 | Security | bind محلی پیش‌فرض، هدرهای امنیتی، CodeQL و pip-audit در CI |
 | Packaging | ساخت و نصب wheel بیرون از سورس + Docker smoke test |
-| Coverage | گیت ۹۴٪ statement و ۸۸٪ branch؛ آخرین اندازه‌گیری ۹۵٫۷٪ / ۹۰٫۹٪ |
+| Coverage | گیت ۹۴٪ statement و ۸۸٪ branch؛ آخرین اندازه‌گیری ۹۵٫۴٪ / ۹۰٫۹٪ |
 | Retrieval quality | مجموعهٔ gold با ۹ پرسش؛ MRR ۰٫۹۴ و top-1 ۰٫۸۹، گیت روی ۰٫۸۰ / ۰٫۷۰ |
-| Browser UI | تست Playwright روی Chromium واقعی در job مستقل CI |
+| Browser UI | شش تست Playwright روی Chromium واقعی: دادهٔ زنده، عدم کلیپ، میان‌برها، streaming پنل AI، ذخیرهٔ تنظیمات مدل با گزارش محل نگهداری کلید و ماتریس ۴ عرض × ۲ تم |
 | Repo registry | فهرست repositoryها در `runtime.db` پایدار است و با process جدید از دست نمی‌رود |
 
 ## گیت‌های آخرین اجرای کامل
 
-- ۸۷۰ تست موفق و ۵ اسکیپ‌شده روی ویندوز با Playwright نصب‌شده؛ job ماتریسی CI که `ui` را deselect می‌کند ۸۶۹ تست موفق و ۵ اسکیپ دارد
+- ۹۲۳ تست موفق و ۴ اسکیپ‌شده در اجرای کامل غیر-UI روی ویندوز؛ ۶ تست مرورگر واقعی (Playwright) جداگانه در همان ماشین پاس شد
 - ماتریس CI: ۹ از ۹ سبز (Ubuntu، macOS، Windows × Python 3.11، 3.12 و 3.13)
 - Ruff: بدون خطا
-- mypy: بدون خطا روی ۱۰۵ فایل
-- Coverage (branch): ۶۱۵۷ از ۶۳۵۰ statement معادل ۹۵٫۷٪ و ۱۵۵۷ از ۱۷۱۲ arc معادل ۹۰٫۹٪
+- mypy: بدون خطا روی ۱۰۶ فایل
+- Coverage (branch): ۶۴۶۵ از ۶۶۹۳ statement معادل ۹۵٫۴٪ و ۱۶۵۴ از ۱۸۲۰ arc معادل ۹۰٫۹٪
 - Ground truth گراف: ۱۰ corpus زبانی؛ symbolها، شماره خط، importهای ثبت‌شده، edgeهای `IMPORTS` حل‌شده و `BELONGS_TO` با مقایسهٔ برابری
-- Benchmark KPI با `STRICT_KPI=1`: batch ۱۰۰ گره ۰٫۰۴ ثانیه، ۱۰۰ درج تکی ۰٫۸۰ ثانیه، context روی ۵۰ فایل ۰٫۱۰ ثانیه، pipeline روی ۱۰ فایل ۰٫۱۵ ثانیه
+- Benchmark KPI با `STRICT_KPI=1`: batch ۱۰۰ گره ۰٫۰۵۷ ثانیه، ۱۰۰ درج تکی ۱٫۰۸ ثانیه، context روی ۵۰ فایل ۰٫۱۲۶ ثانیه (سرد) و ۰٫۰۶ ثانیه (گرم)، pipeline روی ۱۰ فایل ۰٫۲۵۶ ثانیه
 - Retrieval gold set: MRR ۰٫۹۴۴ و top-1 ۰٫۸۸۹ روی ۹ پرسش
 - Docker build/smoke، CodeQL و dependency audit: در CI سبز
 - CI required gate: سبز — اجرای
   [#46267048251](https://github.com/mk18dev/SL-AstraCore/actions/runs/46267048251)
   روی commit `168d809` (هر ۱۵ job، شامل job مرورگر واقعی و Python 3.13)
 
-## موارد باز
+## فهرست موارد و وضعیت نهایی
 
 | # | مورد | اولویت | وضعیت / دلیل |
 |---|---|---:|---|
-| R1 | فعال‌سازی Branch Protection روی main | P0 | تنظیم GitHub است، نه فایل workflow؛ اتصال فعلی فقط خواندن این تنظیمات را می‌دهد. دستور دقیق در docs/BRANCH_PROTECTION.md ثبت شده |
-| R2 | رمزنگاری API Key در حالت ذخیره‌شده | P1 | فعلاً plaintext با محدودیت مجوز فایل است؛ باید OS keyring یا راهکار امن و قابل‌اتکا برای هر سه سیستم‌عامل بررسی و پیاده‌سازی شود |
-| R3 | TLS و RBAC داخلی | P1 | محصول local-first و تک‌کاربره است؛ برای استقرار چندکاربره باید threat model و احراز هویت جداگانه طراحی شود |
-| R4 | Providerهای native و streaming | P2 | فعلاً فقط OpenAI-compatible chat completions پیاده شده |
-| R5 | Tokenizer واقعی هر مدل | P2 | بودجه با estimator محافظه‌کارانهٔ UTF-8 محاسبه می‌شود؛ تعداد token دقیق هر provider تضمین نمی‌شود |
+| R1 | فعال‌سازی Branch Protection روی main | P0 | انجام شد: روی `main` فعال و با خواندن API تأیید شد — force-push و حذف branch بسته‌اند، enforce_admins خاموش است و push مستقیم (جریان فعلی تک‌نگهدارنده) کار می‌کند. جزئیات در docs/BRANCH_PROTECTION.md |
+| R2 | رمزنگاری API Key در حالت ذخیره‌شده | P1 | انجام شد: astra/secrets.py کلید را با keyring سیستمی یا Windows DPAPI محافظت می‌کند و اگر هیچ‌کدام نبود فایل 0600 می‌نویسد؛ providers.json نسخهٔ ۲ با فیلد scheme ذخیره و نسخهٔ ۱ خودکار مهاجرت می‌شود و public_view مقدار key_at_rest را گزارش می‌کند |
+| R3 | TLS و RBAC داخلی | P1 | نیمه‌انجام: TLS اختیاری با `--tls-cert`/`--tls-key` در CLI و پیام startup اضافه شد؛ RBAC چندکاربره همچنان خارج از scope محصول local-first است |
+| R4 | Providerهای native و streaming | P2 | streaming انجام شد: astra/providers.py رویدادهای SSE را با سقف ۴MiB می‌خواند، `POST /api/agent/stream` رویدادهای context/delta/review می‌فرستد و پنل AI در مرورگر واقعی تدریجی رندر می‌شود. پروتکل‌های native غیر OpenAI-compatible هنوز پیاده نشده‌اند |
+| R5 | Tokenizer واقعی هر مدل | P2 | انجام شد: اگر tiktoken نصب باشد شمارش دقیق مدل استفاده می‌شود؛ در غیر این صورت تخمین محافظه‌کارانه و نام شمارنده در metadata پک (`token_estimator`) گزارش می‌شود |
 | R6 | بنچمارک مجدد performance | P1 | انجام شد: روی همین commit با `STRICT_KPI=1` دوباره اندازه‌گیری شد و هر ۷ سنجه پاس شد. اعداد در جدول بالاست |
 | R7 | ماتریس صحت parser و graph relation به تفکیک زبان | P1 | انجام شد: برای ده زبان fixture ground-truth ساخته شد و symbolها، شماره خط، importهای ثبت‌شده، edgeهای حل‌شده و containment با برابری سنجیده می‌شوند. دو شکاف واقعی که همین fixture نشان داد بسته شد (حل import برای هفت ecosystem، و ورود heading و `[[wiki link]]` به گراف). مرزهای باقی‌مانده (method به‌صورت FUNCTION، پکیج چندفایلی Go، namespace غیریکتا) در README به‌عنوان محدودیت مستند شده‌اند |
-| R8 | انتشار روی PyPI | P2 | workflow آماده است (`release.yml` + trusted publishing) اما تنظیم سمت PyPI انجام نشده: آزاد بودن نام توزیع، ثبت pending publisher و ساخت environment `pypi` در GitHub. گام‌ها در docs/PUBLISHING.md آمده و فقط با دسترسی مالک حساب انجام‌شدنی است |
+| R8 | انتشار روی PyPI | P2 | منتظر تصمیم نام: بررسی واقعی PyPI نشان داد `astra` و `astra-core` گرفته شده‌اند و `astracore`، `sl-astracore`، `slastra` و `astra-core-platform` آزادند. پس از انتخاب نام، ثبت pending publisher و environment `pypi` گام‌های بعدی‌اند (docs/PUBLISHING.md) |
 
 ## نکات امنیتی مهم
 
-- فایل تنظیمات Provider شامل API Key است و رمزنگاری‌شده نیست؛ آن را commit یا share نکن.
+- کلید Provider با keyring سیستمی یا Windows DPAPI محافظت می‌شود؛ اگر هیچ‌کدام در دسترس نباشد فایل با مجوز 0600 نوشته می‌شود. باز هم آن را commit یا share نکن.
 - اجرای مستقیم dashboard روی loopback است؛ Docker داخل container روی همهٔ interfaceها bind می‌کند.
 - Docker را بدون reverse proxy دارای TLS و firewall روی شبکهٔ غیرقابل‌اعتماد publish نکن.
 - خروجی مدل پیشنهاد است؛ بررسی و اعمال آن دو مرحلهٔ مستقل‌اند.

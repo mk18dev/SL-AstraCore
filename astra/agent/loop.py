@@ -259,21 +259,9 @@ def review(
     )
 
 
-def run(
-    question: str,
-    model: Model,
-    pack: IRContextPack,
-    root: str,
-    *,
-    downstream_counts: Optional[Callable[[str], int]] = None,
-    max_chars: int = 24000,
-) -> EditReview:
-    """The loop: pack the repository, ask the model, review what came back.
-
-    The model is never given a way to write. It returns text; this returns a
-    review; the caller decides.
-    """
-    prompt = (
+def build_prompt(question: str, pack: IRContextPack, *, max_chars: int = 24000) -> str:
+    """The text a model is given: the rules, the question, and the pack."""
+    return (
         "You are editing a repository. Below is the relevant source from it.\n"
         "Propose the smallest change that answers the question, in whatever\n"
         "language the named file uses.\n\n"
@@ -289,6 +277,22 @@ def run(
         f"{render_pack(pack, max_chars=max_chars)}"
     )
 
+
+def run(
+    question: str,
+    model: Model,
+    pack: IRContextPack,
+    root: str,
+    *,
+    downstream_counts: Optional[Callable[[str], int]] = None,
+    max_chars: int = 24000,
+) -> EditReview:
+    """The loop: pack the repository, ask the model, review what came back.
+
+    The model is never given a way to write. It returns text; this returns a
+    review; the caller decides.
+    """
+    prompt = build_prompt(question, pack, max_chars=max_chars)
     reply = model(prompt)
     edits, warnings = parse_edits(reply)
     if warnings:

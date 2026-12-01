@@ -40,6 +40,15 @@ def build_pattern_nodes(patterns: Sequence[PatternMatch]) -> list[IRPatternNode]
             pattern_type=p.name,
             occurrences=len(p.locations),
             locations=p.locations,
+            # Storage only persists metadata and a display name, so the fields
+            # that make the pattern actionable have to live here too. Without
+            # this the graph reloads a pattern with no locations, and every
+            # query reports "no patterns" for a repository that has them.
+            metadata={
+                "pattern_type": p.name,
+                "locations": list(p.locations),
+                "occurrences": len(p.locations),
+            },
         )
         for p in patterns
     ]
@@ -60,6 +69,13 @@ def build_conflict_nodes(conflicts: Sequence[ConflictMatch]) -> list[IRConflictN
             conflict_type=c.category,
             severity=severity.get(c.severity, RiskLevel.MEDIUM),
             evidence=c.description,
+            metadata={
+                "source_a": c.source_a,
+                "source_b": c.source_b,
+                "conflict_type": c.category,
+                "severity": c.severity,
+                "evidence": c.description,
+            },
         ))
     return nodes
 

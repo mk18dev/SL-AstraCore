@@ -444,6 +444,19 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 .hint{font-size:11px;color:var(--mute)}
 .grow{flex:1;min-height:70px;resize:none}
 
+/* AI review: the reply arrives as a stream, so the panel must not jump while
+   text is appended. A fixed viewport with its own scroll keeps the layout still
+   and the newest token visible. */
+.agent-live{display:flex;flex-direction:column;gap:8px}
+.agent-live-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.agent-live-head span{font-size:11px;color:var(--mute);letter-spacing:.04em}
+.agent-reply{
+  margin:0;max-height:260px;overflow:auto;white-space:pre-wrap;word-break:break-word;
+  background:var(--bg-deep);border:1px solid var(--line-soft);border-radius:var(--r-sm);
+  padding:10px 12px;font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--dim);
+}
+.agent-reply:empty::before{content:"Waiting for the first token…";color:var(--mute)}
+
 .step-table{width:100%;border-collapse:collapse;font-size:12px}
 .step-table th{text-align:left;color:var(--mute);font-weight:600;padding:5px 7px;border-bottom:1px solid var(--line-soft);letter-spacing:.08em;text-transform:uppercase;font-size:11px;position:sticky;top:0;background:var(--panel)}
 .step-table td{padding:5px 7px;border-bottom:1px solid var(--line-soft);color:var(--dim);font-family:var(--mono);font-size:11.5px}
@@ -2575,6 +2588,17 @@ document.addEventListener('keydown',e=>{
 // ── Model provider settings and reviewed AI loop ───────────────────────
 const mProvider = $('mProvider');
 let _providerReturnFocus = null;
+// Say where the key actually lives. "Saved" is not a security property; the
+// API reports the backend it used, and a plain 0600 file must not look sealed.
+function keyAtRestLabel(scheme){
+  switch(scheme){
+    case 'keyring': return 'stored in this operating system\'s credential store';
+    case 'dpapi': return 'encrypted for this Windows account (DPAPI)';
+    case 'environment': return 'read from ASTRA_API_KEY in the server environment';
+    case 'plain': return 'written to an owner-only file — no keyring or DPAPI on this machine';
+    default: return 'saved';
+  }
+}
 async function openProviderModal(){
   _providerReturnFocus = document.activeElement;
   mProvider.classList.add('open');
@@ -2587,7 +2611,7 @@ async function openProviderModal(){
     $('providerApiKey').value='';
     $('providerClearKey').checked=false;
     $('providerKeyState').textContent=config.key_present
-      ? 'An API key is saved on this machine. Leave blank to preserve it.'
+      ? 'An API key is '+keyAtRestLabel(config.key_at_rest)+'. Leave blank to preserve it.'
       : 'No API key saved. Some local providers do not require one.';
     $('providerMessage').textContent=config.configured?'Settings loaded.':'Configure a model endpoint to enable AI review.';
     requestAnimationFrame(()=>$('providerModel').focus());
@@ -2611,7 +2635,7 @@ async function saveProviderConfig(){
     $('providerApiKey').value='';
     $('providerClearKey').checked=false;
     $('providerKeyState').textContent=saved.key_present
-      ? 'API key saved on this machine. It is never returned by the API.'
+      ? 'API key is '+keyAtRestLabel(saved.key_at_rest)+'. It is never returned by the API.'
       : 'No API key saved.';
     $('providerMessage').textContent='Settings saved.';
     toast('Model settings saved.');
@@ -2627,6 +2651,38 @@ async function testProviderConnection(){
     toast('Provider connection successful.');
   }catch(e){ $('providerMessage').textContent='Connection failed: '+e.message; toast('Provider test failed.',true); }
 }
+let agentAbort=null;
+function agentLiveShell(){
+  return `<div class="agent-live">
+    <div class="agent-live-head">
+      <span id="agentPhase">Building context…</span>
+      <button class="btn btn-ghost btn-sm" type="button" onclick="stopAgent()">Stop</button>
+    </div>
+    <!-- Not id="agentReply": that id already belongs to the proposal textarea,
+         and duplicate ids would send every streamed delta to the wrong node. -->
+    <pre class="code-block agent-reply" id="agentLiveReply" aria-live="polite" aria-busy="true"></pre>
+  </div>`;
+}
+function stopAgent(){
+  if(agentAbort){ agentAbort.abort(); agentAbort=null; }
+}
+function renderAgentReview(result){
+  const context = result.context || {};
+  const edits=(result.edits||[]).map(edit=>
+    `<div class="ctx-file"><strong>${esc(edit.path)}</strong><div class="muted">${esc(edit.reason||'Proposed change')}</div>`+
+    `<pre class="code-block">${esc(JSON.stringify({added:edit.added,removed:edit.removed,modified:edit.modified},null,2))}</pre></div>`
+  ).join('');
+  const warnings=(result.warnings||[]).map(w=>`<li>${esc(w)}</li>`).join('');
+  return `<div class="patch-risk ${result.risk==='high'?'is-high':'is-low'}">
+      <span>review <b>${esc(result.status)}</b></span>
+      <span>risk <b>${esc(result.risk)}</b></span>
+      <span>confidence ${fmt(Math.round((result.confidence||0)*100))}%</span>
+    </div>
+    <div class="patch-meta">context ${fmt(context.nodes)} nodes · ${fmt(context.tokens)} / ${fmt(context.token_budget)} tokens</div>`+
+    (warnings?`<ul class="patch-meta">${warnings}</ul>`:'')+
+    (edits||'<div class="empty">The model returned no reviewable edits.</div>')+
+    '<div class="hint">Nothing was changed on disk. Applying remains a separate, explicit action.</div>';
+}
 async function runAgent(){
   if(!curRepo){ toast('Add or select a repository first.',true); return; }
   const query=$('ctxQuery').value.trim();
@@ -2635,32 +2691,89 @@ async function runAgent(){
   // Context; it now lands in its own panel, and the panel opens.
   showTab('proposal');
   const out=$('agentResult');
-  out.innerHTML = skeletonRows(4) + '<div class="hint" style="margin-top:8px">Building context and asking the configured model…</div>';
+  out.innerHTML=agentLiveShell();
+  if(agentAbort) agentAbort.abort();
+  agentAbort=typeof AbortController!=='undefined'?new AbortController():null;
+  let replyText='';
   try{
-    const result=await api('POST','/api/agent/run',{
-      path:curRepo.path, query, max_tokens:8000
+    const response=await fetch('/api/agent/stream',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Accept':'text/event-stream',
+        'Authorization':'Bearer '+ASTRA_TOKEN
+      },
+      body:JSON.stringify({path:curRepo.path,query,max_tokens:8000}),
+      signal:agentAbort?agentAbort.signal:undefined
     });
-    const context = result.context || {};
-    const edits=(result.edits||[]).map(edit=>
-      `<div class="ctx-file"><strong>${esc(edit.path)}</strong><div class="muted">${esc(edit.reason||'Proposed change')}</div>`+
-      `<pre class="code-block">${esc(JSON.stringify({added:edit.added,removed:edit.removed,modified:edit.modified},null,2))}</pre></div>`
-    ).join('');
-    const warnings=(result.warnings||[]).map(w=>`<li>${esc(w)}</li>`).join('');
-    out.innerHTML=
-      `<div class="patch-risk ${result.risk==='high'?'is-high':'is-low'}">
-        <span>review <b>${esc(result.status)}</b></span>
-        <span>risk <b>${esc(result.risk)}</b></span>
-        <span>confidence ${fmt(Math.round((result.confidence||0)*100))}%</span>
-      </div>
-      <div class="patch-meta">context ${fmt(context.nodes)} nodes · ${fmt(context.tokens)} / ${fmt(context.token_budget)} tokens</div>`+
-      (warnings?`<ul class="patch-meta">${warnings}</ul>`:'')+
-      (edits||'<div class="empty">The model returned no reviewable edits.</div>')+
-      '<div class="hint">Nothing was changed on disk. Applying remains a separate, explicit action.</div>';
+    if(!response.ok||!response.body){
+      const detail=await response.text().catch(()=>'');
+      // No readable body (older proxy or a browser without fetch streams):
+      // the JSON route returns exactly the same review, so fall back to it
+      // instead of showing a failure.
+      if(response.ok&&!response.body){
+        const result=await api('POST','/api/agent/run',{path:curRepo.path,query,max_tokens:8000});
+        agentAbort=null;
+        out.innerHTML=renderAgentReview(result);
+        return;
+      }
+      throw new Error(detail||('HTTP '+response.status));
+    }
+    const reader=response.body.getReader();
+    const decoder=new TextDecoder();
+    const reply=$('agentLiveReply');
+    const phase=$('agentPhase');
+    let buffer='', reviewResult=null, streamError='';
+    const handle=(frame)=>{
+      // sse-starlette sends "event: name" and one "data:" line per frame.
+      let eventName='message', data='';
+      frame.split('\n').forEach(line=>{
+        if(line.startsWith('event:')) eventName=line.slice(6).trim();
+        else if(line.startsWith('data:')) data+=line.slice(5).trim();
+      });
+      if(!data) return;
+      let parsed;
+      try{ parsed=JSON.parse(data); }catch(_e){ return; }
+      if(eventName==='context'){
+        phase.textContent='Model '+(parsed.model||'unknown')+' · '+fmt(parsed.nodes)+' nodes · '+fmt(parsed.tokens)+'/'+fmt(parsed.token_budget)+' tokens';
+      }else if(eventName==='delta'){
+        replyText+=parsed.text||'';
+        reply.textContent=replyText;
+        reply.scrollTop=reply.scrollHeight;
+      }else if(eventName==='error'){
+        streamError=parsed.detail||'the model request failed';
+      }else if(eventName==='review'){
+        reviewResult=parsed;
+      }
+    };
+    while(true){
+      const {value,done}=await reader.read();
+      if(done) break;
+      buffer+=decoder.decode(value,{stream:true}).replace(/\r\n/g,'\n');
+      let cut;
+      while((cut=buffer.indexOf('\n\n'))>=0){
+        handle(buffer.slice(0,cut));
+        buffer=buffer.slice(cut+2);
+      }
+    }
+    if(buffer.trim()) handle(buffer);
+    agentAbort=null;
+    if(streamError) throw new Error(streamError);
+    if(reviewResult) out.innerHTML=renderAgentReview(reviewResult);
+    else if(!replyText) out.innerHTML='<div class="empty">The model returned nothing.</div>';
   }catch(e){
-    out.innerHTML=`<div class="empty">AI review failed.<br><small>${esc(e.message||'')}</small></div>`;
+    agentAbort=null;
+    if(e&&e.name==='AbortError'){
+      out.innerHTML=`<div class="empty">AI review stopped.</div>`+
+        (replyText?`<pre class="code-block">${esc(replyText)}</pre>`:'');
+      return;
+    }
+    out.innerHTML=`<div class="empty">AI review failed.<br><small>${esc(e.message||'')}</small></div>`+
+      (replyText?`<pre class="code-block">${esc(replyText)}</pre>`:'');
     toast('AI review failed.',true);
   }
 }
+
 
 // ── Live stream ────────────────────────────────────────────────────────
 let runtimeStreamRunning = false;
