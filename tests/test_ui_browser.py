@@ -141,6 +141,29 @@ def test_the_dashboard_renders_live_data_in_a_real_browser(live_server):
             expect = playwright_api.expect
             expect(page.locator("#repoSelect")).to_be_visible(timeout=20000)
 
+            # An icon whose <use> has no symbol paints nothing but keeps its
+            # box; the visible hosts must therefore have a real box, and there
+            # must be enough of them that the sprite is actually wired in.
+            icons = page.evaluate(
+                """() => {
+                    const hosts = Array.from(document.querySelectorAll(
+                        'header .icon-btn svg, header .btn svg, .dock-tab svg,'
+                        + ' .panel-search svg, .zoom-btn svg'));
+                    const visible = hosts.filter(s => s.getClientRects().length > 0);
+                    return {
+                        visible: visible.length,
+                        bad: visible.filter(s => {
+                            const b = s.getBoundingClientRect();
+                            return b.width < 10 || b.height < 10;
+                        }).map(s => s.outerHTML),
+                    };
+                }"""
+            )
+            assert icons["visible"] >= 10, icons
+            assert icons["bad"] == [], icons
+            icon_box = page.locator("#paletteBtn svg").bounding_box()
+            assert icon_box and 10 <= icon_box["width"] <= 20, icon_box
+
             repo = _register_and_wait(page, base, headers)
 
             page.reload()

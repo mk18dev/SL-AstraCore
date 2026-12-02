@@ -1,7 +1,7 @@
 # SL-AstraCore — implementation status
 
-Last local verification: 2026-12-01
-(latest green CI: run 46755297919 on commit `cda370f`)
+Last local verification: 2026-12-02
+(latest green CI: run 46853415382 attempt 2 on commit `43786ea`)
 
 This file replaces the October 1 status snapshot. Historical performance
 numbers from that snapshot are not treated as current measurements.
@@ -24,9 +24,9 @@ that carries this file, and from the CI run on that commit.
 
 | Gate | Verified result |
 |---|---|
-| Tests (local, Windows, non-UI) | 948 passed, 6 skipped |
+| Tests (local, Windows, non-UI) | 949 passed, 6 skipped |
 | Tests (local, real browser) | 7 passed — Playwright drives Chromium against a live uvicorn |
-| Tests (CI matrix job, `ui` deselected) | 948 passed, 6 skipped |
+| Tests (CI matrix job, `ui` deselected) | 949 passed, 6 skipped |
 | Tests (CI matrix) | 9/9 green — Ubuntu, macOS, Windows × Python 3.11, 3.12, 3.13 |
 | Ruff | Passed — all checks passed |
 | mypy | Passed — no issues in 107 source files (Windows and `--platform linux`) |
@@ -41,10 +41,11 @@ that carries this file, and from the CI run on that commit.
 | CI required gate | Passed in CI |
 
 The CI evidence is run
-[#46267048251](https://github.com/mk18dev/SL-AstraCore/actions/runs/46267048251)
-on commit `168d809`, the code commit this file accompanies: 15/15 jobs,
-including the browser UI job, the 9-cell test matrix (Ubuntu, macOS, Windows ×
-Python 3.11, 3.12, 3.13), the KPI benchmarks and the aggregate gate.
+[#46853415382](https://github.com/mk18dev/SL-AstraCore/actions/runs/46853415382)
+(attempt 2) on commit `43786ea`: 15/15 jobs, including the browser UI job, the
+9-cell test matrix (Ubuntu, macOS, Windows × Python 3.11, 3.12, 3.13), the KPI
+benchmarks and the aggregate gate. Attempt 1 failed only because one macOS job
+was cancelled while queued; the failed jobs were re-run and passed.
 
 The dashboard is now exercised automatically: `tests/test_ui_browser.py`
 starts uvicorn, drives Chromium, and fails if the star chart paints nothing, if
@@ -135,6 +136,9 @@ for sideways scroll, a collapsed dock, or a hidden repository selector.
 - Optional TLS for the dashboard (`astra serve --tls-cert --tls-key`), because a
   bearer token over plain HTTP on a network link is not a meaningful control.
 - Wheel build/install checks and Docker smoke testing in CI.
+- A custom inline SVG icon set (25 symbols) drawn for the console surface rather
+  than copied from an icon library. `ICONS.md` is the spec a new icon must
+  follow, and the frontend test keeps every `<use>` paired with its `<symbol>`.
 
 ## Security and deployment posture
 
