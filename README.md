@@ -196,16 +196,17 @@ python coverage.py                              # branch coverage + gate
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
 ruleset. The last full local run reported **949 passing non-browser tests
-(6 skipped on Windows)** plus **7 real-Chromium tests**; the matrix CI job runs
+(6 skipped on Windows)** plus the same **7 real-browser tests on Chromium,
+Firefox and WebKit**; the matrix CI job runs
 the same suite with the `ui` marker deselected, **95.2% statement coverage**
 (6,631 / 6,878) and **90.7% branch coverage** (1,701 / 1,876) over the `astra/`
-package. The tip commit `be9bc16` is green in all 15 jobs of
-[CI run 46866536352](https://github.com/mk18dev/SL-AstraCore/actions/runs/46866536352).
+package. The code commit `ca74f9a` is green in all 17 jobs of
+[CI run 46944370150](https://github.com/mk18dev/SL-AstraCore/actions/runs/46944370150).
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,
-a real-Chromium dashboard test, Docker smoke tests, CodeQL, and dependency
-audit. Coverage is measured with `branch=True` on Python 3.12 (Linux) and gated
+real-browser dashboard tests on Chromium, Firefox and WebKit, Docker smoke
+tests, CodeQL, and dependency audit. Coverage is measured with `branch=True` on Python 3.12 (Linux) and gated
 at **94% statements / 88% branches**, a little below the measured numbers so an
 unrelated refactor does not fail CI for noise.
 
@@ -232,7 +233,8 @@ fabricated edge fails as loudly as a missing one, and a test asserts that no
 `IMPORTS` edge points at a file the corpus does not contain.
 
 The dashboard is exercised in a real browser, not only through `TestClient`:
-`tests/test_ui_browser.py` starts uvicorn and drives Chromium in CI's `ui` job.
+`tests/test_ui_browser.py` starts uvicorn and drives a real engine — Chromium,
+Firefox and WebKit, one CI `ui` matrix leg each.
 Against this repository it indexed 207 files into 1,929 nodes and 2,250 edges,
 drew the star chart, read the parser registry from `/api/status` (11 languages,
 22 extensions) and returned a 5,768-token context pack against an 8,000-token

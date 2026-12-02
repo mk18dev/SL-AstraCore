@@ -1,9 +1,10 @@
 # Dashboard UI/UX review
 
 Scope: `dashboard_real.html` and the endpoints it calls. The review is based on
-the rendered page in Chromium at 1440×900, 1024×768, 768×1024 and 390×844, in
+the rendered page at 1440×900, 1024×768, 768×1024 and 390×844, in
 both themes, with a real indexed repository (2,146 nodes / 2,313 edges), plus a
-source audit of every state and handler.
+source audit of every state and handler. The automated suite runs the same
+render matrix on Chromium, Firefox and WebKit.
 
 ## Scores
 
@@ -51,5 +52,5 @@ source audit of every state and handler.
   graph; the HUD says how many of the repository's nodes are shown.
 - The chart keeps a dark sky in the light theme on purpose; its palette is
   separate from the page theme.
-- Automated evidence is the Chromium test suite (`tests/test_ui_browser.py`),
-  not a screen-reader session.
+- Automated evidence is the browser test suite (`tests/test_ui_browser.py`)
+  on Chromium, Firefox and WebKit, not a screen-reader session.
