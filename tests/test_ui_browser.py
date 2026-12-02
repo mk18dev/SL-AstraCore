@@ -2,10 +2,12 @@
 
 `TestClient` proves the routes answer; it cannot prove the page wires them up,
 because the template's JavaScript never runs. This test starts a real uvicorn
-process, drives Chromium, and asserts on what a person would see: the star
-chart has pixels, the runtime panel reads the live parser registry, and a
-context query renders a token count.
+process, drives a real browser engine, and asserts on what a person would see:
+the star chart has pixels, the runtime panel reads the live parser registry, and
+a context query renders a token count.
 
+The engine is chosen by `PLAYWRIGHT_BROWSER` (chromium, firefox or webkit);
+CI runs all three, because a focus or layout bug can be engine-specific.
 It is skipped unless Playwright is importable, so the ordinary test job does
 not need a browser. CI runs it in its own job.
 """
@@ -91,10 +93,27 @@ def live_server(tmp_path_factory):
             process.wait(timeout=15)
 
 
+def _engine(playwright):
+    """The browser engine under test, from `PLAYWRIGHT_BROWSER`.
+
+    The suite is written against the DOM, not against Chromium's internals, so
+    the same assertions run on every engine. CI runs all three; a developer
+    machine defaults to the bundled Chromium.
+    """
+    name = (os.environ.get("PLAYWRIGHT_BROWSER") or "chromium").strip().lower()
+    try:
+        return getattr(playwright, name)
+    except AttributeError:
+        raise SystemExit(
+            f"PLAYWRIGHT_BROWSER={name!r} is not one of "
+            "chromium, firefox, webkit"
+        ) from None
+
+
 def _launch(browser_type):
-    # A bundled Chromium is what CI installs. A developer machine can point at
-    # an already-installed Chrome or Edge instead of downloading one.
-    channel = os.environ.get("PLAYWRIGHT_CHANNEL") or None
+    # An already-installed Chrome or Edge can stand in for the bundled engine,
+    # but the channel is a Chromium concept, so it is never applied elsewhere.
+    channel = (os.environ.get("PLAYWRIGHT_CHANNEL") or None) if browser_type.name == "chromium" else None
     return browser_type.launch(headless=True, **({"channel": channel} if channel else {}))
 
 
@@ -121,7 +140,7 @@ def test_the_dashboard_renders_live_data_in_a_real_browser(live_server):
     console_errors: list[str] = []
 
     with playwright_api.sync_playwright() as playwright:
-        browser = _launch(playwright.chromium)
+        browser = _launch(_engine(playwright))
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.on(
             "console",
@@ -254,7 +273,7 @@ def test_the_workspace_switches_panels_without_clipping(live_server):
     out.mkdir(exist_ok=True)
 
     with playwright_api.sync_playwright() as playwright:
-        browser = _launch(playwright.chromium)
+        browser = _launch(_engine(playwright))
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         errors: list[str] = []
         page.on(
@@ -351,7 +370,7 @@ def test_the_shortcuts_palette_and_tree_filters_work(live_server):
     out.mkdir(exist_ok=True)
 
     with playwright_api.sync_playwright() as playwright:
-        browser = _launch(playwright.chromium)
+        browser = _launch(_engine(playwright))
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         errors: list[str] = []
         page.on(
@@ -515,7 +534,7 @@ def test_the_ai_panel_streams_the_reply_before_the_review(live_server, tmp_path)
 
     try:
         with playwright_api.sync_playwright() as playwright:
-            browser = _launch(playwright.chromium)
+            browser = _launch(_engine(playwright))
             page = browser.new_page(viewport={"width": 1440, "height": 900})
             errors: list[str] = []
             page.on(
@@ -596,7 +615,7 @@ def test_four_widths_and_both_themes_render_without_spilling(live_server, tmp_pa
     artifacts.mkdir()
 
     with playwright_api.sync_playwright() as playwright:
-        browser = _launch(playwright.chromium)
+        browser = _launch(_engine(playwright))
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         errors: list[str] = []
         page.on(
@@ -664,7 +683,7 @@ def test_model_settings_save_and_report_where_the_key_lives(live_server):
     errors: list[str] = []
 
     with playwright_api.sync_playwright() as playwright:
-        browser = _launch(playwright.chromium)
+        browser = _launch(_engine(playwright))
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.on(
             "console",
@@ -737,7 +756,7 @@ def test_switching_protocol_fills_the_right_endpoint(live_server):
     errors: list[str] = []
 
     with playwright_api.sync_playwright() as playwright:
-        browser = _launch(playwright.chromium)
+        browser = _launch(_engine(playwright))
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.on(
             "console",

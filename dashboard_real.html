@@ -1178,11 +1178,28 @@ function skeletonRows(n){
   return '<div class="sk-row">' + Array.from({length: n || 8}, () => '<div class="skeleton"></div>').join('') + '</div>';
 }
 
+// ── Focus return ───────────────────────────────────────────────────────
+// WebKit (and Safari) do not focus a button that the pointer presses, so a
+// dialog that captures document.activeElement records <body> there and gives
+// focus back to nothing. Remember the pressed control as a fallback; keyboard
+// users keep their real focus, which is the better answer when it exists.
+let _lastPointerTrigger = null;
+document.addEventListener('pointerdown', e=>{
+  const t = e.target && e.target.closest ? e.target.closest('button,a,[role="button"],input,select,textarea,[tabindex]') : null;
+  if(t) _lastPointerTrigger = t;
+}, true);
+function returnFocusTarget(){
+  const active = document.activeElement;
+  if(active && active !== document.body && active !== document.documentElement) return active;
+  if(_lastPointerTrigger && _lastPointerTrigger.isConnected) return _lastPointerTrigger;
+  return null;
+}
+
 // ── Command palette ────────────────────────────────────────────────────
 let paletteItems = [], paletteIndex = 0, paletteReturnFocus = null;
 
 function openPalette(seed){
-  paletteReturnFocus = document.activeElement;
+  paletteReturnFocus = returnFocusTarget();
   $('palette').hidden = false;
   $('paletteInput').value = seed || '';
   paletteIndex = 0;
@@ -2555,7 +2572,7 @@ async function loadEvents(){
 // ── Add repo modal ─────────────────────────────────────────────────────
 let _addModalReturnFocus = null;
 function openAddModal(){
-  _addModalReturnFocus = document.activeElement;
+  _addModalReturnFocus = returnFocusTarget();
   mAdd.classList.add('open');
   // Focus must move into the dialog, otherwise keyboard users stay on the
   // trigger behind the overlay and the input is unreachable.
@@ -2620,6 +2637,13 @@ document.addEventListener('keydown',e=>{
 // ── Model provider settings and reviewed AI loop ───────────────────────
 const mProvider = $('mProvider');
 let _providerReturnFocus = null;
+let _providerLoadSeq = 0;
+function setProviderBusy(busy){
+  ['providerKind','providerBaseUrl','providerModel','providerApiKey','providerClearKey']
+    .forEach(id=>{ $(id).disabled = busy; });
+  mProvider.querySelectorAll('.modal-actions button').forEach(b=>{ b.disabled = busy; });
+  mProvider.querySelector('.modal-box').setAttribute('aria-busy', busy ? 'true' : 'false');
+}
 // Say where the key actually lives. "Saved" is not a security property; the
 // API reports the backend it used, and a plain 0600 file must not look sealed.
 function keyAtRestLabel(scheme){
@@ -2652,12 +2676,18 @@ function applyProviderDefaults(force){
   $('providerApiKey').placeholder=needsKey?'Required for this protocol':'Leave blank to keep the saved key';
 }
 async function openProviderModal(){
-  _providerReturnFocus = document.activeElement;
+  const seq = ++_providerLoadSeq;
+  _providerReturnFocus = returnFocusTarget();
   mProvider.classList.add('open');
+  // Until the saved config arrives, the fields hold static defaults. Offering
+  // them for editing there would let a person (or a test) type into values the
+  // response is about to overwrite, so they stay disabled while loading.
+  setProviderBusy(true);
   $('providerMessage').textContent='Loading saved settings…';
   $('providerKeyState').textContent='Loading saved settings…';
   try{
     const config=await api('GET','/api/providers/config');
+    if(seq !== _providerLoadSeq) return;
     $('providerKind').value=config.provider||'openai-compatible';
     $('providerBaseUrl').value=config.base_url||'https://api.openai.com/v1';
     $('providerModel').value=config.model||'gpt-4o-mini';
@@ -2669,9 +2699,15 @@ async function openProviderModal(){
       : 'No API key saved. Some local providers do not require one.';
     $('providerMessage').textContent=config.configured?'Settings loaded.':'Configure a model endpoint to enable AI review.';
     requestAnimationFrame(()=>$('providerModel').focus());
-  }catch(e){ $('providerMessage').textContent='Could not load settings: '+e.message; }
+  }catch(e){
+    if(seq !== _providerLoadSeq) return;
+    $('providerMessage').textContent='Could not load settings: '+e.message;
+  }finally{
+    if(seq === _providerLoadSeq) setProviderBusy(false);
+  }
 }
 function closeProviderModal(){
+  ++_providerLoadSeq;
   mProvider.classList.remove('open');
   if(_providerReturnFocus && _providerReturnFocus.focus) _providerReturnFocus.focus();
   _providerReturnFocus = null;

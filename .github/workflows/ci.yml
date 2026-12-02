@@ -202,9 +202,13 @@ jobs:
         run: python -m pytest tests/test_benchmarks_kpi.py -q -s
 
   ui:
-    name: browser UI (real Chromium)
+    name: browser UI (real ${{ matrix.browser }})
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -219,9 +223,11 @@ jobs:
           python -m pip install -r requirements.txt
           python -m pip install pytest types-PyYAML httpx2 playwright
           python -m pip install -e .
-      - name: Install Chromium
-        run: python -m playwright install --with-deps chromium
+      - name: Install ${{ matrix.browser }}
+        run: python -m playwright install --with-deps ${{ matrix.browser }}
       - name: Drive the dashboard
+        env:
+          PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
         run: python -m pytest tests/test_ui_browser.py -q -s
 
   ci-gate:
