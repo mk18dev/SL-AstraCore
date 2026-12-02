@@ -900,7 +900,11 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
     </div>
     <div class="form-group">
       <label class="form-label" for="providerKind">Provider protocol</label>
-      <select class="form-input" id="providerKind"><option value="openai-compatible">OpenAI-compatible API</option></select>
+      <select class="form-input" id="providerKind" onchange="applyProviderDefaults(false)">
+        <option value="openai-compatible">OpenAI-compatible API</option>
+        <option value="anthropic">Anthropic Messages API</option>
+        <option value="google">Google Gemini API</option>
+      </select>
       <div class="form-hint">Works with OpenAI, OpenRouter, Groq, Together, DeepSeek and local Ollama endpoints that expose /v1/chat/completions.</div>
     </div>
     <div class="form-group">
@@ -2599,6 +2603,26 @@ function keyAtRestLabel(scheme){
     default: return 'saved';
   }
 }
+const PROVIDER_DEFAULTS={
+  'openai-compatible':{base_url:'https://api.openai.com/v1',model:'gpt-4o-mini'},
+  'anthropic':{base_url:'https://api.anthropic.com/v1',model:'claude-sonnet-4-20250514'},
+  'google':{base_url:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-2.5-flash'}
+};
+function applyProviderDefaults(force){
+  const defaults=PROVIDER_DEFAULTS[$('providerKind').value];
+  if(!defaults) return;
+  const base=$('providerBaseUrl');
+  const model=$('providerModel');
+  // Switching protocol rewrites an untouched endpoint; an edited one is kept.
+  if(force || !base.value.trim() || Object.values(PROVIDER_DEFAULTS).some(d=>d.base_url===base.value.trim())){
+    base.value=defaults.base_url;
+  }
+  if(force || !model.value.trim() || Object.values(PROVIDER_DEFAULTS).some(d=>d.model===model.value.trim())){
+    model.value=defaults.model;
+  }
+  const needsKey=$('providerKind').value!=='openai-compatible';
+  $('providerApiKey').placeholder=needsKey?'Required for this protocol':'Leave blank to keep the saved key';
+}
 async function openProviderModal(){
   _providerReturnFocus = document.activeElement;
   mProvider.classList.add('open');
@@ -2609,6 +2633,7 @@ async function openProviderModal(){
     $('providerKind').value=config.provider||'openai-compatible';
     $('providerBaseUrl').value=config.base_url||'https://api.openai.com/v1';
     $('providerModel').value=config.model||'gpt-4o-mini';
+    $('providerApiKey').placeholder=config.provider!=='openai-compatible'?'Required for this protocol':'Leave blank to keep the saved key';
     $('providerApiKey').value='';
     $('providerClearKey').checked=false;
     $('providerKeyState').textContent=config.key_present

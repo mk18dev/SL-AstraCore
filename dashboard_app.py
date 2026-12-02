@@ -23,7 +23,7 @@ from astra.runtime.telemetry import TelemetryEngine
 from astra.runtime.tracing import Tracer
 from astra.parser.registry import build_default_parser_registry
 from astra.providers import (
-    OpenAICompatibleProvider,
+    build_provider,
     ProviderConfigStore,
     ProviderConfigurationError,
     ProviderRequestError,
@@ -98,17 +98,42 @@ def _bearer_of(request: Request) -> str:
     return ""
 
 
+def _token_registry():
+    """Build the role map from the current token and the environment.
+
+    Rebuilt per request (three dictionary inserts) because tests and embedding
+    code assign ``_ACCESS_TOKEN`` after import; a registry frozen at import
+    would keep accepting the old token.
+    """
+    from astra.auth import TokenRegistry
+
+    return TokenRegistry.from_environment(_ACCESS_TOKEN)
+
+
 @app.middleware("http")
 async def _guard_requests(request: Request, call_next):
     from fastapi.responses import JSONResponse
 
+    from astra.auth import required_role
+
     path = request.url.path
     needs_token = path not in _PUBLIC_PATHS and not path.startswith("/static/")
-    if needs_token and not secrets.compare_digest(_bearer_of(request), _ACCESS_TOKEN):
+    identity = _token_registry().identify(_bearer_of(request))
+    if needs_token and identity is None:
         return JSONResponse(
             status_code=401,
             content={"detail": "invalid or missing bearer token"},
         )
+    if identity is not None:
+        needed = required_role(request.method, path)
+        if not identity.allows(needed):
+            return JSONResponse(
+                status_code=403,
+                content={
+                    "detail": f"this token has the {identity.role} role; "
+                    f"{needed} is required for {request.method} {path}"
+                },
+            )
 
     # A body is read into memory before any handler validates its fields, so a
     # single oversized request could exhaust the process. Refusing on the
@@ -996,7 +1021,7 @@ async def test_provider_connection():
     """Perform a minimal live request without returning or logging credentials."""
     try:
         config = await run_in_threadpool(_provider_store().load)
-        provider = OpenAICompatibleProvider(config)
+        provider = build_provider(config)
         response = await run_in_threadpool(
             provider, "Reply with exactly this text and nothing else: ASTRA_PROVIDER_OK"
         )
@@ -1026,7 +1051,7 @@ async def agent_run(payload: Optional[dict] = None):
 
     try:
         config = _provider_store().load()
-        provider = OpenAICompatibleProvider(config)
+        provider = build_provider(config)
         budget = payload.get("max_tokens", 8000)
         try:
             budget = int(budget)
@@ -1112,7 +1137,7 @@ async def agent_stream(payload: Optional[dict] = None):
 
     try:
         config = _provider_store().load()
-        provider = OpenAICompatibleProvider(config)
+        provider = build_provider(config)
     except ProviderConfigurationError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
@@ -1289,5 +1314,7 @@ if __name__ == "__main__":
         print(f"  Access token: {_ACCESS_TOKEN}")
     else:
         print("  Access token: loaded from ASTRA_TOKEN")
+    roles = _token_registry().roles
+    print("  Roles: " + ", ".join(sorted(roles)) + " (ASTRA_OPERATOR_TOKEN / ASTRA_READONLY_TOKEN optional)")
     print("  (authentication is always enabled)\n")
     uvicorn.run(app, host=_server_host(), port=port)

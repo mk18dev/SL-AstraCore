@@ -24,17 +24,17 @@ that carries this file, and from the CI run on that commit.
 
 | Gate | Verified result |
 |---|---|
-| Tests (local, Windows, non-UI) | 923 passed, 4 skipped |
-| Tests (local, real browser) | 6 passed — Playwright drives Chromium against a live uvicorn |
-| Tests (CI matrix job, `ui` deselected) | 923 passed, 4 skipped |
+| Tests (local, Windows, non-UI) | 948 passed, 6 skipped |
+| Tests (local, real browser) | 7 passed — Playwright drives Chromium against a live uvicorn |
+| Tests (CI matrix job, `ui` deselected) | 948 passed, 6 skipped |
 | Tests (CI matrix) | 9/9 green — Ubuntu, macOS, Windows × Python 3.11, 3.12, 3.13 |
 | Ruff | Passed — all checks passed |
-| mypy | Passed — no issues in 106 source files |
-| Coverage for astra/ | 95.4% statements (6,465 / 6,693), 90.9% branches (1,654 / 1,820) |
+| mypy | Passed — no issues in 107 source files (Windows and `--platform linux`) |
+| Coverage for astra/ | 95.2% statements (6,631 / 6,878), 90.7% branches (1,701 / 1,876) |
 | Coverage gate | 94% statements / 88% branches |
 | Graph ground truth | 10 language corpora; symbols, lines, recorded imports, resolved `IMPORTS` edges and `BELONGS_TO` compared for equality |
 | Retrieval quality | MRR 0.94, top-1 0.89 on the gold-set corpus; gated at 0.80 / 0.70 |
-| Browser UI | 6 tests, real Chromium: live data, panel layout, shortcuts/tree filters, streamed AI review, model-settings round trip with the reported key backend, and a 4-width × 2-theme render matrix |
+| Browser UI | 7 tests, real Chromium: live data, panel layout, shortcuts/tree filters, streamed AI review, model-settings round trip with the reported key backend, protocol switching, and a 4-width × 2-theme render matrix |
 | Performance KPIs | Passed locally with `STRICT_KPI=1`: batch 100 writes 0.057s, 100 single upserts 1.08s, 50-file context 0.126s cold / 0.06s warm, 10-file pipeline 0.256s |
 | Docker build and smoke | Passed in CI |
 | CodeQL and dependency audit | Passed in CI |
@@ -119,10 +119,14 @@ for sideways scroll, a collapsed dock, or a hidden repository selector.
   the pack reports the name of the conservative estimator it used, so a caller
   cannot mistake an estimate for an exact count.
 - Authenticated local dashboard/API, explicit repository confinement, and
-  bearer-authenticated runtime streaming.
-- Dashboard provider settings for OpenAI-compatible chat-completions endpoints.
-  The API key is never returned by the settings API, and it is sealed at rest
-  through the OS keyring or Windows DPAPI (see the security section).
+  bearer-authenticated runtime streaming. Three token roles are enforced by the
+  request middleware: admin (`ASTRA_TOKEN`), operator
+  (`ASTRA_OPERATOR_TOKEN`, may run the agent/patch/replay but not administer)
+  and read-only (`ASTRA_READONLY_TOKEN`).
+- Dashboard provider settings for three native protocols — OpenAI-compatible,
+  Anthropic Messages and Gemini. The API key is never returned by the settings
+  API, and it is sealed at rest through the OS keyring or Windows DPAPI (see the
+  security section).
 - AI review builds context, calls the configured model, and reviews proposed
   edits against repository files. `POST /api/agent/stream` streams the reply as
   server-sent events (`context`, `delta`, `review`, `error`), and the AI panel
@@ -143,7 +147,8 @@ for sideways scroll, a collapsed dock, or a hidden repository selector.
   available, then Windows DPAPI; if neither backend exists the file is written
   `0600` and the settings API reports `key_at_rest: "plain"` so the weaker state
   is visible rather than implied. Version 1 files are migrated on load.
-- The dashboard is single-user bearer-token auth, not multi-user RBAC. TLS is
+- The dashboard uses role-scoped bearer tokens, not per-user accounts or
+  sessions: admin, operator and read-only are environment-supplied. TLS is
   opt-in (`--tls-cert`/`--tls-key`) for the case where loopback is not the whole
   story.
 - Branch protection on `main` is active and was confirmed by reading the GitHub
@@ -153,17 +158,18 @@ for sideways scroll, a collapsed dock, or a hidden repository selector.
 
 ## Known limitations — not represented as completed
 
-1. Provider protocol support is OpenAI-compatible chat completions only.
-   Native Anthropic/Gemini protocols are not implemented. Streaming itself is
-   implemented for OpenAI-compatible endpoints and rendered by the dashboard.
+1. Three provider protocols are implemented natively (OpenAI-compatible,
+   Anthropic Messages, Gemini) with blocking and streaming replies. Other
+   protocols need an OpenAI-compatible gateway.
 2. Exact token counts require `tiktoken` plus a known model id. Without it the
    conservative estimator is used and named in pack metadata (`token_estimator`);
    the budget bounds that number, not a provider-side token count.
 3. Keys are sealed with keyring/DPAPI when available; on a machine with neither
    backend the fallback is a `0600` file, not encryption. The settings API
    reports which state is in effect.
-4. TLS is opt-in only. There are no user accounts or RBAC; the dashboard remains
-   a single-user, loopback-first tool.
+4. TLS is opt-in only. Roles are token-based (admin/operator/read-only); there
+   are no user accounts, sessions or per-user audit trail, so the dashboard
+   remains a loopback-first tool.
 5. Parser and graph relation coverage is language- and fixture-dependent.
    Presence of a parser does not imply complete call-graph or reference
    extraction for every language.
