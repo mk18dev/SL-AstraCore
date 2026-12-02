@@ -29,13 +29,13 @@ Baseline منتشرشدهٔ قبلی: commit
 | Packaging | ساخت و نصب wheel بیرون از سورس + Docker smoke test |
 | Coverage | گیت ۹۴٪ statement و ۸۸٪ branch؛ آخرین اندازه‌گیری ۹۵٫۲٪ / ۹۰٫۷٪ |
 | Retrieval quality | مجموعهٔ gold با ۹ پرسش؛ MRR ۰٫۹۴ و top-1 ۰٫۸۹، گیت روی ۰٫۸۰ / ۰٫۷۰ |
-| Browser UI | هفت تست Playwright روی Chromium واقعی: دادهٔ زنده، عدم کلیپ، میان‌برها، streaming پنل AI، ذخیرهٔ تنظیمات مدل با گزارش محل نگهداری کلید، تغییر پروتکل provider و ماتریس ۴ عرض × ۲ تم |
+| Browser UI | هفت تست Playwright روی هر سه موتور Chromium، Firefox و WebKit (۲۱ اجرا): دادهٔ زنده، عدم کلیپ، میان‌برها، streaming پنل AI، ذخیرهٔ تنظیمات مدل با گزارش محل نگهداری کلید، تغییر پروتکل provider و ماتریس ۴ عرض × ۲ تم |
 | Repo registry | فهرست repositoryها در `runtime.db` پایدار است و با process جدید از دست نمی‌رود |
 
 ## گیت‌های آخرین اجرای کامل
 
-- ۹۴۹ تست موفق و ۶ اسکیپ‌شده در اجرای کامل غیر-UI روی ویندوز؛ ۷ تست مرورگر واقعی (Playwright) جداگانه در همان ماشین پاس شد
-- ماتریس CI: ۹ از ۹ سبز (Ubuntu، macOS، Windows × Python 3.11، 3.12 و 3.13) در [run 46866536352](https://github.com/mk18dev/SL-AstraCore/actions/runs/46866536352) و ۱۵ از ۱۵ job سبز
+- ۹۴۹ تست موفق و ۶ اسکیپ‌شده در اجرای کامل غیر-UI روی ویندوز؛ ۲۱ اجرای تست مرورگر واقعی (۷ تست × ۳ موتور Chromium/Firefox/WebKit) جداگانه در همان ماشین پاس شد
+- ماتریس CI: ۹ از ۹ سلول سبز (Ubuntu، macOS، Windows × Python 3.11، 3.12 و 3.13) و ۱۷ از ۱۷ job سبز در [run 46944370150](https://github.com/mk18dev/SL-AstraCore/actions/runs/46944370150) روی commit `ca74f9a`
 - Ruff: بدون خطا
 - mypy: بدون خطا روی ۱۰۷ فایل (ویندوز و `--platform linux`)
 - Coverage (branch): ۶۶۳۱ از ۶۸۷۸ statement معادل ۹۵٫۲٪ و ۱۷۰۱ از ۱۸۷۶ arc معادل ۹۰٫۷٪
@@ -44,8 +44,8 @@ Baseline منتشرشدهٔ قبلی: commit
 - Retrieval gold set: MRR ۰٫۹۴۴ و top-1 ۰٫۸۸۹ روی ۹ پرسش
 - Docker build/smoke، CodeQL و dependency audit: در CI سبز
 - CI required gate: سبز — اجرای
-  [#46755297919](https://github.com/mk18dev/SL-AstraCore/actions/runs/46755297919)
-  روی commit `cda370f` (هر ۱۵ job، شامل job مرورگر واقعی و Python 3.13)
+  [#46944370150](https://github.com/mk18dev/SL-AstraCore/actions/runs/46944370150)
+  روی commit `ca74f9a` (هر ۱۷ job، شامل سه موتور مرورگر و Python 3.13)
 
 ## فهرست موارد و وضعیت نهایی
 

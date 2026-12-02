@@ -8,11 +8,25 @@ All notable changes to this project are recorded here. The format follows
 
 Dashboard and graph-sample work.
 
-Verified by [CI run 46312181223](https://github.com/mk18dev/SL-AstraCore/actions/runs/46312181223)
-on `c13b84b`: all 15 jobs green, including the real-Chromium UI job. The UI
-rubric and the contrast measurements are in `docs/UI_AUDIT.md`.
+Verified by [CI run 46944370150](https://github.com/mk18dev/SL-AstraCore/actions/runs/46944370150)
+on `ca74f9a`: all 17 jobs green, including the browser UI matrix on Chromium,
+Firefox and WebKit. The UI rubric and the contrast measurements are in
+`docs/UI_AUDIT.md`.
 
 Within the dashboard work, two audit items were closed on 2026-12-02.
+
+### Cross-engine browser coverage - 2026-12-02
+
+The real-browser suite now names its engine through `PLAYWRIGHT_BROWSER`, and
+the CI `ui` job runs the same seven assertions on Chromium, Firefox and WebKit.
+That found a real defect: WebKit does not focus a button that the pointer
+presses, so a dialog recorded `<body>` as its opener and dropped focus on
+close. A captured pointer trigger is now the fallback, and the add-repository
+and model dialogs return focus in every engine.
+
+The model dialog also keeps its fields disabled until the saved config lands
+and ignores a late response after it closes or reopens, so a typed endpoint
+can no longer be overwritten by a stale load.
 
 ### Custom icon set — 2026-12-02
 
@@ -21,7 +35,7 @@ instead of library-shaped paths: one inline 25-symbol sprite, 24-unit canvas,
 1.7 stroke, round joins, and a 55%-opacity calibration tick as the recurring
 detail. `ICONS.md` records the rules, sizes, shared parts and decisions; the two
 26px empty-state symbols have their own 32-unit drawings. A frontend test
-asserts every `<use>` resolves to a symbol, and the real-Chromium test asserts
+asserts every `<use>` resolves to a symbol, and the real-browser test asserts
 the visible icon hosts have a non-zero box.
 
 ### Provider protocols and role tokens — 2026-12-02
