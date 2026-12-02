@@ -37,7 +37,7 @@ every import a constellation line, patterns and conflicts are marked in the log.
 - **Model provider** — configure an OpenAI-compatible, Anthropic or Gemini endpoint from the dashboard (hosted APIs or a local Ollama/llama.cpp); replies stream token by token, the key is never returned by the settings API, and it is sealed at rest with the OS keyring or Windows DPAPI (a `0600` file only when neither backend exists)
 - **Role-scoped dashboard access** — an admin token, plus optional operator and read-only tokens; non-admin tokens get `403` on the actions they must not take
 - **Agent loop** — builds repository context, calls the configured model, reviews proposed edits against real files, and refuses unanchored or unparsable changes; applying is a separate, explicit step
-- **Live dashboard** - SSE event stream, interactive canvas star chart, file explorer, patch review, an AI review panel that paints the model reply as it streams, execution monitor, telemetry sparklines, dark and light themes, and keyboard navigation for the explorer, tab strip and chart
+- **Live dashboard** - SSE event stream, interactive canvas star chart, file explorer, patch review, an AI review panel that paints the model reply as it streams, a custom inline icon set drawn for the console surface, execution monitor, telemetry sparklines, dark and light themes, and keyboard navigation for the explorer, tab strip and chart
 
 ## Install
 
@@ -195,11 +195,13 @@ python coverage.py                              # branch coverage + gate
 ```
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
-ruleset. The last full local run reported **948 passing non-browser tests
+ruleset. The last full local run reported **949 passing non-browser tests
 (6 skipped on Windows)** plus **7 real-Chromium tests**; the matrix CI job runs
 the same suite with the `ui` marker deselected, **95.2% statement coverage**
 (6,631 / 6,878) and **90.7% branch coverage** (1,701 / 1,876) over the `astra/`
-package.
+package. The tip commit `43786ea` is green in all 15 jobs of
+[CI run 46853415382](https://github.com/mk18dev/SL-AstraCore/actions/runs/46853415382)
+(attempt 2; attempt 1 lost one macOS job to a queue cancellation and was re-run).
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,

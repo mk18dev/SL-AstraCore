@@ -20,6 +20,7 @@ try{var t=localStorage.getItem('astra.theme');if(t==='light'||t==='dark')documen
    All sizes step from a 4px rhythm; no text below 11px.
    ───────────────────────────────────────────────────────────── */
 *{margin:0;padding:0;box-sizing:border-box}
+.icon-sprite{position:absolute;width:0;height:0;overflow:hidden}
 :root{
   color-scheme:dark;
   --bg:#080b16;
@@ -660,6 +661,33 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 </style>
 </head>
 <body>
+<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5v13M5.5 12h13"/></g></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.2 15.2L21 21"/><path d="M10.5 6.7v2.1M6.7 10.5h2.1" stroke-opacity=".55" stroke-width="1.3"/></g></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19.6 15.2A8 8 0 1 1 10.3 4.1a8.4 8.4 0 0 0 9.3 11.1z"/><path d="M20 3.6v2.2M18.9 4.7h2.2" stroke-opacity=".55" stroke-width="1.3"/></g></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16M4 18.5h16"/><path d="M9.5 9.5L6.5 12l3 2.5M14.5 9.5l3 2.5-3 2.5"/></g></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M4 15v3a2 2 0 0 0 2 2h3"/></g></symbol>
+<symbol id="i-center" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" stroke-opacity=".55" stroke-width="1.3"/></g></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.6"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.6"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.6"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.6"/></g></symbol>
+<symbol id="i-zoom-in" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.2 15.2L21 21"/><path d="M10.5 7.5v6M7.5 10.5h6"/></g></symbol>
+<symbol id="i-zoom-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.2 15.2L21 21"/><path d="M7.5 10.5h6"/></g></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5v-3a2.2 2.2 0 0 0-2.2-2.2H5.7A2.2 2.2 0 0 0 3.5 5.5v7.6a2.2 2.2 0 0 0 2.2 2.2h2.8"/></g></symbol>
+<symbol id="i-context" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16M4 12h10.5M4 17.5h7"/><path d="M18.5 8.5v7" stroke-opacity=".55" stroke-width="1.3"/></g></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h3.2l2-6 3.6 11 2.3-7 1.4 2H21"/></g></symbol>
+<symbol id="i-patch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5H7A2.5 2.5 0 0 0 4.5 6v12A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5V9.5z"/><path d="M13 3.5v6h6"/><path d="M8.5 15.2l2.3 2.3 4.7-4.7"/></g></symbol>
+<symbol id="i-proposal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2z"/><circle cx="18.5" cy="18.5" r="1.2" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="i-runtime" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="5.5" rx="1.8"/><rect x="3.5" y="13.5" width="17" height="5.5" rx="1.8"/><path d="M7 7.75h3.5M7 16.25h3.5" stroke-opacity=".55" stroke-width="1.3"/></g></symbol>
+<symbol id="i-telemetry" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5v15h15.5"/><path d="M7.5 14.5l3-3.5 3 2.5 4.5-6"/><circle cx="7.5" cy="14.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="18" cy="7.5" r="1.1" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="i-signals" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><path d="M8.8 8.8a4.5 4.5 0 0 0 0 6.4M15.2 8.8a4.5 4.5 0 0 1 0 6.4"/><path d="M5.8 5.8a8.8 8.8 0 0 0 0 12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4" stroke-opacity=".55" stroke-width="1.3"/></g></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l7.8 4.4v8.8L12 20.8l-7.8-4.4V7.6z"/><path d="M4.2 7.6L12 12l7.8-4.4M12 12v8.8"/></g></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.4A2.4 2.4 0 0 1 5.9 5h3.3l2.2 2.6h6.7a2.4 2.4 0 0 1 2.4 2.4v7.6a2.4 2.4 0 0 1-2.4 2.4H5.9a2.4 2.4 0 0 1-2.4-2.4z"/></g></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7L19 9v11.5H6.5z"/><path d="M13.5 3.5V9H19"/></g></symbol>
+<symbol id="i-caret" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 9.8l4.5 4.5 4.5-4.5"/></g></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5v5.2"/><circle cx="12" cy="16.4" r="1" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="i-cube-large" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4.5l10 5.6v11.2L16 27l-10-5.7V10.1z"/><path d="M6 10.1L16 16l10-5.9M16 16v11"/><path d="M23.2 6.4l1.4 1.4" stroke-opacity=".55" stroke-width="1.6"/></g></symbol>
+<symbol id="i-alert-large" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="10"/><path d="M16 10v7"/><circle cx="16" cy="22" r="1.3" fill="currentColor" stroke="none"/></g></symbol>
+</svg>
 <a class="skip-link" href="#workspace">Skip to workspace</a>
 <div class="wrap">
 
@@ -677,14 +705,14 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
   </div>
   <div class="topbar-spacer"></div>
   <button class="btn btn-primary" onclick="openAddModal()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>
     Add repository
   </button>
   <button class="icon-btn" id="paletteBtn" title="Search files and commands (Ctrl+K)" aria-label="Open search palette" aria-haspopup="dialog">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.4-3.4"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
   </button>
   <button class="icon-btn" id="themeToggle" title="Switch to light theme" aria-label="Switch to light theme">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>
   </button>
   <button class="btn btn-ghost" onclick="openProviderModal()">Model settings</button>
 </header>
@@ -698,13 +726,13 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
       <span class="panel-title"><span class="plate-index">01</span><h2 id="expTitle">Explorer</h2><span class="count" id="explorerCount"></span></span>
       <span class="panel-actions">
         <button class="icon-btn" id="collapseAll" title="Collapse every folder" aria-label="Collapse every folder">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h16M4 15h16M9 4l-3 3 3 3M15 20l3-3-3-3"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-collapse"/></svg>
         </button>
         <button class="btn btn-ghost btn-sm btn-danger" onclick="removeCurrentRepo()" title="Stop indexing this repository and forget it">Remove</button>
       </span>
     </div>
     <div class="panel-search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.4-3.4"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
       <input id="explorerFilter" type="search" placeholder="Filter files and folders…" aria-label="Filter files and folders" autocomplete="off" spellcheck="false">
     </div>
     <div class="panel-body tree" id="explorerBody" role="tree" aria-label="Repository files"></div>
@@ -715,13 +743,13 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
       <span class="panel-title"><span class="plate-index">02</span><h2 id="graphTitle">Star Chart</h2><span class="count" id="chartCount"></span></span>
       <span class="panel-actions">
         <button class="icon-btn" id="fitBtn" title="Fit all stars in view" aria-label="Fit all stars in view">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fit"/></svg>
         </button>
         <button class="icon-btn" title="Center and reset zoom" onclick="centerG()" aria-label="Center and reset zoom">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-center"/></svg>
         </button>
         <button class="icon-btn" title="Re-run the layout" onclick="relayout()" aria-label="Re-run the layout">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg>
         </button>
       </span>
     </div>
@@ -730,10 +758,10 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
       <div class="chart-hud" id="chartHud"></div>
       <div class="chart-controls">
         <button class="zoom-btn" onclick="zoomG(1.3)" aria-label="Zoom in">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom-in"/></svg>
         </button>
         <button class="zoom-btn" onclick="zoomG(.72)" aria-label="Zoom out">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zoom-out"/></svg>
         </button>
       </div>
       <div class="chart-legend" id="graphLegend" role="group" aria-label="Filter star types"></div>
@@ -747,7 +775,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
       <span class="panel-title"><span class="plate-index">03</span><h2 id="inspTitle">Inspector</h2></span>
       <span class="panel-actions">
         <button class="icon-btn" id="copyNodeBtn" title="Copy node identifier" aria-label="Copy node identifier" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg>
         </button>
       </span>
     </div>
@@ -760,31 +788,31 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
   <div class="dock-bar">
     <div class="dock-tabs" role="tablist" aria-label="Workspace panels">
       <button class="dock-tab is-active" role="tab" id="tabbtn-context" aria-controls="tab-context" aria-selected="true" data-tab="context">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-context"/></svg>
         Context<span class="tab-badge" aria-hidden="true"></span>
       </button>
       <button class="dock-tab" role="tab" id="tabbtn-monitor" aria-controls="tab-monitor" aria-selected="false" data-tab="monitor" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l2 6 4-14 2 8h6"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-monitor"/></svg>
         Monitor<span class="tab-badge" aria-hidden="true"></span>
       </button>
       <button class="dock-tab" role="tab" id="tabbtn-patch" aria-controls="tab-patch" aria-selected="false" data-tab="patch" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v6M9 6l3 3 3-3M6 12h12M8 16h8M10 20h4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-patch"/></svg>
         Patch review<span class="tab-badge" aria-hidden="true"></span>
       </button>
       <button class="dock-tab" role="tab" id="tabbtn-proposal" aria-controls="tab-proposal" aria-selected="false" data-tab="proposal" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.4 5.3 5.6.6-4.2 3.9 1.2 5.7L12 15.8 7 18.5l1.2-5.7L4 8.9l5.6-.6z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-proposal"/></svg>
         Proposal<span class="tab-badge" aria-hidden="true"></span>
       </button>
       <button class="dock-tab" role="tab" id="tabbtn-runtime" aria-controls="tab-runtime" aria-selected="false" data-tab="runtime" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-runtime"/></svg>
         Runtime<span class="tab-badge" aria-hidden="true"></span>
       </button>
       <button class="dock-tab" role="tab" id="tabbtn-telemetry" aria-controls="tab-telemetry" aria-selected="false" data-tab="telemetry" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 3 4-6"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-telemetry"/></svg>
         Telemetry<span class="tab-badge" aria-hidden="true"></span>
       </button>
       <button class="dock-tab" role="tab" id="tabbtn-signals" aria-controls="tab-signals" aria-selected="false" data-tab="signals" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 19.1a10 10 0 0 0 0-14.2"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-signals"/></svg>
         Signals<span class="tab-badge" aria-hidden="true"></span>
       </button>
     </div>
@@ -796,7 +824,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
     <section class="dock-pane is-active" id="tab-context" role="tabpanel" aria-labelledby="tabbtn-context" tabindex="0">
       <div class="ctx-bar">
         <div class="field">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.4-3.4"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
           <input id="ctxQuery" type="search" placeholder="Ask the repo — e.g. how does import resolution work?" aria-label="Context query" autocomplete="off">
         </div>
         <button class="btn btn-primary btn-sm" id="ctxRun" onclick="runContextQuery()">Build context</button>
@@ -875,7 +903,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
     <div class="modal-hd">
       <span class="modal-title" id="mAddTitle">Add repository</span>
       <button class="icon-btn" onclick="closeAddModal()" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
     </div>
     <div class="form-group">
@@ -895,7 +923,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
     <div class="modal-hd">
       <span class="modal-title" id="mProviderTitle">Model provider</span>
       <button class="icon-btn" onclick="closeProviderModal()" aria-label="Close">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
     </div>
     <div class="form-group">
@@ -935,7 +963,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Search files and commands" hidden>
   <div class="palette-box">
     <div class="palette-input">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.4-3.4"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
       <input id="paletteInput" type="text" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list" placeholder="Jump to a file, or run a command…" autocomplete="off" spellcheck="false">
       <kbd>esc</kbd>
     </div>
@@ -1289,7 +1317,7 @@ async function loadOverview(){
     repos = fresh;
     if(d.parsers) runtimeParsers = d.parsers;
     if(!repos.length && !curRepo){
-      $('explorerBody').innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 21V11"/></svg><span>No repository open yet.</span><button class="btn btn-primary btn-sm" onclick="openAddModal()">Add repository</button></div>';
+      $('explorerBody').innerHTML = '<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cube-large"/></svg><span>No repository open yet.</span><button class="btn btn-primary btn-sm" onclick="openAddModal()">Add repository</button></div>';
     }
     renderMetrics(d);
     renderRepoSelect();
@@ -1392,9 +1420,9 @@ function highlightName(text, q){
   if(at < 0) return safe;
   return safe.slice(0, at) + '<mark>' + safe.slice(at, at + q.length) + '</mark>' + safe.slice(at + q.length);
 }
-const FOLDER_GLYPH = '<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>';
-const FILE_GLYPH = '<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
-const CARET_GLYPH = '<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+const FOLDER_GLYPH = '<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg>';
+const FILE_GLYPH = '<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>';
+const CARET_GLYPH = '<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-caret"/></svg>';
 
 async function loadExplorer(){
   if(!curRepo) return;
@@ -1415,7 +1443,7 @@ async function loadExplorer(){
     });
     renderExplorer();
   }catch(e){
-    $('explorerBody').innerHTML = `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Could not list ${esc(curRepo.name)}.</span><small>${esc(e.message || '')}</small></div>`;
+    $('explorerBody').innerHTML = `<div class="empty"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert-large"/></svg><span>Could not list ${esc(curRepo.name)}.</span><small>${esc(e.message || '')}</small></div>`;
     $('explorerBody').setAttribute('aria-busy', 'false');
   }
 }
