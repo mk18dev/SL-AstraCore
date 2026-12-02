@@ -183,6 +183,21 @@ def test_runtime_stream_uses_bearer_fetch_not_eventsource():
     assert "visibilitychange" in SOURCE
 
 
+def test_every_icon_use_resolves_to_a_symbol_in_the_inline_sprite():
+    """A <use> with no matching <symbol> renders nothing, silently.
+
+    The sprite is inline so currentColor crosses into it; the cost is that a
+    renamed symbol is caught only by this pairing check (or by looking).
+    """
+    symbols = set(re.findall(r'<symbol id="([^"]+)"', SOURCE))
+    uses = re.findall(r'<use href="#([^"]+)"', SOURCE)
+    assert len(symbols) >= 20, sorted(symbols)
+    assert len(uses) >= 20, uses
+    assert set(uses) <= symbols, sorted(set(uses) - symbols)
+    assert 'class="icon-sprite"' in SOURCE
+    assert 'aria-hidden="true"' in SOURCE
+
+
 def test_provider_settings_and_ai_review_are_exposed_in_the_spa():
     assert 'id="mProvider"' in SOURCE
     assert 'id="providerApiKey"' in SOURCE

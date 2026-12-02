@@ -34,8 +34,8 @@ Baseline منتشرشدهٔ قبلی: commit
 
 ## گیت‌های آخرین اجرای کامل
 
-- ۹۴۸ تست موفق و ۶ اسکیپ‌شده در اجرای کامل غیر-UI روی ویندوز؛ ۷ تست مرورگر واقعی (Playwright) جداگانه در همان ماشین پاس شد
-- ماتریس CI: ۹ از ۹ سبز (Ubuntu، macOS، Windows × Python 3.11، 3.12 و 3.13)
+- ۹۴۹ تست موفق و ۶ اسکیپ‌شده در اجرای کامل غیر-UI روی ویندوز؛ ۷ تست مرورگر واقعی (Playwright) جداگانه در همان ماشین پاس شد
+- ماتریس CI: ۹ از ۹ سبز (Ubuntu، macOS، Windows × Python 3.11، 3.12 و 3.13) در [run 46853415382](https://github.com/mk18dev/SL-AstraCore/actions/runs/46853415382) (attempt 2) و ۱۵ از ۱۵ job سبز
 - Ruff: بدون خطا
 - mypy: بدون خطا روی ۱۰۷ فایل (ویندوز و `--platform linux`)
 - Coverage (branch): ۶۶۳۱ از ۶۸۷۸ statement معادل ۹۵٫۲٪ و ۱۷۰۱ از ۱۸۷۶ arc معادل ۹۰٫۷٪

@@ -14,6 +14,16 @@ rubric and the contrast measurements are in `docs/UI_AUDIT.md`.
 
 Within the dashboard work, two audit items were closed on 2026-12-02.
 
+### Custom icon set — 2026-12-02
+
+The dashboard's icons were redrawn for its own "Observatory console" surface
+instead of library-shaped paths: one inline 25-symbol sprite, 24-unit canvas,
+1.7 stroke, round joins, and a 55%-opacity calibration tick as the recurring
+detail. `ICONS.md` records the rules, sizes, shared parts and decisions; the two
+26px empty-state symbols have their own 32-unit drawings. A frontend test
+asserts every `<use>` resolves to a symbol, and the real-Chromium test asserts
+the visible icon hosts have a non-zero box.
+
 ### Provider protocols and role tokens — 2026-12-02
 
 Measured on this working tree: 948 non-UI tests passed (6 skipped), 7 real
@@ -36,9 +46,11 @@ clean.
   are compared with `hmac.compare_digest` and the search never short-circuits.
   `tests/test_auth_roles.py` exercises both status codes over the real app.
 
-Confirmed by [CI run 46760323276](https://github.com/mk18dev/SL-AstraCore/actions/runs/46760323276)
-on `44f99b4`: all 15 jobs green, including the Linux, macOS and Windows test
-matrix, the real-Chromium UI job and the strict-KPI benchmarks job.
+Confirmed by [CI run 46853415382](https://github.com/mk18dev/SL-AstraCore/actions/runs/46853415382)
+(attempt 2) on `43786ea`: all 15 jobs green, including the Linux, macOS and
+Windows test matrix, the real-Chromium UI job, the strict-KPI benchmarks job and
+the aggregate required gate. Attempt 1 failed only because one macOS job was
+cancelled while queued; the failed jobs were re-run and passed.
 
 ### Hardening — 2026-12-01
 
