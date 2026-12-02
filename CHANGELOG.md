@@ -18,7 +18,7 @@ Within the dashboard work, two audit items were closed on 2026-12-02.
 ### Cross-engine browser coverage - 2026-12-02
 
 The real-browser suite now names its engine through `PLAYWRIGHT_BROWSER`, and
-the CI `ui` job runs the same seven assertions on Chromium, Firefox and WebKit.
+the CI `ui` job runs the same eight assertions on Chromium, Firefox and WebKit.
 That found a real defect: WebKit does not focus a button that the pointer
 presses, so a dialog recorded `<body>` as its opener and dropped focus on
 close. A captured pointer trigger is now the fallback, and the add-repository
@@ -27,6 +27,29 @@ and model dialogs return focus in every engine.
 The model dialog also keeps its fields disabled until the saved config lands
 and ignores a late response after it closes or reopens, so a typed endpoint
 can no longer be overwritten by a stale load.
+
+### Accessibility audit - 2026-12-03
+
+axe-core 4.10.2 is vendored under `tests/vendor/` and the browser suite now
+runs a real audit on six states: the populated console in both themes, the
+add-repository and model-settings dialogs, the command palette, and a 390x844
+viewport. Closing it meant fixing three findings, not suppressing them:
+
+- the page had no level-one heading, so the brand name became the `h1`;
+- `#explorerBody` declared `role="tree"` even while showing "No repository
+  open" or a filter with no matches, so the role is now applied only when
+  treeitem rows exist;
+- the delayed first focus of a dialog could land after the person had already
+  reached a field, sending the next keystrokes to the wrong input. It now
+  skips focus when the active element is already inside the dialog.
+
+### Distribution name - 2026-12-03
+
+`[project].name` is `sl-astracore` because `astra` and `astra-core` are already
+owned on PyPI. The import package is still `astra`, and a test pins the
+declared name so the pending trusted publisher cannot drift. Uploading still
+requires the pending publisher and the `pypi` environment on the owner's
+accounts; see `docs/PUBLISHING.md`.
 
 ### Custom icon set — 2026-12-02
 

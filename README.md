@@ -50,6 +50,9 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
+The distribution name reserved on PyPI is `sl-astracore` (the import package
+stays `astra`); no upload has happened yet — see `docs/PUBLISHING.md`.
+
 Or run everything in Docker:
 
 ```bash
@@ -196,7 +199,7 @@ python coverage.py                              # branch coverage + gate
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
 ruleset. The last full local run reported **949 passing non-browser tests
-(6 skipped on Windows)** plus the same **7 real-browser tests on Chromium,
+(6 skipped on Windows)** plus the same **8 real-browser tests on Chromium,
 Firefox and WebKit**; the matrix CI job runs
 the same suite with the `ui` marker deselected, **95.2% statement coverage**
 (6,631 / 6,878) and **90.7% branch coverage** (1,701 / 1,876) over the `astra/`
@@ -241,7 +244,10 @@ drew the star chart, read the parser registry from `/api/status` (11 languages,
 budget with no console errors. Its assertions also cover every dock panel:
 exactly one is visible and unclipped, the page does not scroll sideways at
 1440, 1280 or 390px, no rendered text is below 11px, and the theme choice
-survives a reload; screenshots are written to `ui-artifacts/`.
+survives a reload; screenshots are written to `ui-artifacts/`. The suite also
+injects a vendored axe-core 4.10.2 and fails on any violation across both
+themes, both dialogs, the command palette and a phone-width viewport — currently
+zero violations.
 `tests/test_graph_sample.py` pins the chart sample itself: every edge references
 two sampled nodes, the neighbourhood grows from the hub, a graph smaller than
 the limit is returned whole, the result is stable between calls, and a graph

@@ -144,7 +144,13 @@ def test_tree_is_keyboard_navigable():
 def test_modal_manages_focus():
     assert 'role="dialog"' in SOURCE and 'aria-modal="true"' in SOURCE
     assert "function openAddModal()" in SOURCE
-    assert "repoPathInput').focus()" in SOURCE, "opening the modal must move focus into it"
+    assert "focusIfOutside(mAdd, 'repoPathInput')" in SOURCE, (
+        "opening the modal must move focus into it"
+    )
+    helper = _body_of("focusIfOutside")
+    assert "container.contains(active)" in helper, (
+        "the delayed first focus must not steal a field the person already reached"
+    )
     assert "_addModalReturnFocus" in SOURCE, "closing must return focus to the trigger"
     assert "function trapFocus" in SOURCE and "openDialog()" in SOURCE, "Tab can leave the dialog"
 
