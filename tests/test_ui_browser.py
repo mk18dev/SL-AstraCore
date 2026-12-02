@@ -700,3 +700,67 @@ def test_model_settings_save_and_report_where_the_key_lives(live_server):
             browser.close()
 
     assert errors == [], f"the page logged errors: {errors}"
+
+
+@pytest.mark.ui
+def test_switching_protocol_fills_the_right_endpoint(live_server):
+    """Choosing Anthropic or Gemini must not leave the OpenAI endpoint behind.
+
+    A protocol is not just a label: the endpoint, the default model and whether
+    a key is mandatory all change. The panel is the only place an operator sees
+    that, so it is asserted in a real browser rather than in the template text.
+    """
+    base, _headers = live_server
+    errors: list[str] = []
+
+    with playwright_api.sync_playwright() as playwright:
+        browser = _launch(playwright.chromium)
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.on(
+            "console",
+            lambda message: errors.append(message.text)
+            if message.type == "error"
+            else None,
+        )
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        try:
+            expect = playwright_api.expect
+            page.goto(base + "/docs")
+            page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
+            page.goto(base)
+            expect(page.locator("#repoSelect")).to_be_visible(timeout=20000)
+            page.get_by_role("button", name="Model settings").click()
+            expect(page.locator("#mProvider")).to_have_class(
+                re.compile(r"\bopen\b"), timeout=10000
+            )
+            # Wait for the GET to land: the static defaults paint first, and a
+            # fill before the response would be overwritten by the saved config.
+            expect(page.locator("#providerMessage")).to_have_text(
+                re.compile(r"^(Settings loaded|Configure a model endpoint)"),
+                timeout=15000,
+            )
+            expect(page.locator("#providerBaseUrl")).not_to_have_value("")
+
+            page.fill("#providerBaseUrl", "https://api.openai.com/v1")
+            page.fill("#providerModel", "gpt-4o-mini")
+
+            page.select_option("#providerKind", "anthropic")
+            expect(page.locator("#providerBaseUrl")).to_have_value(
+                "https://api.anthropic.com/v1"
+            )
+            expect(page.locator("#providerModel")).to_have_value(
+                "claude-sonnet-4-20250514"
+            )
+            expect(page.locator("#providerApiKey")).to_have_attribute(
+                "placeholder", "Required for this protocol"
+            )
+
+            page.select_option("#providerKind", "google")
+            expect(page.locator("#providerBaseUrl")).to_have_value(
+                "https://generativelanguage.googleapis.com/v1beta"
+            )
+            expect(page.locator("#providerModel")).to_have_value("gemini-2.5-flash")
+        finally:
+            browser.close()
+
+    assert errors == [], f"the page logged errors: {errors}"

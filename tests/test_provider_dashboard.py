@@ -61,7 +61,7 @@ def test_provider_test_endpoint_reports_connection_without_secret(
             assert "ASTRA_PROVIDER_OK" in prompt
             return "ASTRA_PROVIDER_OK"
 
-    monkeypatch.setattr(da, "OpenAICompatibleProvider", FakeProvider)
+    monkeypatch.setattr(da, "build_provider", lambda config: FakeProvider(config))
     response = auth_client.post("/api/providers/test")
     assert response.status_code == 200, response.text
     assert response.json()["status"] == "connected"
@@ -93,7 +93,7 @@ def test_agent_run_reviews_provider_output_without_applying(
                 "reason": "remove off-by-one subtraction",
             }]})
 
-    monkeypatch.setattr(da, "OpenAICompatibleProvider", FakeProvider)
+    monkeypatch.setattr(da, "build_provider", lambda config: FakeProvider(config))
     da._orchestrator.register_repo(str(repo))
     response = auth_client.post("/api/agent/run", json={
         "path": str(repo),
@@ -138,7 +138,7 @@ def test_agent_stream_emits_deltas_then_the_same_review(
             for start in range(0, len(reply), 25):
                 yield reply[start:start + 25]
 
-    monkeypatch.setattr(da, "OpenAICompatibleProvider", FakeProvider)
+    monkeypatch.setattr(da, "build_provider", lambda config: FakeProvider(config))
     da._orchestrator.register_repo(str(repo))
 
     response = auth_client.post("/api/agent/stream", json={

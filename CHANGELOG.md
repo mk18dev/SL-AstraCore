@@ -12,6 +12,34 @@ Verified by [CI run 46312181223](https://github.com/mk18dev/SL-AstraCore/actions
 on `c13b84b`: all 15 jobs green, including the real-Chromium UI job. The UI
 rubric and the contrast measurements are in `docs/UI_AUDIT.md`.
 
+Within the dashboard work, two audit items were closed on 2026-12-02.
+
+### Provider protocols and role tokens — 2026-12-02
+
+Measured on this working tree: 948 non-UI tests passed (6 skipped), 7 real
+browser tests passed, coverage 95.2% statements / 90.7% branches, and the strict
+KPI suite passed. Ruff and mypy (107 files, Windows and `--platform linux`) are
+clean.
+
+- **Native Anthropic and Gemini.** `astra/providers.py` now speaks three
+  protocols instead of assuming OpenAI: OpenAI-compatible chat completions,
+  the Anthropic Messages API (`x-api-key`, `anthropic-version`, content blocks)
+  and Gemini (`x-goog-api-key`, `generateContent` / `streamGenerateContent`,
+  content parts with thinking parts skipped). `build_provider()` refuses an
+  unknown protocol rather than silently sending the key to an OpenAI URL. The
+  settings panel offers all three and fills the right endpoint/model defaults.
+- **Role tokens.** New `astra/auth.py` maps `ASTRA_TOKEN` to admin,
+  `ASTRA_OPERATOR_TOKEN` to operator and `ASTRA_READONLY_TOKEN` to read-only.
+  Reads are viewer-level, agent/patch/replay are operator-level, and provider
+  settings plus repository registration are admin-only. The middleware returns
+  `401` for a missing/unknown token and `403` for an insufficient role; tokens
+  are compared with `hmac.compare_digest` and the search never short-circuits.
+  `tests/test_auth_roles.py` exercises both status codes over the real app.
+
+Confirmed by [CI run 46760323276](https://github.com/mk18dev/SL-AstraCore/actions/runs/46760323276)
+on `44f99b4`: all 15 jobs green, including the Linux, macOS and Windows test
+matrix, the real-Chromium UI job and the strict-KPI benchmarks job.
+
 ### Hardening — 2026-12-01
 
 Measured on this working tree: 923 non-UI tests passed (4 skipped), 6 real

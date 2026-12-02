@@ -34,7 +34,8 @@ every import a constellation line, patterns and conflicts are marked in the log.
 - **Persistent knowledge graph** — DuckDB (default) or SQLite, incremental indexing with atomic batch upserts
 - **Graph enrichment** — design-pattern detection (`repository`, `factory`, …), naming-convention analysis and cross-module naming-conflict detection, all wired into the index pipeline
 - **Context engine** — intent analysis, keyword/seed ranking, BFS dependency expansion, hard token budgets
-- **Model provider** - configure an OpenAI-compatible chat endpoint from the dashboard (hosted APIs or local Ollama); the key is never returned by the settings API and is sealed at rest with the OS keyring or Windows DPAPI (a `0600` file only when neither backend exists)
+- **Model provider** — configure an OpenAI-compatible, Anthropic or Gemini endpoint from the dashboard (hosted APIs or a local Ollama/llama.cpp); replies stream token by token, the key is never returned by the settings API, and it is sealed at rest with the OS keyring or Windows DPAPI (a `0600` file only when neither backend exists)
+- **Role-scoped dashboard access** — an admin token, plus optional operator and read-only tokens; non-admin tokens get `403` on the actions they must not take
 - **Agent loop** — builds repository context, calls the configured model, reviews proposed edits against real files, and refuses unanchored or unparsable changes; applying is a separate, explicit step
 - **Live dashboard** - SSE event stream, interactive canvas star chart, file explorer, patch review, an AI review panel that paints the model reply as it streams, execution monitor, telemetry sparklines, dark and light themes, and keyboard navigation for the explorer, tab strip and chart
 
@@ -97,19 +98,27 @@ proposals. Both return diffs, risk, and rejection reasons. An edit whose
 `old_text` is not verbatim in the file it names is refused rather than applied,
 and `astra apply` refuses a proposal whose file changed since the review.
 
-Open **Model settings** in the dashboard to configure an OpenAI-compatible
-endpoint and model ID. Leave the API key field blank to preserve a saved key.
-The key is stored in `~/.astra/providers.json` (or
-`$ASTRA_HOME/providers.json`) with POSIX mode `0600` where supported. It is
-plaintext at rest, never returned by the settings API, and should be protected
-with local filesystem permissions. Remote endpoints require HTTPS; HTTP is
-allowed only for loopback providers such as Ollama.
+Open **Model settings** in the dashboard to configure a provider. Three
+protocols are spoken natively: OpenAI-compatible chat completions (hosted APIs
+or local Ollama/llama.cpp), the Anthropic Messages API, and Google Gemini. Each
+uses its own endpoint, auth header and reply shape; selecting one fills in its
+default endpoint. Leave the API key field blank to preserve a saved key.
+The key is sealed at rest with the OS keyring, or Windows DPAPI where the
+keyring is absent, and falls back to an owner-only `0600` file only when neither
+backend exists; `key_at_rest` in the settings response says which. It is never
+returned by the settings API. Remote endpoints require HTTPS; HTTP is allowed
+only for loopback providers such as Ollama.
 
-The dashboard mints an access token at startup and requires a bearer header on
-every API call. The HTML shell is public but never contains the token; paste the
-token printed separately in the terminal when the dashboard prompts. It is kept
-in the current tab's session storage and is never placed in a URL. Pin a stable
-token with `ASTRA_TOKEN=...`; authentication cannot be disabled.
+The dashboard mints an admin access token at startup and requires a bearer
+header on every API call. The HTML shell is public but never contains the token;
+paste the token printed separately in the terminal when the dashboard prompts.
+It is kept in the current tab's session storage and is never placed in a URL.
+Pin a stable token with `ASTRA_TOKEN=...`; authentication cannot be disabled.
+Two optional tokens downgrade specific clients: `ASTRA_OPERATOR_TOKEN` may run
+the agent, apply patches and replay the journal but cannot change provider
+settings or add/remove repositories, and `ASTRA_READONLY_TOKEN` may only read
+status, graph, files and context. A non-admin token gets `403`, not a silent
+success.
 
 Repository data lives in `~/.astra` (override with the `ASTRA_HOME` environment
 variable). Each repo gets its own deterministic graph database.
@@ -186,10 +195,11 @@ python coverage.py                              # branch coverage + gate
 ```
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
-ruleset. The last full local run reported **923 passing non-browser tests
-(4 skipped)** plus **6 real-Chromium tests**; the matrix CI job runs the 923 (it
-deselects the `ui` marker), **95.4% statement coverage** (6,465 / 6,693) and
-**90.9% branch coverage** (1,654 / 1,820) over the `astra/` package.
+ruleset. The last full local run reported **948 passing non-browser tests
+(6 skipped on Windows)** plus **7 real-Chromium tests**; the matrix CI job runs
+the same suite with the `ui` marker deselected, **95.2% statement coverage**
+(6,631 / 6,878) and **90.7% branch coverage** (1,701 / 1,876) over the `astra/`
+package.
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,
@@ -238,21 +248,26 @@ with no edges still returns nodes.
 
 Deliberate, not accidental:
 
-- **Single-user access control.** The dashboard is protected by a per-process
-  bearer token, not by accounts or roles. Direct launches bind to
+- **Role tokens, not accounts.** The dashboard has three token roles (admin,
+  operator, read-only) but no user accounts, sessions or per-user audit trail;
+  the tokens are supplied by the environment. Direct launches bind to
   `127.0.0.1` by default; setting `ASTRA_HOST` explicitly opts into a
   different bind address. Docker binds to `0.0.0.0` inside the container, so
   publish it only behind a trusted TLS-terminating proxy and firewall.
-- **Provider scope.** Only OpenAI-compatible chat completions are implemented;
-  native Anthropic/Gemini protocols and model streaming are not.
-- **API key storage.** Provider keys are plaintext at rest in the local config
-  file, protected by POSIX mode `0600` where supported. They are not encrypted.
-- **Estimated token counts.** Context budgets use a conservative UTF-8
-  heuristic, not a model-specific tokenizer; exact provider token counts are
-  not guaranteed.
-- **Branch protection.** The CI gate is green, but GitHub branch-protection
-  settings are not confirmed active. See
-  [the required main-branch settings](docs/BRANCH_PROTECTION.md).
+- **Provider scope.** Three protocols are implemented natively —
+  OpenAI-compatible chat completions, Anthropic Messages and Gemini — with
+  blocking and streaming replies. Other protocols need a compatible gateway.
+- **API key storage.** Keys are sealed with the OS keyring, then Windows DPAPI,
+  and only fall back to an owner-only `0600` file when neither exists. The
+  settings API reports the backend as `key_at_rest`; it is not a claim of
+  hardware-backed secrecy.
+- **Token counts.** Context budgets use `tiktoken` when it is installed and a
+  conservative UTF-8 estimate otherwise; the estimator in use is reported, and
+  exact provider billing counts are not guaranteed.
+- **Branch protection.** Minimal on `main`: force-push and deletion are
+  blocked through the API, direct push stays open for the solo maintainer and
+  admin enforcement is off. See
+  [the checked settings](docs/BRANCH_PROTECTION.md).
 - **A re-index reads the whole node table.** Unchanged files are not parsed
   again, which makes a re-index with nothing to do about 3x faster than a full
   one, but the write still reads every node, so a run with one changed file
