@@ -198,13 +198,14 @@ python coverage.py                              # branch coverage + gate
 ```
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
-ruleset. The last full local run reported **949 passing non-browser tests
-(6 skipped on Windows)** plus the same **8 real-browser tests on Chromium,
-Firefox and WebKit**; the matrix CI job runs
+ruleset. The last full local run reported **943 passing non-browser tests
+(6 skipped on Windows, the 8 browser tests deselected; the benchmark file runs
+separately)** plus the same **8 real-browser tests on Chromium, Firefox and
+WebKit**; the matrix CI job runs
 the same suite with the `ui` marker deselected, **95.2% statement coverage**
 (6,631 / 6,878) and **90.7% branch coverage** (1,701 / 1,876) over the `astra/`
-package. The code commit `ca74f9a` is green in all 17 jobs of
-[CI run 46944370150](https://github.com/mk18dev/SL-AstraCore/actions/runs/46944370150).
+package. The code commit `72f49f1` is green in all 17 jobs of
+[CI run 46974725898](https://github.com/mk18dev/SL-AstraCore/actions/runs/46974725898).
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,
