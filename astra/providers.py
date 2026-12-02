@@ -100,9 +100,36 @@ def validate_base_url(value: str) -> str:
         "localhost", "127.0.0.1", "::1"
     }:
         raise ProviderConfigurationError("plain HTTP is allowed only for localhost providers")
-    if parsed.path.endswith("/chat/completions"):
-        value = value[: -len("/chat/completions")]
+    for suffix in (":generateContent", ":streamGenerateContent"):
+        if value.endswith(suffix):
+            value = value[: -len(suffix)]
+            break
+    for suffix in ("/chat/completions", "/messages"):
+        if value.endswith(suffix):
+            value = value[: -len(suffix)]
+            break
     return value
+
+
+#: Protocols this module speaks natively. Each has its own endpoint, auth
+#: header and response shape; none of them is "OpenAI with a different name".
+SUPPORTED_PROVIDERS = ("openai-compatible", "anthropic", "google")
+
+#: Defaults the settings panel offers when a protocol is selected.
+PROVIDER_DEFAULTS = {
+    "openai-compatible": {
+        "base_url": "https://api.openai.com/v1",
+        "model": "gpt-4o-mini",
+    },
+    "anthropic": {
+        "base_url": "https://api.anthropic.com/v1",
+        "model": "claude-sonnet-4-20250514",
+    },
+    "google": {
+        "base_url": "https://generativelanguage.googleapis.com/v1beta",
+        "model": "gemini-2.5-flash",
+    },
+}
 
 
 class ProviderConfigStore:
@@ -194,9 +221,9 @@ class ProviderConfigStore:
         api_key: str | None,
         clear_api_key: bool = False,
     ) -> ProviderConfig:
-        if not isinstance(provider, str) or provider != "openai-compatible":
+        if not isinstance(provider, str) or provider not in SUPPORTED_PROVIDERS:
             raise ProviderConfigurationError(
-                "only the OpenAI-compatible chat API is supported"
+                "provider must be one of: " + ", ".join(SUPPORTED_PROVIDERS)
             )
         if not isinstance(model, str):
             raise ProviderConfigurationError("model must be a string")
@@ -298,12 +325,56 @@ def _read_secret(raw: object) -> tuple[str, str]:
 
 
 
-class OpenAICompatibleProvider:
-    """Small synchronous chat-completions client using only the stdlib.
+_SYSTEM_PROMPT = (
+    "You are a careful repository engineering assistant. "
+    "Return only the requested JSON edit object. Never claim "
+    "to have applied changes."
+)
 
-    ``stream`` yields content deltas as the provider produces them, which is
-    what the dashboard's AI panel renders. Both paths share the same request
-    construction and the same refusal to follow redirects.
+
+def _iter_sse(response: Iterable, ceiling: int) -> Iterator[dict]:
+    """Yield JSON objects from an SSE body, with a total-size ceiling.
+
+    Lines that are not ``data:`` are ignored, which is what makes this work for
+    OpenAI, Anthropic and Gemini alike: they differ in the payload, not in the
+    framing. A provider error mid-stream is reported as a request error so no
+    partial reply is mistaken for a complete one.
+    """
+    consumed = 0
+    for raw_line in response:
+        line = (
+            raw_line.decode("utf-8", "replace")
+            if isinstance(raw_line, bytes)
+            else str(raw_line)
+        )
+        consumed += len(line)
+        if consumed > ceiling:
+            raise ProviderRequestError("provider stream exceeded 4 MiB")
+        line = line.strip()
+        if not line.startswith("data:"):
+            continue
+        data = line[len("data:"):].strip()
+        if data == "[DONE]":
+            break
+        try:
+            event = json.loads(data)
+        except json.JSONDecodeError:
+            raise ProviderRequestError("provider stream carried invalid JSON") from None
+        if isinstance(event, dict) and "error" in event:
+            raise ProviderRequestError("provider reported an error mid-stream")
+        if isinstance(event, dict):
+            yield event
+
+
+
+class BaseProvider:
+    """Shared transport for the chat protocols.
+
+    Every subclass differs in three places only: the endpoint, the auth header
+    (with the payload it authorises) and how a reply is shaped. Everything that
+    is a security decision -- refusing redirects, bounding a response, never
+    forwarding a provider error body, rejecting an empty completion -- lives
+    here so a new protocol cannot forget one of them.
     """
 
     #: A completion is bounded because a hostile or broken endpoint must not be
@@ -312,41 +383,51 @@ class OpenAICompatibleProvider:
     MAX_RESPONSE_BYTES = 1_048_576
     MAX_STREAM_BYTES = 4 * 1_048_576
 
+    #: Anthropic and Gemini reject an anonymous request; OpenAI-compatible
+    #: endpoints (a local llama.cpp, for instance) often accept one.
+    requires_key = False
+
+    protocol = "openai-compatible"
+
     def __init__(self, config: ProviderConfig, timeout: float = 90.0):
         self.config = config
         self.timeout = timeout
 
+    # -- protocol hooks ---------------------------------------------------
     @property
     def endpoint(self) -> str:
-        return self.config.base_url.rstrip("/") + "/chat/completions"
+        raise NotImplementedError
 
-    def _payload(self, prompt: str) -> dict:
-        return {
-            "model": self.config.model,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": (
-                        "You are a careful repository engineering assistant. "
-                        "Return only the requested JSON edit object. Never claim "
-                        "to have applied changes."
-                    ),
-                },
-                {"role": "user", "content": prompt},
-            ],
-            "temperature": 0.1,
-        }
+    def _auth_headers(self) -> dict[str, str]:
+        if self.config.api_key:
+            return {"Authorization": f"Bearer {self.config.api_key}"}
+        return {}
+
+    def _payload(self, prompt: str, *, stream: bool) -> dict:
+        raise NotImplementedError
+
+    def _parse_completion(self, body: dict) -> str:
+        raise NotImplementedError
+
+    def _stream_text(self, event: dict) -> str | None:
+        raise NotImplementedError
+
+    # -- transport --------------------------------------------------------
+    def _require_configured(self) -> None:
+        if not self.config.configured:
+            raise ProviderConfigurationError("provider is not configured")
+        if self.requires_key and not self.config.api_key:
+            raise ProviderConfigurationError(
+                f"{self.protocol} requires an API key"
+            )
 
     def _request(self, prompt: str, *, stream: bool) -> Request:
-        payload = self._payload(prompt)
-        if stream:
-            payload["stream"] = True
+        payload = self._payload(prompt, stream=stream)
         headers = {
             "Content-Type": "application/json",
             "Accept": "text/event-stream" if stream else "application/json",
         }
-        if self.config.api_key:
-            headers["Authorization"] = f"Bearer {self.config.api_key}"
+        headers.update(self._auth_headers())
         return Request(
             self.endpoint,
             data=json.dumps(payload).encode("utf-8"),
@@ -371,10 +452,6 @@ class OpenAICompatibleProvider:
                 f"provider connection failed: {type(exc).__name__}"
             ) from None
 
-    def _require_configured(self) -> None:
-        if not self.config.configured:
-            raise ProviderConfigurationError("provider is not configured")
-
     def __call__(self, prompt: str) -> str:
         self._require_configured()
         request = self._request(prompt, stream=False)
@@ -391,13 +468,9 @@ class OpenAICompatibleProvider:
             body = json.loads(raw.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError):
             raise ProviderRequestError("provider returned invalid JSON") from None
-
-        try:
-            content = body["choices"][0]["message"]["content"]
-        except (KeyError, IndexError, TypeError):
-            raise ProviderRequestError(
-                "provider response did not contain a chat completion"
-            ) from None
+        if not isinstance(body, dict):
+            raise ProviderRequestError("provider response was not a JSON object")
+        content = self._parse_completion(body)
         if not isinstance(content, str) or not content.strip():
             raise ProviderRequestError("provider returned an empty completion")
         return content
@@ -412,39 +485,223 @@ class OpenAICompatibleProvider:
 
     def _read_events(self, response: Iterable) -> Iterator[str]:
         produced = False
-        consumed = 0
-        for raw_line in response:
-            line = (
-                raw_line.decode("utf-8", "replace")
-                if isinstance(raw_line, bytes)
-                else str(raw_line)
-            )
-            consumed += len(line)
-            if consumed > self.MAX_STREAM_BYTES:
-                raise ProviderRequestError("provider stream exceeded 4 MiB")
-            line = line.strip()
-            if not line.startswith("data:"):
-                continue
-            data = line[len("data:"):].strip()
-            if data == "[DONE]":
-                break
-            try:
-                event = json.loads(data)
-            except json.JSONDecodeError:
-                raise ProviderRequestError(
-                    "provider stream carried invalid JSON"
-                ) from None
-            if not isinstance(event, dict):
-                continue
-            if "error" in event:
-                # The body may quote the prompt; only the fact is reported.
-                raise ProviderRequestError("provider reported an error mid-stream")
-            try:
-                delta = event["choices"][0]["delta"].get("content")
-            except (KeyError, IndexError, AttributeError, TypeError):
-                continue
-            if isinstance(delta, str) and delta:
+        for event in _iter_sse(response, self.MAX_STREAM_BYTES):
+            delta = self._stream_text(event)
+            if delta:
                 produced = True
                 yield delta
         if not produced:
             raise ProviderRequestError("provider returned an empty completion")
+
+
+class OpenAICompatibleProvider(BaseProvider):
+    """Chat-completions protocol used by OpenAI and compatible servers."""
+
+    protocol = "openai-compatible"
+
+    @property
+    def endpoint(self) -> str:
+        return self.config.base_url.rstrip("/") + "/chat/completions"
+
+    def _payload(self, prompt: str, *, stream: bool) -> dict:
+        payload = {
+            "model": self.config.model,
+            "messages": [
+                {"role": "system", "content": _SYSTEM_PROMPT},
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": 0.1,
+        }
+        if stream:
+            payload["stream"] = True
+        return payload
+
+    def _parse_completion(self, body: dict) -> str:
+        try:
+            content = body["choices"][0]["message"]["content"]
+        except (KeyError, IndexError, TypeError):
+            raise ProviderRequestError(
+                "provider response did not contain a chat completion"
+            ) from None
+        return content if isinstance(content, str) else ""
+
+    def _stream_text(self, event: dict) -> str | None:
+        try:
+            delta = event["choices"][0]["delta"].get("content")
+        except (KeyError, IndexError, AttributeError, TypeError):
+            return None
+        return delta if isinstance(delta, str) else None
+
+
+class AnthropicProvider(BaseProvider):
+    """Native Anthropic Messages API.
+
+    Unlike an OpenAI-compatible shim, this sends ``x-api-key`` and the required
+    ``anthropic-version`` header, puts the system prompt in its own top-level
+    field, and requires ``max_tokens``. A reply is a list of content blocks.
+    """
+
+    protocol = "anthropic"
+    requires_key = True
+    API_VERSION = "2023-06-01"
+    MAX_TOKENS = 4096
+
+    @property
+    def endpoint(self) -> str:
+        base = self.config.base_url.rstrip("/")
+        return base if base.endswith("/messages") else base + "/messages"
+
+    def _auth_headers(self) -> dict[str, str]:
+        return {
+            "x-api-key": self.config.api_key,
+            "anthropic-version": self.API_VERSION,
+        }
+
+    def _payload(self, prompt: str, *, stream: bool) -> dict:
+        payload = {
+            "model": self.config.model,
+            "max_tokens": self.MAX_TOKENS,
+            "system": _SYSTEM_PROMPT,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.1,
+        }
+        if stream:
+            payload["stream"] = True
+        return payload
+
+    def _parse_completion(self, body: dict) -> str:
+        if body.get("type") == "error":
+            raise ProviderRequestError("provider reported an error")
+        blocks = body.get("content")
+        if not isinstance(blocks, list):
+            raise ProviderRequestError(
+                "provider response did not contain a message"
+            )
+        return "".join(
+            block.get("text", "")
+            for block in blocks
+            if isinstance(block, dict) and block.get("type") == "text"
+        )
+
+    def _stream_text(self, event: dict) -> str | None:
+        if event.get("type") != "content_block_delta":
+            return None
+        delta = event.get("delta")
+        if not isinstance(delta, dict) or delta.get("type") != "text_delta":
+            return None
+        text = delta.get("text")
+        return text if isinstance(text, str) else None
+
+
+class GoogleProvider(BaseProvider):
+    """Native Gemini ``generateContent`` API.
+
+    The model is part of the URL, the key travels in ``x-goog-api-key`` (so it
+    never lands in a query string or access log), and a reply is a list of
+    content parts. Thinking parts are skipped so only the answer is forwarded.
+    """
+
+    protocol = "google"
+    requires_key = True
+
+    @property
+    def endpoint(self) -> str:
+        base = self.config.base_url.rstrip("/")
+        marker = "/models/"
+        if marker in base:
+            base = base[: base.index(marker)]
+        if base.endswith("/models"):
+            base = base[: -len("/models")]
+        model = self.config.model.strip().split("/")[-1]
+        return f"{base}/models/{model}"
+
+    def _auth_headers(self) -> dict[str, str]:
+        return {"x-goog-api-key": self.config.api_key}
+
+    def _payload(self, prompt: str, *, stream: bool) -> dict:
+        del stream  # Gemini selects streaming by URL, not by a body flag.
+        payload = {
+            "systemInstruction": {"parts": [{"text": _SYSTEM_PROMPT}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.1},
+        }
+        return payload
+
+    def _parse_completion(self, body: dict) -> str:
+        try:
+            parts = body["candidates"][0]["content"]["parts"]
+        except (KeyError, IndexError, TypeError):
+            raise ProviderRequestError(
+                "provider response did not contain a candidate"
+            ) from None
+        if not isinstance(parts, list):
+            raise ProviderRequestError("provider response was malformed")
+        return "".join(
+            part.get("text", "")
+            for part in parts
+            if isinstance(part, dict) and not part.get("thought")
+        )
+
+    def _stream_text(self, event: dict) -> str | None:
+        try:
+            parts = event["candidates"][0]["content"]["parts"]
+        except (KeyError, IndexError, TypeError):
+            return None
+        if not isinstance(parts, list):
+            return None
+        return "".join(
+            part.get("text", "")
+            for part in parts
+            if isinstance(part, dict)
+            and not part.get("thought")
+            and isinstance(part.get("text"), str)
+        )
+
+    def stream(self, prompt: str) -> Iterator[str]:
+        """Gemini streams from ``:streamGenerateContent`` with SSE framing."""
+        self._require_configured()
+        base = self.config.base_url.rstrip("/")
+        marker = "/models/"
+        if marker in base:
+            base = base[: base.index(marker)]
+        if base.endswith("/models"):
+            base = base[: -len("/models")]
+        model = self.config.model.strip().split("/")[-1]
+        url = f"{base}/models/{model}:streamGenerateContent?alt=sse"
+        payload = self._payload(prompt, stream=True)
+        headers = {
+            "Content-Type": "application/json",
+            "Accept": "text/event-stream",
+        }
+        headers.update(self._auth_headers())
+        request = Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        response = self._open(request)
+        with response:
+            yield from self._read_events(response)
+
+
+_PROVIDER_CLASSES = {
+    "openai-compatible": OpenAICompatibleProvider,
+    "anthropic": AnthropicProvider,
+    "google": GoogleProvider,
+}
+
+
+def build_provider(config: ProviderConfig, timeout: float = 90.0) -> BaseProvider:
+    """Return the client for the configured protocol.
+
+    ``None`` is not returned and an unknown name is an error rather than a
+    silent fall-back to OpenAI: a settings typo must not send an Anthropic key
+    to an OpenAI endpoint.
+    """
+    cls = _PROVIDER_CLASSES.get(config.provider)
+    if cls is None:
+        raise ProviderConfigurationError(
+            "provider must be one of: " + ", ".join(SUPPORTED_PROVIDERS)
+        )
+    return cls(config, timeout)
