@@ -3,7 +3,7 @@ requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "astra"
+name = "sl-astracore"
 dynamic = ["version"]
 description = "Repository Cognitive Intelligence Platform — scan a codebase, build a knowledge graph, and ship agent-ready context packs"
 readme = "README.md"

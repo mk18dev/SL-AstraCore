@@ -66,6 +66,22 @@ def test_the_package_version_has_one_source_of_truth():
     assert project["dynamic"] == ["version"]
 
 
+def test_the_distribution_name_is_the_free_one_on_pypi():
+    """`astra` and `astra-core` are owned on PyPI; publishing needs our own name.
+
+    The import package stays `astra`; only the distribution name changes. Pinning
+    it here keeps the pending trusted publisher and the built metadata aligned.
+    """
+    import tomllib
+
+    project = tomllib.loads(
+        (Path(__file__).resolve().parent.parent / "pyproject.toml").read_text(
+            encoding="utf-8"
+        )
+    )["project"]
+    assert project["name"] == "sl-astracore"
+
+
 # ── durable apply ──────────────────────────────────────────────────────────
 
 def test_apply_writes_a_recovery_copy_that_outlives_the_call(tmp_path):
