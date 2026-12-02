@@ -1,7 +1,7 @@
 # SL-AstraCore — implementation status
 
 Last local verification: 2026-12-02
-(latest green CI: run 46853415382 attempt 2 on commit `43786ea`)
+(latest green CI: run 46866536352 on commit `be9bc16`)
 
 This file replaces the October 1 status snapshot. Historical performance
 numbers from that snapshot are not treated as current measurements.
@@ -41,11 +41,10 @@ that carries this file, and from the CI run on that commit.
 | CI required gate | Passed in CI |
 
 The CI evidence is run
-[#46853415382](https://github.com/mk18dev/SL-AstraCore/actions/runs/46853415382)
-(attempt 2) on commit `43786ea`: 15/15 jobs, including the browser UI job, the
-9-cell test matrix (Ubuntu, macOS, Windows × Python 3.11, 3.12, 3.13), the KPI
-benchmarks and the aggregate gate. Attempt 1 failed only because one macOS job
-was cancelled while queued; the failed jobs were re-run and passed.
+[#46866536352](https://github.com/mk18dev/SL-AstraCore/actions/runs/46866536352)
+on commit `be9bc16`: 15/15 jobs, including the browser UI job, the 9-cell test
+matrix (Ubuntu, macOS, Windows × Python 3.11, 3.12, 3.13), the KPI benchmarks
+and the aggregate gate.
 
 The dashboard is now exercised automatically: `tests/test_ui_browser.py`
 starts uvicorn, drives Chromium, and fails if the star chart paints nothing, if
