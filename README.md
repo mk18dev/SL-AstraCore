@@ -199,9 +199,8 @@ ruleset. The last full local run reported **949 passing non-browser tests
 (6 skipped on Windows)** plus **7 real-Chromium tests**; the matrix CI job runs
 the same suite with the `ui` marker deselected, **95.2% statement coverage**
 (6,631 / 6,878) and **90.7% branch coverage** (1,701 / 1,876) over the `astra/`
-package. The tip commit `43786ea` is green in all 15 jobs of
-[CI run 46853415382](https://github.com/mk18dev/SL-AstraCore/actions/runs/46853415382)
-(attempt 2; attempt 1 lost one macOS job to a queue cancellation and was re-run).
+package. The tip commit `be9bc16` is green in all 15 jobs of
+[CI run 46866536352](https://github.com/mk18dev/SL-AstraCore/actions/runs/46866536352).
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,

@@ -26,7 +26,7 @@ the visible icon hosts have a non-zero box.
 
 ### Provider protocols and role tokens — 2026-12-02
 
-Measured on this working tree: 948 non-UI tests passed (6 skipped), 7 real
+Measured on this working tree: 949 non-UI tests passed (6 skipped), 7 real
 browser tests passed, coverage 95.2% statements / 90.7% branches, and the strict
 KPI suite passed. Ruff and mypy (107 files, Windows and `--platform linux`) are
 clean.
@@ -46,11 +46,10 @@ clean.
   are compared with `hmac.compare_digest` and the search never short-circuits.
   `tests/test_auth_roles.py` exercises both status codes over the real app.
 
-Confirmed by [CI run 46853415382](https://github.com/mk18dev/SL-AstraCore/actions/runs/46853415382)
-(attempt 2) on `43786ea`: all 15 jobs green, including the Linux, macOS and
-Windows test matrix, the real-Chromium UI job, the strict-KPI benchmarks job and
-the aggregate required gate. Attempt 1 failed only because one macOS job was
-cancelled while queued; the failed jobs were re-run and passed.
+Confirmed by [CI run 46866536352](https://github.com/mk18dev/SL-AstraCore/actions/runs/46866536352)
+on `be9bc16`: all 15 jobs green, including the Linux, macOS and Windows test
+matrix, the real-Chromium UI job, the strict-KPI benchmarks job and the
+aggregate required gate.
 
 ### Hardening — 2026-12-01
 
