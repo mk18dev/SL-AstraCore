@@ -58,7 +58,7 @@ Baseline منتشرشدهٔ قبلی: commit
 | R5 | Tokenizer واقعی هر مدل | P2 | انجام شد: اگر tiktoken نصب باشد شمارش دقیق مدل استفاده می‌شود؛ در غیر این صورت تخمین محافظه‌کارانه و نام شمارنده در metadata پک (`token_estimator`) گزارش می‌شود |
 | R6 | بنچمارک مجدد performance | P1 | انجام شد: روی همین commit با `STRICT_KPI=1` دوباره اندازه‌گیری شد و هر ۷ سنجه پاس شد. اعداد در جدول بالاست |
 | R7 | ماتریس صحت parser و graph relation به تفکیک زبان | P1 | انجام شد: برای ده زبان fixture ground-truth ساخته شد و symbolها، شماره خط، importهای ثبت‌شده، edgeهای حل‌شده و containment با برابری سنجیده می‌شوند. دو شکاف واقعی که همین fixture نشان داد بسته شد (حل import برای هفت ecosystem، و ورود heading و `[[wiki link]]` به گراف). مرزهای باقی‌مانده (method به‌صورت FUNCTION، پکیج چندفایلی Go، namespace غیریکتا) در README به‌عنوان محدودیت مستند شده‌اند |
-| R8 | انتشار روی PyPI | P2 | منتظر تصمیم نام: بررسی واقعی PyPI نشان داد `astra` و `astra-core` گرفته شده‌اند و `astracore`، `sl-astracore`، `slastra` و `astra-core-platform` آزادند. پس از انتخاب نام، ثبت pending publisher و environment `pypi` گام‌های بعدی‌اند (docs/PUBLISHING.md) |
+| R8 | انتشار روی PyPI | P2 | نام به `sl-astracore` تغییر کرد (بررسی ۲۰۲۶-۱۲-۰۳: `astra` و `astra-core` گرفته، `sl-astracore` آزاد) و یک تست نام را pin می‌کند. انتشار واقعی هنوز انجام نشده: ثبت pending publisher و environment `pypi` در حساب PyPI/GitHub تو لازم است (docs/PUBLISHING.md) |
 
 ## نکات امنیتی مهم
 

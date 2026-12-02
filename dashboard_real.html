@@ -158,7 +158,7 @@ button{font-family:inherit;color:inherit}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
 }
 [data-theme="light"] .brand-mark{background:linear-gradient(145deg,#fbeed4,#f4e3c0);color:#7a520d}
-.brand-name{font-weight:700;font-size:14px;letter-spacing:.13em;line-height:1.15}
+.brand-name{font-weight:700;font-size:14px;letter-spacing:.13em;line-height:1.15;margin:0}
 .brand-name em{color:var(--gold);font-style:normal}
 .brand-sub{font-size:11px;color:var(--mute);letter-spacing:.2em;text-transform:uppercase;display:block;margin-top:1px}
 .topbar-spacer{flex:1}
@@ -695,7 +695,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
   <div class="brand">
     <div class="brand-mark" aria-hidden="true">✦</div>
     <div>
-      <div class="brand-name">ASTRA<em>CORE</em></div>
+      <h1 class="brand-name">ASTRA<em>CORE</em></h1>
       <span class="brand-sub">Repository Observatory</span>
     </div>
   </div>
@@ -735,7 +735,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
       <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
       <input id="explorerFilter" type="search" placeholder="Filter files and folders…" aria-label="Filter files and folders" autocomplete="off" spellcheck="false">
     </div>
-    <div class="panel-body tree" id="explorerBody" role="tree" aria-label="Repository files"></div>
+    <div class="panel-body tree" id="explorerBody" aria-label="Repository files"></div>
   </section>
 
   <section class="panel graph" aria-labelledby="graphTitle">
@@ -1195,6 +1195,22 @@ function returnFocusTarget(){
   return null;
 }
 
+function focusIfOutside(container, selector){
+  // The initial focus lands one frame after the dialog opens. If a person (or
+  // a test) already reached a field in that frame, stealing focus would send
+  // their next keystrokes to the wrong input.
+  requestAnimationFrame(()=>{
+    const visible = container.hasAttribute('hidden')
+      ? !container.hidden
+      : container.classList.contains('open');
+    if(!visible) return;
+    const active = document.activeElement;
+    if(container.contains(active) && active !== document.body) return;
+    const el = $(selector);
+    if(el) el.focus();
+  });
+}
+
 // ── Command palette ────────────────────────────────────────────────────
 let paletteItems = [], paletteIndex = 0, paletteReturnFocus = null;
 
@@ -1204,7 +1220,7 @@ function openPalette(seed){
   $('paletteInput').value = seed || '';
   paletteIndex = 0;
   renderPalette();
-  requestAnimationFrame(()=>$('paletteInput').focus());
+  focusIfOutside($('palette'), 'paletteInput');
 }
 function closePalette(){
   const box = $('palette');
@@ -1443,6 +1459,7 @@ const CARET_GLYPH = '<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><
 
 async function loadExplorer(){
   if(!curRepo) return;
+  $('explorerBody').removeAttribute('role');
   $('explorerBody').innerHTML = skeletonRows(10);
   $('explorerBody').setAttribute('aria-busy', 'true');
   try{
@@ -1484,13 +1501,19 @@ function treeNodeMarkup(n, depth, q){
 }
 function renderExplorer(){
   const q = explorerFilter.trim().toLowerCase();
+  const body = $('explorerBody');
+  // `role="tree"` promises treeitem children. The empty, filtered-empty and
+  // error states have none, so the role is only present when rows exist;
+  // otherwise a screen reader is told it is in an empty tree.
+  body.removeAttribute('role');
   if(!explorerTree){
-    $('explorerBody').innerHTML = '<div class="tree-empty">No repository open.</div>';
+    body.innerHTML = '<div class="tree-empty">No repository open.</div>';
     return;
   }
-  $('explorerBody').innerHTML = treeNodeMarkup(explorerTree, 0, q) || '<div class="tree-empty">No file matches that filter.</div>';
-  const rows = [...$('explorerBody').querySelectorAll('.tree-item')];
+  body.innerHTML = treeNodeMarkup(explorerTree, 0, q) || '<div class="tree-empty">No file matches that filter.</div>';
+  const rows = [...body.querySelectorAll('.tree-item')];
   if(rows.length){
+    body.setAttribute('role', 'tree');
     const current = rows.find(el => el.dataset.path === treeFocusPath) || rows[0];
     rows.forEach(el => { el.tabIndex = -1; });
     current.tabIndex = 0;
@@ -2576,7 +2599,7 @@ function openAddModal(){
   mAdd.classList.add('open');
   // Focus must move into the dialog, otherwise keyboard users stay on the
   // trigger behind the overlay and the input is unreachable.
-  requestAnimationFrame(()=>{ $('repoPathInput').focus(); });
+  focusIfOutside(mAdd, 'repoPathInput');
 }
 function closeAddModal(){
   mAdd.classList.remove('open');
@@ -2698,7 +2721,7 @@ async function openProviderModal(){
       ? 'An API key is '+keyAtRestLabel(config.key_at_rest)+'. Leave blank to preserve it.'
       : 'No API key saved. Some local providers do not require one.';
     $('providerMessage').textContent=config.configured?'Settings loaded.':'Configure a model endpoint to enable AI review.';
-    requestAnimationFrame(()=>$('providerModel').focus());
+    focusIfOutside(mProvider, 'providerModel');
   }catch(e){
     if(seq !== _providerLoadSeq) return;
     $('providerMessage').textContent='Could not load settings: '+e.message;
