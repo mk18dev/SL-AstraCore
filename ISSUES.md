@@ -29,13 +29,13 @@ Baseline منتشرشدهٔ قبلی: commit
 | Packaging | ساخت و نصب wheel بیرون از سورس + Docker smoke test |
 | Coverage | گیت ۹۴٪ statement و ۸۸٪ branch؛ آخرین اندازه‌گیری ۹۵٫۲٪ / ۹۰٫۷٪ |
 | Retrieval quality | مجموعهٔ gold با ۹ پرسش؛ MRR ۰٫۹۴ و top-1 ۰٫۸۹، گیت روی ۰٫۸۰ / ۰٫۷۰ |
-| Browser UI | هفت تست Playwright روی هر سه موتور Chromium، Firefox و WebKit (۲۱ اجرا): دادهٔ زنده، عدم کلیپ، میان‌برها، streaming پنل AI، ذخیرهٔ تنظیمات مدل با گزارش محل نگهداری کلید، تغییر پروتکل provider و ماتریس ۴ عرض × ۲ تم |
+| Browser UI | هشت تست Playwright روی هر سه موتور Chromium، Firefox و WebKit (۲۴ اجرا): دادهٔ زنده، عدم کلیپ، میان‌برها، streaming پنل AI، ذخیرهٔ تنظیمات مدل با گزارش محل نگهداری کلید، تغییر پروتکل provider، ماتریس ۴ عرض × ۲ تم و یک audit واقعی axe (صفر تخلف در ۶ حالت) |
 | Repo registry | فهرست repositoryها در `runtime.db` پایدار است و با process جدید از دست نمی‌رود |
 
 ## گیت‌های آخرین اجرای کامل
 
-- ۹۴۹ تست موفق و ۶ اسکیپ‌شده در اجرای کامل غیر-UI روی ویندوز؛ ۲۱ اجرای تست مرورگر واقعی (۷ تست × ۳ موتور Chromium/Firefox/WebKit) جداگانه در همان ماشین پاس شد
-- ماتریس CI: ۹ از ۹ سلول سبز (Ubuntu، macOS، Windows × Python 3.11، 3.12 و 3.13) و ۱۷ از ۱۷ job سبز در [run 46944370150](https://github.com/mk18dev/SL-AstraCore/actions/runs/46944370150) روی commit `ca74f9a`
+- ۹۴۳ تست موفق و ۶ اسکیپ‌شده در اجرای کامل غیر-UI روی ویندوز (فایل بنچمارک جدا اجرا می‌شود)؛ ۲۴ اجرای تست مرورگر واقعی (۸ تست × ۳ موتور Chromium/Firefox/WebKit) جداگانه در همان ماشین پاس شد
+- ماتریس CI: ۹ از ۹ سلول سبز (Ubuntu، macOS، Windows × Python 3.11، 3.12 و 3.13) و ۱۷ از ۱۷ job سبز در [run 46974725898](https://github.com/mk18dev/SL-AstraCore/actions/runs/46974725898) روی commit `72f49f1`
 - Ruff: بدون خطا
 - mypy: بدون خطا روی ۱۰۷ فایل (ویندوز و `--platform linux`)
 - Coverage (branch): ۶۶۳۱ از ۶۸۷۸ statement معادل ۹۵٫۲٪ و ۱۷۰۱ از ۱۸۷۶ arc معادل ۹۰٫۷٪
@@ -44,14 +44,14 @@ Baseline منتشرشدهٔ قبلی: commit
 - Retrieval gold set: MRR ۰٫۹۴۴ و top-1 ۰٫۸۸۹ روی ۹ پرسش
 - Docker build/smoke، CodeQL و dependency audit: در CI سبز
 - CI required gate: سبز — اجرای
-  [#46944370150](https://github.com/mk18dev/SL-AstraCore/actions/runs/46944370150)
-  روی commit `ca74f9a` (هر ۱۷ job، شامل سه موتور مرورگر و Python 3.13)
+  [#46974725898](https://github.com/mk18dev/SL-AstraCore/actions/runs/46974725898)
+  روی commit `72f49f1` (هر ۱۷ job، شامل سه موتور مرورگر و Python 3.13)
 
 ## فهرست موارد و وضعیت نهایی
 
 | # | مورد | اولویت | وضعیت / دلیل |
 |---|---|---:|---|
-| R1 | فعال‌سازی Branch Protection روی main | P0 | انجام شد: روی `main` فعال و با خواندن API تأیید شد — force-push و حذف branch بسته‌اند، enforce_admins خاموش است و push مستقیم (جریان فعلی تک‌نگهدارنده) کار می‌کند. جزئیات در docs/BRANCH_PROTECTION.md |
+| R1 | فعال‌سازی Branch Protection روی main | P0 | انجام شد: روی `main` فعال و با خواندن API تأیید شد — force-push و حذف branch بسته‌اند، required status check روی «CI required gate» روشن شد، `strict` خاموش است و enforce_admins خاموش می‌ماند تا push مستقیم (جریان فعلی تک‌نگهدارنده) کار می‌کند. جزئیات در docs/BRANCH_PROTECTION.md |
 | R2 | رمزنگاری API Key در حالت ذخیره‌شده | P1 | انجام شد: astra/secrets.py کلید را با keyring سیستمی یا Windows DPAPI محافظت می‌کند و اگر هیچ‌کدام نبود فایل 0600 می‌نویسد؛ providers.json نسخهٔ ۲ با فیلد scheme ذخیره و نسخهٔ ۱ خودکار مهاجرت می‌شود و public_view مقدار key_at_rest را گزارش می‌کند |
 | R3 | TLS و RBAC داخلی | P1 | انجام شد: TLS اختیاری با `--tls-cert`/`--tls-key` در CLI؛ `astra/auth.py` سه نقش (admin با `ASTRA_TOKEN`، operator با `ASTRA_OPERATOR_TOKEN`، read-only با `ASTRA_READONLY_TOKEN`) را با `hmac.compare_digest` تطبیق می‌دهد و middleware برای نقش ناکافی `403` برمی‌گرداند. حساب کاربری/جلسهٔ چندکاربره همچنان خارج از scope محصول local-first است |
 | R4 | Providerهای native و streaming | P2 | انجام شد: astra/providers.py سه پروتکل را native می‌شناسد — OpenAI-compatible، Anthropic Messages و Gemini — هرکدام با endpoint، هدر احراز هویت و شکل پاسخ خودش؛ streaming با سقف ۴MiB، `POST /api/agent/stream` رویدادهای context/delta/review، و پنل AI تدریجی در مرورگر واقعی. تست‌های `tests/test_provider_protocols.py` و `tests/test_provider_streaming.py` هر سه مسیر را پوشش می‌دهند |

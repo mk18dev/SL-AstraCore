@@ -1,7 +1,7 @@
 # SL-AstraCore — implementation status
 
-Last local verification: 2026-12-02
-(green CI for the code: run 46944370150 on commit `ca74f9a`)
+Last local verification: 2026-12-03
+(green CI for the code: run 46974725898 on commit `72f49f1`)
 
 This file replaces the October 1 status snapshot. Historical performance
 numbers from that snapshot are not treated as current measurements.
@@ -24,9 +24,9 @@ that carries this file, and from the CI run on that commit.
 
 | Gate | Verified result |
 |---|---|
-| Tests (local, Windows, non-UI) | 949 passed, 6 skipped |
-| Tests (local, real browser) | 21 passed - 7 Playwright tests on each of Chromium, Firefox and WebKit against a live uvicorn |
-| Tests (CI matrix job, `ui` deselected) | 949 passed, 6 skipped |
+| Tests (local, Windows, non-UI) | 943 passed, 6 skipped (benchmark file run separately) |
+| Tests (local, real browser) | 24 passed - 8 Playwright tests on each of Chromium, Firefox and WebKit against a live uvicorn |
+| Tests (CI matrix job, `ui` deselected) | 943 passed, 6 skipped |
 | Tests (CI matrix) | 9/9 green — Ubuntu, macOS, Windows × Python 3.11, 3.12, 3.13 |
 | Ruff | Passed — all checks passed |
 | mypy | Passed — no issues in 107 source files (Windows and `--platform linux`) |
@@ -34,20 +34,20 @@ that carries this file, and from the CI run on that commit.
 | Coverage gate | 94% statements / 88% branches |
 | Graph ground truth | 10 language corpora; symbols, lines, recorded imports, resolved `IMPORTS` edges and `BELONGS_TO` compared for equality |
 | Retrieval quality | MRR 0.94, top-1 0.89 on the gold-set corpus; gated at 0.80 / 0.70 |
-| Browser UI | 7 tests on each of Chromium, Firefox and WebKit (21 runs): live data, panel layout, shortcuts/tree filters, streamed AI review, model-settings round trip with the reported key backend, protocol switching, and a 4-width × 2-theme render matrix |
+| Browser UI | 8 tests on each of Chromium, Firefox and WebKit (24 runs): live data, panel layout, shortcuts/tree filters, streamed AI review, model-settings round trip with the reported key backend, protocol switching, a 4-width × 2-theme render matrix, and a vendored axe-core audit with zero violations in six states |
 | Performance KPIs | Passed locally with `STRICT_KPI=1`: batch 100 writes 0.057s, 100 single upserts 1.08s, 50-file context 0.126s cold / 0.06s warm, 10-file pipeline 0.256s |
 | Docker build and smoke | Passed in CI |
 | CodeQL and dependency audit | Passed in CI |
 | CI required gate | Passed in CI |
 
 The CI evidence is run
-[#46944370150](https://github.com/mk18dev/SL-AstraCore/actions/runs/46944370150)
-on commit `ca74f9a`: 17/17 jobs, including the browser UI matrix (Chromium,
+[#46974725898](https://github.com/mk18dev/SL-AstraCore/actions/runs/46974725898)
+on commit `72f49f1`: 17/17 jobs, including the browser UI matrix (Chromium,
 Firefox and WebKit), the 9-cell test matrix (Ubuntu, macOS, Windows × Python
 3.11, 3.12, 3.13), the KPI benchmarks and the aggregate gate.
 
 The dashboard is now exercised automatically: `tests/test_ui_browser.py`
-starts uvicorn, drives a real browser engine (the same seven tests run on
+starts uvicorn, drives a real browser engine (the same eight tests run on
 Chromium, Firefox and WebKit), and fails if the star chart paints nothing, if
 the runtime panel stops matching `/api/status`, or if the page logs an error.
 The same session against this repository produced 1,929 nodes and 2,250 edges
