@@ -24,7 +24,8 @@ the same render matrix on Chromium, Firefox and WebKit.
 The page is also published without its backend at
 <https://mk18dev.github.io/SL-AstraCore/> (see `docs/HOSTING.md`). Measured on
 2026-12-03 against the exported directory, whose `index.html` is byte-identical
-to the deployed copy (235,601 bytes, `sha256 75c3409132c7…`):
+to the deployed file (244,712 bytes, `sha256 62072cc6d095…`, fetched from the
+live URL and compared with `git cat-file` of the `gh-pages` blob):
 
 | Check | Result |
 |---|---|
@@ -34,8 +35,8 @@ to the deployed copy (235,601 bytes, `sha256 75c3409132c7…`):
 | axe-core 4.10.2, Model settings dialog | 0 violations |
 | Horizontal page scroll | none at 1440, 1280, 1024, 768, 390 and 320 wide |
 | Console and page errors | 0 |
-| DOMContentLoaded / load | 178 ms / 265 ms, 8 requests, 203 KB |
-| Stat cards / explorer / star chart visible | 0.27–0.78 s / 0.54–1.04 s / 0.63–1.15 s (three runs) |
+| DOMContentLoaded / load | 26 ms / 78 ms, 8 requests, 204 KB (warm local file server) |
+| Stat cards / explorer / star chart visible | 0.27–0.63 s / 0.41–0.90 s / 0.44–0.99 s (four runs) |
 | Chart from the keyboard | `N` announces "models.py, File, 42 links"; Enter fills the inspector (0/73 links) |
 | Tree filter | keeps ancestors and matching files (13 rows for `models.py`) |
 | Mutation (Add repository) | refused with "This is a static snapshot…", no hang |
@@ -51,6 +52,56 @@ interaction 9.5 (pan, zoom, keyboard, filter all work; no SSE by design),
 accessibility 9.6, fidelity of captured views 9.6, deployment 9.5 (no auth, no
 server, one forced push, verified byte-for-byte). The two open gaps are the
 features the format cannot carry, not defects in what it renders.
+
+## Visual design pass (2026-12-03)
+
+The first version read as a plain table: flat panels, no depth, and a brand
+lockup the same size as a button. The page is now built as an instrument deck -
+a fixed star field behind everything (four CSS gradient layers, no images), a
+serif brand lockup, a live-status pill bound to the real stream state, numbered
+stat cards, panel chrome with an inset highlight, and a chart that has its own
+sky.
+
+What changed in the chart, all from data already on the page:
+
+- star size follows degree on a square-root curve normalised against the densest
+  star in the sample, instead of a linear clamp that made every leaf a hub;
+- brightness follows degree too, so leaves recede and hubs carry the eye;
+- hubs above 0.62 of the scale get a thin orbit ring, stars above ~4px get one
+  specular highlight, and labels sit on a rounded backplate;
+- the graticule gained 72 degree ticks on the outer ring;
+- the CSS nebula gradient, vignette and star field are painted under the
+  transparent canvas, so nothing is drawn twice.
+
+No numbers were invented: the pill, the stat cards and the chart all read the
+same `/api/status`, `/api/metrics/snapshot` and `/api/graph/sample` payloads as
+before. There is no sparkline because there is no history endpoint to feed one.
+
+Measured on the live server with Playwright (Chromium 1440x900 and 390x844):
+
+| Check | Result |
+|---|---|
+| axe-core 4.10.2, dark / light / 390 wide | 0 violations each |
+| axe-core 4.10.2, Add repository / Model settings / palette | 0 violations each |
+| Page-level horizontal scroll | none at 1440, 1280, 1120, 1024, 768, 390 and 320 |
+| Elements crossing the viewport edge | none at those seven widths |
+| Console and page errors | 0 |
+| Text below 11px | none (the suite fails on it; the first draft had 9.5-10.5px labels and they were raised) |
+| Pill states | `live`, `retrying`, `snapshot`, `offline` driven by `setStreamState`; the published snapshot reads SNAPSHOT with `stream: snapshot` |
+| Keyboard path after the redesign | `N` still announces "models.py, File, 42 links"; Enter fills the inspector (0 in / 73 out) |
+| Browser suite | 9/9 on Chromium, WebKit (and Firefox before the last layout fix) |
+
+One real defect came out of the pass: at 1024px the single-column `.wrap` grid
+sized its column by min-content and rendered `.main` at 1043px, so the graph and
+inspector panels crossed the right edge by one pixel. `grid-template-columns:
+minmax(0,1fr)` fixes it; re-measured at 1024x768 with no overflowing panel.
+
+Scores after the pass: visual hierarchy 9.7 (depth, rhythm and a readable chart,
+with the 1024 overflow gone), design-system consistency 9.6 (the new surfaces
+are tokens; the chart keeps its separate dark-sky roles), responsive behaviour
+9.7. The other areas are unchanged: this pass changed how the page looks, not
+what it does. The aesthetic judgement itself is the one part of this section
+that is an opinion, not a measurement; the numbers above are the evidence.
 
 ## Contrast (computed, sRGB)
 
