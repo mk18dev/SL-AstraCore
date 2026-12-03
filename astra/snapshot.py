@@ -50,6 +50,9 @@ NODE_PATHS: tuple[str, ...] = (
 
 _MARKER = "<!--ASTRA_SNAPSHOT-->"  # replaced by the injected script block
 
+#: Root files the page links to; a static host that lacks them logs a 404.
+ROOT_ASSETS: tuple[str, ...] = ("favicon.ico", "manifest.webmanifest")
+
 
 def canonical_key(path: str) -> str:
     """Normalise a request path the way the page does before a lookup.
@@ -170,6 +173,10 @@ def export_snapshot(
         src = Path(static_dir)
         if src.is_dir():
             shutil.copytree(src, out / "static", dirs_exist_ok=True)
+    for name in ROOT_ASSETS:
+        asset = Path(template).parent / name
+        if asset.is_file():
+            shutil.copy2(asset, out / name)
     for asset in extra_assets:
         item = Path(asset)
         if item.is_file():
