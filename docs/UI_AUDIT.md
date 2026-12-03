@@ -147,6 +147,11 @@ that is an opinion, not a measurement; the numbers above are the evidence.
   the journal panel scrollable without a focus stop. The banner is now a named
   `region` and `#execBody` takes focus; both audits are part of
   `test_the_exported_snapshot_needs_no_backend`, so they cannot regress.
+- The icon and manifest links were root-absolute (`/static/...`), so on Pages
+  they resolved to the domain root and 404ed: WebKit logged the missing
+  manifest and the browser tab had no icon. The template now links them
+  relatively, and two export tests fail if a head asset link leaves the
+  snapshot or points at the domain root.
 
 ## Known limits (not defects)
 

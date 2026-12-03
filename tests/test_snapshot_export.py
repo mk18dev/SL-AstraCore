@@ -9,6 +9,7 @@ needs instead of asking a server that is not there.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -148,3 +149,44 @@ def test_export_copies_the_root_assets_the_page_links_to(tmp_path: Path):
 
     assert (tmp_path / "out" / "favicon.ico").is_file()
     assert (tmp_path / "out" / "manifest.webmanifest").is_file()
+
+
+def test_the_dashboard_template_links_its_assets_relatively():
+    """The snapshot is served under a sub-path on Pages.
+
+    ``/favicon.ico`` resolves to the domain root there, not to the project, so
+    the icon and manifest links 404ed even though the exporter had copied the
+    files. Relative links work at the root and under any sub-path.
+    """
+    template = Path(__file__).resolve().parent.parent / "dashboard_real.html"
+    head = template.read_text(encoding="utf-8").split("</head>", 1)[0]
+    links = re.findall(r'(?:href|src)="([^"]+)"', head)
+    local = [link for link in links if not link.startswith(("data:", "http:", "https:", "#"))]
+    assert local, "the head should link at least one local asset"
+    assert [link for link in local if link.startswith("/")] == [], "root-absolute asset link"
+
+
+def test_every_head_asset_link_resolves_inside_the_export(tmp_path: Path):
+    """Whatever the head links must land in the snapshot, not on a 404."""
+    template = tmp_path / "page.html"
+    template.write_text(
+        (Path(__file__).resolve().parent.parent / "dashboard_real.html").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    (tmp_path / "favicon.ico").write_bytes(b"ico")
+    (tmp_path / "manifest.webmanifest").write_text("{}", encoding="utf-8")
+    icons = tmp_path / "static" / "icons"
+    icons.mkdir(parents=True)
+    for name in ("icon-16.png", "icon-32.png", "icon-180.png"):
+        (icons / name).write_bytes(b"png")
+
+    out = tmp_path / "out"
+    export_snapshot(_fake_transport(), out, template, static_dir=tmp_path / "static")
+
+    head = (out / "index.html").read_text(encoding="utf-8").split("</head>", 1)[0]
+    links = re.findall(r'href="([^"]+)"', head)
+    local = [link for link in links if not link.startswith(("data:", "http:", "https:", "#"))]
+    assert local
+    for link in local:
+        assert not link.startswith("/"), link
+        assert (out / link).is_file(), link
