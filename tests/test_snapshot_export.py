@@ -135,3 +135,16 @@ def test_export_refuses_a_template_without_a_head(tmp_path: Path):
 
     with pytest.raises(ValueError):
         export_snapshot(_fake_transport(), tmp_path / "out", template)
+
+
+def test_export_copies_the_root_assets_the_page_links_to(tmp_path: Path):
+    """A missing favicon or manifest is a 404 in WebKit's console."""
+    template = tmp_path / "page.html"
+    template.write_text(TEMPLATE, encoding="utf-8")
+    (tmp_path / "favicon.ico").write_bytes(b"ico")
+    (tmp_path / "manifest.webmanifest").write_text("{}", encoding="utf-8")
+
+    export_snapshot(_fake_transport(), tmp_path / "out", template)
+
+    assert (tmp_path / "out" / "favicon.ico").is_file()
+    assert (tmp_path / "out" / "manifest.webmanifest").is_file()
