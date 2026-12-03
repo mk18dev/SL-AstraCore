@@ -174,9 +174,9 @@ def export_snapshot(
         if src.is_dir():
             shutil.copytree(src, out / "static", dirs_exist_ok=True)
     for name in ROOT_ASSETS:
-        asset = Path(template).parent / name
-        if asset.is_file():
-            shutil.copy2(asset, out / name)
+        root_asset = Path(template).parent / name
+        if root_asset.is_file():
+            shutil.copy2(root_asset, out / name)
     for asset in extra_assets:
         item = Path(asset)
         if item.is_file():
