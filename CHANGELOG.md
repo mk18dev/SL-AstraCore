@@ -13,6 +13,17 @@ on `18fc285`: all 17 jobs green, including the browser UI matrix on Chromium,
 Firefox and WebKit. The UI rubric, the axe results and the contrast
 measurements are in `docs/UI_AUDIT.md`.
 
+### Published-snapshot fix - 2026-12-04
+
+The dashboard linked its favicon, icon set and web manifest from the domain
+root (`/favicon.ico`, `/static/icons/...`, `/manifest.webmanifest`). That works
+for `astra serve` at `/`, but Pages publishes this project under
+`/SL-AstraCore/`, so every one of those requests 404ed: no tab icon, no
+apple-touch icon, and WebKit logged a missing manifest on each load. The
+template now uses relative links, so it works at the root and under any
+sub-path. Two export tests guard it: the head may not contain a root-absolute
+asset link, and every linked asset must exist inside the snapshot.
+
 ### Visual design pass - 2026-12-03
 
 The console was rebuilt from a flat table into an instrument deck: a fixed CSS
