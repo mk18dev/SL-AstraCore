@@ -2,9 +2,9 @@
 
 Scope: `dashboard_real.html` and the endpoints it calls. The review is based on
 the rendered page at 1440×900, 1024×768, 768×1024 and 390×844, in
-both themes, with a real indexed repository (2,146 nodes / 2,313 edges), plus a
-source audit of every state and handler. The automated suite runs the same
-render matrix on Chromium, Firefox and WebKit.
+both themes, with a real indexed repository (229 files, 2,372 nodes / 2,727
+edges), plus a source audit of every state and handler. The automated suite runs
+the same render matrix on Chromium, Firefox and WebKit.
 
 ## Scores
 
@@ -18,6 +18,39 @@ render matrix on Chromium, Firefox and WebKit.
 | Responsive behaviour | 9.6 | 168–390px card widths, scrollable dock tabs with a fade affordance, no clipped panes |
 | Microcopy | 9.5 | One verb for one action; theme and repository wording aligned; counts say what they count |
 | Dark/light parity | 9.5 | Both themes checked; light muted text darkened one step (`#58647f`) |
+
+## Static snapshot (published)
+
+The page is also published without its backend at
+<https://mk18dev.github.io/SL-AstraCore/> (see `docs/HOSTING.md`). Measured on
+2026-12-03 against the exported directory, whose `index.html` is byte-identical
+to the deployed copy (235,601 bytes, `sha256 75c3409132c7…`):
+
+| Check | Result |
+|---|---|
+| axe-core 4.10.2, desktop dark | 0 violations |
+| axe-core 4.10.2, desktop light | 0 violations |
+| axe-core 4.10.2, 390×844 | 0 violations |
+| axe-core 4.10.2, Model settings dialog | 0 violations |
+| Horizontal page scroll | none at 1440, 1280, 1024, 768, 390 and 320 wide |
+| Console and page errors | 0 |
+| DOMContentLoaded / load | 178 ms / 265 ms, 8 requests, 203 KB |
+| Stat cards / explorer / star chart visible | 0.27–0.78 s / 0.54–1.04 s / 0.63–1.15 s (three runs) |
+| Chart from the keyboard | `N` announces "models.py, File, 42 links"; Enter fills the inspector (0/73 links) |
+| Tree filter | keeps ancestors and matching files (13 rows for `models.py`) |
+| Mutation (Add repository) | refused with "This is a static snapshot…", no hang |
+| Context build / model settings | "Not captured in this snapshot." |
+| Captured responses | 370 per-node inspector answers included |
+
+Areas that need the server stay absent by design: context packs, AI review,
+patch apply, live stream. The banner and the footer say the view is read-only
+before a person tries them.
+
+Snapshot scores: states and feedback 9.5 (every refusal names the reason),
+interaction 9.5 (pan, zoom, keyboard, filter all work; no SSE by design),
+accessibility 9.6, fidelity of captured views 9.6, deployment 9.5 (no auth, no
+server, one forced push, verified byte-for-byte). The two open gaps are the
+features the format cannot carry, not defects in what it renders.
 
 ## Contrast (computed, sRGB)
 
@@ -49,6 +82,10 @@ render matrix on Chromium, Firefox and WebKit.
   (name, type, links); the stepped star gets a ring and a label. The selection
   ring no longer relies on `strokeStyle = "var(--chart-gold)"`, which canvas
   ignores.
+- On the published snapshot, axe found the banner outside every landmark and
+  the journal panel scrollable without a focus stop. The banner is now a named
+  `region` and `#execBody` takes focus; both audits are part of
+  `test_the_exported_snapshot_needs_no_backend`, so they cannot regress.
 
 ## Known limits (not defects)
 
