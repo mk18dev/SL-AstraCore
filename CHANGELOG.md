@@ -26,6 +26,10 @@ Covered by `tests/test_snapshot_export.py` (key normalisation, manifest,
 per-node answers, stale-output replacement) and a real-browser test that serves
 the export from a plain file server with the API off.
 
+The snapshot of this repository is published at
+<https://mk18dev.github.io/SL-AstraCore/> from the `gh-pages` branch, which
+replaced the earlier screenshot page. `docs/HOSTING.md` has the rebuild steps.
+
 Within the dashboard work, two audit items were closed on 2026-12-02.
 
 ### Cross-engine browser coverage - 2026-12-02

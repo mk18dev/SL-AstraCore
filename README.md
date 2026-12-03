@@ -174,6 +174,11 @@ astra serve --port 8765          # one terminal; copy the printed token
 python -m astra.snapshot --token <token> --out dist-snapshot
 ```
 
+The published snapshot of this repository is
+<https://mk18dev.github.io/SL-AstraCore/> — the real page with captured data,
+not screenshots. `docs/HOSTING.md` records how it is rebuilt and what a
+process-based host such as Railway would need.
+
 The exporter captures every response the page requests — per repository and per
 star-chart node — into `data/`, and writes an `index.html` whose `api()` reads
 those files instead of a server. A banner and `stream: snapshot` in the footer
