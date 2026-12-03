@@ -13,6 +13,29 @@ on `72f49f1`: all 17 jobs green, including the browser UI matrix on Chromium,
 Firefox and WebKit. The UI rubric, the axe results and the contrast
 measurements are in `docs/UI_AUDIT.md`.
 
+### Visual design pass - 2026-12-03
+
+The console was rebuilt from a flat table into an instrument deck: a fixed CSS
+star field (four gradient layers, no images), a serif brand lockup, a
+live-status pill bound to `setStreamState`, numbered stat cards, panel chrome
+with an inset highlight, and a chart that sizes and brightens its stars by
+degree, rings its hubs, gives each star one specular dot and puts every label
+on a backplate. The chart's nebula and vignette are CSS behind the transparent
+canvas, and 72 degree ticks were added to the graticule. Nothing new is
+invented: the pill, cards and stars read the payloads the page already had.
+
+The pass found a real layout defect: at 1024px the single-column `.wrap` grid
+sized its column by min-content, so `.main` rendered 1043px inside a 1024px
+viewport and the graph and inspector panels crossed the edge. A `minmax(0,1fr)`
+column fixes it.
+
+Measured after the change: axe 0 violations in both themes, at 390 wide and in
+all three dialogs; no page scroll at 1440/1280/1120/1024/768/390/320; no
+element crossing the edge; 0 console errors; no text under 11px. The published
+snapshot was rebuilt from the same file and redeployed; the live `index.html`
+matched the `gh-pages` blob byte for byte (244,712 bytes, `sha256 62072cc6d095…`).
+Scores are in `docs/UI_AUDIT.md`.
+
 ### Static snapshot export - 2026-12-03
 
 The dashboard can now be published as a read-only snapshot on a static host

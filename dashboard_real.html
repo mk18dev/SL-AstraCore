@@ -55,10 +55,11 @@ try{var t=localStorage.getItem('astra.theme');if(t==='light'||t==='dark')documen
   --chart-gold:#e2b569;
   --r-xs:5px;
   --r-sm:8px;
-  --r-md:12px;
-  --r-lg:16px;
-  --shadow:0 12px 34px rgba(3,5,15,.5);
-  --shadow-pop:0 22px 60px rgba(2,4,12,.62);
+  --r-md:14px;
+  --r-lg:18px;
+  --shadow:0 1px 0 rgba(255,255,255,.035) inset,0 18px 44px rgba(2,4,12,.46);
+  --shadow-pop:0 30px 70px rgba(2,4,12,.66),0 0 0 1px rgba(226,181,105,.08);
+  --glow-gold:0 0 22px rgba(226,181,105,.18);
   --t:140ms cubic-bezier(.4,0,.2,1);
   --fs-eyebrow:11px;
   --fs-body:14px;
@@ -97,8 +98,9 @@ try{var t=localStorage.getItem('astra.theme');if(t==='light'||t==='dark')documen
 html{height:100%}
 body{
   background:
-    radial-gradient(1100px 520px at 78% -10%, rgba(166,139,255,.09), transparent 62%),
-    radial-gradient(900px 460px at 8% 112%, rgba(106,214,238,.06), transparent 60%),
+    radial-gradient(1100px 520px at 78% -10%, rgba(166,139,255,.11), transparent 62%),
+    radial-gradient(900px 460px at 8% 112%, rgba(106,214,238,.07), transparent 60%),
+    radial-gradient(700px 380px at 52% 48%, rgba(226,181,105,.035), transparent 70%),
     var(--bg);
   color:var(--text);
   font-family:var(--font);
@@ -107,12 +109,38 @@ body{
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
+/* A fixed star field, four tiled layers at different scales so the repeat does
+   not read as a grid. It sits under the app; nothing moves or loads. */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 18px 26px, rgba(238,241,251,.55), transparent 60%),
+    radial-gradient(1.1px 1.1px at 96px 74px, rgba(238,241,251,.34), transparent 60%),
+    radial-gradient(1px 1px at 148px 132px, rgba(166,139,255,.42), transparent 60%),
+    radial-gradient(1.2px 1.2px at 46px 176px, rgba(106,214,238,.30), transparent 60%);
+  background-size:260px 260px,340px 340px,420px 420px,300px 300px;
+  opacity:.55;
+}
+body::after{
+  content:"";position:fixed;inset:auto 0 0;height:38vh;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(5,7,15,.55));
+}
+.wrap{position:relative;z-index:1}
 [data-theme="light"] body{
   background:
-    radial-gradient(1000px 480px at 80% -12%, rgba(91,65,184,.07), transparent 60%),
-    radial-gradient(820px 420px at 4% 110%, rgba(13,125,146,.05), transparent 58%),
+    radial-gradient(1000px 480px at 80% -12%, rgba(91,65,184,.08), transparent 60%),
+    radial-gradient(820px 420px at 4% 110%, rgba(13,125,146,.06), transparent 58%),
     var(--bg);
 }
+[data-theme="light"] body::before{
+  background-image:
+    radial-gradient(1.4px 1.4px at 18px 26px, rgba(91,65,184,.22), transparent 60%),
+    radial-gradient(1px 1px at 96px 74px, rgba(63,77,107,.18), transparent 60%),
+    radial-gradient(1px 1px at 148px 132px, rgba(13,125,146,.20), transparent 60%),
+    radial-gradient(1.1px 1.1px at 46px 176px, rgba(138,95,16,.16), transparent 60%);
+  opacity:.6;
+}
+[data-theme="light"] body::after{background:linear-gradient(180deg,transparent,rgba(242,244,251,.6))}
 h1,h2,h3{font-size:inherit;font-weight:600}
 .mono{font-family:var(--mono)}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -130,6 +158,7 @@ button{font-family:inherit;color:inherit}
 /* ── App frame ─────────────────────────────────────────── */
 .wrap{
   display:grid;
+  grid-template-columns:minmax(0,1fr);
   height:100vh;
   height:100dvh;
   grid-template-rows:auto auto minmax(0,1fr) var(--dock-h) auto;
@@ -142,26 +171,56 @@ button{font-family:inherit;color:inherit}
 /* ── Topbar ────────────────────────────────────────────── */
 .topbar{
   grid-area:topbar;
-  display:flex;align-items:center;gap:10px;
-  padding:10px 18px;
+  display:flex;align-items:center;gap:12px;
+  padding:12px 22px;
   border-bottom:1px solid var(--line-soft);
-  background:color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter:blur(10px);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 55%,transparent),color-mix(in srgb,var(--bg) 70%,transparent));
+  backdrop-filter:blur(14px) saturate(1.15);
+  position:relative;
 }
-.brand{display:flex;align-items:center;gap:10px;user-select:none;margin-right:6px}
+.topbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(226,181,105,.35) 18%,rgba(166,139,255,.25) 55%,transparent 88%);
+}
+.brand{display:flex;align-items:center;gap:12px;user-select:none;margin-right:8px}
 .brand-mark{
-  width:32px;height:32px;border-radius:9px;flex:none;
-  display:grid;place-items:center;
-  background:linear-gradient(145deg,#2b2557,#12162f);
+  width:38px;height:38px;border-radius:11px;flex:none;
+  display:grid;place-items:center;position:relative;
+  background:linear-gradient(150deg,#332a63,#10142c 62%);
   border:1px solid var(--line);
-  color:var(--gold);font-size:16px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  color:var(--gold);font-size:17px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 6px 18px rgba(3,5,15,.45);
 }
-[data-theme="light"] .brand-mark{background:linear-gradient(145deg,#fbeed4,#f4e3c0);color:#7a520d}
-.brand-name{font-weight:700;font-size:14px;letter-spacing:.13em;line-height:1.15;margin:0}
+.brand-mark::after{
+  content:"";position:absolute;inset:-4px;border-radius:14px;pointer-events:none;
+  border:1px solid rgba(226,181,105,.22);
+  mask-image:linear-gradient(160deg,#000 20%,transparent 62%);
+}
+[data-theme="light"] .brand-mark{background:linear-gradient(150deg,#fff8ea,#f0e2c6);color:#7a520d;box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(31,45,80,.10)}
+.brand-name{
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:600;font-size:18px;letter-spacing:.16em;line-height:1.1;margin:0;
+}
 .brand-name em{color:var(--gold);font-style:normal}
-.brand-sub{font-size:11px;color:var(--mute);letter-spacing:.2em;text-transform:uppercase;display:block;margin-top:1px}
+.brand-sub{font-size:11px;color:var(--mute);letter-spacing:.26em;text-transform:uppercase;display:block;margin-top:3px}
 .topbar-spacer{flex:1}
+.live-pill{
+  display:inline-flex;align-items:center;gap:7px;flex:none;
+  padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--bg-deep);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mute);
+}
+.live-pill .live-dot{width:7px;height:7px;border-radius:50%;background:var(--mute);flex:none}
+.live-pill[data-state="live"]{color:var(--green);border-color:color-mix(in srgb,var(--green) 30%,var(--line))}
+.live-pill[data-state="live"] .live-dot{background:var(--green);box-shadow:0 0 0 3px rgba(95,217,154,.14);animation:breathe 2.4s ease-in-out infinite}
+.live-pill[data-state="snapshot"]{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 30%,var(--line))}
+.live-pill[data-state="snapshot"] .live-dot{background:var(--gold)}
+.live-pill[data-state="retrying"]{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 32%,var(--line))}
+.live-pill[data-state="retrying"] .live-dot{background:var(--amber)}
+.live-pill[data-state="offline"]{color:var(--red);border-color:color-mix(in srgb,var(--red) 30%,var(--line))}
+.live-pill[data-state="offline"] .live-dot{background:var(--red)}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.35}}
 .repo-select{display:flex;align-items:center;gap:8px;min-width:0}
 .repo-select label{font-size:var(--fs-eyebrow);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 select,input[type="text"],input[type="url"],input[type="password"],input[type="search"],textarea{
@@ -208,40 +267,81 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 /* ── Stat strip ────────────────────────────────────────── */
 .stats{
   grid-area:stats;
-  display:flex;flex-wrap:wrap;
-  padding:12px 18px;
-  gap:10px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  padding:14px 22px 13px;gap:10px;
   border-bottom:1px solid var(--line-soft);
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg-deep) 40%,transparent));
 }
 .stat{
-  flex:1 1 170px;
-  padding:8px 12px;min-width:0;
-  background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--panel) 70%,var(--bg-deep)));
-  border:1px solid var(--line-soft);border-radius:var(--r-sm);
+  position:relative;min-width:0;overflow:hidden;
+  padding:11px 14px 12px;
+  background:linear-gradient(165deg,var(--panel) 0%,color-mix(in srgb,var(--panel) 72%,var(--bg-deep)) 100%);
+  border:1px solid var(--line-soft);border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+  transition:transform var(--t),border-color var(--t),box-shadow var(--t);
 }
-.stat-lbl{font-size:var(--fs-eyebrow);font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat-val{font-size:var(--fs-val);font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.015em;margin-top:2px}
-.stat-sub{font-size:11.5px;color:var(--mute);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat-val .unit{font-size:.62em;color:var(--dim);font-weight:500;margin-left:3px}
+.stat::before{
+  content:"";position:absolute;left:14px;right:14px;top:0;height:2px;border-radius:0 0 2px 2px;
+  background:linear-gradient(90deg,var(--gold),color-mix(in srgb,var(--violet) 55%,transparent) 55%,transparent);
+  opacity:.5;
+}
+.stat:hover{transform:translateY(-1px);border-color:var(--line);box-shadow:0 10px 26px rgba(2,4,12,.35)}
+.stat-top{display:flex;align-items:center;gap:7px;min-width:0}
+.stat-idx{
+  font-family:var(--mono);font-size:11px;line-height:1.4;color:var(--gold);
+  border:1px solid color-mix(in srgb,var(--gold) 24%,var(--line));border-radius:4px;
+  padding:0 4px;flex:none;
+}
+[data-theme="light"] .stat-idx{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 30%,var(--line))}
+.stat-lbl{
+  font-size:11px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.stat-val{
+  font-size:clamp(24px,1.1rem + .5vw,31px);font-weight:700;line-height:1.15;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:5px;
+}
+.stat-sub{
+  display:flex;align-items:center;gap:5px;
+  font-size:11px;color:var(--mute);margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.stat-sub .tick{width:4px;height:4px;border-radius:50%;background:var(--line);flex:none}
+.stat-val .unit{font-size:.58em;color:var(--dim);font-weight:500;margin-left:3px}
+.stat[data-tone="warn"]{border-color:color-mix(in srgb,var(--amber) 30%,var(--line-soft))}
+.stat[data-tone="warn"]::before{background:linear-gradient(90deg,var(--amber),transparent);opacity:.8}
+.stat[data-tone="warn"] .stat-val,.stat[data-tone="warn"] .stat-lbl{color:var(--amber)}
+.stat[data-tone="warn"] .tick{background:var(--amber)}
 
 /* ── Panels ────────────────────────────────────────────── */
 .panel{
   display:flex;flex-direction:column;min-height:0;min-width:0;
-  background:linear-gradient(180deg,var(--panel) 0%,color-mix(in srgb,var(--panel) 88%,var(--bg-deep)) 100%);
+  background:linear-gradient(180deg,var(--panel) 0%,color-mix(in srgb,var(--panel) 86%,var(--bg-deep)) 100%);
   border:1px solid var(--line-soft);
   border-radius:var(--r-md);
   box-shadow:var(--shadow);
   overflow:hidden;
+  position:relative;
 }
+.panel::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.panel:focus-within{border-color:color-mix(in srgb,var(--gold) 26%,var(--line-soft))}
 .panel-head{
   flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:10px 14px;min-height:44px;
+  padding:11px 15px;min-height:48px;
   border-bottom:1px solid var(--line-soft);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--raise) 26%,transparent),transparent);
 }
-.panel-title{display:flex;align-items:baseline;gap:8px;min-width:0}
-.plate-index{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.08em}
+.panel-title{display:flex;align-items:baseline;gap:9px;min-width:0}
+.plate-index{
+  font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.05em;
+  border:1px solid color-mix(in srgb,var(--gold) 26%,var(--line));
+  border-radius:4px;padding:1px 4px;line-height:1.5;align-self:center;flex:none;
+}
 .plate-name,.panel-title h2{
-  font-size:var(--fs-eyebrow);font-weight:650;letter-spacing:.14em;text-transform:uppercase;
+  font-size:11.5px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;
   color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   flex:none;
 }
@@ -301,14 +401,29 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 .tree-empty{padding:16px 10px;font-size:12px;color:var(--mute);text-align:center}
 
 /* Star chart */
-.chart-wrap{position:relative;flex:1;min-height:0;background:var(--chart-bg);overflow:hidden}
-#gCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.chart-wrap{
+  position:relative;flex:1;min-height:0;overflow:hidden;
+  background:
+    radial-gradient(120% 92% at 50% 4%, rgba(102,82,170,.17), transparent 58%),
+    radial-gradient(85% 70% at 14% 88%, rgba(28,118,138,.12), transparent 62%),
+    radial-gradient(60% 46% at 82% 72%, rgba(226,181,105,.06), transparent 70%),
+    var(--chart-bg);
+}
+/* Vignette over the canvas: the chart's own depth, not a border. */
+.chart-wrap::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  box-shadow:inset 0 0 90px 24px rgba(2,4,12,.55),inset 0 1px 0 rgba(255,255,255,.03);
+}
+#gCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;z-index:1}
 #gCanvas.dragging{cursor:grabbing}
 .chart-hud{
   position:absolute;top:10px;left:12px;z-index:3;
   display:flex;align-items:center;gap:10px;
   font-family:var(--mono);font-size:11px;
-  color:var(--chart-mute);letter-spacing:.06em;pointer-events:none;
+  color:var(--chart-mute);letter-spacing:.06em;
+  padding:5px 10px;border-radius:8px;
+  background:rgba(6,8,19,.62);border:1px solid rgba(37,45,85,.75);
+  backdrop-filter:blur(8px);pointer-events:none;
   max-width:calc(100% - 96px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
 }
 .chart-hud .hud-sep{width:1px;height:11px;background:var(--chart-line)}
@@ -385,23 +500,27 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 .dock{
   display:flex;flex-direction:column;min-height:0;
   margin:0 18px 12px;
-  background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--panel) 90%,var(--bg-deep)));
+  background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--panel) 88%,var(--bg-deep)));
   border:1px solid var(--line-soft);border-radius:var(--r-md);
   box-shadow:var(--shadow);overflow:hidden;
 }
-.dock-bar{flex:none;display:flex;align-items:center;gap:10px;min-height:40px;border-bottom:1px solid var(--line-soft);padding:0 10px}
+.dock-bar{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line-soft);padding:0 12px;background:linear-gradient(180deg,color-mix(in srgb,var(--raise) 22%,transparent),transparent)}
 .dock-tabs{display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none}
 .dock-tabs::-webkit-scrollbar{display:none}
 .dock-tab{
   position:relative;display:flex;align-items:center;gap:7px;
-  padding:11px 12px;background:none;border:none;cursor:pointer;
+  padding:12px 12px 11px;background:none;border:none;cursor:pointer;
   font-size:12.5px;font-weight:550;color:var(--mute);
   border-bottom:2px solid transparent;white-space:nowrap;
-  transition:color var(--t),border-color var(--t);
+  transition:color var(--t),border-color var(--t),background var(--t);
 }
-.dock-tab:hover{color:var(--text)}
+.dock-tab:hover{color:var(--text);background:color-mix(in srgb,var(--hover) 55%,transparent)}
 .dock-tab svg{width:14px;height:14px;opacity:.8}
-.dock-tab.is-active{color:var(--text);border-bottom-color:var(--gold)}
+.dock-tab.is-active{color:var(--text);border-bottom-color:var(--gold);background:linear-gradient(180deg,transparent,var(--gold-soft))}
+.dock-tab.is-active::after{
+  content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;
+  background:var(--gold);box-shadow:0 0 12px rgba(226,181,105,.55);border-radius:2px;
+}
 .dock-tab.is-active svg{color:var(--gold);opacity:1}
 .dock-tab .tab-badge{
   width:6px;height:6px;border-radius:50%;background:var(--gold);
@@ -422,6 +541,26 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 .ctx-stat-lbl{font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 .ctx-stat-val{font-family:var(--mono);font-size:16px;font-weight:500;margin-top:1px;font-variant-numeric:tabular-nums}
 .ctx-files{flex:1;min-height:0;overflow:auto}
+.ctx-empty{
+  height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;text-align:center;max-width:540px;margin:0 auto;padding:16px;
+}
+.ctx-empty-icon{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  color:var(--gold);background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 26%,var(--line));
+  margin-bottom:4px;
+}
+.ctx-empty-icon svg{width:20px;height:20px}
+.ctx-empty h3{font-size:15px;font-weight:600;color:var(--text)}
+.ctx-empty p{font-size:12px;line-height:1.6;color:var(--mute);max-width:400px}
+.ctx-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.chip{
+  padding:5px 10px;border-radius:999px;cursor:pointer;
+  font-family:var(--mono);font-size:11px;
+  background:var(--bg-deep);border:1px solid var(--line);color:var(--dim);
+  transition:border-color var(--t),color var(--t),background var(--t);
+}
+.chip:hover,.chip:focus-visible{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
 .topfile{display:flex;align-items:center;gap:10px;padding:6px 2px;font-size:12.5px;border-bottom:1px dashed var(--line-soft);width:100%;background:transparent;border-left:0;border-right:0;border-top:0;color:inherit;font-family:inherit;text-align:left;cursor:pointer;border-radius:0}
 .topfile:hover,.topfile:focus-visible{background:var(--hover)}
 .topfile:last-child{border-bottom:none}
@@ -531,13 +670,13 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 /* ── Footer ────────────────────────────────────────────── */
 .statusbar{
   display:flex;align-items:center;gap:10px;
-  padding:0 18px;height:32px;flex:none;
+  padding:0 22px;height:34px;flex:none;
   border-top:1px solid var(--line-soft);
-  font-size:11.5px;color:var(--mute);
-  background:color-mix(in srgb,var(--bg) 70%,transparent);
+  font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--mute);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 55%,transparent),color-mix(in srgb,var(--bg-deep) 70%,transparent));
 }
 .statusbar .sep{width:1px;height:12px;background:var(--line-soft)}
-.statusbar .live{display:inline-flex;align-items:center;gap:6px}
+.statusbar .live{display:inline-flex;align-items:center;gap:6px;color:var(--dim)}
 .statusbar .dot{width:7px;height:7px;border-radius:50%;background:var(--mute)}
 .statusbar .dot.ok{background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 16%,transparent)}
 .statusbar .dot.warn{background:var(--amber)}
@@ -620,6 +759,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 @media (max-width:1180px){
   html,body{height:auto;overflow:auto}
   .wrap{height:auto;grid-template-rows:none;grid-template-areas:"topbar" "stats" "main" "dock" "foot"}
+  .topbar{flex-wrap:wrap;padding:10px 16px}
   .main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(360px,auto)}
   .main>.panel.explorer{max-height:420px}
   .main>.panel.graph{min-height:440px}
@@ -627,6 +767,9 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
   .dock{height:420px}
   .dock-panes{position:relative}
   .statusbar{height:auto;min-height:34px;flex-wrap:wrap;padding:6px 18px;row-gap:4px}
+}
+@media (max-width:1120px){
+  .live-pill{display:none}
 }
 @media (max-width:900px){
   .topbar{flex-wrap:wrap;padding:10px 14px}
@@ -648,7 +791,8 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
   .main>.panel.explorer{max-height:340px}
   .main>.panel.graph{min-height:360px}
   .main>.panel.inspector{max-height:none}
-  .stats{display:flex;padding:10px 14px;gap:8px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;padding:10px 14px;gap:8px}
+  .stats > .stat:last-child:nth-child(odd){grid-column:1/-1}
   .brand-sub{display:none}
   .dock{height:460px}
   .dock-bar{padding:0 6px}
@@ -709,6 +853,9 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
     <select id="repoSelect"><option value="">No repositories yet</option></select>
   </div>
   <div class="topbar-spacer"></div>
+  <div class="live-pill" id="livePill" data-state="idle" aria-hidden="true">
+    <span class="live-dot"></span><span id="liveLabel">connecting</span>
+  </div>
   <button class="btn btn-primary" onclick="openAddModal()">
     <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>
     Add repository
@@ -838,7 +985,18 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--gold);bo
         <button class="btn btn-ghost btn-sm" onclick="runAgent()" title="Send the query to the configured model and review its proposal">AI review</button>
       </div>
       <div class="ctx-stats" id="ctxStats" style="display:none"></div>
-      <div class="ctx-files" id="ctxFiles"><div class="empty">Type a question, a filename or a symbol. The pack lists the files the answer was built from.</div></div>
+      <div class="ctx-files" id="ctxFiles">
+        <div class="ctx-empty">
+          <div class="ctx-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-context"/></svg></div>
+          <h3>Ask the index a question</h3>
+          <p>A context pack lists the files the answer was built from, with the token cost, the node count and a confidence score.</p>
+          <div class="ctx-chips">
+            <button type="button" class="chip" data-q="how does patch apply validate an anchor">patch apply</button>
+            <button type="button" class="chip" data-q="how does import resolution work">import resolution</button>
+            <button type="button" class="chip" data-q="where is the execution journal recorded">execution journal</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="dock-pane" id="tab-monitor" role="tabpanel" aria-labelledby="tabbtn-monitor" tabindex="0" hidden>
@@ -1030,7 +1188,7 @@ const typeColor = t => TYPE_COLOR[typeName(t)] || '#8891b8';
 let repos = [], curRepo = null, graph = {nodes:[],edges:[]}, pos = {};
 let selNodeId = null, hoverNodeId = null, selectedFile = null;
 let gSc = 1, gVx = 0, gVy = 0, dragging = false, mx0 = 0, my0 = 0;
-let animId = null, settled = false, tickN = 0, degree = {};
+let animId = null, settled = false, tickN = 0, degree = {}, degreeMax = 1;
 const gCanvas = document.getElementById('gCanvas');
 const ctx2d = gCanvas.getContext('2d');
 const phases = [];
@@ -1189,7 +1347,15 @@ function setStreamState(state){
   const el = $('footStream');
   if(!el) return;
   el.textContent = 'stream: ' + state;
-  el.style.color = state === 'live' ? 'var(--green)' : state === 'retrying' ? 'var(--amber)' : 'var(--mute)';
+  el.style.color = state === 'live' ? 'var(--green)' : state === 'retrying' ? 'var(--amber)' : state === 'snapshot' ? 'var(--gold)' : 'var(--mute)';
+  // The header pill is the same fact, one glance away. It is aria-hidden, so
+  // this cannot double-announce; the footer text remains the accessible copy.
+  const pill = $('livePill'), label = $('liveLabel');
+  if(pill && label){
+    const visible = state === 'live' ? 'live' : state === 'retrying' ? 'retry' : state === 'snapshot' ? 'snapshot' : state === 'offline' ? 'offline' : 'idle';
+    pill.dataset.state = visible;
+    label.textContent = visible;
+  }
 }
 
 async function copyText(value, label){
@@ -1396,15 +1562,15 @@ function renderMetrics(d){
   const warnings = repos.flatMap(r => (r.warnings||[]).map(w => `${r.name}: ${w}`));
   const failed = repos.filter(r=>r.status==='failed');
   $('metricsRow').innerHTML = `
-  <div class="stat"><div class="stat-lbl">Repositories</div><div class="stat-val">${fmt(d.repos)}</div><div class="stat-sub">${repos.filter(r=>r.status==='active').length} active</div></div>
-  <div class="stat"><div class="stat-lbl">Files indexed</div><div class="stat-val">${fmt(tf)}</div><div class="stat-sub">full corpus</div></div>
-  <div class="stat"><div class="stat-lbl">Graph nodes</div><div class="stat-val">${fmt(tn)}</div><div class="stat-sub">stars on chart</div></div>
-  <div class="stat"><div class="stat-lbl">Graph edges</div><div class="stat-val">${fmt(te)}</div><div class="stat-sub">relations traced</div></div>
-  <div class="stat"><div class="stat-lbl">Last scan</div><div class="stat-val">${last?ago(last):'—'}</div><div class="stat-sub">incremental, resumable</div></div>
-  <div class="stat"${warnings.length||failed.length?'':' style="display:none"'} title="${esc(warnings.slice(0,20).join('\n'))}">
-    <div class="stat-lbl" style="color:var(--amber)">Index warnings</div>
-    <div class="stat-val" style="color:var(--amber)">${fmt(warnings.length + failed.length)}</div>
-    <div class="stat-sub" style="color:var(--amber)">${failed.length?failed.length+' repo failed':'files skipped'}</div>
+  <div class="stat"><div class="stat-top"><span class="stat-idx">01</span><span class="stat-lbl">Repositories</span></div><div class="stat-val">${fmt(d.repos)}</div><div class="stat-sub"><span class="tick"></span>${repos.filter(r=>r.status==='active').length} active</div></div>
+  <div class="stat"><div class="stat-top"><span class="stat-idx">02</span><span class="stat-lbl">Files indexed</span></div><div class="stat-val">${fmt(tf)}</div><div class="stat-sub"><span class="tick"></span>full corpus</div></div>
+  <div class="stat"><div class="stat-top"><span class="stat-idx">03</span><span class="stat-lbl">Graph nodes</span></div><div class="stat-val">${fmt(tn)}</div><div class="stat-sub"><span class="tick"></span>stars on chart</div></div>
+  <div class="stat"><div class="stat-top"><span class="stat-idx">04</span><span class="stat-lbl">Graph edges</span></div><div class="stat-val">${fmt(te)}</div><div class="stat-sub"><span class="tick"></span>relations traced</div></div>
+  <div class="stat"><div class="stat-top"><span class="stat-idx">05</span><span class="stat-lbl">Last scan</span></div><div class="stat-val">${last?ago(last):'—'}</div><div class="stat-sub"><span class="tick"></span>incremental, resumable</div></div>
+  <div class="stat" data-tone="warn"${warnings.length||failed.length?'':' style="display:none"'} title="${esc(warnings.slice(0,20).join('\n'))}">
+    <div class="stat-top"><span class="stat-idx">06</span><span class="stat-lbl">Index warnings</span></div>
+    <div class="stat-val">${fmt(warnings.length + failed.length)}</div>
+    <div class="stat-sub"><span class="tick"></span>${failed.length?failed.length+' repo failed':'files skipped'}</div>
   </div>`;
   // The status poll runs every 15s; the same warning used to raise a toast on
   // every tick. Announce a warning set once, and again only when it changes.
@@ -1872,6 +2038,7 @@ async function loadGraph(){
     graph = d;
     degree = {};
     (graph.edges||[]).forEach(e=>{ degree[e.source]=(degree[e.source]||0)+1; degree[e.target]=(degree[e.target]||0)+1; });
+    degreeMax = Math.max(1, ...Object.values(degree));
     phases.length = 0;
     graph.nodes.forEach((_,i)=>phases.push(i*2.399963));
     hiddenTypes.clear();
@@ -1978,7 +2145,7 @@ function tickGraph(){
   if(nodes.length && !settled){
     const w=gCanvas.parentElement.clientWidth||800, h=gCanvas.parentElement.clientHeight||500;
     const cx=w/2, cy=h/2;
-    const k = Math.sqrt((w*h)/Math.max(1,nodes.length))*.85;
+    const k = Math.sqrt((w*h)/Math.max(1,nodes.length))*1.15;
     // Fruchterman–Reingold: every pair repels, edges pull, displacement cools.
     // Twelve passes per frame settle a 180-star chart in about a third of a
     // second, so the reader sees a laid-out picture instead of a blank or a
@@ -2058,6 +2225,19 @@ function drawBackdrop(c, w, h){
     c.lineTo(cx+Math.cos(a)*R, cy+Math.sin(a)*R);
     c.stroke();
   }
+  // Degree ticks on the outer ring: 72 marks, every fifth one longer. They give
+  // the chart a measured edge without adding a single DOM node.
+  c.strokeStyle = 'rgba(226,181,105,.16)';
+  for(let i=0;i<72;i++){
+    const a = i*Math.PI/36;
+    const long = i%5===0;
+    const r1 = R*(long ? .955 : .975), r2 = R;
+    c.lineWidth = long ? 1.2 : .7;
+    c.beginPath();
+    c.moveTo(cx+Math.cos(a)*r1, cy+Math.sin(a)*r1);
+    c.lineTo(cx+Math.cos(a)*r2, cy+Math.sin(a)*r2);
+    c.stroke();
+  }
   c.restore();
 }
 function fitView(){
@@ -2072,16 +2252,22 @@ function fitView(){
     maxX = Math.max(maxX,p.x); maxY = Math.max(maxY,p.y);
   });
   if(!isFinite(minX)) return;
-  const pad = 54;
+  const pad = 38;
   const bw = Math.max(24, maxX-minX), bh = Math.max(24, maxY-minY);
-  gSc = Math.max(.35, Math.min(2.2, Math.min((w-pad*2)/bw, (h-pad*2)/bh)));
+  gSc = Math.max(.35, Math.min(3, Math.min((w-pad*2)/bw, (h-pad*2)/bh)));
   gVx = w/2 - gSc*((minX+maxX)/2);
   gVy = h/2 - gSc*((minY+maxY)/2);
   userMovedView = false;
   updateHud();
   if(settled) drawGraph(); else wake();
 }
-function starRadius(n){ return 3 + Math.min(5.5,(degree[n.id]||0)*.55); }
+function starRadius(n){
+  // Size by degree on a square-root curve, normalised against the densest star
+  // in the sample. A linear map made every leaf nearly as big as a hub, which
+  // turned a 180-star sample into an even blob of dots.
+  const t = Math.sqrt((degree[n.id]||0) / Math.max(1, degreeMax));
+  return 2.1 + t*6.0;
+}
 function worldToScreen(p){ return {x:p.x*gSc + gVx, y:p.y*gSc + gVy}; }
 function neighborsOf(id){
   const set = new Set();
@@ -2126,14 +2312,28 @@ function drawGraph(){
     const near = !focus || n.id === focus || nearSet.has(n.id);
     const r = starRadius(n) + (n.id === focus ? 2.4 : 0) + (n.id === hoverNodeId ? 1.2 : 0);
     const col = typeColor(n.type);
+    // Brightness follows degree too: the leaves recede, the hubs carry the eye.
+    const tdeg = Math.sqrt((degree[n.id]||0) / Math.max(1, degreeMax));
+    const lum = (n.id === focus || n.id === hoverNodeId) ? 1 : .38 + .62*Math.pow(tdeg,1.5);
     const tw = REDUCED ? 1 : Math.sin(now*1.1 + phases[i % phases.length])*.14 + .86;
-    c.globalAlpha = near ? tw : tw*.32;
-    const g = c.createRadialGradient(p.x,p.y,0,p.x,p.y,r*3.4);
-    g.addColorStop(0, col+'55'); g.addColorStop(1, col+'00');
+    c.globalAlpha = (near ? tw : tw*.30) * lum;
+    const g = c.createRadialGradient(p.x,p.y,0,p.x,p.y,r*3.2);
+    g.addColorStop(0, col+'52'); g.addColorStop(1, col+'00');
     c.fillStyle = g;
-    c.beginPath(); c.arc(p.x,p.y,r*3.4,0,Math.PI*2); c.fill();
+    c.beginPath(); c.arc(p.x,p.y,r*3.2,0,Math.PI*2); c.fill();
+    // A hub gets a thin orbit; the eye reads "many links" before the label.
+    if(tdeg > .62){
+      c.strokeStyle = col+'33';
+      c.lineWidth = 1/Math.max(.7,gSc);
+      c.beginPath(); c.arc(p.x,p.y,r+4.5,0,Math.PI*2); c.stroke();
+    }
     c.fillStyle = col;
     c.beginPath(); c.arc(p.x,p.y,r,0,Math.PI*2); c.fill();
+    // One specular dot makes a star read as a lit body instead of a flat disc.
+    if(r > 4.2){
+      c.fillStyle = 'rgba(255,255,255,.72)';
+      c.beginPath(); c.arc(p.x-r*.26,p.y-r*.26,r*.26,0,Math.PI*2); c.fill();
+    }
     c.globalAlpha = 1;
     if(n.id === focus){
       // 'var(--chart-gold)' is not a canvas colour; it was silently ignored and
@@ -2190,12 +2390,19 @@ function drawLabels(c, shown, w, h){
     if(placed.some(r=>!(rect.x+rect.w < r.x || rect.x > r.x+r.w || rect.y+rect.h < r.y || rect.y > r.y+r.h))) continue;
     placed.push(rect);
     const on = n.id === selNodeId;
-    // A dark halo keeps the name legible where it crosses a bright star.
-    c.lineWidth = 3;
-    c.strokeStyle = 'rgba(5,7,15,.82)';
-    c.strokeText(text, rect.x+5, y);
-    c.fillStyle = on ? 'rgba(226,181,105,.95)' : 'rgba(233,237,250,.86)';
-    c.fillText(text, rect.x+5, y);
+    // A soft pill under the name keeps it readable over clusters, and a thin
+    // halo covers the anti-aliased edge; two pixels of stroke was fuzzy.
+    c.fillStyle = 'rgba(5,7,15,.58)';
+    if(c.roundRect){
+      c.beginPath(); c.roundRect(rect.x, y-10, width, 20, 6); c.fill();
+    } else {
+      c.fillRect(rect.x, y-10, width, 20);
+    }
+    c.lineWidth = 2.5;
+    c.strokeStyle = 'rgba(5,7,15,.9)';
+    c.strokeText(text, rect.x+6, y);
+    c.fillStyle = on ? 'rgba(226,181,105,.98)' : 'rgba(233,237,250,.9)';
+    c.fillText(text, rect.x+6, y);
     if(on){
       c.strokeStyle = 'rgba(226,181,105,.28)';
       c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(s.x, y-13); c.stroke();
@@ -2446,12 +2653,24 @@ function runContextQuery(){
   clearTimeout(ctxTimer);
   loadContext();
 }
+function ctxEmptyHTML(){
+  return `<div class="ctx-empty">
+    <div class="ctx-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-context"/></svg></div>
+    <h3>Ask the index a question</h3>
+    <p>A context pack lists the files the answer was built from, with the token cost, the node count and a confidence score.</p>
+    <div class="ctx-chips">
+      <button type="button" class="chip" data-q="how does patch apply validate an anchor">patch apply</button>
+      <button type="button" class="chip" data-q="how does import resolution work">import resolution</button>
+      <button type="button" class="chip" data-q="where is the execution journal recorded">execution journal</button>
+    </div>
+  </div>`;
+}
 async function loadContext(){
   if(!curRepo) return;
   const q=$('ctxQuery').value.trim();
   if(!q){
     $('ctxStats').style.display='none';
-    $('ctxFiles').innerHTML='<div class="empty">Type a question, a filename or a symbol. The pack lists the files the answer was built from.</div>';
+    $('ctxFiles').innerHTML=ctxEmptyHTML();
     return;
   }
   // Context builds are slow, so a slow first request could land after a fast
@@ -2500,6 +2719,16 @@ $('ctxFiles').addEventListener('click', e=>{
   if(!row || !row.dataset.file) return;
   selectFile(row.dataset.file);
   showTab('patch');
+});
+
+// The empty state's example chips are shortcuts, not decoration: each fills the
+// field with a query the index can actually answer.
+$('ctxFiles').addEventListener('click', e=>{
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  $('ctxQuery').value = chip.dataset.q || '';
+  ctxAutofilled = false;
+  runContextQuery();
 });
 
 // ── Runtime / Telemetry / Signals ─────────────────────────────────────
