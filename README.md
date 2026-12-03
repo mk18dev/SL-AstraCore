@@ -164,6 +164,23 @@ capped at 2,000 edges. Empty and failed panels name the state and the next step
 — "No repository open yet" with an **Add repository** action, or
 "Could not list <repo>" with the underlying message.
 
+### Static snapshot
+
+A static host cannot run the indexer, so the dashboard can be exported as a
+read-only snapshot that keeps the same chart, explorer and inspector:
+
+```bash
+astra serve --port 8765          # one terminal; copy the printed token
+python -m astra.snapshot --token <token> --out dist-snapshot
+```
+
+The exporter captures every response the page requests — per repository and per
+star-chart node — into `data/`, and writes an `index.html` whose `api()` reads
+those files instead of a server. A banner and `stream: snapshot` in the footer
+say so, and any action that needs the backend (model settings, patch apply,
+context packs) reports that it is not captured rather than failing silently.
+The output is a plain directory: serve it with any static host.
+
 ## Architecture
 
 ```text
