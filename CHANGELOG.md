@@ -8,8 +8,8 @@ All notable changes to this project are recorded here. The format follows
 
 Dashboard and graph-sample work.
 
-Verified by [CI run 46974725898](https://github.com/mk18dev/SL-AstraCore/actions/runs/46974725898)
-on `72f49f1`: all 17 jobs green, including the browser UI matrix on Chromium,
+Verified by [CI run 47190001845](https://github.com/mk18dev/SL-AstraCore/actions/runs/47190001845)
+on `18fc285`: all 17 jobs green, including the browser UI matrix on Chromium,
 Firefox and WebKit. The UI rubric, the axe results and the contrast
 measurements are in `docs/UI_AUDIT.md`.
 
