@@ -24,7 +24,7 @@ the same render matrix on Chromium, Firefox and WebKit.
 The page is also published without its backend at
 <https://mk18dev.github.io/SL-AstraCore/> (see `docs/HOSTING.md`). Measured on
 2026-12-03 against the exported directory, whose `index.html` is byte-identical
-to the deployed file (244,712 bytes, `sha256 62072cc6d095…`, fetched from the
+to the deployed file (244,808 bytes, `sha256 7169e7fdaa03…`, fetched from the
 live URL and compared with `git cat-file` of the `gh-pages` blob):
 
 | Check | Result |
@@ -89,12 +89,22 @@ Measured on the live server with Playwright (Chromium 1440x900 and 390x844):
 | Text below 11px | none (the suite fails on it; the first draft had 9.5-10.5px labels and they were raised) |
 | Pill states | `live`, `retrying`, `snapshot`, `offline` driven by `setStreamState`; the published snapshot reads SNAPSHOT with `stream: snapshot` |
 | Keyboard path after the redesign | `N` still announces "models.py, File, 42 links"; Enter fills the inspector (0 in / 73 out) |
-| Browser suite | 9/9 on Chromium, WebKit (and Firefox before the last layout fix) |
+| Browser suite | 9/9 on Chromium, Firefox and WebKit |
 
 One real defect came out of the pass: at 1024px the single-column `.wrap` grid
 sized its column by min-content and rendered `.main` at 1043px, so the graph and
 inspector panels crossed the right edge by one pixel. `grid-template-columns:
 minmax(0,1fr)` fixes it; re-measured at 1024x768 with no overflowing panel.
+
+The disabled state was the second one. `.btn-primary:disabled` faded the whole
+button with `opacity: .45`, which left "Index & open" at about 2.3:1 while the
+add dialog loaded - CI caught it in Firefox once. Disabled buttons now use their
+own solid colours (`--raise` background, `--mute` text: 9.67:1 dark, 5.16:1
+light, measured from `getComputedStyle`), and the browser suite audits that
+state on purpose. The audit also waits for finite animations to finish before
+sampling: a 140ms entrance fade left the dialog translucent and axe measured a
+blended colour (3.35:1) in one run. Judging the settled frame removed that
+intermittent failure, and Firefox passed five consecutive runs.
 
 Scores after the pass: visual hierarchy 9.7 (depth, rhythm and a readable chart,
 with the 1024 overflow gone), design-system consistency 9.6 (the new surfaces
