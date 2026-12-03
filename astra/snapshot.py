@@ -162,7 +162,7 @@ def export_snapshot(
         files[key] = name
 
     banner = (
-        '<div class="snapshot-banner" role="note">'
+        '<div class="snapshot-banner" role="region" aria-label="Static snapshot">'
         "Static snapshot — read-only. Run <code>astra serve</code> locally for the live dashboard."
         "</div>\n"
     )

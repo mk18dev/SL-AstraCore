@@ -991,6 +991,18 @@ def test_the_exported_snapshot_needs_no_backend(live_server, tmp_path):
                 page.wait_for_timeout(500)
                 message = page.locator("#providerMessage").inner_text().lower()
                 assert "snapshot" in message or "not captured" in message, message
+
+                # The snapshot adds a banner and fills the journal, so it needs
+                # the same audit the live page gets, not an assumption.
+                page.add_script_tag(path=str(ROOT / "tests" / "vendor" / "axe.min.js"))
+                violations = page.evaluate(
+                    """async () => {
+                        const r = await axe.run(document, {resultTypes: ['violations']});
+                        return r.violations.map(v => ({id: v.id, impact: v.impact,
+                            targets: v.nodes.map(n => n.target.join(' '))}));
+                    }"""
+                )
+                assert violations == [], f"the snapshot fails axe: {violations}"
             finally:
                 browser.close()
     finally:
