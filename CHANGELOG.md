@@ -31,9 +31,15 @@ column fixes it.
 
 Measured after the change: axe 0 violations in both themes, at 390 wide and in
 all three dialogs; no page scroll at 1440/1280/1120/1024/768/390/320; no
-element crossing the edge; 0 console errors; no text under 11px. The published
+element crossing the edge; 0 console errors; no text under 11px. A disabled
+primary button was 2.3:1 because it faded with `opacity: .45`; it now uses
+solid disabled colours (9.67:1 dark, 5.16:1 light) and the browser suite audits
+that state. The audit also waits for entrance animations to settle, because a
+140ms fade left the dialog translucent and axe measured a blended 3.35:1 in
+Firefox. The published
 snapshot was rebuilt from the same file and redeployed; the live `index.html`
-matched the `gh-pages` blob byte for byte (244,712 bytes, `sha256 62072cc6d095…`).
+matched the `gh-pages` blob byte for byte (244,808 bytes,
+`sha256 7169e7fdaa03…`).
 Scores are in `docs/UI_AUDIT.md`.
 
 ### Static snapshot export - 2026-12-03

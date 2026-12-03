@@ -838,15 +838,40 @@ def test_the_dashboard_passes_an_axe_audit(live_server):
             page.add_script_tag(content=source)
 
             def audit(label: str) -> None:
+                # An entrance fade leaves the box translucent for its first
+                # frames, and axe blends a translucent label with its backdrop -
+                # Firefox's headless clock ran those 140ms fades slowly enough
+                # that the audit sometimes sampled them. Judge the settled state:
+                # wait for every finite animation to finish, ignoring the
+                # deliberately endless ones (the live dot, the running step).
+                page.wait_for_function(
+                    """() => document.getAnimations().every(a => {
+                        const timing = a.effect && a.effect.getTiming
+                            ? a.effect.getTiming() : {};
+                        return timing.iterations === Infinity
+                            || a.playState !== 'running';
+                    })""",
+                    timeout=5000,
+                )
                 result = page.evaluate(
                     "async () => await axe.run(document, "
                     "{resultTypes: ['violations']})"
                 )
-                found = [
-                    f"{v['id']} ({v['impact']}): {v['help']} at "
-                    + ", ".join(str(n.get("target")) for n in v["nodes"][:4])
-                    for v in result["violations"]
-                ]
+                found = []
+                for v in result["violations"]:
+                    detail = ""
+                    for node in v["nodes"][:2]:
+                        data = node["any"][0].get("data") if node.get("any") else None
+                        if isinstance(data, dict) and "contrastRatio" in data:
+                            detail += (
+                                f" [{data.get('fgColor')} on {data.get('bgColor')}"
+                                f" = {data.get('contrastRatio')}]"
+                            )
+                    found.append(
+                        f"{v['id']} ({v['impact']}): {v['help']} at "
+                        + ", ".join(str(n.get("target")) for n in v["nodes"][:4])
+                        + detail
+                    )
                 assert not found, f"{label} has axe violations: {found}"
 
             audit("console in the dark theme")
@@ -859,6 +884,15 @@ def test_the_dashboard_passes_an_axe_audit(live_server):
             page.wait_for_selector("#mAdd.open", timeout=5000)
             page.wait_for_timeout(300)
             audit("add-repository dialog")
+            # The primary action is disabled while the dialog's list loads. The
+            # old fade (`opacity: .45`) dropped that label to about 2.3:1 in
+            # Firefox, which CI caught once. Audit the disabled state on purpose
+            # so it cannot come back in one engine and not another.
+            page.evaluate(
+                "() => document.querySelectorAll('#mAdd .modal-actions .btn')"
+                ".forEach(b => { b.disabled = true; })"
+            )
+            audit("add-repository dialog with disabled actions")
             page.keyboard.press("Escape")
             page.wait_for_timeout(200)
 
