@@ -22,10 +22,11 @@ import socket
 import subprocess
 import sys
 import threading
+from functools import partial
 import time
 import urllib.error
 import urllib.request
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import pytest
@@ -879,3 +880,120 @@ def test_the_dashboard_passes_an_axe_audit(live_server):
             audit("console at 390x844")
         finally:
             browser.close()
+
+
+class _QuietHandler(SimpleHTTPRequestHandler):
+    """A file server that serves the export and keeps its own logging quiet."""
+
+    def log_message(self, *args, **kwargs):  # noqa: D401 - no request log
+        pass
+
+
+def _serve_static(directory: Path):
+    """Serve an exported snapshot the way a static host would."""
+    handler = partial(_QuietHandler, directory=str(directory))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server, f"http://127.0.0.1:{server.server_address[1]}"
+
+
+@pytest.mark.ui
+def test_the_exported_snapshot_needs_no_backend(live_server, tmp_path):
+    """A snapshot keeps working with the API switched off.
+
+    The export is what a static host serves, so this test stops looking at the
+    live app once it has indexed a repository: it writes the snapshot, serves it
+    with a plain file server, and drives it the way a visitor would.
+    """
+    base, headers = live_server
+
+    with playwright_api.sync_playwright() as playwright:
+        browser = _launch(_engine(playwright))
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        try:
+            page.goto(base + "/docs")
+            page.evaluate(
+                "token => sessionStorage.setItem('astra.token', token)", TOKEN
+            )
+            page.goto(base)
+            repo = _register_and_wait(page, base, headers)
+        finally:
+            browser.close()
+
+    from astra.snapshot import export_snapshot, http_transport
+
+    out = tmp_path / "snapshot"
+    summary = export_snapshot(
+        http_transport(base, TOKEN), out, ROOT / "dashboard_real.html", ROOT / "static"
+    )
+    assert summary["repos"] >= 1, summary
+    assert summary["responses"] > 40, summary
+    assert (out / "index.html").is_file()
+
+    server, static_base = _serve_static(out)
+    console_errors: list[str] = []
+    try:
+        with playwright_api.sync_playwright() as playwright:
+            browser = _launch(_engine(playwright))
+            page = browser.new_page(viewport={"width": 1440, "height": 900})
+            page.on(
+                "console",
+                lambda message: console_errors.append(message.text)
+                if message.type == "error"
+                else None,
+            )
+            page.on("pageerror", lambda error: console_errors.append(str(error)))
+            expect = playwright_api.expect
+            try:
+                page.goto(static_base, wait_until="load", timeout=60000)
+                expect(page.locator("#repoSelect")).to_contain_text(
+                    repo["name"], timeout=30000
+                )
+
+                # A snapshot is honest about being one, and never asks for a
+                # token it could not use anyway.
+                expect(page.locator(".snapshot-banner")).to_be_visible()
+                assert "snapshot" in page.locator("#footStream").inner_text().lower()
+                assert page.locator("#tokenExpired").count() == 0
+
+                body = page.inner_text("body")
+                assert f"{repo['nodes']:,}" in body, "the stat cards lost the node count"
+                assert f"{repo['edges']:,}" in body
+
+                page.wait_for_function(
+                    """() => {
+                        const canvas = document.getElementById('gCanvas');
+                        if (!canvas || canvas.width < 10) return false;
+                        const ctx = canvas.getContext('2d');
+                        const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                        let lit = 0;
+                        for (let i = 0; i < data.length; i += 4) {
+                            if (data[i] + data[i + 1] + data[i + 2] > 90) lit += 1;
+                            if (lit > 500) return true;
+                        }
+                        return false;
+                    }""",
+                    timeout=45000,
+                )
+
+                rows = page.locator("#explorerBody [role='treeitem']").count()
+                assert rows > 3, f"the explorer rendered {rows} rows"
+
+                # The tree filter is local, so it must keep working offline.
+                page.fill("#explorerFilter", "astra")
+                page.wait_for_timeout(400)
+                filtered = page.locator("#explorerBody [role='treeitem']").count()
+                assert 0 < filtered < rows, (rows, filtered)
+
+                # Anything that needs the server says so instead of hanging.
+                page.get_by_role("button", name="Model settings").click()
+                page.wait_for_selector("#mProvider.open", timeout=5000)
+                page.wait_for_timeout(500)
+                message = page.locator("#providerMessage").inner_text().lower()
+                assert "snapshot" in message or "not captured" in message, message
+            finally:
+                browser.close()
+    finally:
+        server.shutdown()
+
+    assert console_errors == [], f"the snapshot logged errors: {console_errors}"

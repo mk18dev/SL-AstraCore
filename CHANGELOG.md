@@ -13,6 +13,19 @@ on `72f49f1`: all 17 jobs green, including the browser UI matrix on Chromium,
 Firefox and WebKit. The UI rubric, the axe results and the contrast
 measurements are in `docs/UI_AUDIT.md`.
 
+### Static snapshot export - 2026-12-03
+
+The dashboard can now be published as a read-only snapshot on a static host
+(`astra/snapshot.py`, `python -m astra.snapshot`). It captures the responses the
+page requests — repo status, explorer, star chart, and both inspector answers per
+chart node — and the page reads them through the same `api()` function, marked by
+a banner and `stream: snapshot`. Actions that need the backend report that the
+data is not captured instead of failing silently.
+
+Covered by `tests/test_snapshot_export.py` (key normalisation, manifest,
+per-node answers, stale-output replacement) and a real-browser test that serves
+the export from a plain file server with the API off.
+
 Within the dashboard work, two audit items were closed on 2026-12-02.
 
 ### Cross-engine browser coverage - 2026-12-02
