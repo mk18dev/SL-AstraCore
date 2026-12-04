@@ -6,13 +6,14 @@ All notable changes to this project are recorded here. The format follows
 
 ## [2.0.0] - 2026-12-04
 
-The dashboard is now a React application, and it moved.
+Dashboard and graph-sample work.
 
 ### React rewrite - 2026-12-04
 
-The 3,283-line single file was a script, a stylesheet and a page in one. It is
-now a Vite + React 19 app under `web/`, built back into the same self-contained
-`dashboard_real.html` that `astra serve` and the static exporter already ship.
+The dashboard source is now a React application. The 3,283-line single file was
+a script, a stylesheet and a page in one. It is now a Vite + React 19 app under
+`web/`, built back into the same self-contained `dashboard_real.html` that
+`astra serve` and the static exporter already ship.
 `vite-plugin-singlefile` inlines the JS and CSS, so the published artifact has
 the same shape as before; CI still needs no Node toolchain.
 
@@ -35,10 +36,8 @@ Also new:
   `<!--ASTRA_SNAPSHOT-->` marker, so a build cannot silently break snapshot
   export.
 
-Dashboard and graph-sample work.
-
-Verified by [CI run 47190001845](https://github.com/mk18dev/SL-AstraCore/actions/runs/47190001845)
-on `18fc285`: all 17 jobs green, including the browser UI matrix on Chromium,
+Verified by [CI run 47259552181](https://github.com/mk18dev/SL-AstraCore/actions/runs/47259552181)
+on `99f4aea`: all 17 jobs green, including the browser UI matrix on Chromium,
 Firefox and WebKit. The UI rubric, the axe results and the contrast
 measurements are in `docs/UI_AUDIT.md`.
 

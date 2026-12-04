@@ -240,18 +240,18 @@ RepositoryScanner → ParserRegistry → ImportResolver → DuckDB/SQLite
 
 ```bash
 python -m pytest tests/ -q
-python -m mypy astra/ dashboard_app.py          # Success: no issues in 106 files
+python -m mypy astra/ dashboard_app.py          # Success: no issues in 108 files
 python -m ruff check astra/ tests/ dashboard_app.py   # All checks passed
 python coverage.py                              # branch coverage + gate
 ```
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
-ruleset. The v2.0.0 local run reported **953 passing non-browser tests (6
-skipped on Windows, the 9 browser tests deselected; the benchmark file runs
-separately)** plus the same **9 real-browser tests on Chromium, Firefox and
-WebKit**; the matrix CI job runs the same suite with the `ui` marker deselected,
-**94.8% statement coverage** (6,719 / 6,999) and **90.4% branch coverage**
-(1,733 / 1,918) over the `astra/` package.
+ruleset. [CI run 47259552181](https://github.com/mk18dev/SL-AstraCore/actions/runs/47259552181)
+on `99f4aea` is green in all 17 jobs. The matching local v2.0.0 run reported
+**953 passing non-browser tests (6 skipped on Windows, the 9 browser tests
+deselected; the benchmark file runs separately)** plus the same **9 real-browser
+tests on Chromium, Firefox and WebKit**, at **94.8% statement coverage** (6,719 /
+6,999) and **90.4% branch coverage** (1,733 / 1,918) over the `astra/` package.
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,

@@ -204,7 +204,10 @@ jobs:
   ui:
     name: browser UI (real ${{ matrix.browser }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # WebKit ships its own system libraries and its install step alone has
+    # taken close to twenty minutes on a slow runner, so the job budget has
+    # to cover the install plus the nine-test drive.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
