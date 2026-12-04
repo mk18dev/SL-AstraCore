@@ -86,6 +86,10 @@ The 2.0.0 page was correct but unverified at the source level: no linter, no
 formatter, no type check, no JS unit tests, and no CI step that rebuilt the
 committed page. 2.1.0 closes that gap without changing the DOM contract.
 
+CI run [47416600500](https://github.com/mk18dev/SL-AstraCore/actions/runs/47416600500)
+is green in all 18 jobs, including the new `front-end lint, tests, build` job and
+the three-engine browser matrix.
+
 | Item | Change | Evidence |
 |---|---|---|
 | Front-end checks | ESLint flat config, Prettier, `tsc --checkJs` over `format.js`/`store.js`/`api.js`/`dom.js`, Vitest with v8 thresholds | `npm run check` exits 0: 54 tests, 96.7% statements / 95.7% branches over the checked modules |
