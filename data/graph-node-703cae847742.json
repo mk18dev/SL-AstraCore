@@ -1,0 +1,122 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py",
+ "name": "graph_query.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py",
+  "language": "python",
+  "line_count": 188,
+  "byte_size": 7447,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "collections",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "typing",
+    "kind": "import",
+    "line": 2,
+    "level": 0
+   },
+   {
+    "target_module": "astra.core.logger",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_node",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.file_terms",
+    "kind": "import",
+    "line": 73,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\logger.py",
+   "name": "logger.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_node.py",
+   "name": "graph_node.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py",
+   "name": "file_terms.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:_light_stem:13",
+   "name": "_light_stem"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:GraphQuery:40",
+   "name": "GraphQuery"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:__init__:41",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:_build_indexes:48",
+   "name": "_build_indexes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:find_by_keyword:82",
+   "name": "find_by_keyword"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:find_by_path:97",
+   "name": "find_by_path"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:neighbors:107",
+   "name": "neighbors"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:upstream:125",
+   "name": "upstream"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:downstream:128",
+   "name": "downstream"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:_traverse:131",
+   "name": "_traverse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:related_vault_concepts:148",
+   "name": "related_vault_concepts"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:find_conflicts_for:165",
+   "name": "find_conflicts_for"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:find_patterns_for:175",
+   "name": "find_patterns_for"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:get_node:183",
+   "name": "get_node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py::symbol:find_entry_points:186",
+   "name": "find_entry_points"
+  }
+ ],
+ "dependency_count": 3,
+ "dependent_count": 19
+}

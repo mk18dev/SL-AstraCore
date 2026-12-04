@@ -1,0 +1,109 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:_node:14",
+   "name": "_node",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:_ranking:26",
+   "name": "_ranking",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:_edge:39",
+   "name": "_edge",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_degree_grows_logarithmically_not_linearly:43",
+   "name": "test_degree_grows_logarithmically_not_linearly",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_a_hub_file_cannot_beat_the_file_the_query_names:50",
+   "name": "test_a_hub_file_cannot_beat_the_file_the_query_names",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_test_files_are_demoted_below_what_they_test:60",
+   "name": "test_test_files_are_demoted_below_what_they_test",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_test_detection_covers_the_usual_spellings:70",
+   "name": "test_test_detection_covers_the_usual_spellings",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_a_file_outranks_a_symbol_that_shares_only_one_word:84",
+   "name": "test_a_file_outranks_a_symbol_that_shares_only_one_word",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_analytic_labels_stay_demoted:109",
+   "name": "test_analytic_labels_stay_demoted",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 10,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:_node:14",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:_ranking:26",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:_edge:39",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_degree_grows_logarithmically_not_linearly:43",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_a_hub_file_cannot_beat_the_file_the_query_names:50",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_test_files_are_demoted_below_what_they_test:60",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_test_detection_covers_the_usual_spellings:70",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_a_file_outranks_a_symbol_that_shares_only_one_word:84",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_analytic_labels_stay_demoted:109",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

@@ -1,0 +1,2333 @@
+{
+ "tree": {
+  "name": "SL-AstraCore",
+  "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore",
+  "children": [
+   {
+    "name": "AGENTS.md",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\AGENTS.md",
+    "children": null
+   },
+   {
+    "name": "CHANGELOG.md",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\CHANGELOG.md",
+    "children": null
+   },
+   {
+    "name": "CONTRIBUTING.md",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\CONTRIBUTING.md",
+    "children": null
+   },
+   {
+    "name": "Dockerfile",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\Dockerfile",
+    "children": null
+   },
+   {
+    "name": "ICONS.md",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ICONS.md",
+    "children": null
+   },
+   {
+    "name": "IMPLEMENTATION_STATUS.md",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\IMPLEMENTATION_STATUS.md",
+    "children": null
+   },
+   {
+    "name": "ISSUES.md",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ISSUES.md",
+    "children": null
+   },
+   {
+    "name": "LICENSE",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\LICENSE",
+    "children": null
+   },
+   {
+    "name": "README.md",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\README.md",
+    "children": null
+   },
+   {
+    "name": "SECURITY.md",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\SECURITY.md",
+    "children": null
+   },
+   {
+    "name": "astra",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra",
+    "children": [
+     {
+      "name": "__init__.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\__init__.py",
+      "children": null
+     },
+     {
+      "name": "agent",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\agent",
+      "children": [
+       {
+        "name": "__init__.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\agent\\__init__.py",
+        "children": null
+       },
+       {
+        "name": "apply.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\agent\\apply.py",
+        "children": null
+       },
+       {
+        "name": "loop.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\agent\\loop.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "auth.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\auth.py",
+      "children": null
+     },
+     {
+      "name": "cli",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\cli",
+      "children": [
+       {
+        "name": "__init__.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\cli\\__init__.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "context",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context",
+      "children": [
+       {
+        "name": "__init__.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\__init__.py",
+        "children": null
+       },
+       {
+        "name": "context_engine.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+        "children": null
+       },
+       {
+        "name": "context_selector.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+        "children": null
+       },
+       {
+        "name": "embeddings.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\embeddings.py",
+        "children": null
+       },
+       {
+        "name": "file_terms.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py",
+        "children": null
+       },
+       {
+        "name": "graph_query.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py",
+        "children": null
+       },
+       {
+        "name": "ranking.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+        "children": null
+       },
+       {
+        "name": "seed_engine.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\seed_engine.py",
+        "children": null
+       },
+       {
+        "name": "stemming.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py",
+        "children": null
+       },
+       {
+        "name": "strategy_engine.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+        "children": null
+       },
+       {
+        "name": "task_analyzer.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\task_analyzer.py",
+        "children": null
+       },
+       {
+        "name": "token_budget.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "core",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core",
+      "children": [
+       {
+        "name": "__init__.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\__init__.py",
+        "children": null
+       },
+       {
+        "name": "config.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\config.py",
+        "children": null
+       },
+       {
+        "name": "constants.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\constants.py",
+        "children": null
+       },
+       {
+        "name": "lifecycle.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\lifecycle.py",
+        "children": null
+       },
+       {
+        "name": "logger.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\logger.py",
+        "children": null
+       },
+       {
+        "name": "paths.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\paths.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "graph",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph",
+      "children": [
+       {
+        "name": "__init__.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\__init__.py",
+        "children": null
+       },
+       {
+        "name": "conflict_enricher.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\conflict_enricher.py",
+        "children": null
+       },
+       {
+        "name": "enrichment.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+        "children": null
+       },
+       {
+        "name": "mutator.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\mutator.py",
+        "children": null
+       },
+       {
+        "name": "pattern_enricher.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py",
+        "children": null
+       },
+       {
+        "name": "query_engine.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\query_engine.py",
+        "children": null
+       },
+       {
+        "name": "vault_enricher.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "ir",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir",
+      "children": [
+       {
+        "name": "__init__.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\__init__.py",
+        "children": null
+       },
+       {
+        "name": "models.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "models",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models",
+      "children": [
+       {
+        "name": "__init__.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+        "children": null
+       },
+       {
+        "name": "agent.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\agent.py",
+        "children": null
+       },
+       {
+        "name": "ast_node.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\ast_node.py",
+        "children": null
+       },
+       {
+        "name": "blueprint.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+        "children": null
+       },
+       {
+        "name": "conflict.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py",
+        "children": null
+       },
+       {
+        "name": "context_pack.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\context_pack.py",
+        "children": null
+       },
+       {
+        "name": "dashboard.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\dashboard.py",
+        "children": null
+       },
+       {
+        "name": "dependency.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\dependency.py",
+        "children": null
+       },
+       {
+        "name": "dependency_snapshot.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\dependency_snapshot.py",
+        "children": null
+       },
+       {
+        "name": "execution.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\execution.py",
+        "children": null
+       },
+       {
+        "name": "file_node.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\file_node.py",
+        "children": null
+       },
+       {
+        "name": "file_semantic.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\file_semantic.py",
+        "children": null
+       },
+       {
+        "name": "graph_edge.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_edge.py",
+        "children": null
+       },
+       {
+        "name": "graph_node.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_node.py",
+        "children": null
+       },
+       {
+        "name": "knowledge_graph.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py",
+        "children": null
+       },
+       {
+        "name": "parser.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+        "children": null
+       },
+       {
+        "name": "pattern.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\pattern.py",
+        "children": null
+       },
+       {
+        "name": "project_index.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\project_index.py",
+        "children": null
+       },
+       {
+        "name": "relation.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\relation.py",
+        "children": null
+       },
+       {
+        "name": "repository.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py",
+        "children": null
+       },
+       {
+        "name": "runtime.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py",
+        "children": null
+       },
+       {
+        "name": "semantic_index.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\semantic_index.py",
+        "children": null
+       },
+       {
+        "name": "semantic_tag.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\semantic_tag.py",
+        "children": null
+       },
+       {
+        "name": "symbol.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\symbol.py",
+        "children": null
+       },
+       {
+        "name": "task_analysis.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\task_analysis.py",
+        "children": null
+       },
+       {
+        "name": "vault_concept.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\vault_concept.py",
+        "children": null
+       },
+       {
+        "name": "vault_node.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\vault_node.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "parser",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser",
+      "children": [
+       {
+        "name": "__init__.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\__init__.py",
+        "children": null
+       },
+       {
+        "name": "jsts_adapter.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\jsts_adapter.py",
+        "children": null
+       },
+       {
+        "name": "markdown_adapter.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\markdown_adapter.py",
+        "children": null
+       },
+       {
+        "name": "python_adapter.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\python_adapter.py",
+        "children": null
+       },
+       {
+        "name": "registry.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py",
+        "children": null
+       },
+       {
+        "name": "tree_sitter_adapter.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py",
+        "children": null
+       },
+       {
+        "name": "universal_parser.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "patch",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\patch",
+      "children": [
+       {
+        "name": "analyzer.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\patch\\analyzer.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "providers.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+      "children": null
+     },
+     {
+      "name": "resolver",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver",
+      "children": [
+       {
+        "name": "import_resolver.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+        "children": null
+       },
+       {
+        "name": "language_paths.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "runtime",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime",
+      "children": [
+       {
+        "name": "__init__.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\__init__.py",
+        "children": null
+       },
+       {
+        "name": "context_builder.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\context_builder.py",
+        "children": null
+       },
+       {
+        "name": "event_bus.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\event_bus.py",
+        "children": null
+       },
+       {
+        "name": "health.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py",
+        "children": null
+       },
+       {
+        "name": "journal.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\journal.py",
+        "children": null
+       },
+       {
+        "name": "metrics.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\metrics.py",
+        "children": null
+       },
+       {
+        "name": "models.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\models.py",
+        "children": null
+       },
+       {
+        "name": "orchestrator.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+        "children": null
+       },
+       {
+        "name": "profiling.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\profiling.py",
+        "children": null
+       },
+       {
+        "name": "reconstruction.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\reconstruction.py",
+        "children": null
+       },
+       {
+        "name": "replay_engine.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\replay_engine.py",
+        "children": null
+       },
+       {
+        "name": "repo_lock.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\repo_lock.py",
+        "children": null
+       },
+       {
+        "name": "repo_registry.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\repo_registry.py",
+        "children": null
+       },
+       {
+        "name": "scanning.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\scanning.py",
+        "children": null
+       },
+       {
+        "name": "support.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\support.py",
+        "children": null
+       },
+       {
+        "name": "telemetry.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\telemetry.py",
+        "children": null
+       },
+       {
+        "name": "tracing.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\tracing.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "scanner",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner",
+      "children": [
+       {
+        "name": "__init__.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\__init__.py",
+        "children": null
+       },
+       {
+        "name": "binary_detector.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\binary_detector.py",
+        "children": null
+       },
+       {
+        "name": "checkpoint_engine.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+        "children": null
+       },
+       {
+        "name": "export_engine.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\export_engine.py",
+        "children": null
+       },
+       {
+        "name": "filesystem_walker.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\filesystem_walker.py",
+        "children": null
+       },
+       {
+        "name": "hash_engine.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\hash_engine.py",
+        "children": null
+       },
+       {
+        "name": "ignore_engine.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\ignore_engine.py",
+        "children": null
+       },
+       {
+        "name": "language_detector.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\language_detector.py",
+        "children": null
+       },
+       {
+        "name": "metadata_extractor.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py",
+        "children": null
+       },
+       {
+        "name": "repository_scanner.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+        "children": null
+       },
+       {
+        "name": "statistics_engine.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\statistics_engine.py",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "secrets.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py",
+      "children": null
+     },
+     {
+      "name": "snapshot.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+      "children": null
+     },
+     {
+      "name": "storage",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage",
+      "children": [
+       {
+        "name": "__init__.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\__init__.py",
+        "children": null
+       },
+       {
+        "name": "backend.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py",
+        "children": null
+       },
+       {
+        "name": "duckdb_backend.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\duckdb_backend.py",
+        "children": null
+       },
+       {
+        "name": "repository_index_store.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py",
+        "children": null
+       },
+       {
+        "name": "sql_base.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+        "children": null
+       },
+       {
+        "name": "sqlite_backend.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sqlite_backend.py",
+        "children": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "astra.egg-info",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra.egg-info",
+    "children": [
+     {
+      "name": "PKG-INFO",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra.egg-info\\PKG-INFO",
+      "children": null
+     },
+     {
+      "name": "SOURCES.txt",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra.egg-info\\SOURCES.txt",
+      "children": null
+     },
+     {
+      "name": "dependency_links.txt",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra.egg-info\\dependency_links.txt",
+      "children": null
+     },
+     {
+      "name": "entry_points.txt",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra.egg-info\\entry_points.txt",
+      "children": null
+     },
+     {
+      "name": "requires.txt",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra.egg-info\\requires.txt",
+      "children": null
+     },
+     {
+      "name": "top_level.txt",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra.egg-info\\top_level.txt",
+      "children": null
+     }
+    ]
+   },
+   {
+    "name": "astra.yaml",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra.yaml",
+    "children": null
+   },
+   {
+    "name": "build",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build",
+    "children": [
+     {
+      "name": "bdist.win-amd64",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\bdist.win-amd64",
+      "children": []
+     },
+     {
+      "name": "lib",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib",
+      "children": [
+       {
+        "name": "astra",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra",
+        "children": [
+         {
+          "name": "__init__.py",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\__init__.py",
+          "children": null
+         },
+         {
+          "name": "agent",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\agent",
+          "children": [
+           {
+            "name": "__init__.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\agent\\__init__.py",
+            "children": null
+           },
+           {
+            "name": "apply.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\agent\\apply.py",
+            "children": null
+           },
+           {
+            "name": "loop.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\agent\\loop.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "cli",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\cli",
+          "children": [
+           {
+            "name": "__init__.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\cli\\__init__.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "context",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context",
+          "children": [
+           {
+            "name": "__init__.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\__init__.py",
+            "children": null
+           },
+           {
+            "name": "context_engine.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\context_engine.py",
+            "children": null
+           },
+           {
+            "name": "context_selector.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\context_selector.py",
+            "children": null
+           },
+           {
+            "name": "embeddings.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\embeddings.py",
+            "children": null
+           },
+           {
+            "name": "file_terms.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\file_terms.py",
+            "children": null
+           },
+           {
+            "name": "graph_query.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\graph_query.py",
+            "children": null
+           },
+           {
+            "name": "ranking.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\ranking.py",
+            "children": null
+           },
+           {
+            "name": "seed_engine.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\seed_engine.py",
+            "children": null
+           },
+           {
+            "name": "stemming.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\stemming.py",
+            "children": null
+           },
+           {
+            "name": "strategy_engine.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\strategy_engine.py",
+            "children": null
+           },
+           {
+            "name": "task_analyzer.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\task_analyzer.py",
+            "children": null
+           },
+           {
+            "name": "token_budget.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\context\\token_budget.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "core",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\core",
+          "children": [
+           {
+            "name": "__init__.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\core\\__init__.py",
+            "children": null
+           },
+           {
+            "name": "config.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\core\\config.py",
+            "children": null
+           },
+           {
+            "name": "constants.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\core\\constants.py",
+            "children": null
+           },
+           {
+            "name": "lifecycle.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\core\\lifecycle.py",
+            "children": null
+           },
+           {
+            "name": "logger.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\core\\logger.py",
+            "children": null
+           },
+           {
+            "name": "paths.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\core\\paths.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "graph",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\graph",
+          "children": [
+           {
+            "name": "__init__.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\graph\\__init__.py",
+            "children": null
+           },
+           {
+            "name": "conflict_enricher.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\graph\\conflict_enricher.py",
+            "children": null
+           },
+           {
+            "name": "enrichment.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\graph\\enrichment.py",
+            "children": null
+           },
+           {
+            "name": "mutator.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\graph\\mutator.py",
+            "children": null
+           },
+           {
+            "name": "pattern_enricher.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\graph\\pattern_enricher.py",
+            "children": null
+           },
+           {
+            "name": "query_engine.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\graph\\query_engine.py",
+            "children": null
+           },
+           {
+            "name": "vault_enricher.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\graph\\vault_enricher.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "ir",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\ir",
+          "children": [
+           {
+            "name": "__init__.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\ir\\__init__.py",
+            "children": null
+           },
+           {
+            "name": "models.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\ir\\models.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "models",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models",
+          "children": [
+           {
+            "name": "__init__.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\__init__.py",
+            "children": null
+           },
+           {
+            "name": "agent.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\agent.py",
+            "children": null
+           },
+           {
+            "name": "ast_node.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\ast_node.py",
+            "children": null
+           },
+           {
+            "name": "blueprint.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\blueprint.py",
+            "children": null
+           },
+           {
+            "name": "conflict.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\conflict.py",
+            "children": null
+           },
+           {
+            "name": "context_pack.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\context_pack.py",
+            "children": null
+           },
+           {
+            "name": "dashboard.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\dashboard.py",
+            "children": null
+           },
+           {
+            "name": "dependency.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\dependency.py",
+            "children": null
+           },
+           {
+            "name": "dependency_snapshot.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\dependency_snapshot.py",
+            "children": null
+           },
+           {
+            "name": "execution.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\execution.py",
+            "children": null
+           },
+           {
+            "name": "file_node.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\file_node.py",
+            "children": null
+           },
+           {
+            "name": "file_semantic.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\file_semantic.py",
+            "children": null
+           },
+           {
+            "name": "graph_edge.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\graph_edge.py",
+            "children": null
+           },
+           {
+            "name": "graph_node.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\graph_node.py",
+            "children": null
+           },
+           {
+            "name": "knowledge_graph.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\knowledge_graph.py",
+            "children": null
+           },
+           {
+            "name": "parser.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\parser.py",
+            "children": null
+           },
+           {
+            "name": "pattern.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\pattern.py",
+            "children": null
+           },
+           {
+            "name": "project_index.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\project_index.py",
+            "children": null
+           },
+           {
+            "name": "relation.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\relation.py",
+            "children": null
+           },
+           {
+            "name": "repository.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\repository.py",
+            "children": null
+           },
+           {
+            "name": "runtime.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\runtime.py",
+            "children": null
+           },
+           {
+            "name": "semantic_index.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\semantic_index.py",
+            "children": null
+           },
+           {
+            "name": "semantic_tag.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\semantic_tag.py",
+            "children": null
+           },
+           {
+            "name": "symbol.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\symbol.py",
+            "children": null
+           },
+           {
+            "name": "task_analysis.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\task_analysis.py",
+            "children": null
+           },
+           {
+            "name": "vault_concept.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\vault_concept.py",
+            "children": null
+           },
+           {
+            "name": "vault_node.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\models\\vault_node.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "parser",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\parser",
+          "children": [
+           {
+            "name": "__init__.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\parser\\__init__.py",
+            "children": null
+           },
+           {
+            "name": "jsts_adapter.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\parser\\jsts_adapter.py",
+            "children": null
+           },
+           {
+            "name": "markdown_adapter.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\parser\\markdown_adapter.py",
+            "children": null
+           },
+           {
+            "name": "python_adapter.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\parser\\python_adapter.py",
+            "children": null
+           },
+           {
+            "name": "registry.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\parser\\registry.py",
+            "children": null
+           },
+           {
+            "name": "tree_sitter_adapter.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\parser\\tree_sitter_adapter.py",
+            "children": null
+           },
+           {
+            "name": "universal_parser.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\parser\\universal_parser.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "patch",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\patch",
+          "children": [
+           {
+            "name": "analyzer.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\patch\\analyzer.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "providers.py",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\providers.py",
+          "children": null
+         },
+         {
+          "name": "resolver",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\resolver",
+          "children": [
+           {
+            "name": "import_resolver.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\resolver\\import_resolver.py",
+            "children": null
+           },
+           {
+            "name": "language_paths.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\resolver\\language_paths.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "runtime",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime",
+          "children": [
+           {
+            "name": "__init__.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\__init__.py",
+            "children": null
+           },
+           {
+            "name": "context_builder.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\context_builder.py",
+            "children": null
+           },
+           {
+            "name": "event_bus.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\event_bus.py",
+            "children": null
+           },
+           {
+            "name": "health.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\health.py",
+            "children": null
+           },
+           {
+            "name": "journal.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\journal.py",
+            "children": null
+           },
+           {
+            "name": "metrics.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\metrics.py",
+            "children": null
+           },
+           {
+            "name": "models.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\models.py",
+            "children": null
+           },
+           {
+            "name": "orchestrator.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\orchestrator.py",
+            "children": null
+           },
+           {
+            "name": "profiling.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\profiling.py",
+            "children": null
+           },
+           {
+            "name": "reconstruction.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\reconstruction.py",
+            "children": null
+           },
+           {
+            "name": "replay_engine.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\replay_engine.py",
+            "children": null
+           },
+           {
+            "name": "repo_lock.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\repo_lock.py",
+            "children": null
+           },
+           {
+            "name": "repo_registry.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\repo_registry.py",
+            "children": null
+           },
+           {
+            "name": "scanning.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\scanning.py",
+            "children": null
+           },
+           {
+            "name": "support.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\support.py",
+            "children": null
+           },
+           {
+            "name": "telemetry.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\telemetry.py",
+            "children": null
+           },
+           {
+            "name": "tracing.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\runtime\\tracing.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "scanner",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner",
+          "children": [
+           {
+            "name": "__init__.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner\\__init__.py",
+            "children": null
+           },
+           {
+            "name": "binary_detector.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner\\binary_detector.py",
+            "children": null
+           },
+           {
+            "name": "checkpoint_engine.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner\\checkpoint_engine.py",
+            "children": null
+           },
+           {
+            "name": "export_engine.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner\\export_engine.py",
+            "children": null
+           },
+           {
+            "name": "filesystem_walker.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner\\filesystem_walker.py",
+            "children": null
+           },
+           {
+            "name": "hash_engine.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner\\hash_engine.py",
+            "children": null
+           },
+           {
+            "name": "ignore_engine.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner\\ignore_engine.py",
+            "children": null
+           },
+           {
+            "name": "language_detector.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner\\language_detector.py",
+            "children": null
+           },
+           {
+            "name": "metadata_extractor.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner\\metadata_extractor.py",
+            "children": null
+           },
+           {
+            "name": "repository_scanner.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner\\repository_scanner.py",
+            "children": null
+           },
+           {
+            "name": "statistics_engine.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\scanner\\statistics_engine.py",
+            "children": null
+           }
+          ]
+         },
+         {
+          "name": "storage",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\storage",
+          "children": [
+           {
+            "name": "__init__.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\storage\\__init__.py",
+            "children": null
+           },
+           {
+            "name": "backend.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\storage\\backend.py",
+            "children": null
+           },
+           {
+            "name": "duckdb_backend.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\storage\\duckdb_backend.py",
+            "children": null
+           },
+           {
+            "name": "repository_index_store.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\storage\\repository_index_store.py",
+            "children": null
+           },
+           {
+            "name": "sql_base.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\storage\\sql_base.py",
+            "children": null
+           },
+           {
+            "name": "sqlite_backend.py",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\astra\\storage\\sqlite_backend.py",
+            "children": null
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "name": "dashboard_app.py",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\dashboard_app.py",
+        "children": null
+       },
+       {
+        "name": "dashboard_real.html",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\dashboard_real.html",
+        "children": null
+       },
+       {
+        "name": "favicon.ico",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\favicon.ico",
+        "children": null
+       },
+       {
+        "name": "manifest.webmanifest",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\manifest.webmanifest",
+        "children": null
+       },
+       {
+        "name": "static",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\static",
+        "children": [
+         {
+          "name": "icons",
+          "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\static\\icons",
+          "children": [
+           {
+            "name": "icon-128.png",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\static\\icons\\icon-128.png",
+            "children": null
+           },
+           {
+            "name": "icon-16.png",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\static\\icons\\icon-16.png",
+            "children": null
+           },
+           {
+            "name": "icon-180.png",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\static\\icons\\icon-180.png",
+            "children": null
+           },
+           {
+            "name": "icon-192.png",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\static\\icons\\icon-192.png",
+            "children": null
+           },
+           {
+            "name": "icon-256.png",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\static\\icons\\icon-256.png",
+            "children": null
+           },
+           {
+            "name": "icon-32.png",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\static\\icons\\icon-32.png",
+            "children": null
+           },
+           {
+            "name": "icon-48.png",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\static\\icons\\icon-48.png",
+            "children": null
+           },
+           {
+            "name": "icon-512.png",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\static\\icons\\icon-512.png",
+            "children": null
+           },
+           {
+            "name": "icon-64.png",
+            "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\build\\lib\\static\\icons\\icon-64.png",
+            "children": null
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "coverage-report.json",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage-report.json",
+    "children": null
+   },
+   {
+    "name": "coverage-report.txt",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage-report.txt",
+    "children": null
+   },
+   {
+    "name": "coverage.json",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.json",
+    "children": null
+   },
+   {
+    "name": "coverage.py",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+    "children": null
+   },
+   {
+    "name": "dashboard_app.py",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+    "children": null
+   },
+   {
+    "name": "dashboard_real.html",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_real.html",
+    "children": null
+   },
+   {
+    "name": "desktop.ini",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\desktop.ini",
+    "children": null
+   },
+   {
+    "name": "dist",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dist",
+    "children": [
+     {
+      "name": "astra-1.1.0-py3-none-any.whl",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dist\\astra-1.1.0-py3-none-any.whl",
+      "children": null
+     }
+    ]
+   },
+   {
+    "name": "docker-compose.yml",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docker-compose.yml",
+    "children": null
+   },
+   {
+    "name": "docs",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs",
+    "children": [
+     {
+      "name": "BRANCH_PROTECTION.md",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\BRANCH_PROTECTION.md",
+      "children": null
+     },
+     {
+      "name": "HOSTING.md",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\HOSTING.md",
+      "children": null
+     },
+     {
+      "name": "PUBLISHING.md",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\PUBLISHING.md",
+      "children": null
+     },
+     {
+      "name": "UI_AUDIT.md",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\UI_AUDIT.md",
+      "children": null
+     },
+     {
+      "name": "adr",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\adr",
+      "children": [
+       {
+        "name": "ADR-001-domain-first-architecture.md",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\adr\\ADR-001-domain-first-architecture.md",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "logo.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\logo.png",
+      "children": null
+     },
+     {
+      "name": "sas",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\sas",
+      "children": [
+       {
+        "name": "phase-1-repository-scanner.md",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\sas\\phase-1-repository-scanner.md",
+        "children": null
+       },
+       {
+        "name": "phase-2-universal-parser.md",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\sas\\phase-2-universal-parser.md",
+        "children": null
+       },
+       {
+        "name": "phase-3-knowledge-graph.md",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\sas\\phase-3-knowledge-graph.md",
+        "children": null
+       },
+       {
+        "name": "phase-4-context-engine.md",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\sas\\phase-4-context-engine.md",
+        "children": null
+       },
+       {
+        "name": "phase-5-runtime-orchestrator.md",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\sas\\phase-5-runtime-orchestrator.md",
+        "children": null
+       },
+       {
+        "name": "phase-6-dashboard-control-plane.md",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\sas\\phase-6-dashboard-control-plane.md",
+        "children": null
+       },
+       {
+        "name": "phase-7-agent-adapter-layer.md",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\docs\\sas\\phase-7-agent-adapter-layer.md",
+        "children": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "favicon.ico",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\favicon.ico",
+    "children": null
+   },
+   {
+    "name": "manifest.webmanifest",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\manifest.webmanifest",
+    "children": null
+   },
+   {
+    "name": "pyproject.toml",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\pyproject.toml",
+    "children": null
+   },
+   {
+    "name": "requirements.txt",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\requirements.txt",
+    "children": null
+   },
+   {
+    "name": "ruff.toml",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ruff.toml",
+    "children": null
+   },
+   {
+    "name": "scripts",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\scripts",
+    "children": [
+     {
+      "name": "release_version.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\scripts\\release_version.py",
+      "children": null
+     }
+    ]
+   },
+   {
+    "name": "static",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\static",
+    "children": [
+     {
+      "name": "icons",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\static\\icons",
+      "children": [
+       {
+        "name": "icon-128.png",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\static\\icons\\icon-128.png",
+        "children": null
+       },
+       {
+        "name": "icon-16.png",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\static\\icons\\icon-16.png",
+        "children": null
+       },
+       {
+        "name": "icon-180.png",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\static\\icons\\icon-180.png",
+        "children": null
+       },
+       {
+        "name": "icon-192.png",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\static\\icons\\icon-192.png",
+        "children": null
+       },
+       {
+        "name": "icon-256.png",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\static\\icons\\icon-256.png",
+        "children": null
+       },
+       {
+        "name": "icon-32.png",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\static\\icons\\icon-32.png",
+        "children": null
+       },
+       {
+        "name": "icon-48.png",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\static\\icons\\icon-48.png",
+        "children": null
+       },
+       {
+        "name": "icon-512.png",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\static\\icons\\icon-512.png",
+        "children": null
+       },
+       {
+        "name": "icon-64.png",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\static\\icons\\icon-64.png",
+        "children": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "tests",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests",
+    "children": [
+     {
+      "name": "conftest.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\conftest.py",
+      "children": null
+     },
+     {
+      "name": "test_agent_apply.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py",
+      "children": null
+     },
+     {
+      "name": "test_agent_endpoint.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py",
+      "children": null
+     },
+     {
+      "name": "test_agent_loop.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+      "children": null
+     },
+     {
+      "name": "test_agent_roundtrip.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+      "children": null
+     },
+     {
+      "name": "test_audit_regressions.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py",
+      "children": null
+     },
+     {
+      "name": "test_auth_roles.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py",
+      "children": null
+     },
+     {
+      "name": "test_benchmarks_kpi.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_benchmarks_kpi.py",
+      "children": null
+     },
+     {
+      "name": "test_bundle_budget.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py",
+      "children": null
+     },
+     {
+      "name": "test_cli.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli.py",
+      "children": null
+     },
+     {
+      "name": "test_cli_in_process.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+      "children": null
+     },
+     {
+      "name": "test_cli_propose.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_propose.py",
+      "children": null
+     },
+     {
+      "name": "test_concurrent_access.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py",
+      "children": null
+     },
+     {
+      "name": "test_config_loading.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+      "children": null
+     },
+     {
+      "name": "test_conflict_enricher.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_conflict_enricher.py",
+      "children": null
+     },
+     {
+      "name": "test_context_builder.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py",
+      "children": null
+     },
+     {
+      "name": "test_context_optimization.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py",
+      "children": null
+     },
+     {
+      "name": "test_context_selector.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py",
+      "children": null
+     },
+     {
+      "name": "test_context_snippet.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py",
+      "children": null
+     },
+     {
+      "name": "test_core_contracts.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+      "children": null
+     },
+     {
+      "name": "test_cross_process_lock.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cross_process_lock.py",
+      "children": null
+     },
+     {
+      "name": "test_dashboard_api.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py",
+      "children": null
+     },
+     {
+      "name": "test_dashboard_frontend.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+      "children": null
+     },
+     {
+      "name": "test_dashboard_reachability.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+      "children": null
+     },
+     {
+      "name": "test_dashboard_security.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+      "children": null
+     },
+     {
+      "name": "test_enrichment.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+      "children": null
+     },
+     {
+      "name": "test_event_bus.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_event_bus.py",
+      "children": null
+     },
+     {
+      "name": "test_filesystem_walker.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_filesystem_walker.py",
+      "children": null
+     },
+     {
+      "name": "test_graph_ground_truth.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_ground_truth.py",
+      "children": null
+     },
+     {
+      "name": "test_graph_query_engine_contracts.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py",
+      "children": null
+     },
+     {
+      "name": "test_graph_sample.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_sample.py",
+      "children": null
+     },
+     {
+      "name": "test_graph_traversal_api.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_traversal_api.py",
+      "children": null
+     },
+     {
+      "name": "test_hardening.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py",
+      "children": null
+     },
+     {
+      "name": "test_ignore_checkpoint.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+      "children": null
+     },
+     {
+      "name": "test_import_resolver.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py",
+      "children": null
+     },
+     {
+      "name": "test_import_resolver_edges.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+      "children": null
+     },
+     {
+      "name": "test_import_resolver_relative.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+      "children": null
+     },
+     {
+      "name": "test_incremental_accuracy.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+      "children": null
+     },
+     {
+      "name": "test_index_resilience.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py",
+      "children": null
+     },
+     {
+      "name": "test_language_import_resolution.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+      "children": null
+     },
+     {
+      "name": "test_markdown_links.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py",
+      "children": null
+     },
+     {
+      "name": "test_module_selfchecks.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_module_selfchecks.py",
+      "children": null
+     },
+     {
+      "name": "test_multilang_parsers.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+      "children": null
+     },
+     {
+      "name": "test_mutation_paths.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py",
+      "children": null
+     },
+     {
+      "name": "test_orchestrator.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator.py",
+      "children": null
+     },
+     {
+      "name": "test_orchestrator_lifecycle.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py",
+      "children": null
+     },
+     {
+      "name": "test_parser_lang_features.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_lang_features.py",
+      "children": null
+     },
+     {
+      "name": "test_parser_pipeline.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_pipeline.py",
+      "children": null
+     },
+     {
+      "name": "test_parser_registry_syntax.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py",
+      "children": null
+     },
+     {
+      "name": "test_patch_analyzer.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+      "children": null
+     },
+     {
+      "name": "test_pattern_enricher.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+      "children": null
+     },
+     {
+      "name": "test_persistent_storage.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_persistent_storage.py",
+      "children": null
+     },
+     {
+      "name": "test_provider_dashboard.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_dashboard.py",
+      "children": null
+     },
+     {
+      "name": "test_provider_protocols.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py",
+      "children": null
+     },
+     {
+      "name": "test_provider_streaming.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_streaming.py",
+      "children": null
+     },
+     {
+      "name": "test_providers.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py",
+      "children": null
+     },
+     {
+      "name": "test_query_before_first_index.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_before_first_index.py",
+      "children": null
+     },
+     {
+      "name": "test_query_engine.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py",
+      "children": null
+     },
+     {
+      "name": "test_query_relevance.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_relevance.py",
+      "children": null
+     },
+     {
+      "name": "test_ranking_by_file_kind.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py",
+      "children": null
+     },
+     {
+      "name": "test_ranking_end_to_end.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+      "children": null
+     },
+     {
+      "name": "test_ranking_relevance.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_relevance.py",
+      "children": null
+     },
+     {
+      "name": "test_ranking_uses_query.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+      "children": null
+     },
+     {
+      "name": "test_replay_engine.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_replay_engine.py",
+      "children": null
+     },
+     {
+      "name": "test_repo_lock_platform.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py",
+      "children": null
+     },
+     {
+      "name": "test_repo_lock_stale.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py",
+      "children": null
+     },
+     {
+      "name": "test_repo_path_normalisation.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py",
+      "children": null
+     },
+     {
+      "name": "test_repo_path_security.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_security.py",
+      "children": null
+     },
+     {
+      "name": "test_repository_scanner_phase1.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+      "children": null
+     },
+     {
+      "name": "test_retrieval_quality.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py",
+      "children": null
+     },
+     {
+      "name": "test_scanner_parser_contracts.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_scanner_parser_contracts.py",
+      "children": null
+     },
+     {
+      "name": "test_scanner_streaming.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_scanner_streaming.py",
+      "children": null
+     },
+     {
+      "name": "test_secret_protection.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py",
+      "children": null
+     },
+     {
+      "name": "test_snapshot_export.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+      "children": null
+     },
+     {
+      "name": "test_storage_edge_cases.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_storage_edge_cases.py",
+      "children": null
+     },
+     {
+      "name": "test_storage_hardening.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_storage_hardening.py",
+      "children": null
+     },
+     {
+      "name": "test_telemetry.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py",
+      "children": null
+     },
+     {
+      "name": "test_token_budget_counter.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_token_budget_counter.py",
+      "children": null
+     },
+     {
+      "name": "test_tree_sitter_adapter.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_adapter.py",
+      "children": null
+     },
+     {
+      "name": "test_tree_sitter_helpers.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+      "children": null
+     },
+     {
+      "name": "test_ui_browser.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+      "children": null
+     },
+     {
+      "name": "test_universal_parser.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+      "children": null
+     },
+     {
+      "name": "test_vault_enricher.py",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+      "children": null
+     },
+     {
+      "name": "vendor",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor",
+      "children": [
+       {
+        "name": "README.md",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\README.md",
+        "children": null
+       },
+       {
+        "name": "axe.min.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+        "children": null
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "tests-output-dashboard.png",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests-output-dashboard.png",
+    "children": null
+   },
+   {
+    "name": "ui-artifacts",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts",
+    "children": [
+     {
+      "name": "explorer-filter.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts\\explorer-filter.png",
+      "children": null
+     },
+     {
+      "name": "final-desktop.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts\\final-desktop.png",
+      "children": null
+     },
+     {
+      "name": "light-theme.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts\\light-theme.png",
+      "children": null
+     },
+     {
+      "name": "palette.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts\\palette.png",
+      "children": null
+     },
+     {
+      "name": "panel-context.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts\\panel-context.png",
+      "children": null
+     },
+     {
+      "name": "panel-monitor.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts\\panel-monitor.png",
+      "children": null
+     },
+     {
+      "name": "panel-patch.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts\\panel-patch.png",
+      "children": null
+     },
+     {
+      "name": "panel-proposal.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts\\panel-proposal.png",
+      "children": null
+     },
+     {
+      "name": "panel-runtime.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts\\panel-runtime.png",
+      "children": null
+     },
+     {
+      "name": "panel-signals.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts\\panel-signals.png",
+      "children": null
+     },
+     {
+      "name": "panel-telemetry.png",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\ui-artifacts\\panel-telemetry.png",
+      "children": null
+     }
+    ]
+   },
+   {
+    "name": "web",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web",
+    "children": [
+     {
+      "name": "README.md",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\README.md",
+      "children": null
+     },
+     {
+      "name": "build.mjs",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\build.mjs",
+      "children": null
+     },
+     {
+      "name": "eslint.config.js",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\eslint.config.js",
+      "children": null
+     },
+     {
+      "name": "index.html",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\index.html",
+      "children": null
+     },
+     {
+      "name": "package-lock.json",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\package-lock.json",
+      "children": null
+     },
+     {
+      "name": "package.json",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\package.json",
+      "children": null
+     },
+     {
+      "name": "src",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src",
+      "children": [
+       {
+        "name": "App.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\App.jsx",
+        "children": null
+       },
+       {
+        "name": "Dock.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\Dock.jsx",
+        "children": null
+       },
+       {
+        "name": "ErrorBoundary.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\ErrorBoundary.jsx",
+        "children": null
+       },
+       {
+        "name": "ErrorBoundary.test.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\ErrorBoundary.test.jsx",
+        "children": null
+       },
+       {
+        "name": "Explorer.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\Explorer.jsx",
+        "children": null
+       },
+       {
+        "name": "Footer.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\Footer.jsx",
+        "children": null
+       },
+       {
+        "name": "Overlays.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\Overlays.jsx",
+        "children": null
+       },
+       {
+        "name": "Panes.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\Panes.jsx",
+        "children": null
+       },
+       {
+        "name": "Stats.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\Stats.jsx",
+        "children": null
+       },
+       {
+        "name": "Topbar.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\Topbar.jsx",
+        "children": null
+       },
+       {
+        "name": "Workspace.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\Workspace.jsx",
+        "children": null
+       },
+       {
+        "name": "api.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\api.js",
+        "children": null
+       },
+       {
+        "name": "api.test.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\api.test.js",
+        "children": null
+       },
+       {
+        "name": "chart.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+        "children": null
+       },
+       {
+        "name": "controllers.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+        "children": null
+       },
+       {
+        "name": "dom.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\dom.js",
+        "children": null
+       },
+       {
+        "name": "dom.test.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\dom.test.js",
+        "children": null
+       },
+       {
+        "name": "format.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\format.js",
+        "children": null
+       },
+       {
+        "name": "format.test.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\format.test.js",
+        "children": null
+       },
+       {
+        "name": "main.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\main.jsx",
+        "children": null
+       },
+       {
+        "name": "store.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\store.js",
+        "children": null
+       },
+       {
+        "name": "store.test.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\store.test.js",
+        "children": null
+       },
+       {
+        "name": "styles.css",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\styles.css",
+        "children": null
+       },
+       {
+        "name": "test-setup.js",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\test-setup.js",
+        "children": null
+       },
+       {
+        "name": "ui.jsx",
+        "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\ui.jsx",
+        "children": null
+       }
+      ]
+     },
+     {
+      "name": "tsconfig.json",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\tsconfig.json",
+      "children": null
+     },
+     {
+      "name": "vite.config.js",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\vite.config.js",
+      "children": null
+     },
+     {
+      "name": "vitest.config.js",
+      "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\vitest.config.js",
+      "children": null
+     }
+    ]
+   },
+   {
+    "name": "~",
+    "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\~",
+    "children": []
+   }
+  ]
+ }
+}

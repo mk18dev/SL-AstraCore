@@ -1,0 +1,92 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py",
+ "name": "test_index_resilience.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py",
+  "language": "python",
+  "line_count": 126,
+  "byte_size": 4758,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "pathlib",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   },
+   {
+    "target_module": "astra.storage.backend",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py",
+   "name": "backend.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py::symbol:_counts:18",
+   "name": "_counts"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py::symbol:_file_nodes:27",
+   "name": "_file_nodes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py::symbol:repo:37",
+   "name": "repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py::symbol:test_locked_file_keeps_its_nodes:43",
+   "name": "test_locked_file_keeps_its_nodes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py::symbol:_symbol_names:84",
+   "name": "_symbol_names"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py::symbol:test_genuinely_deleted_file_is_still_reaped:88",
+   "name": "test_genuinely_deleted_file_is_still_reaped"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py::symbol:test_parse_failure_is_reported_not_swallowed:102",
+   "name": "test_parse_failure_is_reported_not_swallowed"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py::symbol:flaky:53",
+   "name": "flaky"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py::symbol:exploding:110",
+   "name": "exploding"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 10
+}

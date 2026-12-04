@@ -1,0 +1,129 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:_file:9",
+   "name": "_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_detects_repository_pattern:19",
+   "name": "test_detects_repository_pattern",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_detects_naming_conflict_windows_paths:28",
+   "name": "test_detects_naming_conflict_windows_paths",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_naming_convention_detected:40",
+   "name": "test_naming_convention_detected",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_empty_input_is_noop:48",
+   "name": "test_empty_input_is_noop",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_edges_reference_existing_files_only:52",
+   "name": "test_edges_reference_existing_files_only",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_nothing_to_enrich_is_silent_and_normal:61",
+   "name": "test_nothing_to_enrich_is_silent_and_normal",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_enrichment_crash_is_reported_not_swallowed:73",
+   "name": "test_enrichment_crash_is_reported_not_swallowed",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_enrichment_crash_surfaces_on_repo_record:92",
+   "name": "test_enrichment_crash_surfaces_on_repo_record",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:boom:75",
+   "name": "boom",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:boom:101",
+   "name": "boom",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 12,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:_file:9",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_detects_repository_pattern:19",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_detects_naming_conflict_windows_paths:28",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_naming_convention_detected:40",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_empty_input_is_noop:48",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_edges_reference_existing_files_only:52",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_nothing_to_enrich_is_silent_and_normal:61",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_enrichment_crash_is_reported_not_swallowed:73",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:test_enrichment_crash_surfaces_on_repo_record:92",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:boom:75",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py::symbol:boom:101",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

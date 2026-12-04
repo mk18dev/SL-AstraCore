@@ -1,0 +1,88 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\python_adapter.py",
+ "name": "python_adapter.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\python_adapter.py",
+  "language": "python",
+  "line_count": 136,
+  "byte_size": 4888,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "ast",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "pathlib",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 6,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\python_adapter.py::symbol:_decorator_names:17",
+   "name": "_decorator_names"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\python_adapter.py::symbol:PythonParserAdapter:28",
+   "name": "PythonParserAdapter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\python_adapter.py::symbol:can_parse:32",
+   "name": "can_parse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\python_adapter.py::symbol:syntax_error:35",
+   "name": "syntax_error"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\python_adapter.py::symbol:parse:42",
+   "name": "parse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py",
+   "name": "registry.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator.py",
+   "name": "test_orchestrator.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_lang_features.py",
+   "name": "test_parser_lang_features.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_pipeline.py",
+   "name": "test_parser_pipeline.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 10
+}

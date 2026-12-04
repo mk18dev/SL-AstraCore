@@ -1,0 +1,84 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\markdown_adapter.py",
+ "name": "markdown_adapter.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\markdown_adapter.py",
+  "language": "python",
+  "line_count": 115,
+  "byte_size": 4008,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "re",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "pathlib",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 6,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\markdown_adapter.py::symbol:_dedupe:27",
+   "name": "_dedupe"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\markdown_adapter.py::symbol:MarkdownParserAdapter:37",
+   "name": "MarkdownParserAdapter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\markdown_adapter.py::symbol:can_parse:41",
+   "name": "can_parse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\markdown_adapter.py::symbol:syntax_error:44",
+   "name": "syntax_error"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\markdown_adapter.py::symbol:parse:47",
+   "name": "parse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py",
+   "name": "registry.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py",
+   "name": "test_markdown_links.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+   "name": "test_multilang_parsers.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 9
+}

@@ -1,0 +1,314 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+ "name": "orchestrator.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+  "language": "python",
+  "line_count": 798,
+  "byte_size": 35313,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "hashlib",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "tempfile",
+    "kind": "import",
+    "line": 6,
+    "level": 0
+   },
+   {
+    "target_module": "contextlib",
+    "kind": "import",
+    "line": 7,
+    "level": 0
+   },
+   {
+    "target_module": "threading",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "concurrent.futures",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "datetime",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "pathlib",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "typing",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.core.logger",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   },
+   {
+    "target_module": "astra.graph.enrichment",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "astra.graph.mutator",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   },
+   {
+    "target_module": "astra.graph.vault_enricher",
+    "kind": "import",
+    "line": 17,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 18,
+    "level": 0
+   },
+   {
+    "target_module": "astra.storage.backend",
+    "kind": "import",
+    "line": 25,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.registry",
+    "kind": "import",
+    "line": 26,
+    "level": 0
+   },
+   {
+    "target_module": "astra.resolver.import_resolver",
+    "kind": "import",
+    "line": 27,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.models",
+    "kind": "import",
+    "line": 28,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.reconstruction",
+    "kind": "import",
+    "line": 29,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.repo_lock",
+    "kind": "import",
+    "line": 30,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.repo_registry",
+    "kind": "import",
+    "line": 31,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.scanning",
+    "kind": "import",
+    "line": 32,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.support",
+    "kind": "import",
+    "line": 33,
+    "level": 0
+   },
+   {
+    "target_module": "astra.storage.backend",
+    "kind": "import",
+    "line": 39,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.seed_engine",
+    "kind": "import",
+    "line": 40,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.context_builder",
+    "kind": "import",
+    "line": 727,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.ranking",
+    "kind": "import",
+    "line": 552,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\logger.py",
+   "name": "logger.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "name": "enrichment.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\mutator.py",
+   "name": "mutator.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py",
+   "name": "vault_enricher.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py",
+   "name": "backend.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py",
+   "name": "registry.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "name": "import_resolver.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\models.py",
+   "name": "models.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\reconstruction.py",
+   "name": "reconstruction.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\repo_lock.py",
+   "name": "repo_lock.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\repo_registry.py",
+   "name": "repo_registry.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\scanning.py",
+   "name": "scanning.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\support.py",
+   "name": "support.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\seed_engine.py",
+   "name": "seed_engine.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:RuntimeOrchestrator:45",
+   "name": "RuntimeOrchestrator"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:__init__:52",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_restore_registry:86",
+   "name": "_restore_registry"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_persist:97",
+   "name": "_persist"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:parser_registry:106",
+   "name": "parser_registry"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:register_repo:110",
+   "name": "register_repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:index_repo:142",
+   "name": "index_repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_index_locked:163",
+   "name": "_index_locked"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_lock_for:583",
+   "name": "_lock_for"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_manifest_path:592",
+   "name": "_manifest_path"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_load_file_manifest:595",
+   "name": "_load_file_manifest"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_save_file_manifest:622",
+   "name": "_save_file_manifest"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:refresh_repo:662",
+   "name": "refresh_repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:query_context:666",
+   "name": "query_context"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_build_task_context_pack:719",
+   "name": "_build_task_context_pack"
+  }
+ ],
+ "dependency_count": 17,
+ "dependent_count": 49
+}

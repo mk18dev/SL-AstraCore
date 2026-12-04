@@ -1,0 +1,109 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:_edges:17",
+   "name": "_edges",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:indexed:32",
+   "name": "indexed",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_import_edge_exists_before_the_edit:41",
+   "name": "test_import_edge_exists_before_the_edit",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_removed_import_edge_is_deleted:46",
+   "name": "test_removed_import_edge_is_deleted",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_re_adding_the_import_restores_the_edge:55",
+   "name": "test_re_adding_the_import_restores_the_edge",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_symbol_nodes_follow_their_source:66",
+   "name": "test_symbol_nodes_follow_their_source",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_deleting_a_file_cascades_to_its_edges:79",
+   "name": "test_deleting_a_file_cascades_to_its_edges",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_incremental_manifest_survives_runtime_restart:88",
+   "name": "test_incremental_manifest_survives_runtime_restart",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_incremental_hash_detects_same_size_edit_with_preserved_mtime:108",
+   "name": "test_incremental_hash_detects_same_size_edit_with_preserved_mtime",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 10,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:_edges:17",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:indexed:32",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_import_edge_exists_before_the_edit:41",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_removed_import_edge_is_deleted:46",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_re_adding_the_import_restores_the_edge:55",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_symbol_nodes_follow_their_source:66",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_deleting_a_file_cascades_to_its_edges:79",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_incremental_manifest_survives_runtime_restart:88",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py::symbol:test_incremental_hash_detects_same_size_edit_with_preserved_mtime:108",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

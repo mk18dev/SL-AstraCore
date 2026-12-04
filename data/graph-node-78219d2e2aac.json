@@ -1,0 +1,112 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+ "name": "context_selector.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+  "language": "python",
+  "line_count": 218,
+  "byte_size": 8583,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "astra.core.logger",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.context_pack",
+    "kind": "import",
+    "line": 2,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.dependency_snapshot",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_node",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\logger.py",
+   "name": "logger.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\context_pack.py",
+   "name": "context_pack.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\dependency_snapshot.py",
+   "name": "dependency_snapshot.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_node.py",
+   "name": "graph_node.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:ContextSelector:9",
+   "name": "ContextSelector"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:__init__:10",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:select:14",
+   "name": "select"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_collect_seeds:112",
+   "name": "_collect_seeds"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_collect_configs:120",
+   "name": "_collect_configs"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_extract_files:127",
+   "name": "_extract_files"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_build_dependency_snapshot:139",
+   "name": "_build_dependency_snapshot"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_build_risk_summary:164",
+   "name": "_build_risk_summary"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_detect_hidden_risks:189",
+   "name": "_detect_hidden_risks"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_critical_edges:204",
+   "name": "_critical_edges"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "name": "context_engine.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py",
+   "name": "test_context_selector.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 4,
+ "dependent_count": 13
+}

@@ -1,0 +1,77 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py",
+ "name": "knowledge_graph.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py",
+  "language": "python",
+  "line_count": 86,
+  "byte_size": 2377,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "dataclasses",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py::symbol:ArchitectureGraph:5",
+   "name": "ArchitectureGraph"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py::symbol:DecisionGraphNode:15",
+   "name": "DecisionGraphNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py::symbol:DecisionGraph:27",
+   "name": "DecisionGraph"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py::symbol:PatternGraphNode:33",
+   "name": "PatternGraphNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py::symbol:PatternGraph:44",
+   "name": "PatternGraph"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py::symbol:ConflictGraphNode:50",
+   "name": "ConflictGraphNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py::symbol:ConflictGraph:61",
+   "name": "ConflictGraph"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py::symbol:OrphanReport:67",
+   "name": "OrphanReport"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\knowledge_graph.py::symbol:KnowledgeGraph:74",
+   "name": "KnowledgeGraph"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "name": "__init__.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\context_builder.py",
+   "name": "context_builder.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_relevance.py",
+   "name": "test_query_relevance.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 13
+}

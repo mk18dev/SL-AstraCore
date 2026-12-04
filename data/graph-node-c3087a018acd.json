@@ -1,0 +1,118 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py",
+ "name": "test_ranking_by_file_kind.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py",
+  "language": "python",
+  "line_count": 127,
+  "byte_size": 4392,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "logging",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.ranking",
+    "kind": "import",
+    "line": 18,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_node",
+    "kind": "import",
+    "line": 19,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 84,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 104,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 124,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "name": "ranking.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_node.py",
+   "name": "graph_node.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py::symbol:_node:24",
+   "name": "_node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py::symbol:test_documentation_is_prose:36",
+   "name": "test_documentation_is_prose"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py::symbol:test_build_and_dependency_files_are_prose:41",
+   "name": "test_build_and_dependency_files_are_prose"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py::symbol:test_development_requirements_are_prose:46",
+   "name": "test_development_requirements_are_prose"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py::symbol:test_source_is_not_prose:51",
+   "name": "test_source_is_not_prose"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py::symbol:test_only_the_extension_decides:56",
+   "name": "test_only_the_extension_decides"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py::symbol:test_tests_are_detected_and_not_confused_with_prose:62",
+   "name": "test_tests_are_detected_and_not_confused_with_prose"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py::symbol:_order:71",
+   "name": "_order"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py::symbol:test_a_file_named_after_a_rare_word_of_the_question_comes_first:83",
+   "name": "test_a_file_named_after_a_rare_word_of_the_question_comes_first"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py::symbol:test_the_readme_does_not_outrank_the_code_it_describes:103",
+   "name": "test_the_readme_does_not_outrank_the_code_it_describes"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 3,
+ "dependent_count": 11
+}

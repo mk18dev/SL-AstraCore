@@ -1,0 +1,229 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py::symbol:PatternMatch:12",
+   "name": "PatternMatch",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py::symbol:detect_design_patterns:31",
+   "name": "detect_design_patterns",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py::symbol:detect_naming_conventions:59",
+   "name": "detect_naming_conventions",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "name": "enrichment.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+   "name": "test_pattern_enricher.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:_pattern_id:22",
+   "name": "_pattern_id",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:_conflict_id:26",
+   "name": "_conflict_id",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:build_pattern_nodes:32",
+   "name": "build_pattern_nodes",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:build_conflict_nodes:57",
+   "name": "build_conflict_nodes",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:build_enrichment_edges:83",
+   "name": "build_enrichment_edges",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:enrich_graph:139",
+   "name": "enrich_graph",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:file_node_id:90",
+   "name": "file_node_id",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "name": "test_enrichment.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:_make_file:8",
+   "name": "_make_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_design_patterns_found_when_multiple_matches:18",
+   "name": "test_design_patterns_found_when_multiple_matches",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_design_patterns_not_found_when_single_match:33",
+   "name": "test_design_patterns_not_found_when_single_match",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_naming_convention_detected:41",
+   "name": "test_naming_convention_detected",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_naming_convention_not_detected_when_rare:56",
+   "name": "test_naming_convention_not_detected_when_rare",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_idempotent_pattern_detection:67",
+   "name": "test_idempotent_pattern_detection",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_deterministic_ordering:79",
+   "name": "test_deterministic_ordering",
+   "type": "FUNCTION"
+  }
+ ],
+ "affected_count": 22,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py::symbol:PatternMatch:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py::symbol:detect_design_patterns:31",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py::symbol:detect_naming_conventions:59",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:_pattern_id:22",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:_conflict_id:26",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:build_pattern_nodes:32",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:build_conflict_nodes:57",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:build_enrichment_edges:83",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:enrich_graph:139",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py::symbol:file_node_id:90",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\enrichment.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:_make_file:8",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_design_patterns_found_when_multiple_matches:18",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_design_patterns_not_found_when_single_match:33",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_naming_convention_detected:41",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_naming_convention_not_detected_when_rare:56",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_idempotent_pattern_detection:67",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_deterministic_ordering:79",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+   "type": "BELONGS_TO"
+  }
+ ]
+}

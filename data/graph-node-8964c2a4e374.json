@@ -1,0 +1,122 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+ "name": "test_universal_parser.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+  "language": "python",
+  "line_count": 248,
+  "byte_size": 9316,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.file_node",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.parser",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.universal_parser",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\file_node.py",
+   "name": "file_node.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "name": "parser.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "name": "universal_parser.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:parser:18",
+   "name": "parser"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:write:22",
+   "name": "write"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:names:36",
+   "name": "names"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_python_functions_are_found:42",
+   "name": "test_python_functions_are_found"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_python_classes_and_methods_are_found:47",
+   "name": "test_python_classes_and_methods_are_found"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_broken_python_is_reported_not_raised:57",
+   "name": "test_broken_python_is_reported_not_raised"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_an_empty_python_file_still_yields_something:65",
+   "name": "test_an_empty_python_file_still_yields_something"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_large_file_is_truncated_rather_than_read_whole:70",
+   "name": "test_a_large_file_is_truncated_rather_than_read_whole"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_markdown_headings_are_found:82",
+   "name": "test_markdown_headings_are_found"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_markdown_without_headings_still_yields_an_element:91",
+   "name": "test_markdown_without_headings_still_yields_an_element"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_json_config_yields_its_keys:101",
+   "name": "test_a_json_config_yields_its_keys"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_yaml_config_yields_its_keys:111",
+   "name": "test_a_yaml_config_yields_its_keys"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_toml_config_yields_its_keys:119",
+   "name": "test_a_toml_config_yields_its_keys"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_malformed_json_falls_back_to_line_scanning:127",
+   "name": "test_malformed_json_falls_back_to_line_scanning"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_config_with_no_keys_still_yields_an_element:136",
+   "name": "test_a_config_with_no_keys_still_yields_an_element"
+  }
+ ],
+ "dependency_count": 3,
+ "dependent_count": 27
+}

@@ -1,0 +1,130 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py",
+ "name": "test_dashboard_api.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py",
+  "language": "python",
+  "line_count": 112,
+  "byte_size": 4499,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "tempfile",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "datetime",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 7,
+    "level": 0
+   },
+   {
+    "target_module": "fastapi.testclient",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "dashboard_app",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.event_bus",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "name": "dashboard_app.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\event_bus.py",
+   "name": "event_bus.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:client:15",
+   "name": "client"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:TestReposAddValidation:27",
+   "name": "TestReposAddValidation"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:TestMetricsWiring:38",
+   "name": "TestMetricsWiring"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:TestTimestamps:52",
+   "name": "TestTimestamps"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:TestReplayRoundTrip:76",
+   "name": "TestReplayRoundTrip"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:_AuthedClient:18",
+   "name": "_AuthedClient"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:test_bogus_path_returns_400:28",
+   "name": "test_bogus_path_returns_400"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:test_missing_path_returns_error:32",
+   "name": "test_missing_path_returns_error"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:test_metrics_nonempty_after_activity:39",
+   "name": "test_metrics_nonempty_after_activity"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:test_timeline_iso_timestamps:53",
+   "name": "test_timeline_iso_timestamps"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:test_runtime_event_has_utc_default:61",
+   "name": "test_runtime_event_has_utc_default"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:test_the_event_bus_carries_a_scan_start:65",
+   "name": "test_the_event_bus_carries_a_scan_start"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:test_patch_apply_journaled_and_replayed:77",
+   "name": "test_patch_apply_journaled_and_replayed"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_api.py::symbol:request:19",
+   "name": "request"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 15
+}

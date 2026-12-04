@@ -1,0 +1,599 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:StructuralKind:5",
+   "name": "StructuralKind",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:StructuralElement:19",
+   "name": "StructuralElement",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:DependencySignal:33",
+   "name": "DependencySignal",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:ParsedFile:43",
+   "name": "ParsedFile",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:ParserFailure:55",
+   "name": "ParserFailure",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:ParseIndex:63",
+   "name": "ParseIndex",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:elements:69",
+   "name": "elements",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:dependencies:73",
+   "name": "dependencies",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "name": "__init__.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "name": "universal_parser.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "name": "test_universal_parser.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_file_id:18",
+   "name": "_file_id",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:UniversalParser:29",
+   "name": "UniversalParser",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:__init__:30",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:parse_repository:33",
+   "name": "parse_repository",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:parse_file:59",
+   "name": "parse_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_parse_python:75",
+   "name": "_parse_python",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_parse_markdown:138",
+   "name": "_parse_markdown",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_parse_config:172",
+   "name": "_parse_config",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_load_structured_config:203",
+   "name": "_load_structured_config",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_config_key_elements:227",
+   "name": "_config_key_elements",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_parse_generic:237",
+   "name": "_parse_generic",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_binary_result:247",
+   "name": "_binary_result",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_element:258",
+   "name": "_element",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_fallback_element:270",
+   "name": "_fallback_element",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_element_id:282",
+   "name": "_element_id",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_read_text:287",
+   "name": "_read_text",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_parser_name:298",
+   "name": "_parser_name",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_import_target:303",
+   "name": "_import_target",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_call_target:308",
+   "name": "_call_target",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\__init__.py",
+   "name": "__init__.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_lang_features.py",
+   "name": "test_parser_lang_features.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:parser:18",
+   "name": "parser",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:write:22",
+   "name": "write",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:names:36",
+   "name": "names",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_python_functions_are_found:42",
+   "name": "test_python_functions_are_found",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_python_classes_and_methods_are_found:47",
+   "name": "test_python_classes_and_methods_are_found",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_broken_python_is_reported_not_raised:57",
+   "name": "test_broken_python_is_reported_not_raised",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_an_empty_python_file_still_yields_something:65",
+   "name": "test_an_empty_python_file_still_yields_something",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_large_file_is_truncated_rather_than_read_whole:70",
+   "name": "test_a_large_file_is_truncated_rather_than_read_whole",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_markdown_headings_are_found:82",
+   "name": "test_markdown_headings_are_found",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_markdown_without_headings_still_yields_an_element:91",
+   "name": "test_markdown_without_headings_still_yields_an_element",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_json_config_yields_its_keys:101",
+   "name": "test_a_json_config_yields_its_keys",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_yaml_config_yields_its_keys:111",
+   "name": "test_a_yaml_config_yields_its_keys",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_toml_config_yields_its_keys:119",
+   "name": "test_a_toml_config_yields_its_keys",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_malformed_json_falls_back_to_line_scanning:127",
+   "name": "test_malformed_json_falls_back_to_line_scanning",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_config_with_no_keys_still_yields_an_element:136",
+   "name": "test_a_config_with_no_keys_still_yields_an_element",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_comment_is_not_a_config_key:143",
+   "name": "test_a_comment_is_not_a_config_key",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_structured_config_reports_more_confidence_than_a_flat_one:151",
+   "name": "test_a_structured_config_reports_more_confidence_than_a_flat_one",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_python_calls_become_dependency_signals:164",
+   "name": "test_python_calls_become_dependency_signals",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_an_import_binds_the_module_not_the_aliases:174",
+   "name": "test_an_import_binds_the_module_not_the_aliases",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_markdown_wiki_links_become_link_signals:184",
+   "name": "test_markdown_wiki_links_become_link_signals",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_binary_file_is_flagged_rather_than_decoded:196",
+   "name": "test_a_binary_file_is_flagged_rather_than_decoded",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_flat_config_still_yields_its_keys:204",
+   "name": "test_a_flat_config_still_yields_its_keys",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_an_unknown_extension_still_yields_an_element:213",
+   "name": "test_an_unknown_extension_still_yields_an_element",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:_index:220",
+   "name": "_index",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_parse_repository_returns_every_file:224",
+   "name": "test_parse_repository_returns_every_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_parse_repository_records_a_failure_without_losing_the_rest:235",
+   "name": "test_parse_repository_records_a_failure_without_losing_the_rest",
+   "type": "FUNCTION"
+  }
+ ],
+ "affected_count": 59,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:StructuralKind:5",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:StructuralElement:19",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:DependencySignal:33",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:ParsedFile:43",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:ParserFailure:55",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:ParseIndex:63",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:elements:69",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py::symbol:dependencies:73",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\parser.py",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_file_id:18",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:UniversalParser:29",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:__init__:30",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:parse_repository:33",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:parse_file:59",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_parse_python:75",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_parse_markdown:138",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_parse_config:172",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_load_structured_config:203",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_config_key_elements:227",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_parse_generic:237",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_binary_result:247",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_element:258",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_fallback_element:270",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_element_id:282",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_read_text:287",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_parser_name:298",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_import_target:303",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py::symbol:_call_target:308",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\__init__.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_lang_features.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\universal_parser.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:parser:18",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:write:22",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:names:36",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_python_functions_are_found:42",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_python_classes_and_methods_are_found:47",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_broken_python_is_reported_not_raised:57",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_an_empty_python_file_still_yields_something:65",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_large_file_is_truncated_rather_than_read_whole:70",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_markdown_headings_are_found:82",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_markdown_without_headings_still_yields_an_element:91",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_json_config_yields_its_keys:101",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_yaml_config_yields_its_keys:111",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_toml_config_yields_its_keys:119",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_malformed_json_falls_back_to_line_scanning:127",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_config_with_no_keys_still_yields_an_element:136",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_comment_is_not_a_config_key:143",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_structured_config_reports_more_confidence_than_a_flat_one:151",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_python_calls_become_dependency_signals:164",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_an_import_binds_the_module_not_the_aliases:174",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_markdown_wiki_links_become_link_signals:184",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_binary_file_is_flagged_rather_than_decoded:196",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_a_flat_config_still_yields_its_keys:204",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_an_unknown_extension_still_yields_an_element:213",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:_index:220",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_parse_repository_returns_every_file:224",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py::symbol:test_parse_repository_records_a_failure_without_losing_the_rest:235",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_universal_parser.py",
+   "type": "BELONGS_TO"
+  }
+ ]
+}

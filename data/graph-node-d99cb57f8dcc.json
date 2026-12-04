@@ -1,0 +1,112 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py",
+ "name": "test_parser_registry_syntax.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py",
+  "language": "python",
+  "line_count": 139,
+  "byte_size": 5436,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.jsts_adapter",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.registry",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\jsts_adapter.py",
+   "name": "jsts_adapter.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py",
+   "name": "registry.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:FakeAdapter:22",
+   "name": "FakeAdapter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:test_a_header_is_accepted_when_either_grammar_accepts_it:41",
+   "name": "test_a_header_is_accepted_when_either_grammar_accepts_it"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:test_a_header_is_rejected_when_both_grammars_reject_it:48",
+   "name": "test_a_header_is_rejected_when_both_grammars_reject_it"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:test_a_header_without_any_adapter_is_unknown_not_valid:55",
+   "name": "test_a_header_without_any_adapter_is_unknown_not_valid"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:test_an_unknown_extension_is_reported_as_unknown:62",
+   "name": "test_an_unknown_extension_is_reported_as_unknown"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:_wrapper:70",
+   "name": "_wrapper"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:test_the_js_wrapper_dispatches_typescript_and_tsx:78",
+   "name": "test_the_js_wrapper_dispatches_typescript_and_tsx"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:test_the_js_wrapper_uses_tsx_when_it_exists:88",
+   "name": "test_the_js_wrapper_uses_tsx_when_it_exists"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:test_the_wrapper_declares_every_js_extension:95",
+   "name": "test_the_wrapper_declares_every_js_extension"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:test_javascript_falls_back_to_the_regex_parser_without_tree_sitter:103",
+   "name": "test_javascript_falls_back_to_the_regex_parser_without_tree_sitter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:test_a_broken_tree_sitter_import_falls_back_instead_of_crashing:114",
+   "name": "test_a_broken_tree_sitter_import_falls_back_instead_of_crashing"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:test_the_global_registry_is_shared_and_complete:130",
+   "name": "test_the_global_registry_is_shared_and_complete"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:__init__:23",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:can_parse:29",
+   "name": "can_parse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_parser_registry_syntax.py::symbol:parse:32",
+   "name": "parse"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 18
+}

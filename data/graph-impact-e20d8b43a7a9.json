@@ -1,0 +1,99 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:repo:16",
+   "name": "repo",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:a_reply:24",
+   "name": "a_reply",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_propose_then_apply_changes_the_file:30",
+   "name": "test_propose_then_apply_changes_the_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_refuses_a_proposal_the_file_has_outgrown:48",
+   "name": "test_apply_refuses_a_proposal_the_file_has_outgrown",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_refuses_an_unreviewed_proposal:66",
+   "name": "test_apply_refuses_an_unreviewed_proposal",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_reports_an_unreadable_proposal:82",
+   "name": "test_apply_reports_an_unreadable_proposal",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_of_an_empty_proposal_is_a_no_op:86",
+   "name": "test_apply_of_an_empty_proposal_is_a_no_op",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_the_emitted_proposal_carries_the_fingerprints:95",
+   "name": "test_the_emitted_proposal_carries_the_fingerprints",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 9,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:repo:16",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:a_reply:24",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_propose_then_apply_changes_the_file:30",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_refuses_a_proposal_the_file_has_outgrown:48",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_refuses_an_unreviewed_proposal:66",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_reports_an_unreadable_proposal:82",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_of_an_empty_proposal_is_a_no_op:86",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_the_emitted_proposal_carries_the_fingerprints:95",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

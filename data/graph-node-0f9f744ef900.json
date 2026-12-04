@@ -1,0 +1,158 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+ "name": "ranking.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+  "language": "python",
+  "line_count": 499,
+  "byte_size": 21741,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "astra.context.embeddings",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.stemming",
+    "kind": "import",
+    "line": 2,
+    "level": 0
+   },
+   {
+    "target_module": "astra.core.logger",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_node",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.task_analysis",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "math",
+    "kind": "import",
+    "line": 53,
+    "level": 0
+   },
+   {
+    "target_module": "math",
+    "kind": "import",
+    "line": 146,
+    "level": 0
+   },
+   {
+    "target_module": "collections",
+    "kind": "import",
+    "line": 152,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.file_terms",
+    "kind": "import",
+    "line": 484,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\embeddings.py",
+   "name": "embeddings.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py",
+   "name": "stemming.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\logger.py",
+   "name": "logger.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_node.py",
+   "name": "graph_node.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\task_analysis.py",
+   "name": "task_analysis.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py",
+   "name": "file_terms.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:invalidate_file_caches:33",
+   "name": "invalidate_file_caches"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_degree:51",
+   "name": "_degree"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_is_test_file:58",
+   "name": "_is_test_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_is_prose:78",
+   "name": "_is_prose"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:Ranking:92",
+   "name": "Ranking"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:__init__:99",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_count_files:112",
+   "name": "_count_files"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_compute_document_frequency:117",
+   "name": "_compute_document_frequency"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:carried_over:135",
+   "name": "carried_over"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_idf:144",
+   "name": "_idf"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_build:151",
+   "name": "_build"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:score:159",
+   "name": "score"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_type_weights:262",
+   "name": "_type_weights"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_build_type_weights:272",
+   "name": "_build_type_weights"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_text_match:320",
+   "name": "_text_match"
+  }
+ ],
+ "dependency_count": 6,
+ "dependent_count": 29
+}

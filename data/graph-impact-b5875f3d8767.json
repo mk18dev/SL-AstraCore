@@ -1,0 +1,119 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:executable_lines:54",
+   "name": "executable_lines",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:_LineCollector:71",
+   "name": "_LineCollector",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:_pytest_args:94",
+   "name": "_pytest_args",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:measure_line_only:101",
+   "name": "measure_line_only",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:_load_coverage_package:153",
+   "name": "_load_coverage_package",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:measure_branch:183",
+   "name": "measure_branch",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:_format_report:247",
+   "name": "_format_report",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:main:295",
+   "name": "main",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:__init__:72",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:tracer:77",
+   "name": "tracer",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 11,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:executable_lines:54",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:_LineCollector:71",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:_pytest_args:94",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:measure_line_only:101",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:_load_coverage_package:153",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:measure_branch:183",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:_format_report:247",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:main:295",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:__init__:72",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py::symbol:tracer:77",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\coverage.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

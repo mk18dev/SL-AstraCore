@@ -1,0 +1,103 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+ "name": "models.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+  "language": "python",
+  "line_count": 351,
+  "byte_size": 9224,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "enum",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "typing",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "dataclasses",
+    "kind": "import",
+    "line": 6,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:NodeType:21",
+   "name": "NodeType"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:EdgeType:36",
+   "name": "EdgeType"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:SymbolKind:51",
+   "name": "SymbolKind"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:VaultConceptKind:61",
+   "name": "VaultConceptKind"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:FileRole:73",
+   "name": "FileRole"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:ArchitectureLayer:84",
+   "name": "ArchitectureLayer"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:Stability:93",
+   "name": "Stability"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:RiskLevel:99",
+   "name": "RiskLevel"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:TaskType:105",
+   "name": "TaskType"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:IRNode:121",
+   "name": "IRNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:IRFileNode:131",
+   "name": "IRFileNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:IRFunctionNode:145",
+   "name": "IRFunctionNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:IRClassNode:156",
+   "name": "IRClassNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:IRMethodNode:166",
+   "name": "IRMethodNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py::symbol:IRModuleNode:178",
+   "name": "IRModuleNode"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 73
+}

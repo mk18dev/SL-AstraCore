@@ -1,0 +1,69 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_jsts_parser_extracts_symbols_and_imports:7",
+   "name": "test_jsts_parser_extracts_symbols_and_imports",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_markdown_parser_extracts_headings:28",
+   "name": "test_markdown_parser_extracts_headings",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_registry_multi_language_support:44",
+   "name": "test_registry_multi_language_support",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_javascript_import_extraction_ignores_regular_function_calls:57",
+   "name": "test_javascript_import_extraction_ignores_regular_function_calls",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_php_parser_extracts_namespace_use_imports:76",
+   "name": "test_php_parser_extracts_namespace_use_imports",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 6,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_jsts_parser_extracts_symbols_and_imports:7",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_markdown_parser_extracts_headings:28",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_registry_multi_language_support:44",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_javascript_import_extraction_ignores_regular_function_calls:57",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_php_parser_extracts_namespace_use_imports:76",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py",
+ "name": "test_repo_path_normalisation.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py",
+  "language": "python",
+  "line_count": 85,
+  "byte_size": 2957,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "logging",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py::symbol:repo:19",
+   "name": "repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py::symbol:_register:24",
+   "name": "_register"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py::symbol:test_lookup_by_a_relative_path_finds_the_same_record:29",
+   "name": "test_lookup_by_a_relative_path_finds_the_same_record"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py::symbol:test_lookup_by_a_trailing_separator_finds_the_same_record:40",
+   "name": "test_lookup_by_a_trailing_separator_finds_the_same_record"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py::symbol:test_index_accepts_a_different_spelling:47",
+   "name": "test_index_accepts_a_different_spelling"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py::symbol:test_every_accessor_agrees_on_one_spelling:58",
+   "name": "test_every_accessor_agrees_on_one_spelling"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py::symbol:test_registering_twice_returns_the_same_record:72",
+   "name": "test_registering_twice_returns_the_same_record"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py::symbol:test_an_unregistered_path_is_still_rejected:80",
+   "name": "test_an_unregistered_path_is_still_rejected"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 9
+}

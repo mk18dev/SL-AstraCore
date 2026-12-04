@@ -1,0 +1,139 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:served_routes:27",
+   "name": "served_routes",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:shape:36",
+   "name": "shape",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:referenced_paths:40",
+   "name": "referenced_paths",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_every_api_endpoint_is_reachable_from_the_page:58",
+   "name": "test_every_api_endpoint_is_reachable_from_the_page",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:has_attr:71",
+   "name": "has_attr",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_the_patch_apply_button_is_wired:83",
+   "name": "test_the_patch_apply_button_is_wired",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_the_patch_panel_offers_the_textareas_apply_needs:99",
+   "name": "test_the_patch_panel_offers_the_textareas_apply_needs",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_the_agent_proposal_panel_exists_and_calls_the_endpoint:104",
+   "name": "test_the_agent_proposal_panel_exists_and_calls_the_endpoint",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_the_agent_panel_says_it_writes_nothing:112",
+   "name": "test_the_agent_panel_says_it_writes_nothing",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_panel_indices_are_unique:117",
+   "name": "test_panel_indices_are_unique",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_every_element_exists_for_every_id_the_code_asks_for:128",
+   "name": "test_every_element_exists_for_every_id_the_code_asks_for",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_the_newly_reachable_endpoints_answer:150",
+   "name": "test_the_newly_reachable_endpoints_answer",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 13,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:served_routes:27",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:shape:36",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:referenced_paths:40",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_every_api_endpoint_is_reachable_from_the_page:58",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:has_attr:71",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_the_patch_apply_button_is_wired:83",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_the_patch_panel_offers_the_textareas_apply_needs:99",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_the_agent_proposal_panel_exists_and_calls_the_endpoint:104",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_the_agent_panel_says_it_writes_nothing:112",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_panel_indices_are_unique:117",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_every_element_exists_for_every_id_the_code_asks_for:128",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py::symbol:test_the_newly_reachable_endpoints_answer:150",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_reachability.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:_dep:19",
+   "name": "_dep",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:_result:24",
+   "name": "_result",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_result_without_a_file_node_is_skipped:32",
+   "name": "test_a_result_without_a_file_node_is_skipped",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_result_without_a_file_node_contributes_no_imports:41",
+   "name": "test_a_result_without_a_file_node_contributes_no_imports",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_common_path_that_cannot_be_computed_is_not_a_root:50",
+   "name": "test_a_common_path_that_cannot_be_computed_is_not_a_root",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_root_on_the_filesystem_anchor_is_refused:59",
+   "name": "test_a_root_on_the_filesystem_anchor_is_refused",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_root_inside_a_dependency_directory_is_refused:65",
+   "name": "test_a_root_inside_a_dependency_directory_is_refused",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_single_directory_repository_is_rooted_one_level_up:74",
+   "name": "test_a_single_directory_repository_is_rooted_one_level_up",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_one_absolute_path_is_not_enough_for_a_root:84",
+   "name": "test_one_absolute_path_is_not_enough_for_a_root",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_path_outside_the_prefix_is_returned_unchanged:90",
+   "name": "test_a_path_outside_the_prefix_is_returned_unchanged",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_relative_path_passes_through:96",
+   "name": "test_a_relative_path_passes_through",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_an_import_that_names_a_parsed_file_resolves_to_it:102",
+   "name": "test_an_import_that_names_a_parsed_file_resolves_to_it",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_relative_import_cannot_climb_above_the_repository:110",
+   "name": "test_a_relative_import_cannot_climb_above_the_repository",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_bare_dot_import_resolves_to_the_package_init:115",
+   "name": "test_a_bare_dot_import_resolves_to_the_package_init",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_relative_module_falls_back_to_a_unique_module_name:121",
+   "name": "test_a_relative_module_falls_back_to_a_unique_module_name",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_relative_module_with_no_unique_candidate_is_unresolved:127",
+   "name": "test_a_relative_module_with_no_unique_candidate_is_unresolved",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_an_unresolvable_js_import_has_no_edge:135",
+   "name": "test_an_unresolvable_js_import_has_no_edge",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_js_index_file_is_found:143",
+   "name": "test_a_js_index_file_is_found",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_an_ambiguous_bare_module_is_left_to_the_relative_check:150",
+   "name": "test_an_ambiguous_bare_module_is_left_to_the_relative_check",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_package_import_resolves_through_the_init_file:158",
+   "name": "test_a_package_import_resolves_through_the_init_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:boom:51",
+   "name": "boom",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 22,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:_dep:19",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:_result:24",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_result_without_a_file_node_is_skipped:32",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_result_without_a_file_node_contributes_no_imports:41",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_common_path_that_cannot_be_computed_is_not_a_root:50",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_root_on_the_filesystem_anchor_is_refused:59",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_root_inside_a_dependency_directory_is_refused:65",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_single_directory_repository_is_rooted_one_level_up:74",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_one_absolute_path_is_not_enough_for_a_root:84",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_path_outside_the_prefix_is_returned_unchanged:90",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_relative_path_passes_through:96",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_an_import_that_names_a_parsed_file_resolves_to_it:102",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_relative_import_cannot_climb_above_the_repository:110",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_bare_dot_import_resolves_to_the_package_init:115",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_relative_module_falls_back_to_a_unique_module_name:121",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_relative_module_with_no_unique_candidate_is_unresolved:127",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_an_unresolvable_js_import_has_no_edge:135",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_js_index_file_is_found:143",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_an_ambiguous_bare_module_is_left_to_the_relative_check:150",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_package_import_resolves_through_the_init_file:158",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:boom:51",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

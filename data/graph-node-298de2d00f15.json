@@ -1,0 +1,91 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+ "name": "test_dashboard_frontend.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+  "language": "python",
+  "line_count": 279,
+  "byte_size": 12287,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "pathlib",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "re",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:_read:23",
+   "name": "_read"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:_function_body:40",
+   "name": "_function_body"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_rendering_loop_can_actually_stop:62",
+   "name": "test_rendering_loop_can_actually_stop"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_event_log_is_actually_polled:71",
+   "name": "test_event_log_is_actually_polled"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_no_synthetic_progress_bar:77",
+   "name": "test_no_synthetic_progress_bar"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_context_requests_cannot_render_out_of_order:86",
+   "name": "test_context_requests_cannot_render_out_of_order"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_overview_poll_keeps_the_selected_repo_current:92",
+   "name": "test_overview_poll_keeps_the_selected_repo_current"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_failed_requests_render_an_error_state:98",
+   "name": "test_failed_requests_render_an_error_state"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_imperative_dom_access_lives_in_one_adapter:107",
+   "name": "test_imperative_dom_access_lives_in_one_adapter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_an_error_boundary_protects_the_shell:126",
+   "name": "test_an_error_boundary_protects_the_shell"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_no_raw_html_injection:136",
+   "name": "test_no_raw_html_injection"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_canvas_is_keyboard_reachable:144",
+   "name": "test_canvas_is_keyboard_reachable"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:_canvas_input:152",
+   "name": "_canvas_input"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_canvas_supports_pointer_wheel_and_touch:164",
+   "name": "test_canvas_supports_pointer_wheel_and_touch"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_canvas_has_keyboard_pan_and_zoom:170",
+   "name": "test_canvas_has_keyboard_pan_and_zoom"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 26
+}

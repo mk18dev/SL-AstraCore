@@ -1,0 +1,67 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\execution.py",
+ "name": "execution.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\execution.py",
+  "language": "python",
+  "line_count": 72,
+  "byte_size": 2117,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "dataclasses",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "enum",
+    "kind": "import",
+    "line": 2,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\execution.py::symbol:ChangeType:5",
+   "name": "ChangeType"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\execution.py::symbol:ChangeSpec:14",
+   "name": "ChangeSpec"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\execution.py::symbol:Patch:26",
+   "name": "Patch"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\execution.py::symbol:FileChangeMap:39",
+   "name": "FileChangeMap"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\execution.py::symbol:DependencyImpactReport:48",
+   "name": "DependencyImpactReport"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\execution.py::symbol:RollbackPlan:57",
+   "name": "RollbackPlan"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\execution.py::symbol:ExecutionResult:63",
+   "name": "ExecutionResult"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "name": "__init__.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 9
+}

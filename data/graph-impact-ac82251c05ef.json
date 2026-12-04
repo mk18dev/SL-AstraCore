@@ -1,0 +1,259 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:FakeNode:17",
+   "name": "FakeNode",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:FakeTree:37",
+   "name": "FakeTree",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:FakeParser:42",
+   "name": "FakeParser",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:_adapter:53",
+   "name": "_adapter",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_clean_tree_has_no_syntax_error:61",
+   "name": "test_a_clean_tree_has_no_syntax_error",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_an_error_node_reports_its_line:67",
+   "name": "test_an_error_node_reports_its_line",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_missing_token_also_counts_as_an_error:75",
+   "name": "test_a_missing_token_also_counts_as_an_error",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_an_error_tree_without_a_marked_node_still_reports_an_error:83",
+   "name": "test_an_error_tree_without_a_marked_node_still_reports_an_error",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_parser_crash_is_reported_not_raised:90",
+   "name": "test_a_parser_crash_is_reported_not_raised",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_without_a_parser_the_verdict_is_unknown:96",
+   "name": "test_without_a_parser_the_verdict_is_unknown",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_parse_without_a_parser_reports_a_recoverable_failure:101",
+   "name": "test_parse_without_a_parser_reports_a_recoverable_failure",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_missing_language_pack_returns_no_parser:108",
+   "name": "test_a_missing_language_pack_returns_no_parser",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_javascript_string_fragment_is_the_module:123",
+   "name": "test_a_javascript_string_fragment_is_the_module",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_quoted_literal_with_a_fragment_is_unwrapped:130",
+   "name": "test_a_quoted_literal_with_a_fragment_is_unwrapped",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_quoted_literal_without_a_fragment_is_stripped:138",
+   "name": "test_a_quoted_literal_without_a_fragment_is_stripped",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_c_system_header_is_stripped_of_angle_brackets:145",
+   "name": "test_a_c_system_header_is_stripped_of_angle_brackets",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_go_import_spec_is_stripped_of_quotes:153",
+   "name": "test_a_go_import_spec_is_stripped_of_quotes",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_statement_takes_its_last_token:159",
+   "name": "test_a_statement_takes_its_last_token",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_strip_quotes_removes_one_layer_only:166",
+   "name": "test_strip_quotes_removes_one_layer_only",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:__init__:18",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:__init__:38",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:__init__:43",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:parse:47",
+   "name": "parse",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:no_language_pack:111",
+   "name": "no_language_pack",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 25,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:FakeNode:17",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:FakeTree:37",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:FakeParser:42",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:_adapter:53",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_clean_tree_has_no_syntax_error:61",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_an_error_node_reports_its_line:67",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_missing_token_also_counts_as_an_error:75",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_an_error_tree_without_a_marked_node_still_reports_an_error:83",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_parser_crash_is_reported_not_raised:90",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_without_a_parser_the_verdict_is_unknown:96",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_parse_without_a_parser_reports_a_recoverable_failure:101",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_missing_language_pack_returns_no_parser:108",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_javascript_string_fragment_is_the_module:123",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_quoted_literal_with_a_fragment_is_unwrapped:130",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_quoted_literal_without_a_fragment_is_stripped:138",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_c_system_header_is_stripped_of_angle_brackets:145",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_go_import_spec_is_stripped_of_quotes:153",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_statement_takes_its_last_token:159",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_strip_quotes_removes_one_layer_only:166",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:__init__:18",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:__init__:38",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:__init__:43",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:parse:47",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:no_language_pack:111",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

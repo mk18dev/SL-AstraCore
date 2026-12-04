@@ -1,0 +1,102 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+ "name": "test_language_import_resolution.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+  "language": "python",
+  "line_count": 224,
+  "byte_size": 7500,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.resolver.language_paths",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "name": "language_paths.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:_files:17",
+   "name": "_files"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_package_path_matches_its_directory:24",
+   "name": "test_go_package_path_matches_its_directory"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_prefers_the_longest_matching_directory:32",
+   "name": "test_go_prefers_the_longest_matching_directory"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_standard_library_import_stays_unresolved:40",
+   "name": "test_go_standard_library_import_stays_unresolved"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_two_files_in_one_package_stay_unresolved:45",
+   "name": "test_go_two_files_in_one_package_stay_unresolved"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_crate_path_matches_a_module_file:53",
+   "name": "test_rust_crate_path_matches_a_module_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_nested_module_path:58",
+   "name": "test_rust_nested_module_path"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_module_directory_with_mod_file:66",
+   "name": "test_rust_module_directory_with_mod_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_alias_is_stripped:71",
+   "name": "test_rust_alias_is_stripped"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_standard_library_stays_unresolved:79",
+   "name": "test_rust_standard_library_stays_unresolved"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_java_fully_qualified_import_matches_the_package_path:87",
+   "name": "test_java_fully_qualified_import_matches_the_package_path"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_java_import_with_a_source_root_prefix:97",
+   "name": "test_java_import_with_a_source_root_prefix"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_java_unknown_class_stays_unresolved:108",
+   "name": "test_java_unknown_class_stays_unresolved"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_csharp_namespace_matches_a_file_in_that_directory:116",
+   "name": "test_csharp_namespace_matches_a_file_in_that_directory"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_csharp_namespace_matches_a_same_named_file:124",
+   "name": "test_csharp_namespace_matches_a_same_named_file"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 30
+}

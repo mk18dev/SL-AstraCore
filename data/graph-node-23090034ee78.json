@@ -1,0 +1,174 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py",
+ "name": "test_agent_apply.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py",
+  "language": "python",
+  "line_count": 413,
+  "byte_size": 15656,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent.apply",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent.loop",
+    "kind": "import",
+    "line": 20,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent.apply",
+    "kind": "import",
+    "line": 139,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent",
+    "kind": "import",
+    "line": 244,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent",
+    "kind": "import",
+    "line": 288,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent",
+    "kind": "import",
+    "line": 301,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent",
+    "kind": "import",
+    "line": 318,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent",
+    "kind": "import",
+    "line": 338,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent.apply",
+    "kind": "import",
+    "line": 372,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent",
+    "kind": "import",
+    "line": 384,
+    "level": 0
+   },
+   {
+    "target_module": "astra.core.paths",
+    "kind": "import",
+    "line": 401,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\agent\\apply.py",
+   "name": "apply.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\agent\\loop.py",
+   "name": "loop.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\agent\\__init__.py",
+   "name": "__init__.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\paths.py",
+   "name": "paths.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:repo:24",
+   "name": "repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:an_edit:32",
+   "name": "an_edit"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_a_clean_review_writes_the_file:38",
+   "name": "test_a_clean_review_writes_the_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_two_edits_both_land:46",
+   "name": "test_two_edits_both_land"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_a_dirty_review_is_not_applied_at_all:57",
+   "name": "test_a_dirty_review_is_not_applied_at_all"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_an_edit_whose_anchor_is_gone_is_refused:67",
+   "name": "test_an_edit_whose_anchor_is_gone_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_applying_the_same_edit_twice_fails:72",
+   "name": "test_applying_the_same_edit_twice_fails"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_a_file_that_changed_since_the_review_is_refused:80",
+   "name": "test_a_file_that_changed_since_the_review_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_a_matching_fingerprint_is_accepted:97",
+   "name": "test_a_matching_fingerprint_is_accepted"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_an_edit_to_a_missing_file_is_refused:104",
+   "name": "test_an_edit_to_a_missing_file_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_an_edit_that_changes_nothing_is_refused:109",
+   "name": "test_an_edit_that_changes_nothing_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_an_edit_that_would_not_parse_is_refused:116",
+   "name": "test_an_edit_that_would_not_parse_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_a_review_refuses_a_path_outside_the_repository:124",
+   "name": "test_a_review_refuses_a_path_outside_the_repository"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_a_review_refuses_a_missing_target_before_any_write:130",
+   "name": "test_a_review_refuses_a_missing_target_before_any_write"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_apply.py::symbol:test_a_durable_backup_outside_the_repository_is_refused:138",
+   "name": "test_a_durable_backup_outside_the_repository_is_refused"
+  }
+ ],
+ "dependency_count": 4,
+ "dependent_count": 37
+}

@@ -1,0 +1,709 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_RefuseRedirects:35",
+   "name": "_RefuseRedirects",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:ProviderConfigurationError:42",
+   "name": "ProviderConfigurationError",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:ProviderRequestError:46",
+   "name": "ProviderRequestError",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:urlopen:50",
+   "name": "urlopen",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:ProviderConfig:66",
+   "name": "ProviderConfig",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_normalize_api_key:79",
+   "name": "_normalize_api_key",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:validate_base_url:90",
+   "name": "validate_base_url",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:ProviderConfigStore:135",
+   "name": "ProviderConfigStore",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_read_secret:312",
+   "name": "_read_secret",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_iter_sse:335",
+   "name": "_iter_sse",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:BaseProvider:370",
+   "name": "BaseProvider",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:OpenAICompatibleProvider:497",
+   "name": "OpenAICompatibleProvider",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:AnthropicProvider:536",
+   "name": "AnthropicProvider",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:GoogleProvider:596",
+   "name": "GoogleProvider",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:build_provider:695",
+   "name": "build_provider",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:redirect_request:38",
+   "name": "redirect_request",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:configured:75",
+   "name": "configured",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:__init__:146",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:load:150",
+   "name": "load",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_with_environment:184",
+   "name": "_with_environment",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_reprotect:201",
+   "name": "_reprotect",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:save:215",
+   "name": "save",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_write:260",
+   "name": "_write",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:public_view:299",
+   "name": "public_view",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:__init__:392",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:endpoint:398",
+   "name": "endpoint",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_auth_headers:401",
+   "name": "_auth_headers",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_payload:406",
+   "name": "_payload",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_parse_completion:409",
+   "name": "_parse_completion",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_stream_text:412",
+   "name": "_stream_text",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_require_configured:416",
+   "name": "_require_configured",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_request:424",
+   "name": "_request",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_open:438",
+   "name": "_open",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:__call__:455",
+   "name": "__call__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:stream:478",
+   "name": "stream",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_read_events:486",
+   "name": "_read_events",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:endpoint:503",
+   "name": "endpoint",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_payload:506",
+   "name": "_payload",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_parse_completion:519",
+   "name": "_parse_completion",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_stream_text:528",
+   "name": "_stream_text",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:endpoint:550",
+   "name": "endpoint",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_auth_headers:554",
+   "name": "_auth_headers",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_payload:560",
+   "name": "_payload",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_parse_completion:572",
+   "name": "_parse_completion",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_stream_text:586",
+   "name": "_stream_text",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:endpoint:608",
+   "name": "endpoint",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_auth_headers:618",
+   "name": "_auth_headers",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_payload:621",
+   "name": "_payload",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_parse_completion:630",
+   "name": "_parse_completion",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_stream_text:645",
+   "name": "_stream_text",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:stream:660",
+   "name": "stream",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "name": "dashboard_app.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_dashboard.py",
+   "name": "test_provider_dashboard.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py",
+   "name": "test_provider_protocols.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_streaming.py",
+   "name": "test_provider_streaming.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py",
+   "name": "test_providers.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py",
+   "name": "test_secret_protection.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_emit:66",
+   "name": "_emit",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_resolve_token:83",
+   "name": "_resolve_token",
+   "type": "FUNCTION"
+  }
+ ],
+ "affected_count": 227,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_RefuseRedirects:35",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:ProviderConfigurationError:42",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:ProviderRequestError:46",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:urlopen:50",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:ProviderConfig:66",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_normalize_api_key:79",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:validate_base_url:90",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:ProviderConfigStore:135",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_read_secret:312",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_iter_sse:335",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:BaseProvider:370",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:OpenAICompatibleProvider:497",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:AnthropicProvider:536",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:GoogleProvider:596",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:build_provider:695",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:redirect_request:38",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:configured:75",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:__init__:146",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:load:150",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_with_environment:184",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_reprotect:201",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:save:215",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_write:260",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:public_view:299",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:__init__:392",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:endpoint:398",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_auth_headers:401",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_payload:406",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_parse_completion:409",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_stream_text:412",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_require_configured:416",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_request:424",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_open:438",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:__call__:455",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:stream:478",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_read_events:486",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:endpoint:503",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_payload:506",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_parse_completion:519",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_stream_text:528",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:endpoint:550",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_auth_headers:554",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_payload:560",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_parse_completion:572",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_stream_text:586",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:endpoint:608",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_auth_headers:618",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_payload:621",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_parse_completion:630",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:_stream_text:645",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py::symbol:stream:660",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_dashboard.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_streaming.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_emit:66",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_resolve_token:83",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_bearer_of:94",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_token_registry:101",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_guard_requests:114",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_add_security_headers:200",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_registered_roots:210",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_confine_to_registered_repo:214",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_get_or_create:234",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:status:253",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:list_repos:301",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:add_repo:310",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:_connected_sample:340",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:graph_sample:395",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:context_pack:423",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:execution_status:469",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:graph_node:476",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:graph_impact:514",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:graph_path:539",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:recent_logs:554",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:health_check:563",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py::symbol:metrics_snapshot:568",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "type": "BELONGS_TO"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py",
+ "name": "test_provider_protocols.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py",
+  "language": "python",
+  "line_count": 221,
+  "byte_size": 6924,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.providers",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "astra.providers",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "name": "providers.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:FakeResponse:26",
+   "name": "FakeResponse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:_capture:44",
+   "name": "_capture"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:_sse:57",
+   "name": "_sse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:test_build_provider_selects_the_protocol:63",
+   "name": "test_build_provider_selects_the_protocol"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:test_anthropic_sends_its_own_headers_and_body:73",
+   "name": "test_anthropic_sends_its_own_headers_and_body"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:test_anthropic_requires_a_key:96",
+   "name": "test_anthropic_requires_a_key"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:test_anthropic_streams_text_deltas:104",
+   "name": "test_anthropic_streams_text_deltas"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:test_anthropic_error_body_is_not_forwarded:125",
+   "name": "test_anthropic_error_body_is_not_forwarded"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:test_google_uses_a_header_for_the_key_and_skips_thoughts:145",
+   "name": "test_google_uses_a_header_for_the_key_and_skips_thoughts"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:test_google_streams_from_the_stream_endpoint:182",
+   "name": "test_google_streams_from_the_stream_endpoint"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:test_google_requires_a_key:201",
+   "name": "test_google_requires_a_key"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:test_google_endpoint_tolerates_a_full_pasted_url:209",
+   "name": "test_google_endpoint_tolerates_a_full_pasted_url"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:__init__:27",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:read:31",
+   "name": "read"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_provider_protocols.py::symbol:__enter__:34",
+   "name": "__enter__"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 19
+}

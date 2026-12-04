@@ -1,0 +1,149 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_removed_symbol_is_reported:45",
+   "name": "test_removed_symbol_is_reported",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_added_symbol_cannot_be_breaking:53",
+   "name": "test_added_symbol_cannot_be_breaking",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_nested_definitions_count_as_symbols:63",
+   "name": "test_nested_definitions_count_as_symbols",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_removing_a_symbol_scores_far_higher_than_adding_one:70",
+   "name": "test_removing_a_symbol_scores_far_higher_than_adding_one",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_downstream_dependents_raise_the_score:79",
+   "name": "test_downstream_dependents_raise_the_score",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_score_is_capped_at_100:85",
+   "name": "test_score_is_capped_at_100",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_invalid_syntax_raises_rather_than_scoring_zero:92",
+   "name": "test_invalid_syntax_raises_rather_than_scoring_zero",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_top_level_names_reads_functions_and_classes:98",
+   "name": "test_top_level_names_reads_functions_and_classes",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_a_broken_python_file_is_still_compared_line_by_line:108",
+   "name": "test_a_broken_python_file_is_still_compared_line_by_line",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_a_python_diff_reports_symbols_and_line_counts:122",
+   "name": "test_a_python_diff_reports_symbols_and_line_counts",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_a_large_line_deletion_is_scored_as_high_risk:130",
+   "name": "test_a_large_line_deletion_is_scored_as_high_risk",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_a_small_line_addition_is_low_risk:138",
+   "name": "test_a_small_line_addition_is_low_risk",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_a_medium_symbol_change_lands_in_the_middle:143",
+   "name": "test_a_medium_symbol_change_lands_in_the_middle",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 14,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_removed_symbol_is_reported:45",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_added_symbol_cannot_be_breaking:53",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_nested_definitions_count_as_symbols:63",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_removing_a_symbol_scores_far_higher_than_adding_one:70",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_downstream_dependents_raise_the_score:79",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_score_is_capped_at_100:85",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_invalid_syntax_raises_rather_than_scoring_zero:92",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_top_level_names_reads_functions_and_classes:98",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_a_broken_python_file_is_still_compared_line_by_line:108",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_a_python_diff_reports_symbols_and_line_counts:122",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_a_large_line_deletion_is_scored_as_high_risk:130",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_a_small_line_addition_is_low_risk:138",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py::symbol:test_a_medium_symbol_change_lands_in_the_middle:143",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_patch_analyzer.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}
