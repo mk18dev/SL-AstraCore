@@ -37,7 +37,7 @@ every import a constellation line, patterns and conflicts are marked in the log.
 - **Model provider** — configure an OpenAI-compatible, Anthropic or Gemini endpoint from the dashboard (hosted APIs or a local Ollama/llama.cpp); replies stream token by token, the key is never returned by the settings API, and it is sealed at rest with the OS keyring or Windows DPAPI (a `0600` file only when neither backend exists)
 - **Role-scoped dashboard access** — an admin token, plus optional operator and read-only tokens; non-admin tokens get `403` on the actions they must not take
 - **Agent loop** — builds repository context, calls the configured model, reviews proposed edits against real files, and refuses unanchored or unparsable changes; applying is a separate, explicit step
-- **Live dashboard** - SSE event stream, interactive canvas star chart, file explorer, patch review, an AI review panel that paints the model reply as it streams, a custom inline icon set drawn for the console surface, execution monitor, telemetry sparklines, dark and light themes, and keyboard navigation for the explorer, tab strip and chart
+- **Live dashboard** - a React 19 app built into one self-contained HTML file: SSE event stream, interactive canvas star chart, file explorer, patch review, an AI review panel that paints the model reply as it streams, a custom inline icon set drawn for the console surface, execution monitor, telemetry sparklines, dark and light themes, keyboard navigation for the explorer, tab strip and chart, and an animation layer that honours `prefers-reduced-motion`
 
 ## Install
 
@@ -58,6 +58,23 @@ Or run everything in Docker:
 ```bash
 docker compose up --build     # dashboard on http://localhost:8780
 ```
+
+### Front-end
+
+The dashboard source lives in `web/` (React 19 + Vite). The build inlines
+everything into one file, which is committed as `dashboard_real.html` so a
+Python install never needs Node:
+
+```bash
+cd web
+npm install
+npm run build      # writes ../dashboard_real.html
+```
+
+`web/build.mjs` moves the inlined bundle to the end of `<body>` and fails the
+build if the `<!--ASTRA_SNAPSHOT-->` marker is missing — that marker is where
+snapshot export injects its data. Serving, snapshot export and the wheel all
+consume the built file, not the source tree.
 
 ## Quick start
 
@@ -145,6 +162,14 @@ step from a 4px rhythm and rendered text is never below 11px; the workspace
 dock shows one panel at a time and the layout reflows to two columns below
 1180px and one below 720px.
 
+Motion is a layer, not decoration scattered through the components: panels and
+stat cards enter staggered, numeric statistics count up when a poll changes
+them, panes cross-fade, legend and file rows reveal, the live dot pulses and the
+star field drifts slowly behind everything. Every animation is opacity or
+transform, none of it runs while idle except those two ambient loops, and the
+`prefers-reduced-motion` media query disables all of it in one rule at the end
+of `web/src/styles.css`.
+
 The Explorer tree and the panel tab strip are keyboard operable. Tree items are
 `role="treeitem"`: arrows move focus, `←`/`→` collapse and expand a folder, and
 `Enter`/`Space` activate. The tab strip is a `role="tablist"` with a roving
@@ -209,6 +234,7 @@ RepositoryScanner → ParserRegistry → ImportResolver → DuckDB/SQLite
 | `astra/runtime` | orchestrator, event bus, replayable execution journal |
 | `astra/patch` | semantic diff and risk scoring for a proposed edit |
 | `astra/agent` | the loop: pack → model → reviewed edit → explicit apply |
+| `web/src` | React 19 dashboard source; `web/build.mjs` compiles it into `dashboard_real.html` |
 
 ## Quality
 
@@ -220,14 +246,12 @@ python coverage.py                              # branch coverage + gate
 ```
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
-ruleset. The last full local run reported **943 passing non-browser tests
-(6 skipped on Windows, the 8 browser tests deselected; the benchmark file runs
-separately)** plus the same **8 real-browser tests on Chromium, Firefox and
-WebKit**; the matrix CI job runs
-the same suite with the `ui` marker deselected, **95.2% statement coverage**
-(6,631 / 6,878) and **90.7% branch coverage** (1,701 / 1,876) over the `astra/`
-package. The code commit `72f49f1` is green in all 17 jobs of
-[CI run 46974725898](https://github.com/mk18dev/SL-AstraCore/actions/runs/46974725898).
+ruleset. The v2.0.0 local run reported **953 passing non-browser tests (6
+skipped on Windows, the 9 browser tests deselected; the benchmark file runs
+separately)** plus the same **9 real-browser tests on Chromium, Firefox and
+WebKit**; the matrix CI job runs the same suite with the `ui` marker deselected,
+**94.8% statement coverage** (6,719 / 6,999) and **90.4% branch coverage**
+(1,733 / 1,918) over the `astra/` package.
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,
@@ -261,10 +285,10 @@ fabricated edge fails as loudly as a missing one, and a test asserts that no
 The dashboard is exercised in a real browser, not only through `TestClient`:
 `tests/test_ui_browser.py` starts uvicorn and drives a real engine — Chromium,
 Firefox and WebKit, one CI `ui` matrix leg each.
-Against this repository it indexed 207 files into 1,929 nodes and 2,250 edges,
-drew the star chart, read the parser registry from `/api/status` (11 languages,
-22 extensions) and returned a 5,768-token context pack against an 8,000-token
-budget with no console errors. Its assertions also cover every dock panel:
+Against this repository it indexed 247 files into 2,697 nodes and drew the star
+chart, read the parser registry from `/api/status` (11 languages,
+22 extensions) and returned a context pack against an 8,000-token budget with
+no console errors. Its assertions also cover every dock panel:
 exactly one is visible and unclipped, the page does not scroll sideways at
 1440, 1280 or 390px, no rendered text is below 11px, and the theme choice
 survives a reload; screenshots are written to `ui-artifacts/`. The suite also
