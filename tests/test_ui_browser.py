@@ -620,8 +620,11 @@ def test_the_ai_panel_streams_the_reply_before_the_review(live_server, tmp_path)
                 # Another test may have registered the project itself first, so
                 # the dashboard's selection is not necessarily this repository.
                 page.select_option("#repoSelect", value=registered["path"])
+                # The select is controlled by the store, so its value only holds
+                # if the change reached the store; 2.1.0 removed the `curRepo`
+                # debug global this used to wait on.
                 page.wait_for_function(
-                    "path => typeof curRepo !== 'undefined' && curRepo && curRepo.path === path",
+                    "path => document.getElementById('repoSelect').value === path",
                     arg=registered["path"],
                 )
                 page.fill("#ctxQuery", "fix the off-by-one error in charge")
