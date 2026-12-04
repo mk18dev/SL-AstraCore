@@ -1,0 +1,83 @@
+// The one place the page talks to the server (or to a recorded snapshot).
+
+export const SNAPSHOT = window.ASTRA_SNAPSHOT || "";
+
+export function snapshotKey(path) {
+  const u = new URL(path, location.href);
+  u.searchParams.sort();
+  return u.pathname + (u.search ? "?" + u.searchParams.toString() : "");
+}
+
+let token = "";
+try {
+  token = sessionStorage.getItem("astra.token") || "";
+} catch {
+  token = "";
+}
+
+let expiredHandler = () => {};
+
+export function setExpiredHandler(fn) {
+  expiredHandler = fn;
+}
+
+export function getToken() {
+  return token;
+}
+
+export function setToken(value) {
+  token = value;
+  try {
+    sessionStorage.setItem("astra.token", value);
+  } catch {
+    /* private mode */
+  }
+}
+
+export function clearToken() {
+  token = "";
+  try {
+    sessionStorage.removeItem("astra.token");
+  } catch {
+    /* private mode */
+  }
+}
+
+export function promptForToken() {
+  const supplied = window.prompt(
+    "Paste the dashboard access token printed in the SL-AstraCore terminal:",
+  );
+  if (!supplied || !supplied.trim()) return false;
+  setToken(supplied.trim());
+  return true;
+}
+
+export async function api(method, path, body) {
+  if (SNAPSHOT) {
+    if (method !== "GET")
+      throw new Error("This is a static snapshot: changes need the live server (astra serve).");
+    const file = (window.ASTRA_SNAPSHOT_FILES || {})[snapshotKey(path)];
+    if (!file) throw new Error("Not captured in this snapshot.");
+    const cached = await fetch(SNAPSHOT + "/" + file, { headers: { Accept: "application/json" } });
+    if (!cached.ok) throw new Error("Snapshot data is missing for this view.");
+    return cached.json();
+  }
+  if (!token && !promptForToken()) {
+    expiredHandler();
+    throw new Error("dashboard access token is required");
+  }
+  const opts = { headers: { Accept: "application/json", Authorization: "Bearer " + token } };
+  if (body) {
+    opts.method = "POST";
+    opts.body = JSON.stringify(body);
+    opts.headers["Content-Type"] = "application/json";
+  }
+  const r = await fetch(path, opts);
+  if (r.status === 401) {
+    clearToken();
+    expiredHandler();
+    throw new Error("dashboard access token was rejected; enter the current token");
+  }
+  if (!r.ok) throw new Error((await r.text()).slice(0, 180));
+  return r.json();
+}
