@@ -80,11 +80,11 @@ in `docs/UI_AUDIT.md`.
 Screenshots produced by the browser test are written to `ui-artifacts/`, which is
 ignored; they are local artefacts, not published documentation.
 
-## Hardening release (v2.1.0, 2026-12-04)
+## Hardening pass (v2.0.0, 2026-12-04)
 
 The 2.0.0 page was correct but unverified at the source level: no linter, no
 formatter, no type check, no JS unit tests, and no CI step that rebuilt the
-committed page. 2.1.0 closes that gap without changing the DOM contract.
+committed page. The hardening closes that gap without changing the DOM contract.
 
 CI run [47416600500](https://github.com/mk18dev/SL-AstraCore/actions/runs/47416600500)
 is green in all 18 jobs, including the new `front-end lint, tests, build` job and

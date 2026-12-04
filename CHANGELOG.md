@@ -4,11 +4,15 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.1.0] - 2026-12-04
+## [2.0.0] - 2026-12-04
 
-Hardening. No user-facing feature and no route change: the dashboard keeps the
-same DOM contract, which is why the browser suite passes unchanged. The release
-is about the things that made a 9.5 claim impossible — no front-end checks, a
+The React dashboard and the hardening that made it verifiable.
+
+### Hardening - 2026-12-04
+
+No user-facing feature and no route change: the dashboard keeps the same DOM
+contract, which is why the browser suite passes unchanged. This part is about
+the things that made a quality claim impossible — no front-end checks, a
 1,659-line component file, DOM access scattered through the controllers, and a
 build that CI never reproduced.
 
@@ -42,11 +46,7 @@ catches a render fault and shows a readable page instead of unmounting the app.
   single-file audit, so the committed bundle cannot quietly double.
 - `web/package.json`'s version is asserted equal to `astra.__version__`.
 
-## [2.0.0] - 2026-12-04
-
-Dashboard and graph-sample work.
-
-### React rewrite - 2026-12-04
+### React rewrite and graph-sample work - 2026-12-04
 
 The dashboard source is now a React application. The 3,283-line single file was
 a script, a stylesheet and a page in one. It is now a Vite + React 19 app under
