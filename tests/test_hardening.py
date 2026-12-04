@@ -66,6 +66,21 @@ def test_the_package_version_has_one_source_of_truth():
     assert project["dynamic"] == ["version"]
 
 
+def test_the_dashboard_package_declares_the_same_version():
+    """`web/package.json` repeats the version; the repetition must be checked.
+
+    Nothing reads the npm version at runtime, so drift between it and
+    ``astra.__version__`` would never be noticed by a user or by any other test.
+    """
+    import json
+
+    import astra
+
+    root = Path(__file__).resolve().parent.parent
+    package = json.loads((root / "web" / "package.json").read_text(encoding="utf-8"))
+    assert package["version"] == astra.__version__
+
+
 def test_the_distribution_name_is_the_free_one_on_pypi():
     """`astra` and `astra-core` are owned on PyPI; publishing needs our own name.
 

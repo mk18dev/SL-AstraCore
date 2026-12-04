@@ -4,12 +4,20 @@
 // attributes are what the browser tests assert on. This module owns fetching,
 // sequencing, keyboard state and the chart instance; React owns rendering.
 
-import { api, SNAPSHOT, snapshotKey, getToken, setToken, clearToken, promptForToken } from "./api.js";
+import { api, SNAPSHOT, snapshotKey, getToken, clearToken, promptForToken } from "./api.js";
 import { createChart } from "./chart.js";
 import { fmt, ago, fileName, typeName, PROVIDER_DEFAULTS, keyAtRestLabel } from "./format.js";
 import { getState, set, patchSlice } from "./store.js";
 
-export const TAB_ORDER = ["context", "monitor", "patch", "proposal", "runtime", "telemetry", "signals"];
+export const TAB_ORDER = [
+  "context",
+  "monitor",
+  "patch",
+  "proposal",
+  "runtime",
+  "telemetry",
+  "signals",
+];
 export const TAB_LABEL = {
   context: "Context",
   monitor: "Monitor",
@@ -26,7 +34,6 @@ let graph = { nodes: [], edges: [] };
 let degree = {};
 const collapsedDirs = new Set();
 let explorerTree = null;
-let treeFocusPath = null;
 let patchSeq = 0;
 let ctxSeq = 0;
 let ctxTimer = null;
@@ -185,7 +192,10 @@ export async function loadOverview() {
     const failed = fresh.filter((r) => r.status === "failed");
     const warningKey = warnings.concat(failed.map((r) => r.name)).join("|");
     if (warningKey && warningKey !== lastWarningKey) {
-      toast(`${warnings.length + failed.length} indexing warning(s) — open the Runtime panel`, true);
+      toast(
+        `${warnings.length + failed.length} indexing warning(s) — open the Runtime panel`,
+        true,
+      );
     }
     lastWarningKey = warningKey;
     paintFooter();
@@ -204,11 +214,26 @@ export async function selectRepo(repo) {
   }
   explorerTree = null;
   collapsedDirs.clear();
-  treeFocusPath = null;
   set((s) => ({
     curRepo: repo,
-    explorer: { tree: null, count: 0, busy: true, filter: "", collapsed: [], focusPath: null, error: "" },
-    inspector: { node: null, details: null, impact: null, pathTarget: "", pathResult: null, busy: true, pipeline: null },
+    explorer: {
+      tree: null,
+      count: 0,
+      busy: true,
+      filter: "",
+      collapsed: [],
+      focusPath: null,
+      error: "",
+    },
+    inspector: {
+      node: null,
+      details: null,
+      impact: null,
+      pathTarget: "",
+      pathResult: null,
+      busy: true,
+      pipeline: null,
+    },
     patch: {
       file: null,
       lines: [],
@@ -222,7 +247,16 @@ export async function selectRepo(repo) {
       analysisError: "",
       applyDisabled: true,
     },
-    context: { ...s.context, query: "", autofilled: true, stats: null, files: [], error: "", empty: true, loading: false },
+    context: {
+      ...s.context,
+      query: "",
+      autofilled: true,
+      stats: null,
+      files: [],
+      error: "",
+      empty: true,
+      loading: false,
+    },
     activeTab: s.activeTab,
   }));
   await Promise.all([loadExplorer(), loadGraph(), loadExec(), loadTimeline(), loadJournal()]);
@@ -265,7 +299,10 @@ export async function loadGraph() {
   set({ chartCount: "loading…" });
   try {
     const d = await api("GET", `/api/graph/sample?path=${encodeURIComponent(repo.path)}&limit=180`);
-    graph = { nodes: Array.isArray(d.nodes) ? d.nodes : [], edges: Array.isArray(d.edges) ? d.edges : [] };
+    graph = {
+      nodes: Array.isArray(d.nodes) ? d.nodes : [],
+      edges: Array.isArray(d.edges) ? d.edges : [],
+    };
     degree = {};
     graph.edges.forEach((e) => {
       degree[e.source] = (degree[e.source] || 0) + 1;
@@ -282,7 +319,13 @@ export async function loadGraph() {
       legendTypes: types,
       hiddenTypes: [],
       chartCount: `${fmt(graph.nodes.length)} of ${fmt(repo.nodes || 0)}`,
-      inspector: { ...getState().inspector, node: null, details: null, impact: null, pathResult: null },
+      inspector: {
+        ...getState().inspector,
+        node: null,
+        details: null,
+        impact: null,
+        pathResult: null,
+      },
     });
     chart?.setGraph(graph);
   } catch {
@@ -323,7 +366,6 @@ export async function loadExplorer() {
       (explorerTree.children || []).forEach((c) => {
         if ((c.children || []).length) collapsedDirs.add(treePath(c));
       });
-    treeFocusPath = null;
     syncExplorer({
       tree: explorerTree,
       count,
@@ -344,7 +386,6 @@ export function setExplorerFilter(value) {
 export function toggleDir(path) {
   if (collapsedDirs.has(path)) collapsedDirs.delete(path);
   else collapsedDirs.add(path);
-  treeFocusPath = path;
   syncExplorer({ collapsed: [...collapsedDirs], focusPath: path });
 }
 
@@ -358,12 +399,10 @@ export function collapseAll() {
 }
 
 export function setTreeFocus(path) {
-  treeFocusPath = path;
   syncExplorer({ focusPath: path });
 }
 
 export function focusTreePath(path) {
-  treeFocusPath = path;
   syncExplorer({ focusPath: path });
   requestAnimationFrame(() => {
     const el = [...document.querySelectorAll(".tree-item")].find((x) => x.dataset.path === path);
@@ -426,7 +465,13 @@ export async function loadDiff(filePath) {
     );
     if (seq !== patchSeq) return;
     if (!d.lines || !d.lines.length) {
-      patchSlice("patch", { loading: false, error: "", lines: [], total: 0, message: d.message || "Nothing to review." });
+      patchSlice("patch", {
+        loading: false,
+        error: "",
+        lines: [],
+        total: 0,
+        message: d.message || "Nothing to review.",
+      });
       return;
     }
     const body = d.content != null ? d.content : d.lines.map((l) => l.text).join("\n");
@@ -458,7 +503,11 @@ export async function analyzePatch() {
   try {
     const d = await api("POST", "/api/patch/analyze", { path: repo.path, ...edit });
     if (d.status === "error") {
-      patchSlice("patch", { analysis: null, analysisError: d.message || "Could not analyse.", applyDisabled: true });
+      patchSlice("patch", {
+        analysis: null,
+        analysisError: d.message || "Could not analyse.",
+        applyDisabled: true,
+      });
       return;
     }
     patchSlice("patch", {
@@ -468,7 +517,11 @@ export async function analyzePatch() {
       applyDisabled: false,
     });
   } catch (e) {
-    patchSlice("patch", { analysis: null, analysisError: `Analysis failed: ${e.message || ""}`, applyDisabled: true });
+    patchSlice("patch", {
+      analysis: null,
+      analysisError: `Analysis failed: ${e.message || ""}`,
+      applyDisabled: true,
+    });
   }
 }
 
@@ -495,7 +548,10 @@ export async function applyPatch() {
   patchSlice("patch", { applyDisabled: true });
   try {
     const d = await api("POST", "/api/patch/apply", { path: repo.path, ...patchEdit() });
-    toast(d.status === "applied" ? `Applied ${fileName(p.file)}` : d.message || "Not applied", d.status !== "applied");
+    toast(
+      d.status === "applied" ? `Applied ${fileName(p.file)}` : d.message || "Not applied",
+      d.status !== "applied",
+    );
     await loadDiff(p.file);
     await loadContext();
   } catch (e) {
@@ -506,7 +562,9 @@ export async function applyPatch() {
 
 // ── Inspector ──────────────────────────────────────────────────────────
 export function clearSelection() {
-  set((s) => ({ inspector: { ...s.inspector, node: null, details: null, impact: null, pathResult: null } }));
+  set((s) => ({
+    inspector: { ...s.inspector, node: null, details: null, impact: null, pathResult: null },
+  }));
   chart?.setSelected?.(null);
   loadExec();
 }
@@ -525,7 +583,10 @@ async function loadNodeDetails(node) {
   const repo = getState().curRepo;
   if (!repo) return;
   const current = () => getState().inspector.node;
-  api("GET", `/api/graph/node?path=${encodeURIComponent(repo.path)}&node_id=${encodeURIComponent(node.id)}`)
+  api(
+    "GET",
+    `/api/graph/node?path=${encodeURIComponent(repo.path)}&node_id=${encodeURIComponent(node.id)}`,
+  )
     .then((d) => {
       if (d.error || (current() && current().id !== node.id)) return;
       patchSlice("inspector", { details: d });
@@ -564,7 +625,9 @@ export async function findPath(targetId) {
     );
     patchSlice("inspector", { pathResult: { hops, empty: false } });
   } catch (e) {
-    patchSlice("inspector", { pathResult: { hops: [e.message || "No import path."], empty: true } });
+    patchSlice("inspector", {
+      pathResult: { hops: [e.message || "No import path."], empty: true },
+    });
   }
 }
 
@@ -683,7 +746,12 @@ export async function loadContext() {
     });
   } catch (e) {
     if (seq !== ctxSeq) return;
-    patchSlice("context", { loading: false, stats: null, files: [], error: e.message || "Context request failed." });
+    patchSlice("context", {
+      loading: false,
+      stats: null,
+      files: [],
+      error: e.message || "Context request failed.",
+    });
   }
 }
 
@@ -711,7 +779,7 @@ export function openContextFile(file) {
   showTab("patch");
 }
 
-export function useExampleQuery(value) {
+export function runExampleQuery(value) {
   patchSlice("context", { query: value, autofilled: false });
   runContextQuery();
 }
@@ -722,7 +790,10 @@ export async function loadHealth() {
     const health = await api("GET", "/api/health");
     patchSlice("runtime", (r) => ({
       health,
-      memoryMb: typeof health.memory_mb === "number" && health.memory_mb > 0 ? health.memory_mb : r.memoryMb,
+      memoryMb:
+        typeof health.memory_mb === "number" && health.memory_mb > 0
+          ? health.memory_mb
+          : r.memoryMb,
     }));
   } catch {
     patchSlice("runtime", { health: { status: "unreachable" } });
@@ -752,7 +823,13 @@ function applyMetrics(snaps) {
   pushHist(perfHistory.parse, parse ?? perfHistory.parse.at(-1) ?? 8);
   pushHist(perfHistory.query, query ?? perfHistory.query.at(-1) ?? 3);
   pushHist(perfHistory.context, ctx ?? perfHistory.context.at(-1) ?? 40);
-  set({ perf: { parse: [...perfHistory.parse], query: [...perfHistory.query], context: [...perfHistory.context] } });
+  set({
+    perf: {
+      parse: [...perfHistory.parse],
+      query: [...perfHistory.query],
+      context: [...perfHistory.context],
+    },
+  });
 }
 
 export function applyStatusMetrics(metrics) {
@@ -772,7 +849,11 @@ export async function loadEvents() {
         .slice()
         .reverse()
         .slice(0, 14)
-        .map((e) => ({ time: e.timestamp ? new Date(e.timestamp).toLocaleTimeString() : "—", type: e.event || "event", desc: JSON.stringify(e.data || {}).slice(0, 90) })),
+        .map((e) => ({
+          time: e.timestamp ? new Date(e.timestamp).toLocaleTimeString() : "—",
+          type: e.event || "event",
+          desc: JSON.stringify(e.data || {}).slice(0, 90),
+        })),
     });
   } catch (e) {
     /* a transient poll failure must not erase the last good list */
@@ -783,9 +864,10 @@ export async function loadEvents() {
 
 // ── Add repository ─────────────────────────────────────────────────────
 export function rememberPointerTrigger(event) {
-  const target = event.target && event.target.closest
-    ? event.target.closest('button,a,[role="button"],input,select,textarea,[tabindex]')
-    : null;
+  const target =
+    event.target && event.target.closest
+      ? event.target.closest('button,a,[role="button"],input,select,textarea,[tabindex]')
+      : null;
   if (target) lastPointerTrigger = target;
 }
 
@@ -842,9 +924,9 @@ export async function addRepo(path) {
 // ── Focus trap ─────────────────────────────────────────────────────────
 export function trapFocus(event, container) {
   if (event.key !== "Tab" || !container) return;
-  const items = [...container.querySelectorAll("a[href],button,input,select,textarea,[tabindex]")].filter(
-    (el) => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length,
-  );
+  const items = [
+    ...container.querySelectorAll("a[href],button,input,select,textarea,[tabindex]"),
+  ].filter((el) => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
   if (!items.length) return;
   const first = items[0];
   const last = items[items.length - 1];
@@ -912,12 +994,19 @@ export async function openProviderModal() {
       keyState: config.key_present
         ? "An API key is " + keyAtRestLabel(config.key_at_rest) + ". Leave blank to preserve it."
         : "No API key saved. Some local providers do not require one.",
-      message: config.configured ? "Settings loaded." : "Configure a model endpoint to enable AI review.",
+      message: config.configured
+        ? "Settings loaded."
+        : "Configure a model endpoint to enable AI review.",
     });
-    requestAnimationFrame(() => focusIfOutside(document.getElementById("mProvider"), "providerModel"));
+    requestAnimationFrame(() =>
+      focusIfOutside(document.getElementById("mProvider"), "providerModel"),
+    );
   } catch (e) {
     if (seq !== providerSeq) return;
-    patchSlice("provider", { busy: false, message: "Could not load settings: " + (e.message || "") });
+    patchSlice("provider", {
+      busy: false,
+      message: "Could not load settings: " + (e.message || ""),
+    });
   }
 }
 
@@ -980,7 +1069,15 @@ export async function reviewProposal() {
   }
   const reply = getState().agentReply.trim();
   if (!reply) {
-    set({ agent: { phase: "", live: "", running: false, review: null, error: "Paste the model's reply." } });
+    set({
+      agent: {
+        phase: "",
+        live: "",
+        running: false,
+        review: null,
+        error: "Paste the model's reply.",
+      },
+    });
     return;
   }
   set({ agent: { phase: "Reviewing…", live: "", running: true, review: null, error: "" } });
@@ -988,7 +1085,15 @@ export async function reviewProposal() {
     const d = await api("POST", "/api/agent/propose", { path: repo.path, reply });
     set({ agent: { phase: "", live: "", running: false, review: d, error: "" } });
   } catch (e) {
-    set({ agent: { phase: "", live: "", running: false, review: null, error: e.message || "Could not review." } });
+    set({
+      agent: {
+        phase: "",
+        live: "",
+        running: false,
+        review: null,
+        error: e.message || "Could not review.",
+      },
+    });
   }
 }
 
@@ -1033,7 +1138,11 @@ export async function runAgent() {
     if (!response.ok || !response.body) {
       const detail = await response.text().catch(() => "");
       if (response.ok && !response.body) {
-        const result = await api("POST", "/api/agent/run", { path: repo.path, query, max_tokens: 8000 });
+        const result = await api("POST", "/api/agent/run", {
+          path: repo.path,
+          query,
+          max_tokens: 8000,
+        });
         agentAbort = null;
         set({ agent: { phase: "", live: "", running: false, review: result, error: "" } });
         return;
@@ -1094,17 +1203,37 @@ export async function runAgent() {
     if (buffer.trim()) handle(buffer);
     agentAbort = null;
     if (streamError) throw new Error(streamError);
-    if (reviewResult) set({ agent: { phase: "", live: "", running: false, review: reviewResult, error: "" } });
+    if (reviewResult)
+      set({ agent: { phase: "", live: "", running: false, review: reviewResult, error: "" } });
     else if (!replyText)
-      set({ agent: { phase: "", live: "", running: false, review: null, error: "The model returned nothing." } });
+      set({
+        agent: {
+          phase: "",
+          live: "",
+          running: false,
+          review: null,
+          error: "The model returned nothing.",
+        },
+      });
     else set({ agent: { phase: "", live: replyText, running: false, review: null, error: "" } });
   } catch (e) {
     agentAbort = null;
     if (e && e.name === "AbortError") {
-      set({ agent: { phase: "", live: replyText, running: false, review: null, error: "", stopped: true } });
+      set({
+        agent: {
+          phase: "",
+          live: replyText,
+          running: false,
+          review: null,
+          error: "",
+          stopped: true,
+        },
+      });
       return;
     }
-    set({ agent: { phase: "", live: replyText, running: false, review: null, error: e.message || "" } });
+    set({
+      agent: { phase: "", live: replyText, running: false, review: null, error: e.message || "" },
+    });
     toast("AI review failed.", true);
   }
 }
@@ -1222,7 +1351,12 @@ export function commandList() {
     { kind: "action", label: "Re-run star chart layout", hint: "", run: relayoutChart },
   ];
   TAB_ORDER.forEach((t) =>
-    cmds.push({ kind: "panel", label: "Open " + TAB_LABEL[t] + " panel", hint: "", run: () => showTab(t) }),
+    cmds.push({
+      kind: "panel",
+      label: "Open " + TAB_LABEL[t] + " panel",
+      hint: "",
+      run: () => showTab(t),
+    }),
   );
   return cmds;
 }
@@ -1240,7 +1374,13 @@ export function paletteItems() {
   const s = getState();
   const query = s.palette.query.trim().toLowerCase();
   const items = [];
-  if (query && s.curRepo) items.push({ kind: "ask", label: `Build context for “${s.palette.query.trim()}”`, hint: "enter", value: s.palette.query.trim() });
+  if (query && s.curRepo)
+    items.push({
+      kind: "ask",
+      label: `Build context for “${s.palette.query.trim()}”`,
+      hint: "enter",
+      value: s.palette.query.trim(),
+    });
   for (const c of commandList()) {
     if (query && !c.label.toLowerCase().includes(query)) continue;
     items.push(c);
@@ -1249,7 +1389,13 @@ export function paletteItems() {
     for (const f of collectFiles()) {
       const low = f.toLowerCase();
       const base = low.split("/").pop();
-      const rank = base.startsWith(query) ? 0 : base.includes(query) ? 1 : low.includes(query) ? 2 : -1;
+      const rank = base.startsWith(query)
+        ? 0
+        : base.includes(query)
+          ? 1
+          : low.includes(query)
+            ? 2
+            : -1;
       if (rank < 0) continue;
       items.push({ kind: "file", label: f, hint: fileName(f), rank });
     }
@@ -1277,7 +1423,7 @@ export function closePalette() {
 }
 
 export function setPaletteQuery(value) {
-  patchSlice("palette", (p) => ({ query: value, index: 0 }));
+  patchSlice("palette", () => ({ query: value, index: 0 }));
 }
 
 export function setPaletteIndex(index) {

@@ -24,6 +24,7 @@ dist/
 
 # Front-end dependencies (the built page is committed, the tree is not).
 node_modules/
+coverage/
 
 # Windows Explorer metadata and local scratch output.
 desktop.ini

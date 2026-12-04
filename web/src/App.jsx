@@ -44,7 +44,7 @@ import {
   toggleDir,
   toggleLegendType,
   toggleTheme,
-  useExampleQuery,
+  runExampleQuery,
   zoomChart,
   activateTreeRow,
   attachChart,
@@ -158,7 +158,11 @@ const SYMBOLS = {
     <>
       <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none" />
       <path d="M8.8 8.8a4.5 4.5 0 0 0 0 6.4M15.2 8.8a4.5 4.5 0 0 1 0 6.4" />
-      <path d="M5.8 5.8a8.8 8.8 0 0 0 0 12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4" strokeOpacity=".55" strokeWidth="1.3" />
+      <path
+        d="M5.8 5.8a8.8 8.8 0 0 0 0 12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4"
+        strokeOpacity=".55"
+        strokeWidth="1.3"
+      />
     </>
   ),
   "i-close": <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />,
@@ -203,7 +207,13 @@ const SYMBOLS = {
 
 function Icon({ name, className, size }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false" style={size ? { width: size, height: size } : undefined}>
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+      style={size ? { width: size, height: size } : undefined}
+    >
       <use href={"#" + name} />
     </svg>
   );
@@ -211,10 +221,25 @@ function Icon({ name, className, size }) {
 
 function Sprite() {
   return (
-    <svg className="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <svg
+      className="icon-sprite"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
+    >
       {Object.entries(SYMBOLS).map(([id, body]) => (
-        <symbol key={id} id={id} viewBox={id === "i-cube-large" || id === "i-alert-large" ? "0 0 32 32" : "0 0 24 24"}>
-          <g fill="none" stroke="currentColor" strokeWidth={id === "i-cube-large" || id === "i-alert-large" ? 2.1 : 1.7} strokeLinecap="round" strokeLinejoin="round">
+        <symbol
+          key={id}
+          id={id}
+          viewBox={id === "i-cube-large" || id === "i-alert-large" ? "0 0 32 32" : "0 0 24 24"}
+        >
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={id === "i-cube-large" || id === "i-alert-large" ? 2.1 : 1.7}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             {body}
           </g>
         </symbol>
@@ -224,7 +249,13 @@ function Sprite() {
 }
 
 // ── Small helpers ──────────────────────────────────────────────────────
-const STREAM_LABEL = { live: "live", retrying: "retry", snapshot: "snapshot", offline: "offline", paused: "paused" };
+const STREAM_LABEL = {
+  live: "live",
+  retrying: "retry",
+  snapshot: "snapshot",
+  offline: "offline",
+  paused: "paused",
+};
 
 function highlight(text, q) {
   if (!q) return text;
@@ -247,7 +278,12 @@ function buildRows(tree, filter, collapsed) {
   const q = filter.trim().toLowerCase();
   const hasMatch = (n) => {
     if (!q) return true;
-    if (String(n.name || "").toLowerCase().includes(q)) return true;
+    if (
+      String(n.name || "")
+        .toLowerCase()
+        .includes(q)
+    )
+      return true;
     return (n.children || []).some(hasMatch);
   };
   const rows = [];
@@ -273,9 +309,13 @@ function Topbar() {
   return (
     <header className="topbar">
       <div className="brand">
-        <div className="brand-mark" aria-hidden="true">✦</div>
+        <div className="brand-mark" aria-hidden="true">
+          ✦
+        </div>
         <div>
-          <h1 className="brand-name">ASTRA<em>CORE</em></h1>
+          <h1 className="brand-name">
+            ASTRA<em>CORE</em>
+          </h1>
           <span className="brand-sub">Repository Observatory</span>
         </div>
       </div>
@@ -394,18 +434,36 @@ function Stats() {
   const files = repos.reduce((a, x) => a + (x.files || 0), 0);
   const nodes = repos.reduce((a, x) => a + (x.nodes || 0), 0);
   const edges = repos.reduce((a, x) => a + (x.edges || 0), 0);
-  const last = repos.length ? repos.map((r) => r.last_indexed).filter(Boolean).sort().pop() : null;
+  const last = repos.length
+    ? repos
+        .map((r) => r.last_indexed)
+        .filter(Boolean)
+        .sort()
+        .pop()
+    : null;
   const warnings = repos.flatMap((r) => (r.warnings || []).map((w) => `${r.name}: ${w}`));
   const failed = repos.filter((r) => r.status === "failed");
   const active = repos.filter((r) => r.status === "active").length;
   const bad = warnings.length + failed.length;
   return (
     <section className="stats" id="metricsRow" aria-label="Overview statistics">
-      <StatCard index="01" label="Repositories" value={repos.length} sub={`${active} active`} delay={0} />
+      <StatCard
+        index="01"
+        label="Repositories"
+        value={repos.length}
+        sub={`${active} active`}
+        delay={0}
+      />
       <StatCard index="02" label="Files indexed" value={files} sub="full corpus" delay={1} />
       <StatCard index="03" label="Graph nodes" value={nodes} sub="stars on chart" delay={2} />
       <StatCard index="04" label="Graph edges" value={edges} sub="relations traced" delay={3} />
-      <StatCard index="05" label="Last scan" value={last ? ago(last) : "—"} sub="incremental, resumable" delay={4} />
+      <StatCard
+        index="05"
+        label="Last scan"
+        value={last ? ago(last) : "—"}
+        sub="incremental, resumable"
+        delay={4}
+      />
       <StatCard
         index="06"
         label="Index warnings"
@@ -468,10 +526,18 @@ function Explorer() {
         <span className="panel-title">
           <span className="plate-index">01</span>
           <h2 id="expTitle">Explorer</h2>
-          <span className="count" id="explorerCount" title={`${fmt(count)} entries`}>{fmt(count)}</span>
+          <span className="count" id="explorerCount" title={`${fmt(count)} entries`}>
+            {fmt(count)}
+          </span>
         </span>
         <span className="panel-actions">
-          <button className="icon-btn" id="collapseAll" title="Collapse every folder" aria-label="Collapse every folder" onClick={collapseAll}>
+          <button
+            className="icon-btn"
+            id="collapseAll"
+            title="Collapse every folder"
+            aria-label="Collapse every folder"
+            onClick={collapseAll}
+          >
             <Icon name="i-collapse" />
           </button>
           <button
@@ -517,7 +583,9 @@ function Explorer() {
       >
         {busy && !tree ? (
           <div className="sk-row">
-            {Array.from({ length: 9 }, (_, i) => <div className="skeleton" key={i} />)}
+            {Array.from({ length: 9 }, (_, i) => (
+              <div className="skeleton" key={i} />
+            ))}
           </div>
         ) : error ? (
           <div className="empty">
@@ -532,7 +600,9 @@ function Explorer() {
             <div className="empty">
               <Icon name="i-cube-large" />
               <span>No repository open yet.</span>
-              <button className="btn btn-primary btn-sm" onClick={openAddModal}>Add repository</button>
+              <button className="btn btn-primary btn-sm" onClick={openAddModal}>
+                Add repository
+              </button>
             </div>
           )
         ) : !rows.length ? (
@@ -562,7 +632,11 @@ function Explorer() {
                 onFocus={() => setTreeFocus(row.path)}
               >
                 {row.isDir ? (
-                  row.kids ? <Icon name="i-caret" className="caret" /> : <span className="caret" />
+                  row.kids ? (
+                    <Icon name="i-caret" className="caret" />
+                  ) : (
+                    <span className="caret" />
+                  )
                 ) : (
                   <Icon name="i-file" className="glyph" />
                 )}
@@ -585,7 +659,15 @@ function ChartPanel() {
   const tipRef = useRef(null);
   const announceRef = useRef(null);
 
-  useEffect(() => attachChart({ canvas: canvasRef.current, tip: tipRef.current, announce: announceRef.current }), []);
+  useEffect(
+    () =>
+      attachChart({
+        canvas: canvasRef.current,
+        tip: tipRef.current,
+        announce: announceRef.current,
+      }),
+    [],
+  );
 
   const stats = s.graphStats;
   const hidden = s.hiddenTypes;
@@ -603,13 +685,29 @@ function ChartPanel() {
           </span>
         </span>
         <span className="panel-actions">
-          <button className="icon-btn" id="fitBtn" title="Fit all stars in view" aria-label="Fit all stars in view" onClick={fitChart}>
+          <button
+            className="icon-btn"
+            id="fitBtn"
+            title="Fit all stars in view"
+            aria-label="Fit all stars in view"
+            onClick={fitChart}
+          >
             <Icon name="i-fit" />
           </button>
-          <button className="icon-btn" title="Center and reset zoom" onClick={centerChart} aria-label="Center and reset zoom">
+          <button
+            className="icon-btn"
+            title="Center and reset zoom"
+            onClick={centerChart}
+            aria-label="Center and reset zoom"
+          >
             <Icon name="i-center" />
           </button>
-          <button className="icon-btn" title="Re-run the layout" onClick={relayoutChart} aria-label="Re-run the layout">
+          <button
+            className="icon-btn"
+            title="Re-run the layout"
+            onClick={relayoutChart}
+            aria-label="Re-run the layout"
+          >
             <Icon name="i-grid" />
           </button>
         </span>
@@ -645,7 +743,13 @@ function ChartPanel() {
             <Icon name="i-zoom-out" />
           </button>
         </div>
-        <div className="chart-legend" id="graphLegend" role="group" aria-label="Filter star types" hidden={!s.legendTypes.length}>
+        <div
+          className="chart-legend"
+          id="graphLegend"
+          role="group"
+          aria-label="Filter star types"
+          hidden={!s.legendTypes.length}
+        >
           {s.legendTypes.map((type) => {
             const on = !hidden.includes(type);
             return (
@@ -658,14 +762,23 @@ function ChartPanel() {
                 title={`${on ? "Hide" : "Show"} ${type} stars`}
                 onClick={() => toggleLegendType(type)}
               >
-                <span className="legend-dot" style={{ background: s.typeColors?.[type] || "#8891b8" }} />
+                <span
+                  className="legend-dot"
+                  style={{ background: s.typeColors?.[type] || "#8891b8" }}
+                />
                 {type}
               </button>
             );
           })}
         </div>
         <div className="chart-tip" id="chartTip" role="status" aria-live="off" ref={tipRef} />
-        <div className="sr-only" id="chartAnnounce" role="status" aria-live="polite" ref={announceRef} />
+        <div
+          className="sr-only"
+          id="chartAnnounce"
+          role="status"
+          aria-live="polite"
+          ref={announceRef}
+        />
       </div>
     </section>
   );
@@ -690,7 +803,13 @@ function Inspector() {
             title="Copy node identifier"
             aria-label="Copy node identifier"
             hidden={!node}
-            onClick={() => node && navigator.clipboard?.writeText(String(node.id)).then(() => toast("Node ID copied")).catch(() => toast("The browser blocked clipboard access", true))}
+            onClick={() =>
+              node &&
+              navigator.clipboard
+                ?.writeText(String(node.id))
+                .then(() => toast("Node ID copied"))
+                .catch(() => toast("The browser blocked clipboard access", true))
+            }
           >
             <Icon name="i-copy" />
           </button>
@@ -702,24 +821,37 @@ function Inspector() {
             <div className="inspector-kpis">
               <div className="kpi">
                 <div className="kpi-lbl">Links out</div>
-                <div className="kpi-val" id="depCount">{details ? fmt(details.dependency_count) : "…"}</div>
+                <div className="kpi-val" id="depCount">
+                  {details ? fmt(details.dependency_count) : "…"}
+                </div>
               </div>
               <div className="kpi">
                 <div className="kpi-lbl">Links in</div>
-                <div className="kpi-val" id="depOnCount">{details ? fmt(details.dependent_count) : "…"}</div>
+                <div className="kpi-val" id="depOnCount">
+                  {details ? fmt(details.dependent_count) : "…"}
+                </div>
               </div>
             </div>
             <div className="detail-row">
               <span className="detail-lbl">Type</span>
-              <span className="detail-val" style={{ color: s.typeColors?.[typeName(node.type)] || "#8891b8" }}>{typeName(node.type)}</span>
+              <span
+                className="detail-val"
+                style={{ color: s.typeColors?.[typeName(node.type)] || "#8891b8" }}
+              >
+                {typeName(node.type)}
+              </span>
             </div>
             <div className="detail-row">
               <span className="detail-lbl">Name</span>
-              <span className="detail-val accent" title={node.name}>{node.name}</span>
+              <span className="detail-val accent" title={node.name}>
+                {node.name}
+              </span>
             </div>
             <div className="detail-row">
               <span className="detail-lbl">Node ID</span>
-              <span className="detail-val" title={node.id}>{String(node.id).length > 30 ? String(node.id).slice(0, 29) + "…" : node.id}</span>
+              <span className="detail-val" title={node.id}>
+                {String(node.id).length > 30 ? String(node.id).slice(0, 29) + "…" : node.id}
+              </span>
             </div>
             <div className="detail-row">
               <span className="detail-lbl">Repository</span>
@@ -732,7 +864,15 @@ function Inspector() {
                   <br />
                   {details.dependencies?.length ? (
                     details.dependencies.slice(0, 6).map((x) => (
-                      <span key={x.id} className="dep-chip clickable" data-node={x.id} title={x.id} onClick={() => selectNodeById(x.id)}>{x.name}</span>
+                      <span
+                        key={x.id}
+                        className="dep-chip clickable"
+                        data-node={x.id}
+                        title={x.id}
+                        onClick={() => selectNodeById(x.id)}
+                      >
+                        {x.name}
+                      </span>
                     ))
                   ) : (
                     <span className="detail-val">none</span>
@@ -743,7 +883,15 @@ function Inspector() {
                   <br />
                   {details.dependents?.length ? (
                     details.dependents.slice(0, 6).map((x) => (
-                      <span key={x.id} className="dep-chip clickable" data-node={x.id} title={x.id} onClick={() => selectNodeById(x.id)}>{x.name}</span>
+                      <span
+                        key={x.id}
+                        className="dep-chip clickable"
+                        data-node={x.id}
+                        title={x.id}
+                        onClick={() => selectNodeById(x.id)}
+                      >
+                        {x.name}
+                      </span>
                     ))
                   ) : (
                     <span className="detail-val">none</span>
@@ -753,7 +901,9 @@ function Inspector() {
             )}
             {impact && impact.affected_count ? (
               <div className="detail-block">
-                <span className="detail-lbl">Blast radius · {fmt(impact.affected_count)} node(s)</span>
+                <span className="detail-lbl">
+                  Blast radius · {fmt(impact.affected_count)} node(s)
+                </span>
                 <br />
                 {impact.affected.slice(0, 8).map((a) => (
                   <span
@@ -761,7 +911,11 @@ function Inspector() {
                     className="dep-chip clickable"
                     data-node={a.id}
                     title={a.id}
-                    style={{ color: "var(--amber)", borderColor: "color-mix(in srgb,var(--amber) 30%,transparent)", background: "color-mix(in srgb,var(--amber) 10%,transparent)" }}
+                    style={{
+                      color: "var(--amber)",
+                      borderColor: "color-mix(in srgb,var(--amber) 30%,transparent)",
+                      background: "color-mix(in srgb,var(--amber) 10%,transparent)",
+                    }}
                     onClick={() => selectNodeById(a.id)}
                   >
                     {a.name}
@@ -770,7 +924,9 @@ function Inspector() {
               </div>
             ) : null}
             <div className="detail-block">
-              <label className="detail-lbl" htmlFor="pathTarget">Import path from this node</label>
+              <label className="detail-lbl" htmlFor="pathTarget">
+                Import path from this node
+              </label>
               <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
                 <select
                   id="pathTarget"
@@ -780,18 +936,33 @@ function Inspector() {
                   onChange={(e) => setPathTarget(e.target.value)}
                 >
                   <option value="">choose a target…</option>
-                  {graphNodes.filter((x) => x.id !== node.id).slice(0, 60).map((x) => (
-                    <option key={x.id} value={x.id}>{x.name || x.id}</option>
-                  ))}
+                  {graphNodes
+                    .filter((x) => x.id !== node.id)
+                    .slice(0, 60)
+                    .map((x) => (
+                      <option key={x.id} value={x.id}>
+                        {x.name || x.id}
+                      </option>
+                    ))}
                 </select>
-                <button className="btn btn-ghost btn-sm" onClick={() => findPath(pathTarget)}>Find</button>
+                <button className="btn btn-ghost btn-sm" onClick={() => findPath(pathTarget)}>
+                  Find
+                </button>
               </div>
               <div id="pathResult">
                 {pathResult ? (
-                  <div className="patch-meta" style={{ color: pathResult.empty ? "var(--mute)" : undefined }}>
+                  <div
+                    className="patch-meta"
+                    style={{ color: pathResult.empty ? "var(--mute)" : undefined }}
+                  >
                     {pathResult.hops.map((h, i) => (
                       <span key={i}>
-                        {i > 0 && <> <b>→</b> </>}
+                        {i > 0 && (
+                          <>
+                            {" "}
+                            <b>→</b>{" "}
+                          </>
+                        )}
                         {h}
                       </span>
                     ))}
@@ -802,16 +973,36 @@ function Inspector() {
           </>
         ) : pipeline && !pipeline.error ? (
           <>
-            <div className="detail-row"><span className="detail-lbl">Repository</span><span className="detail-val accent">{pipeline.repo}</span></div>
-            <div className="detail-row"><span className="detail-lbl">Pipeline</span><span className="detail-val ok">{pipeline.status}</span></div>
-            <div className="detail-row"><span className="detail-lbl">Files</span><span className="detail-val">{fmt(pipeline.files)}</span></div>
-            <div className="detail-row"><span className="detail-lbl">Nodes</span><span className="detail-val">{fmt(pipeline.nodes)}</span></div>
-            <div className="detail-row"><span className="detail-lbl">Edges</span><span className="detail-val">{fmt(pipeline.edges)}</span></div>
-            <div className="detail-row"><span className="detail-lbl">Last indexed</span><span className="detail-val">{ago(pipeline.last_indexed)}</span></div>
+            <div className="detail-row">
+              <span className="detail-lbl">Repository</span>
+              <span className="detail-val accent">{pipeline.repo}</span>
+            </div>
+            <div className="detail-row">
+              <span className="detail-lbl">Pipeline</span>
+              <span className="detail-val ok">{pipeline.status}</span>
+            </div>
+            <div className="detail-row">
+              <span className="detail-lbl">Files</span>
+              <span className="detail-val">{fmt(pipeline.files)}</span>
+            </div>
+            <div className="detail-row">
+              <span className="detail-lbl">Nodes</span>
+              <span className="detail-val">{fmt(pipeline.nodes)}</span>
+            </div>
+            <div className="detail-row">
+              <span className="detail-lbl">Edges</span>
+              <span className="detail-val">{fmt(pipeline.edges)}</span>
+            </div>
+            <div className="detail-row">
+              <span className="detail-lbl">Last indexed</span>
+              <span className="detail-val">{ago(pipeline.last_indexed)}</span>
+            </div>
             <div className="detail-block">
               <span className="detail-lbl">Tip</span>
               <br />
-              <span className="hint">Click any star to see its links, blast radius and a path to another node.</span>
+              <span className="hint">
+                Click any star to see its links, blast radius and a path to another node.
+              </span>
             </div>
           </>
         ) : pipeline?.error ? (
@@ -821,7 +1012,9 @@ function Inspector() {
             <small>{pipeline.error}</small>
           </div>
         ) : (
-          <div className="empty">{s.curRepo ? "Pick a star to inspect it." : "Add a repository to see pipeline state."}</div>
+          <div className="empty">
+            {s.curRepo ? "Pick a star to inspect it." : "Add a repository to see pipeline state."}
+          </div>
         )}
       </div>
     </section>
@@ -834,7 +1027,14 @@ function ContextPane() {
   const ctx = s.context;
   const inputRef = useRef(null);
   return (
-    <section className={"dock-pane" + (s.activeTab === "context" ? " is-active" : "")} id="tab-context" role="tabpanel" aria-labelledby="tabbtn-context" tabIndex={0} hidden={s.activeTab !== "context"}>
+    <section
+      className={"dock-pane" + (s.activeTab === "context" ? " is-active" : "")}
+      id="tab-context"
+      role="tabpanel"
+      aria-labelledby="tabbtn-context"
+      tabIndex={0}
+      hidden={s.activeTab !== "context"}
+    >
       <div className="ctx-bar">
         <div className="field">
           <Icon name="i-search" />
@@ -859,24 +1059,54 @@ function ContextPane() {
             }}
           />
         </div>
-        <button className="btn btn-primary btn-sm" id="ctxRun" onClick={runContextQuery}>Build context</button>
-        <button className="btn btn-ghost btn-sm" onClick={runAgent} title="Send the query to the configured model and review its proposal">AI review</button>
+        <button className="btn btn-primary btn-sm" id="ctxRun" onClick={runContextQuery}>
+          Build context
+        </button>
+        <button
+          className="btn btn-ghost btn-sm"
+          onClick={runAgent}
+          title="Send the query to the configured model and review its proposal"
+        >
+          AI review
+        </button>
       </div>
       <div className="ctx-stats" id="ctxStats" style={ctx.stats ? undefined : { display: "none" }}>
         {ctx.stats && (
           <>
-            <div className="ctx-stat" title="Estimated prompt tokens for the whole pack. The budget is the cap the pack was built against, not a claim about its size.">
+            <div
+              className="ctx-stat"
+              title="Estimated prompt tokens for the whole pack. The budget is the cap the pack was built against, not a claim about its size."
+            >
               <div className="ctx-stat-lbl">
                 Est. tokens
-                {ctx.stats.truncated && <span title="The pack exceeded its budget, so lower-ranked content was dropped." style={{ color: "var(--amber)" }}> (trimmed)</span>}
+                {ctx.stats.truncated && (
+                  <span
+                    title="The pack exceeded its budget, so lower-ranked content was dropped."
+                    style={{ color: "var(--amber)" }}
+                  >
+                    {" "}
+                    (trimmed)
+                  </span>
+                )}
               </div>
               <div className="ctx-stat-val">
                 {fmt(ctx.stats.tokens)}
-                {ctx.stats.budget ? <span style={{ fontSize: 11, color: "var(--dim)", fontWeight: 400 }}> / {fmt(ctx.stats.budget)}</span> : null}
+                {ctx.stats.budget ? (
+                  <span style={{ fontSize: 11, color: "var(--dim)", fontWeight: 400 }}>
+                    {" "}
+                    / {fmt(ctx.stats.budget)}
+                  </span>
+                ) : null}
               </div>
             </div>
-            <div className="ctx-stat"><div className="ctx-stat-lbl">Nodes</div><div className="ctx-stat-val">{fmt(ctx.stats.nodes)}</div></div>
-            <div className="ctx-stat"><div className="ctx-stat-lbl">Edges</div><div className="ctx-stat-val">{fmt(ctx.stats.edges)}</div></div>
+            <div className="ctx-stat">
+              <div className="ctx-stat-lbl">Nodes</div>
+              <div className="ctx-stat-val">{fmt(ctx.stats.nodes)}</div>
+            </div>
+            <div className="ctx-stat">
+              <div className="ctx-stat-lbl">Edges</div>
+              <div className="ctx-stat-val">{fmt(ctx.stats.edges)}</div>
+            </div>
             <div className="ctx-stat" title="Mean relevance of the files in the pack, 0 to 1.">
               <div className="ctx-stat-lbl">Confidence</div>
               <div className="ctx-stat-val">{Number(ctx.stats.score ?? 0).toFixed(2)}</div>
@@ -887,7 +1117,9 @@ function ContextPane() {
       <div className="ctx-files" id="ctxFiles" aria-busy={ctx.loading ? "true" : "false"}>
         {ctx.loading ? (
           <div className="sk-row">
-            {Array.from({ length: 5 }, (_, i) => <div className="skeleton" key={i} />)}
+            {Array.from({ length: 5 }, (_, i) => (
+              <div className="skeleton" key={i} />
+            ))}
           </div>
         ) : ctx.error ? (
           <div className="empty">
@@ -907,22 +1139,57 @@ function ContextPane() {
               title={`Open ${f.path || f.name} in the patch panel — relevance ${f.rel}`}
               onClick={() => openContextFile(f.path)}
             >
-              <span className="tf-name" title={f.path || f.name}>{f.name}</span>
-              <span className="tf-bar"><span className="tf-fill" style={{ width: `${f.pct}%`, background: f.color, display: "block" }} /></span>
-              <span className="tf-score" style={{ color: f.color }}>{f.pct}%</span>
+              <span className="tf-name" title={f.path || f.name}>
+                {f.name}
+              </span>
+              <span className="tf-bar">
+                <span
+                  className="tf-fill"
+                  style={{ width: `${f.pct}%`, background: f.color, display: "block" }}
+                />
+              </span>
+              <span className="tf-score" style={{ color: f.color }}>
+                {f.pct}%
+              </span>
             </button>
           ))
         ) : !ctx.empty ? (
           <div className="empty">No matching files — try a filename or a symbol from the repo.</div>
         ) : (
           <div className="ctx-empty">
-            <div className="ctx-empty-icon" aria-hidden="true"><Icon name="i-context" /></div>
+            <div className="ctx-empty-icon" aria-hidden="true">
+              <Icon name="i-context" />
+            </div>
             <h3>Ask the index a question</h3>
-            <p>A context pack lists the files the answer was built from, with the token cost, the node count and a confidence score.</p>
+            <p>
+              A context pack lists the files the answer was built from, with the token cost, the
+              node count and a confidence score.
+            </p>
             <div className="ctx-chips">
-              <button type="button" className="chip" data-q="how does patch apply validate an anchor" onClick={() => useExampleQuery("how does patch apply validate an anchor")}>patch apply</button>
-              <button type="button" className="chip" data-q="how does import resolution work" onClick={() => useExampleQuery("how does import resolution work")}>import resolution</button>
-              <button type="button" className="chip" data-q="where is the execution journal recorded" onClick={() => useExampleQuery("where is the execution journal recorded")}>execution journal</button>
+              <button
+                type="button"
+                className="chip"
+                data-q="how does patch apply validate an anchor"
+                onClick={() => runExampleQuery("how does patch apply validate an anchor")}
+              >
+                patch apply
+              </button>
+              <button
+                type="button"
+                className="chip"
+                data-q="how does import resolution work"
+                onClick={() => runExampleQuery("how does import resolution work")}
+              >
+                import resolution
+              </button>
+              <button
+                type="button"
+                className="chip"
+                data-q="where is the execution journal recorded"
+                onClick={() => runExampleQuery("where is the execution journal recorded")}
+              >
+                execution journal
+              </button>
             </div>
           </div>
         )}
@@ -935,53 +1202,112 @@ function MonitorPane() {
   const s = useStore();
   const m = s.monitor;
   return (
-    <section className={s.activeTab === "monitor" ? "dock-pane is-active" : "dock-pane"} id="tab-monitor" role="tabpanel" aria-labelledby="tabbtn-monitor" tabIndex={0} hidden={s.activeTab !== "monitor"}>
+    <section
+      className={s.activeTab === "monitor" ? "dock-pane is-active" : "dock-pane"}
+      id="tab-monitor"
+      role="tabpanel"
+      aria-labelledby="tabbtn-monitor"
+      tabIndex={0}
+      hidden={s.activeTab !== "monitor"}
+    >
       <div className="pane-split three">
         <div className="pane-col">
           <div className="pane-head">
             <h3>Steps</h3>
             <span className="spacer" />
-            <span id="monitorStatus" className="pill" style={{ color: m.tone === "ok" ? "var(--green)" : m.tone === "bad" ? "var(--red)" : m.tone === "warn" ? "var(--amber)" : undefined }}>{m.status}</span>
-            <button className="btn btn-ghost btn-sm" onClick={replayJournal} title="Replay the execution journal through the recorded handlers">Replay</button>
+            <span
+              id="monitorStatus"
+              className="pill"
+              style={{
+                color:
+                  m.tone === "ok"
+                    ? "var(--green)"
+                    : m.tone === "bad"
+                      ? "var(--red)"
+                      : m.tone === "warn"
+                        ? "var(--amber)"
+                        : undefined,
+              }}
+            >
+              {m.status}
+            </span>
+            <button
+              className="btn btn-ghost btn-sm"
+              onClick={replayJournal}
+              title="Replay the execution journal through the recorded handlers"
+            >
+              Replay
+            </button>
           </div>
           <div className="scroll">
             <table className="step-table">
-              <thead><tr><th scope="col">Step</th><th scope="col">Source</th></tr></thead>
+              <thead>
+                <tr>
+                  <th scope="col">Step</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
               <tbody id="stepsBody">
                 {m.steps.length ? (
                   m.steps.map((step, i) => (
                     <tr key={i}>
-                      <td><span className={`step-dot ${step.run ? "run" : "done"}`} />{step.type}</td>
+                      <td>
+                        <span className={`step-dot ${step.run ? "run" : "done"}`} />
+                        {step.type}
+                      </td>
                       <td>{step.source}</td>
                     </tr>
                   ))
                 ) : (
-                  <tr className="step-empty"><td colSpan={2} className="tree-empty">No steps yet — an index or patch run fills this.</td></tr>
+                  <tr className="step-empty">
+                    <td colSpan={2} className="tree-empty">
+                      No steps yet — an index or patch run fills this.
+                    </td>
+                  </tr>
                 )}
               </tbody>
             </table>
           </div>
         </div>
         <div className="pane-col">
-          <div className="pane-head"><h3>Timeline</h3></div>
+          <div className="pane-head">
+            <h3>Timeline</h3>
+          </div>
           <div className="scroll" id="timelineBody">
-            {m.timeline.length ? m.timeline.map((e, i) => (
-              <div className="patch-meta" key={i}>
-                <b>{e.event}</b> · {e.source || ""}
-                {e.detail ? " · " + (typeof e.detail === "string" ? e.detail : JSON.stringify(e.detail).slice(0, 80)) : ""}
-              </div>
-            )) : <div className="empty">No events yet.</div>}
+            {m.timeline.length ? (
+              m.timeline.map((e, i) => (
+                <div className="patch-meta" key={i}>
+                  <b>{e.event}</b> · {e.source || ""}
+                  {e.detail
+                    ? " · " +
+                      (typeof e.detail === "string"
+                        ? e.detail
+                        : JSON.stringify(e.detail).slice(0, 80))
+                    : ""}
+                </div>
+              ))
+            ) : (
+              <div className="empty">No events yet.</div>
+            )}
           </div>
         </div>
         <div className="pane-col">
-          <div className="pane-head"><h3>Journal</h3></div>
+          <div className="pane-head">
+            <h3>Journal</h3>
+          </div>
           <div className="scroll" id="journalBody">
-            {m.journal.length ? m.journal.map((e, i) => (
-              <div className="patch-meta" key={i}>
-                <b>#{fmt(e.sequence)}</b> {e.type || ""}
-                {e.data && Object.keys(e.data).length ? " · " + JSON.stringify(e.data).slice(0, 80) : ""}
-              </div>
-            )) : <div className="empty">No journal entries yet.</div>}
+            {m.journal.length ? (
+              m.journal.map((e, i) => (
+                <div className="patch-meta" key={i}>
+                  <b>#{fmt(e.sequence)}</b> {e.type || ""}
+                  {e.data && Object.keys(e.data).length
+                    ? " · " + JSON.stringify(e.data).slice(0, 80)
+                    : ""}
+                </div>
+              ))
+            ) : (
+              <div className="empty">No journal entries yet.</div>
+            )}
           </div>
         </div>
       </div>
@@ -994,19 +1320,32 @@ function PatchPane() {
   const p = s.patch;
   const visibleLines = p.lines.slice(0, 140);
   return (
-    <section className={s.activeTab === "patch" ? "dock-pane is-active" : "dock-pane"} id="tab-patch" role="tabpanel" aria-labelledby="tabbtn-patch" tabIndex={0} hidden={s.activeTab !== "patch"}>
+    <section
+      className={s.activeTab === "patch" ? "dock-pane is-active" : "dock-pane"}
+      id="tab-patch"
+      role="tabpanel"
+      aria-labelledby="tabbtn-patch"
+      tabIndex={0}
+      hidden={s.activeTab !== "patch"}
+    >
       <div className="scroll" id="patchBody" aria-busy={p.loading ? "true" : "false"}>
         {p.loading ? (
           <div className="empty">Loading {fileName(p.file)}…</div>
         ) : p.error ? (
-          <div className="empty">Could not load this file.<br /><small>{p.error}</small></div>
+          <div className="empty">
+            Could not load this file.
+            <br />
+            <small>{p.error}</small>
+          </div>
         ) : !p.file ? (
           <div className="empty">Open a file in the Explorer to review it.</div>
         ) : p.message ? (
           <div className="empty">{p.message}</div>
         ) : (
           <>
-            <div className="patch-meta">{fileName(p.file)} · {fmt(p.total)} lines</div>
+            <div className="patch-meta">
+              {fileName(p.file)} · {fmt(p.total)} lines
+            </div>
             <div className="diff-block">
               {visibleLines.map((l, i) => {
                 const kind = l.type === "add" ? "add" : l.type === "del" ? "del" : "ctx";
@@ -1018,29 +1357,61 @@ function PatchPane() {
                 );
               })}
             </div>
-            <label className="patch-lbl" htmlFor="patchOld">Find</label>
-            <textarea id="patchOld" className="patch-ta" rows={3} placeholder="the exact text to replace" value={p.oldText} onChange={(e) => setPatchText("oldText", e.target.value)} />
-            <label className="patch-lbl" htmlFor="patchNew">Replace with</label>
-            <textarea id="patchNew" className="patch-ta" rows={3} placeholder="leave empty to delete" value={p.newText} onChange={(e) => setPatchText("newText", e.target.value)} />
+            <label className="patch-lbl" htmlFor="patchOld">
+              Find
+            </label>
+            <textarea
+              id="patchOld"
+              className="patch-ta"
+              rows={3}
+              placeholder="the exact text to replace"
+              value={p.oldText}
+              onChange={(e) => setPatchText("oldText", e.target.value)}
+            />
+            <label className="patch-lbl" htmlFor="patchNew">
+              Replace with
+            </label>
+            <textarea
+              id="patchNew"
+              className="patch-ta"
+              rows={3}
+              placeholder="leave empty to delete"
+              value={p.newText}
+              onChange={(e) => setPatchText("newText", e.target.value)}
+            />
             <div id="patchAnalysis">
               {p.analysis ? (
                 <>
-                  <div className={`patch-risk ${p.analysis.risk_level === "high" ? "is-high" : "is-low"}`}>
-                    <span>risk <b>{p.analysis.risk_level || "low"}</b></span>
+                  <div
+                    className={`patch-risk ${p.analysis.risk_level === "high" ? "is-high" : "is-low"}`}
+                  >
+                    <span>
+                      risk <b>{p.analysis.risk_level || "low"}</b>
+                    </span>
                     <span>score {fmt(p.analysis.risk_score)}</span>
                     <span>confidence {Number(p.analysis.confidence ?? 0).toFixed(2)}</span>
                     <span>{fmt(p.analysis.dependency_impact?.downstream ?? 0)} dependents</span>
                   </div>
-                  <div className="patch-meta">added {(p.analysis.ast_diff?.added_symbols || []).join(", ") || "none"}</div>
-                  <div className="patch-meta">removed {(p.analysis.ast_diff?.removed_symbols || []).join(", ") || "none"}</div>
-                  <div className="patch-meta">modified {(p.analysis.ast_diff?.modified_symbols || []).join(", ") || "none"}</div>
+                  <div className="patch-meta">
+                    added {(p.analysis.ast_diff?.added_symbols || []).join(", ") || "none"}
+                  </div>
+                  <div className="patch-meta">
+                    removed {(p.analysis.ast_diff?.removed_symbols || []).join(", ") || "none"}
+                  </div>
+                  <div className="patch-meta">
+                    modified {(p.analysis.ast_diff?.modified_symbols || []).join(", ") || "none"}
+                  </div>
                 </>
               ) : p.analysisError ? (
-                <div className="patch-meta" style={{ color: "var(--amber)" }}>{p.analysisError}</div>
+                <div className="patch-meta" style={{ color: "var(--amber)" }}>
+                  {p.analysisError}
+                </div>
               ) : null}
             </div>
             <div className="patch-actions">
-              <button className="btn btn-ghost btn-sm" onClick={analyzePatch}>Analyse</button>
+              <button className="btn btn-ghost btn-sm" onClick={analyzePatch}>
+                Analyse
+              </button>
               <button
                 className="btn btn-primary btn-sm"
                 id="patchApplyBtn"
@@ -1050,7 +1421,9 @@ function PatchPane() {
               >
                 Apply patch
               </button>
-              <button className="btn btn-ghost btn-sm" onClick={() => loadDiff(p.file)}>Refresh</button>
+              <button className="btn btn-ghost btn-sm" onClick={() => loadDiff(p.file)}>
+                Refresh
+              </button>
             </div>
           </>
         )}
@@ -1063,7 +1436,14 @@ function ProposalPane() {
   const s = useStore();
   const agent = s.agent;
   return (
-    <section className={s.activeTab === "proposal" ? "dock-pane is-active" : "dock-pane"} id="tab-proposal" role="tabpanel" aria-labelledby="tabbtn-proposal" tabIndex={0} hidden={s.activeTab !== "proposal"}>
+    <section
+      className={s.activeTab === "proposal" ? "dock-pane is-active" : "dock-pane"}
+      id="tab-proposal"
+      role="tabpanel"
+      aria-labelledby="tabbtn-proposal"
+      tabIndex={0}
+      hidden={s.activeTab !== "proposal"}
+    >
       <div className="pane-split">
         <div className="pane-col">
           <div className="pane-head">
@@ -1075,14 +1455,22 @@ function ProposalPane() {
             id="agentReply"
             className="patch-ta grow"
             rows={4}
-            placeholder={'{"edits":[{"path":"pkg/billing.py","old_text":"...","new_text":"...","reason":"..."}]}'}
+            placeholder={
+              '{"edits":[{"path":"pkg/billing.py","old_text":"...","new_text":"...","reason":"..."}]}'
+            }
             value={s.agentReply}
             onChange={(e) => setAgentReply(e.target.value)}
           />
-          <div className="patch-actions"><button className="btn btn-primary btn-sm" onClick={reviewProposal}>Review proposal</button></div>
+          <div className="patch-actions">
+            <button className="btn btn-primary btn-sm" onClick={reviewProposal}>
+              Review proposal
+            </button>
+          </div>
         </div>
         <div className="pane-col">
-          <div className="pane-head"><h3>Review</h3></div>
+          <div className="pane-head">
+            <h3>Review</h3>
+          </div>
           <div className="scroll" id="agentResult">
             {agent ? (
               agent.review ? (
@@ -1091,15 +1479,28 @@ function ProposalPane() {
                 <div className="agent-live">
                   <div className="agent-live-head">
                     <span id="agentPhase">{agent.phase || "Building context…"}</span>
-                    <button className="btn btn-ghost btn-sm" type="button" onClick={stopAgent}>Stop</button>
+                    <button className="btn btn-ghost btn-sm" type="button" onClick={stopAgent}>
+                      Stop
+                    </button>
                   </div>
-                  <pre className="code-block agent-reply" id="agentLiveReply" aria-live="polite" aria-busy="true">{agent.live}</pre>
+                  <pre
+                    className="code-block agent-reply"
+                    id="agentLiveReply"
+                    aria-live="polite"
+                    aria-busy="true"
+                  >
+                    {agent.live}
+                  </pre>
                 </div>
               ) : agent.stopped ? (
                 <div className="empty">AI review stopped.</div>
               ) : agent.error ? (
                 <>
-                  <div className="empty">AI review failed.<br /><small>{agent.error}</small></div>
+                  <div className="empty">
+                    AI review failed.
+                    <br />
+                    <small>{agent.error}</small>
+                  </div>
                   {agent.live ? <pre className="code-block">{agent.live}</pre> : null}
                 </>
               ) : agent.live ? (
@@ -1121,8 +1522,14 @@ function Review({ result }) {
   if (result.status !== "reviewed") {
     return (
       <>
-        <div className="patch-risk is-high"><span>{result.status}</span></div>
-        {(result.warnings || []).map((w, i) => <div className="patch-meta" key={i}>{w}</div>)}
+        <div className="patch-risk is-high">
+          <span>{result.status}</span>
+        </div>
+        {(result.warnings || []).map((w, i) => (
+          <div className="patch-meta" key={i}>
+            {w}
+          </div>
+        ))}
       </>
     );
   }
@@ -1131,8 +1538,12 @@ function Review({ result }) {
   return (
     <>
       <div className={`patch-risk ${result.risk === "high" ? "is-high" : "is-low"}`}>
-        <span>review <b>{result.status}</b></span>
-        <span>risk <b>{result.risk}</b></span>
+        <span>
+          review <b>{result.status}</b>
+        </span>
+        <span>
+          risk <b>{result.risk}</b>
+        </span>
         <span>confidence {fmt(Math.round((result.confidence || 0) * 100))}%</span>
         <span>{fmt(edits.length)} edit(s)</span>
         <span>{fmt(result.downstream ?? 0)} dependents</span>
@@ -1143,8 +1554,15 @@ function Review({ result }) {
           {e.reason ? " · " + e.reason : ""}
         </div>
       ))}
-      {(result.warnings || []).map((w, i) => <div className="patch-meta" key={i} style={{ color: "var(--amber)" }}>{w}</div>)}
-      <div className="patch-meta">{fmt(context.nodes)} context nodes · {fmt(context.tokens)} / {fmt(context.token_budget)} tokens</div>
+      {(result.warnings || []).map((w, i) => (
+        <div className="patch-meta" key={i} style={{ color: "var(--amber)" }}>
+          {w}
+        </div>
+      ))}
+      <div className="patch-meta">
+        {fmt(context.nodes)} context nodes · {fmt(context.tokens)} / {fmt(context.token_budget)}{" "}
+        tokens
+      </div>
       <div className="patch-meta" style={{ marginTop: ".4rem" }}>
         Nothing was changed on disk. Apply with <code>astra apply</code> after saving the proposal.
       </div>
@@ -1164,41 +1582,81 @@ function RuntimePane() {
   const memory = s.runtime.memoryMb || 0;
   const checks = Object.entries(health.components || {});
   return (
-    <section className={s.activeTab === "runtime" ? "dock-pane is-active" : "dock-pane"} id="tab-runtime" role="tabpanel" aria-labelledby="tabbtn-runtime" tabIndex={0} hidden={s.activeTab !== "runtime"}>
+    <section
+      className={s.activeTab === "runtime" ? "dock-pane is-active" : "dock-pane"}
+      id="tab-runtime"
+      role="tabpanel"
+      aria-labelledby="tabbtn-runtime"
+      tabIndex={0}
+      hidden={s.activeTab !== "runtime"}
+    >
       <div className="mini-grid" id="runtimeGrid">
         <div className="mini-card">
           <div className="mini-title">Graph Store</div>
-          <div className="mini-row"><span className="mini-lbl">Health</span><span className={`mini-val ${health.status === "healthy" ? "ok" : "warn"}`}>{health.status || "unknown"}</span></div>
-          <div className="mini-row"><span className="mini-lbl">Backend</span><span className="mini-val">{backends}</span></div>
+          <div className="mini-row">
+            <span className="mini-lbl">Health</span>
+            <span className={`mini-val ${health.status === "healthy" ? "ok" : "warn"}`}>
+              {health.status || "unknown"}
+            </span>
+          </div>
+          <div className="mini-row">
+            <span className="mini-lbl">Backend</span>
+            <span className="mini-val">{backends}</span>
+          </div>
           {checks.length > 0 && (
             <div className="mini-row">
               <span className="mini-lbl">Checks</span>
               <span className="mini-val">
-                {checks.map(([k, v]) => <span className="dep-chip" key={k}>{k}: {v && typeof v === "object" ? v.status || JSON.stringify(v) : v}</span>)}
+                {checks.map(([k, v]) => (
+                  <span className="dep-chip" key={k}>
+                    {k}: {v && typeof v === "object" ? v.status || JSON.stringify(v) : v}
+                  </span>
+                ))}
               </span>
             </div>
           )}
         </div>
         <div className="mini-card">
           <div className="mini-title">Storage</div>
-          <div className="mini-row"><span className="mini-lbl">Nodes</span><span className="mini-val">{fmt(nodes)}</span></div>
-          <div className="mini-row"><span className="mini-lbl">Edges</span><span className="mini-val">{fmt(edges)}</span></div>
+          <div className="mini-row">
+            <span className="mini-lbl">Nodes</span>
+            <span className="mini-val">{fmt(nodes)}</span>
+          </div>
+          <div className="mini-row">
+            <span className="mini-lbl">Edges</span>
+            <span className="mini-val">{fmt(edges)}</span>
+          </div>
         </div>
         <div className="mini-card">
           <div className="mini-title">Parsers</div>
-          <div className="mini-row"><span className="mini-lbl">Languages</span><span className="mini-val">{langs.length}</span></div>
-          <div className="mini-row"><span className="mini-lbl">Extensions</span><span className="mini-val">{exts.length}</span></div>
+          <div className="mini-row">
+            <span className="mini-lbl">Languages</span>
+            <span className="mini-val">{langs.length}</span>
+          </div>
+          <div className="mini-row">
+            <span className="mini-lbl">Extensions</span>
+            <span className="mini-val">{exts.length}</span>
+          </div>
           <div className="mini-row">
             <span className="mini-lbl">List</span>
             <span className="mini-val" title={langs.join(", ")}>
-              {langs.slice(0, 3).join(", ")}{langs.length > 3 ? ` +${langs.length - 3}` : ""}
+              {langs.slice(0, 3).join(", ")}
+              {langs.length > 3 ? ` +${langs.length - 3}` : ""}
             </span>
           </div>
         </div>
         <div className="mini-card" style={{ gridColumn: "1/-1" }}>
           <div className="mini-title">Process memory</div>
-          <div className="mini-row"><span className="mini-lbl">RSS</span><span className="mini-val">{(memory / 1024).toFixed(2)} GB</span></div>
-          <div className="mem-gauge"><div className="mem-fill" style={{ width: `${Math.min(100, (memory / 16384) * 100)}%` }} /></div>
+          <div className="mini-row">
+            <span className="mini-lbl">RSS</span>
+            <span className="mini-val">{(memory / 1024).toFixed(2)} GB</span>
+          </div>
+          <div className="mem-gauge">
+            <div
+              className="mem-fill"
+              style={{ width: `${Math.min(100, (memory / 16384) * 100)}%` }}
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -1240,14 +1698,44 @@ function TelemetryPane() {
   const s = useStore();
   const perf = s.perf;
   return (
-    <section className={s.activeTab === "telemetry" ? "dock-pane is-active" : "dock-pane"} id="tab-telemetry" role="tabpanel" aria-labelledby="tabbtn-telemetry" tabIndex={0} hidden={s.activeTab !== "telemetry"}>
+    <section
+      className={s.activeTab === "telemetry" ? "dock-pane is-active" : "dock-pane"}
+      id="tab-telemetry"
+      role="tabpanel"
+      aria-labelledby="tabbtn-telemetry"
+      tabIndex={0}
+      hidden={s.activeTab !== "telemetry"}
+    >
       <div className="perf-grid" id="perfGrid">
-        <PerfCard label="Parse" value={perf.parse.at(-1)} suffix="ms" color="#63d3ea" values={perf.parse} digits={1} />
-        <PerfCard label="Graph Query" value={perf.query.at(-1)} suffix="ms" color="#9d7bff" values={perf.query} digits={1} />
-        <PerfCard label="Context Build" value={perf.context.at(-1)} suffix="ms" color="#d9a84e" values={perf.context} digits={0} />
+        <PerfCard
+          label="Parse"
+          value={perf.parse.at(-1)}
+          suffix="ms"
+          color="#63d3ea"
+          values={perf.parse}
+          digits={1}
+        />
+        <PerfCard
+          label="Graph Query"
+          value={perf.query.at(-1)}
+          suffix="ms"
+          color="#9d7bff"
+          values={perf.query}
+          digits={1}
+        />
+        <PerfCard
+          label="Context Build"
+          value={perf.context.at(-1)}
+          suffix="ms"
+          color="#d9a84e"
+          values={perf.context}
+          digits={0}
+        />
         <div className="perf-card">
           <div className="perf-title">Uptime Signal</div>
-          <div className="perf-val" style={{ color: "var(--green)" }}>● LIVE</div>
+          <div className="perf-val" style={{ color: "var(--green)" }}>
+            ● LIVE
+          </div>
           <Sparkline values={[1, 1, 1]} color="#5bd692" flat />
         </div>
       </div>
@@ -1259,7 +1747,10 @@ function PerfCard({ label, value, suffix, color, values, digits }) {
   return (
     <div className="perf-card">
       <div className="perf-title">{label}</div>
-      <div className="perf-val">{Number(value ?? 0).toFixed(digits)}{suffix}</div>
+      <div className="perf-val">
+        {Number(value ?? 0).toFixed(digits)}
+        {suffix}
+      </div>
       <Sparkline values={values} color={color} />
     </div>
   );
@@ -1269,14 +1760,23 @@ function SignalsPane() {
   const s = useStore();
   const events = s.events;
   return (
-    <section className={s.activeTab === "signals" ? "dock-pane is-active" : "dock-pane"} id="tab-signals" role="tabpanel" aria-labelledby="tabbtn-signals" tabIndex={0} hidden={s.activeTab !== "signals"}>
+    <section
+      className={s.activeTab === "signals" ? "dock-pane is-active" : "dock-pane"}
+      id="tab-signals"
+      role="tabpanel"
+      aria-labelledby="tabbtn-signals"
+      tabIndex={0}
+      hidden={s.activeTab !== "signals"}
+    >
       <div className="scroll" id="eventsBody">
         {events.length && events[0]?.error ? (
           <div className="empty">
             Could not read the signal log.
             <br />
             <small>{events[0].error}</small>
-            <button className="btn btn-ghost btn-sm" onClick={loadEvents}>Retry</button>
+            <button className="btn btn-ghost btn-sm" onClick={loadEvents}>
+              Retry
+            </button>
           </div>
         ) : events.length ? (
           <div className="events-list">
@@ -1337,7 +1837,11 @@ function Dock() {
             return (
               <button
                 key={slug}
-                className={"dock-tab" + (on ? " is-active" : "") + (slug === "signals" && badges ? " has-new" : "")}
+                className={
+                  "dock-tab" +
+                  (on ? " is-active" : "") +
+                  (slug === "signals" && badges ? " has-new" : "")
+                }
                 role="tab"
                 id={`tabbtn-${slug}`}
                 aria-controls={`tab-${slug}`}
@@ -1353,7 +1857,9 @@ function Dock() {
             );
           })}
         </div>
-        <div className="dock-meta" id="dockMeta">{hints[s.activeTab] || ""}</div>
+        <div className="dock-meta" id="dockMeta">
+          {hints[s.activeTab] || ""}
+        </div>
       </div>
       <div className="dock-panes">
         <ContextPane />
@@ -1386,16 +1892,40 @@ function Footer() {
   return (
     <footer className="statusbar">
       <span className="live">
-        <span className={`dot ${health.status === "healthy" ? "ok" : health.status ? "warn" : ""}`} id="footHealthDot" />
+        <span
+          className={`dot ${health.status === "healthy" ? "ok" : health.status ? "warn" : ""}`}
+          id="footHealthDot"
+        />
         <span id="footHealth">{health.status ? "runtime " + health.status : "connecting…"}</span>
       </span>
       <span className="sep" aria-hidden="true" />
       <span id="footRepo">{s.curRepo ? s.curRepo.name : "no repository"}</span>
       <span className="sep" aria-hidden="true" />
-      <span id="footGraph">{s.curRepo ? `${fmt(s.curRepo.nodes || 0)} nodes · ${fmt(s.curRepo.edges || 0)} edges` : "graph idle"}</span>
+      <span id="footGraph">
+        {s.curRepo
+          ? `${fmt(s.curRepo.nodes || 0)} nodes · ${fmt(s.curRepo.edges || 0)} edges`
+          : "graph idle"}
+      </span>
       <span className="foot-right">
-        <span id="footStream" style={{ color: stream === "live" ? "var(--green)" : stream === "retrying" ? "var(--amber)" : stream === "snapshot" ? "var(--gold)" : "var(--mute)" }}>stream: {stream}</span>
-        <span className="kbd-hint"><kbd>Ctrl</kbd><kbd>K</kbd> search · <kbd>1</kbd>–<kbd>7</kbd> panels</span>
+        <span
+          id="footStream"
+          style={{
+            color:
+              stream === "live"
+                ? "var(--green)"
+                : stream === "retrying"
+                  ? "var(--amber)"
+                  : stream === "snapshot"
+                    ? "var(--gold)"
+                    : "var(--mute)",
+          }}
+        >
+          stream: {stream}
+        </span>
+        <span className="kbd-hint">
+          <kbd>Ctrl</kbd>
+          <kbd>K</kbd> search · <kbd>1</kbd>–<kbd>7</kbd> panels
+        </span>
       </span>
     </footer>
   );
@@ -1406,14 +1936,26 @@ function AddModal() {
   const s = useStore();
   const [path, setPath] = useState("");
   return (
-    <div className={"modal" + (s.addOpen ? " open" : "")} id="mAdd" role="dialog" aria-modal="true" aria-labelledby="mAddTitle">
+    <div
+      className={"modal" + (s.addOpen ? " open" : "")}
+      id="mAdd"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mAddTitle"
+    >
       <div className="modal-box">
         <div className="modal-hd">
-          <span className="modal-title" id="mAddTitle">Add repository</span>
-          <button className="icon-btn" onClick={closeAddModal} aria-label="Close"><Icon name="i-close" /></button>
+          <span className="modal-title" id="mAddTitle">
+            Add repository
+          </span>
+          <button className="icon-btn" onClick={closeAddModal} aria-label="Close">
+            <Icon name="i-close" />
+          </button>
         </div>
         <div className="form-group">
-          <label className="form-label" htmlFor="repoPathInput">Local path</label>
+          <label className="form-label" htmlFor="repoPathInput">
+            Local path
+          </label>
           <input
             className="form-input"
             type="text"
@@ -1429,11 +1971,17 @@ function AddModal() {
               }
             }}
           />
-          <div className="form-hint">The folder is registered and indexed in place. Nothing is copied or uploaded.</div>
+          <div className="form-hint">
+            The folder is registered and indexed in place. Nothing is copied or uploaded.
+          </div>
         </div>
         <div className="modal-actions">
-          <button className="btn btn-ghost" onClick={closeAddModal}>Cancel</button>
-          <button className="btn btn-primary" onClick={() => addRepo(path).then(() => setPath(""))}>Index &amp; open</button>
+          <button className="btn btn-ghost" onClick={closeAddModal}>
+            Cancel
+          </button>
+          <button className="btn btn-primary" onClick={() => addRepo(path).then(() => setPath(""))}>
+            Index &amp; open
+          </button>
         </div>
       </div>
     </div>
@@ -1453,14 +2001,26 @@ function ProviderModal() {
   }, [p.open]);
   const needsKey = p.config.provider !== "openai-compatible";
   return (
-    <div className={"modal" + (p.open ? " open" : "")} id="mProvider" role="dialog" aria-modal="true" aria-labelledby="mProviderTitle">
+    <div
+      className={"modal" + (p.open ? " open" : "")}
+      id="mProvider"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mProviderTitle"
+    >
       <div className="modal-box" aria-busy={p.busy ? "true" : "false"}>
         <div className="modal-hd">
-          <span className="modal-title" id="mProviderTitle">Model provider</span>
-          <button className="icon-btn" onClick={closeProviderModal} aria-label="Close"><Icon name="i-close" /></button>
+          <span className="modal-title" id="mProviderTitle">
+            Model provider
+          </span>
+          <button className="icon-btn" onClick={closeProviderModal} aria-label="Close">
+            <Icon name="i-close" />
+          </button>
         </div>
         <div className="form-group">
-          <label className="form-label" htmlFor="providerKind">Provider protocol</label>
+          <label className="form-label" htmlFor="providerKind">
+            Provider protocol
+          </label>
           <select
             className="form-input"
             id="providerKind"
@@ -1475,38 +2035,94 @@ function ProviderModal() {
             <option value="anthropic">Anthropic Messages API</option>
             <option value="google">Google Gemini API</option>
           </select>
-          <div className="form-hint">Works with OpenAI, OpenRouter, Groq, Together, DeepSeek and local Ollama endpoints that expose /v1/chat/completions.</div>
+          <div className="form-hint">
+            Works with OpenAI, OpenRouter, Groq, Together, DeepSeek and local Ollama endpoints that
+            expose /v1/chat/completions.
+          </div>
         </div>
         <div className="form-group">
-          <label className="form-label" htmlFor="providerBaseUrl">Base URL</label>
-          <input className="form-input" type="url" id="providerBaseUrl" value={p.config.base_url} disabled={p.busy} autoComplete="url" onChange={(e) => setProviderField("base_url", e.target.value)} />
+          <label className="form-label" htmlFor="providerBaseUrl">
+            Base URL
+          </label>
+          <input
+            className="form-input"
+            type="url"
+            id="providerBaseUrl"
+            value={p.config.base_url}
+            disabled={p.busy}
+            autoComplete="url"
+            onChange={(e) => setProviderField("base_url", e.target.value)}
+          />
         </div>
         <div className="form-group">
-          <label className="form-label" htmlFor="providerModel">Model ID</label>
-          <input className="form-input" type="text" id="providerModel" value={p.config.model} disabled={p.busy} autoComplete="off" onChange={(e) => setProviderField("model", e.target.value)} />
+          <label className="form-label" htmlFor="providerModel">
+            Model ID
+          </label>
+          <input
+            className="form-input"
+            type="text"
+            id="providerModel"
+            value={p.config.model}
+            disabled={p.busy}
+            autoComplete="off"
+            onChange={(e) => setProviderField("model", e.target.value)}
+          />
         </div>
         <div className="form-group">
-          <label className="form-label" htmlFor="providerApiKey">API key</label>
+          <label className="form-label" htmlFor="providerApiKey">
+            API key
+          </label>
           <input
             className="form-input"
             type="password"
             id="providerApiKey"
-            placeholder={needsKey ? "Required for this protocol" : "Leave blank to keep the saved key"}
+            placeholder={
+              needsKey ? "Required for this protocol" : "Leave blank to keep the saved key"
+            }
             autoComplete="new-password"
             value={apiKey}
             disabled={p.busy}
             onChange={(e) => setApiKey(e.target.value)}
           />
-          <div className="form-hint" id="providerKeyState">{p.keyState || "The key is sent to this local server and never returned to the browser."}</div>
+          <div className="form-hint" id="providerKeyState">
+            {p.keyState ||
+              "The key is sent to this local server and never returned to the browser."}
+          </div>
         </div>
-        <label className="form-label" style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
-          <input type="checkbox" id="providerClearKey" checked={clearKey} disabled={p.busy} onChange={(e) => setClearKey(e.target.checked)} /> Remove saved API key
+        <label
+          className="form-label"
+          style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}
+        >
+          <input
+            type="checkbox"
+            id="providerClearKey"
+            checked={clearKey}
+            disabled={p.busy}
+            onChange={(e) => setClearKey(e.target.checked)}
+          />{" "}
+          Remove saved API key
         </label>
-        <div id="providerMessage" className="form-hint" role="status" aria-live="polite">{p.message}</div>
+        <div id="providerMessage" className="form-hint" role="status" aria-live="polite">
+          {p.message}
+        </div>
         <div className="modal-actions">
-          <button className="btn btn-ghost" onClick={closeProviderModal}>Close</button>
-          <button className="btn btn-ghost" disabled={p.busy} onClick={() => saveProviderConfig(apiKey, clearKey)}>Save settings</button>
-          <button className="btn btn-primary" disabled={p.busy} onClick={() => testProviderConnection(apiKey, clearKey)}>Save &amp; test</button>
+          <button className="btn btn-ghost" onClick={closeProviderModal}>
+            Close
+          </button>
+          <button
+            className="btn btn-ghost"
+            disabled={p.busy}
+            onClick={() => saveProviderConfig(apiKey, clearKey)}
+          >
+            Save settings
+          </button>
+          <button
+            className="btn btn-primary"
+            disabled={p.busy}
+            onClick={() => testProviderConnection(apiKey, clearKey)}
+          >
+            Save &amp; test
+          </button>
         </div>
       </div>
     </div>
@@ -1586,14 +2202,26 @@ function Palette() {
                 }}
                 onClick={() => runPaletteItem(i)}
               >
-                <span className="pi-kind">{it.kind === "file" ? "file" : it.kind === "panel" ? "panel" : it.kind === "ask" ? "ask" : "action"}</span>
+                <span className="pi-kind">
+                  {it.kind === "file"
+                    ? "file"
+                    : it.kind === "panel"
+                      ? "panel"
+                      : it.kind === "ask"
+                        ? "ask"
+                        : "action"}
+                </span>
                 <span className="pi-label">{it.label}</span>
                 {it.hint ? <span className="pi-hint">{it.hint}</span> : null}
               </div>
             ))
           )}
         </div>
-        <div className="palette-foot"><span>↑ ↓ navigate</span><span>↵ open</span><span>esc close</span></div>
+        <div className="palette-foot">
+          <span>↑ ↓ navigate</span>
+          <span>↵ open</span>
+          <span>esc close</span>
+        </div>
       </div>
     </div>
   );
@@ -1604,7 +2232,13 @@ function Toasts() {
   return (
     <div className="toast" id="toast" role="status" aria-live="polite">
       {s.toasts.map((t) => (
-        <div className={`toast-item${t.err ? " error" : ""}`} key={t.id} onClick={() => dismissToast(t.id)}>{t.msg}</div>
+        <div
+          className={`toast-item${t.err ? " error" : ""}`}
+          key={t.id}
+          onClick={() => dismissToast(t.id)}
+        >
+          {t.msg}
+        </div>
       ))}
     </div>
   );
@@ -1614,14 +2248,38 @@ function TokenExpired() {
   const s = useStore();
   if (!s.tokenExpired) return null;
   return (
-    <div id="tokenExpired" style={{ position: "fixed", inset: 0, zIndex: 9999, display: "grid", placeContent: "center", background: "rgba(6,8,19,.94)", backdropFilter: "blur(6px)", textAlign: "center", padding: "2rem" }}>
+    <div
+      id="tokenExpired"
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 9999,
+        display: "grid",
+        placeContent: "center",
+        background: "rgba(6,8,19,.94)",
+        backdropFilter: "blur(6px)",
+        textAlign: "center",
+        padding: "2rem",
+      }}
+    >
       <div style={{ maxWidth: 460 }}>
         <div style={{ fontSize: "2rem", color: "var(--gold)", marginBottom: ".75rem" }}>✦</div>
-        <h1 style={{ fontSize: "1.1rem", fontWeight: 600, marginBottom: ".6rem" }}>Dashboard access token required</h1>
+        <h1 style={{ fontSize: "1.1rem", fontWeight: 600, marginBottom: ".6rem" }}>
+          Dashboard access token required
+        </h1>
         <p style={{ color: "var(--dim)", fontSize: ".85rem", lineHeight: 1.6 }}>
-          Paste the current token printed in the terminal where SL-AstraCore is running. The token is kept only for this browser tab and is never placed in the address bar.
+          Paste the current token printed in the terminal where SL-AstraCore is running. The token
+          is kept only for this browser tab and is never placed in the address bar.
         </p>
-        <button className="btn btn-primary" style={{ marginTop: "1rem" }} onClick={() => { if (promptForToken()) location.reload(); }}>Enter token</button>
+        <button
+          className="btn btn-primary"
+          style={{ marginTop: "1rem" }}
+          onClick={() => {
+            if (promptForToken()) location.reload();
+          }}
+        >
+          Enter token
+        </button>
       </div>
     </div>
   );
@@ -1680,7 +2338,9 @@ export default function App() {
   return (
     <>
       <Sprite />
-      <a className="skip-link" href="#workspace">Skip to workspace</a>
+      <a className="skip-link" href="#workspace">
+        Skip to workspace
+      </a>
       <div className="wrap">
         <Topbar />
         <Stats />
