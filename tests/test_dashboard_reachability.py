@@ -20,6 +20,7 @@ import pytest
 import dashboard_app as da
 
 REPO = Path(__file__).resolve().parent.parent
+SRC = REPO / "web" / "src"
 HTML = (REPO / "dashboard_real.html").read_text(encoding="utf-8", errors="replace")
 
 
@@ -124,12 +125,24 @@ def test_panel_indices_are_unique():
     assert len(set(numbers)) == len(numbers), f"duplicate panel indices: {numbers}"
 
 
-def test_every_panel_element_exists_in_the_dom():
-    """A getElementById on an id that is not there returns null, silently."""
-    looked_up = set(re.findall(r"getElementById\(\s*[`'\"]([A-Za-z][A-Za-z0-9]*)[`'\"]\s*\)", HTML))
-    assert looked_up, "the page no longer resolves anything by id"
+def test_every_element_exists_for_every_id_the_code_asks_for():
+    """`byId` returns null for a missing id, silently; every asked-for id must exist.
+
+    Since 2.1.0 the lookups are named through `dom.js`, so the list has to come
+    from the source rather than from literal `getElementById("…")` calls in the
+    bundle: the bundler sees `byId(id)` and cannot keep the id as a literal.
+    """
+    looked_up = set()
+    for path in [*SRC.glob("*.js"), *SRC.glob("*.jsx")]:
+        if path.name.endswith(".test.js") or path.name.endswith(".test.jsx"):
+            continue
+        looked_up |= set(
+            re.findall(r'byId\(\s*"([A-Za-z][A-Za-z0-9]*)"', path.read_text(encoding="utf-8"))
+        )
+    assert looked_up, "the React source no longer resolves anything by id"
+    assert "getElementById" in HTML, "the DOM adapter is missing from the built page"
     for element in sorted(looked_up):
-        assert has_attr("id", element), f"getElementById('{element}') has no element in the page"
+        assert has_attr("id", element), f"byId('{element}') has no element in the page"
 
 
 @pytest.mark.parametrize("endpoint", ["/api/patch/analyze", "/api/patch/apply",

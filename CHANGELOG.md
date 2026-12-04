@@ -4,6 +4,44 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-04
+
+Hardening. No user-facing feature and no route change: the dashboard keeps the
+same DOM contract, which is why the browser suite passes unchanged. The release
+is about the things that made a 9.5 claim impossible — no front-end checks, a
+1,659-line component file, DOM access scattered through the controllers, and a
+build that CI never reproduced.
+
+### Front-end tooling that CI actually runs
+
+`web/` now has ESLint (flat config), Prettier, an incremental `tsconfig.json`
+that type-checks the pure modules (`format.js`, `store.js`, `api.js`, `dom.js`)
+with `checkJs` instead of pretending the JSX tree is typed, and Vitest with v8
+coverage thresholds (80% statements/lines/functions, 75% branches). Measured on
+this tree: 54 unit tests, 96.7% statements, 95.7% branches over the checked
+modules. A new CI job runs `npm ci`, lint, formatting, types, tests, `npm run
+build`, and then `git diff --exit-code dashboard_real.html`: a source change
+that was not rebuilt can no longer ship a stale page. `npm audit
+--audit-level=high` and an npm Dependabot entry close the supply-chain gap the
+pip job already covered.
+
+### The dashboard source is split by feature
+
+`App.jsx` went from 1,659 lines to a 100-line shell over `ui.jsx`, `Stats`,
+`Topbar`, `Explorer`, `Workspace`, `Panes`, `Dock`, `Footer` and `Overlays`.
+All imperative DOM access (theme attribute, focus return, the file tree's roving
+tab stop, visibility) moved into `web/src/dom.js`; `controllers.js` no longer
+names `document` at all, and a static test keeps it that way. `ErrorBoundary`
+catches a render fault and shows a readable page instead of unmounting the app.
+
+### Claims turned into tests
+
+- `prefers-reduced-motion: reduce` is measured in computed style in a real
+  browser, with a moving control so a page that never animates cannot pass.
+- `dashboard_real.html` has a raw (420 KB) and gzip (130 KB) budget plus a
+  single-file audit, so the committed bundle cannot quietly double.
+- `web/package.json`'s version is asserted equal to `astra.__version__`.
+
 ## [2.0.0] - 2026-12-04
 
 Dashboard and graph-sample work.

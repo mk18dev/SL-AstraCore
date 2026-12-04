@@ -8,6 +8,18 @@ import { api, SNAPSHOT, snapshotKey, getToken, clearToken, promptForToken } from
 import { createChart } from "./chart.js";
 import { fmt, ago, fileName, typeName, PROVIDER_DEFAULTS, keyAtRestLabel } from "./format.js";
 import { getState, set, patchSlice } from "./store.js";
+import {
+  activeElement,
+  askConfirm,
+  byId,
+  documentBody,
+  documentElement,
+  isPageHidden,
+  onDocument,
+  setThemeAttribute,
+  setThemeColor,
+  treeRows,
+} from "./dom.js";
 
 export const TAB_ORDER = [
   "context",
@@ -46,7 +58,6 @@ let providerReturnFocus = null;
 let lastPointerTrigger = null;
 const perfHistory = { parse: [], query: [], context: [] };
 
-const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s ?? "")
     .replace(/&/g, "&amp;")
@@ -73,7 +84,7 @@ export function dismissToast(id) {
 
 // ── Shell: theme, tabs, footer ─────────────────────────────────────────
 export function applyTheme(theme, persist) {
-  document.documentElement.dataset.theme = theme;
+  setThemeAttribute(theme);
   if (persist) {
     try {
       localStorage.setItem("astra.theme", theme);
@@ -81,8 +92,7 @@ export function applyTheme(theme, persist) {
       /* private mode */
     }
   }
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "light" ? "#f2f4fb" : "#080b16");
+  setThemeColor(theme);
   set({ theme });
 }
 
@@ -177,7 +187,6 @@ export async function loadOverview() {
       if (still) nextRepo = still;
     }
     if (d.parsers) patchSlice("runtime", { parsers: d.parsers });
-    window.curRepo = nextRepo;
     set({ repos: fresh, curRepo: nextRepo });
     if (fresh.length && !nextRepo) {
       let preferred = null;
@@ -206,7 +215,6 @@ export async function loadOverview() {
 
 export async function selectRepo(repo) {
   if (!repo) return;
-  window.curRepo = repo;
   try {
     localStorage.setItem("astra.repo", repo.path);
   } catch {
@@ -266,14 +274,13 @@ export async function removeCurrentRepo() {
   const repo = getState().curRepo;
   if (!repo) return;
   if (
-    !confirm(
+    !askConfirm(
       `Remove ${repo.name} from the index?\n\nThe repository's files are not touched — only this tool's record of them.`,
     )
   )
     return;
   try {
     await api("POST", "/api/repos/remove", { path: repo.path });
-    window.curRepo = null;
     set({ curRepo: null });
     toast(`${repo.name} removed`);
     await loadOverview();
@@ -405,9 +412,10 @@ export function setTreeFocus(path) {
 export function focusTreePath(path) {
   syncExplorer({ focusPath: path });
   requestAnimationFrame(() => {
-    const el = [...document.querySelectorAll(".tree-item")].find((x) => x.dataset.path === path);
+    const rows = treeRows();
+    const el = rows.find((x) => x.dataset.path === path);
     if (el) {
-      [...document.querySelectorAll(".tree-item")].forEach((x) => {
+      rows.forEach((x) => {
         x.tabIndex = -1;
       });
       el.tabIndex = 0;
@@ -872,8 +880,8 @@ export function rememberPointerTrigger(event) {
 }
 
 function returnFocusTarget() {
-  const active = document.activeElement;
-  if (active && active !== document.body && active !== document.documentElement) return active;
+  const active = activeElement();
+  if (active && active !== documentBody() && active !== documentElement()) return active;
   if (lastPointerTrigger && lastPointerTrigger.isConnected) return lastPointerTrigger;
   return null;
 }
@@ -883,9 +891,9 @@ export function focusIfOutside(container, id) {
     if (!container) return;
     const visible = container.classList.contains("open") || !container.hidden;
     if (!visible) return;
-    const active = document.activeElement;
-    if (container.contains(active) && active !== document.body) return;
-    const el = $(id);
+    const active = activeElement();
+    if (container.contains(active) && active !== documentBody()) return;
+    const el = byId(id);
     if (el) el.focus();
   });
 }
@@ -893,7 +901,7 @@ export function focusIfOutside(container, id) {
 export function openAddModal() {
   addReturnFocus = returnFocusTarget();
   set({ addOpen: true });
-  requestAnimationFrame(() => focusIfOutside(document.getElementById("mAdd"), "repoPathInput"));
+  requestAnimationFrame(() => focusIfOutside(byId("mAdd"), "repoPathInput"));
 }
 
 export function closeAddModal() {
@@ -911,7 +919,6 @@ export async function addRepo(path) {
   try {
     const d = await api("POST", "/api/repos/add", { path: path.trim() });
     toast(`Indexed ${d.name}: ${fmt(d.files)} files, ${fmt(d.nodes)} nodes.`);
-    window.curRepo = null;
     set({ curRepo: null });
     await loadOverview();
     const repos = getState().repos;
@@ -930,21 +937,21 @@ export function trapFocus(event, container) {
   if (!items.length) return;
   const first = items[0];
   const last = items[items.length - 1];
-  const inside = container.contains(document.activeElement);
-  if (event.shiftKey && (document.activeElement === first || !inside)) {
+  const inside = container.contains(activeElement());
+  if (event.shiftKey && (activeElement() === first || !inside)) {
     event.preventDefault();
     last.focus();
-  } else if (!event.shiftKey && (document.activeElement === last || !inside)) {
+  } else if (!event.shiftKey && (activeElement() === last || !inside)) {
     event.preventDefault();
     first.focus();
   }
 }
 
 export function openDialog() {
-  const palette = document.getElementById("palette");
+  const palette = byId("palette");
   if (palette && !palette.hidden) return palette;
-  if (getState().addOpen) return document.getElementById("mAdd");
-  if (getState().provider.open) return document.getElementById("mProvider");
+  if (getState().addOpen) return byId("mAdd");
+  if (getState().provider.open) return byId("mProvider");
   return null;
 }
 
@@ -998,9 +1005,7 @@ export async function openProviderModal() {
         ? "Settings loaded."
         : "Configure a model endpoint to enable AI review.",
     });
-    requestAnimationFrame(() =>
-      focusIfOutside(document.getElementById("mProvider"), "providerModel"),
-    );
+    requestAnimationFrame(() => focusIfOutside(byId("mProvider"), "providerModel"));
   } catch (e) {
     if (seq !== providerSeq) return;
     patchSlice("provider", {
@@ -1114,7 +1119,7 @@ export async function runAgent() {
   const query = getState().context.query.trim();
   if (!query) {
     toast("Enter a repository question first.", true);
-    const field = document.getElementById("ctxQuery");
+    const field = byId("ctxQuery");
     if (field) field.focus();
     return;
   }
@@ -1286,7 +1291,7 @@ export async function setupRuntimeStream() {
   }
   let retryDelay = 1000;
   try {
-    while (!document.hidden) {
+    while (!isPageHidden()) {
       if (!getToken() && !promptForToken()) {
         set({ tokenExpired: true });
         break;
@@ -1306,7 +1311,7 @@ export async function setupRuntimeStream() {
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
         let buffer = "";
-        while (!document.hidden) {
+        while (!isPageHidden()) {
           const { value, done } = await reader.read();
           if (done) break;
           buffer += decoder.decode(value, { stream: true });
@@ -1330,8 +1335,8 @@ export async function setupRuntimeStream() {
         }
         reader.releaseLock();
       } catch {
-        setStreamState(document.hidden ? "paused" : "retrying");
-        if (!document.hidden) await new Promise((resolve) => setTimeout(resolve, retryDelay));
+        setStreamState(isPageHidden() ? "paused" : "retrying");
+        if (!isPageHidden()) await new Promise((resolve) => setTimeout(resolve, retryDelay));
         retryDelay = Math.min(retryDelay * 2, 30000);
       }
     }
@@ -1405,10 +1410,10 @@ export function paletteItems() {
 
 export function openPalette(seed) {
   addReturnFocus = null;
-  const palette = document.getElementById("palette");
+  const palette = byId("palette");
   set({ palette: { open: true, query: seed || "", index: 0 } });
   requestAnimationFrame(() => {
-    const box = document.getElementById("palette");
+    const box = byId("palette");
     if (box) focusIfOutside(box, "paletteInput");
   });
   void palette;
@@ -1419,7 +1424,7 @@ export function closePalette() {
   if (!open) return;
   set((s) => ({ palette: { ...s.palette, open: false } }));
   const target = lastPointerTrigger;
-  if (target && target.isConnected && target !== document.body) target.focus();
+  if (target && target.isConnected && target !== documentBody()) target.focus();
 }
 
 export function setPaletteQuery(value) {
@@ -1467,9 +1472,9 @@ export function boot() {
   }
   showTab(TAB_ORDER.includes(savedTab) ? savedTab : "context", { silent: true });
 
-  document.addEventListener("pointerdown", rememberPointerTrigger, true);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) setupRuntimeStream();
+  onDocument("pointerdown", rememberPointerTrigger, true);
+  onDocument("visibilitychange", () => {
+    if (!isPageHidden()) setupRuntimeStream();
   });
 
   setupRuntimeStream();
@@ -1477,19 +1482,19 @@ export function boot() {
   loadEvents();
   loadHealth();
   setInterval(() => {
-    if (!document.hidden) loadEvents();
+    if (!isPageHidden()) loadEvents();
   }, 20000);
   setInterval(() => {
-    if (!document.hidden) loadOverview();
+    if (!isPageHidden()) loadOverview();
   }, 15000);
   setInterval(() => {
-    if (!document.hidden) loadHealth();
+    if (!isPageHidden()) loadHealth();
   }, 15000);
   setInterval(() => {
-    if (!document.hidden) loadMetricsSnapshot();
+    if (!isPageHidden()) loadMetricsSnapshot();
   }, 15000);
   setInterval(() => {
-    if (!document.hidden) loadRepoList();
+    if (!isPageHidden()) loadRepoList();
   }, 30000);
 }
 

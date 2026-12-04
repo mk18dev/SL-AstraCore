@@ -71,9 +71,13 @@ export function clearToken() {
   }
 }
 
-/** @returns {boolean} */
+import { askText } from "./dom.js";
+
+/**
+ * @returns {boolean} whether a token is now present
+ */
 export function promptForToken() {
-  const supplied = window.prompt(
+  const supplied = askText(
     "Paste the dashboard access token printed in the SL-AstraCore terminal:",
   );
   if (!supplied || !supplied.trim()) return false;

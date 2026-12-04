@@ -61,20 +61,25 @@ docker compose up --build     # dashboard on http://localhost:8780
 
 ### Front-end
 
-The dashboard source lives in `web/` (React 19 + Vite). The build inlines
+The dashboard source lives in `web/` (React 19 + Vite, split by feature:
+`App` is a shell over `Topbar`, `Stats`, `Explorer`, `Workspace`, `Panes`,
+`Dock`, `Footer`, `Overlays`; `controllers.js` owns fetching and policy, and
+`dom.js` is the only module that names `document`). The build inlines
 everything into one file, which is committed as `dashboard_real.html` so a
 Python install never needs Node:
 
 ```bash
 cd web
-npm install
+npm ci
+npm run check      # lint, format check, types, unit tests + coverage
 npm run build      # writes ../dashboard_real.html
 ```
 
 `web/build.mjs` moves the inlined bundle to the end of `<body>` and fails the
 build if the `<!--ASTRA_SNAPSHOT-->` marker is missing — that marker is where
 snapshot export injects its data. Serving, snapshot export and the wheel all
-consume the built file, not the source tree.
+consume the built file, not the source tree. CI reproduces the build and fails
+on any diff, so a source change cannot ship a stale page.
 
 ## Quick start
 
@@ -246,19 +251,26 @@ python coverage.py                              # branch coverage + gate
 ```
 
 The codebase is type-clean under mypy and lint-clean under the project Ruff
-ruleset. [CI run 47259552181](https://github.com/mk18dev/SL-AstraCore/actions/runs/47259552181)
-on `99f4aea` is green in all 17 jobs. The matching local v2.0.0 run reported
-**953 passing non-browser tests (6 skipped on Windows, the 9 browser tests
-deselected; the benchmark file runs separately)** plus the same **9 real-browser
-tests on Chromium, Firefox and WebKit**, at **94.8% statement coverage** (6,719 /
-6,999) and **90.4% branch coverage** (1,733 / 1,918) over the `astra/` package.
+ruleset. The dashboard has its own checks under `web/`: ESLint, Prettier,
+`tsc --checkJs` over the pure modules, and 54 Vitest tests at **96.7% statement
+/ 95.7% branch** coverage of `store.js`, `format.js` and `api.js`. The required
+workflow gate includes a job that re-runs all of it, rebuilds the page and fails
+on any diff against the committed `dashboard_real.html`.
+
+The v2.0.0 run measured **953 passing non-browser tests (6 skipped on Windows,
+the 9 browser tests deselected; the benchmark file runs separately)** plus the
+same **9 real-browser tests on Chromium, Firefox and WebKit**, at **94.8%
+statement coverage** (6,719 / 6,999) and **90.4% branch coverage** (1,733 /
+1,918) over the `astra/` package. v2.1.0 re-measured the same 94.8 / 90.4 on the
+hardened tree.
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,
-real-browser dashboard tests on Chromium, Firefox and WebKit, Docker smoke
-tests, CodeQL, and dependency audit. Coverage is measured with `branch=True` on Python 3.12 (Linux) and gated
-at **94% statements / 88% branches**, a little below the measured numbers so an
-unrelated refactor does not fail CI for noise.
+real-browser dashboard tests on Chromium, Firefox and WebKit, the front-end
+checks above, Docker smoke tests, CodeQL, and dependency audit. Coverage is
+measured with `branch=True` on Python 3.12 (Linux) and gated at **94%
+statements / 88% branches**, a little below the measured numbers so an unrelated
+refactor does not fail CI for noise.
 
 The benchmark suite (`tests/test_benchmarks_kpi.py`) runs in its own CI job
 with `STRICT_KPI=1`; it is excluded from the test and coverage jobs because it
