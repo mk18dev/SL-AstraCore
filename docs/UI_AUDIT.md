@@ -11,9 +11,11 @@ the same render matrix on Chromium, Firefox and WebKit.
 The page is now built from `web/src` (React 19 + Vite) and committed as the
 same single-file `dashboard_real.html`. Ids, roles and data attributes are
 unchanged, so the rubric below still applies, and the browser suite that
-produced it was run again on Chromium after the port: every assertion passes,
-including 0 axe violations in both themes, both dialogs, the command palette and
-390x844; no sideways scroll at 1440/1280/390; no rendered text below 11px.
+produced it was run again on all three engines after the port
+([CI run 47259552181](https://github.com/mk18dev/SL-AstraCore/actions/runs/47259552181)):
+every assertion passes, including 0 axe violations in both themes, both dialogs,
+the command palette and 390x844; no sideways scroll at 1440/1280/390; no
+rendered text below 11px.
 
 The port added a motion layer — staggered panel and stat entrances, count-up
 statistics, pane and legend reveals, toast/palette transitions, a pulsing live
