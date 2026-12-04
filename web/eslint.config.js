@@ -31,11 +31,10 @@ export default [
       ...reactHooks.configs["recommended-latest"].rules,
       // React 19 uses the automatic JSX runtime: React is never in scope.
       "react/react-in-jsx-scope": "off",
-      // The app is plain JSX with no runtime prop-type validation and no
-      // `prop-types` dependency. Typing is added incrementally through the
-      // checked modules (see tsconfig.json), so prop validation is not the
-      // mechanism this codebase relies on.
-      "react/prop-types": "off",
+      // The app is plain JSX with no runtime prop-type declarations and no
+      // `prop-types` dependency, so only declared props can be validated.
+      // Adding declarations would pull `prop-types` into the single-file build.
+      "react/prop-types": ["error", { skipUndeclared: true }],
     },
   },
   {
