@@ -4,7 +4,36 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-04
+
+The dashboard is now a React application, and it moved.
+
+### React rewrite - 2026-12-04
+
+The 3,283-line single file was a script, a stylesheet and a page in one. It is
+now a Vite + React 19 app under `web/`, built back into the same self-contained
+`dashboard_real.html` that `astra serve` and the static exporter already ship.
+`vite-plugin-singlefile` inlines the JS and CSS, so the published artifact has
+the same shape as before; CI still needs no Node toolchain.
+
+The DOM contract did not move: every id, role, class and data attribute the
+browser suite asserts on was preserved, which is why `tests/test_ui_browser.py`
+passes unchanged. The components own the shell, state, tabs, modals, palette,
+explorer, chart chrome and every panel; `web/src/chart.js` keeps the canvas
+engine and its keyboard/pointer contract. `dangerouslySetInnerHTML` and
+`innerHTML` are absent by construction, and `tests/test_dashboard_frontend.py`
+now runs its static assertions against `web/src`.
+
+Also new:
+
+- An animation layer: staggered panel and stat entrances, count-up statistic
+  values, pane cross-fades, legend and file-row reveals, a pulsing live dot,
+  modal/palette/toast transitions and a slow star-field drift. All of it is
+  opacity/transform only, and `prefers-reduced-motion` switches the whole layer
+  off at the stylesheet level.
+- `web/build.mjs` rebuilds the page and refuses to write it without the
+  `<!--ASTRA_SNAPSHOT-->` marker, so a build cannot silently break snapshot
+  export.
 
 Dashboard and graph-sample work.
 

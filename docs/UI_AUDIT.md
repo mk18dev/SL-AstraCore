@@ -6,6 +6,22 @@ both themes, with a real indexed repository (229 files, 2,372 nodes / 2,727
 edges), plus a source audit of every state and handler. The automated suite runs
 the same render matrix on Chromium, Firefox and WebKit.
 
+## v2.0.0 rebuild (2026-12-04)
+
+The page is now built from `web/src` (React 19 + Vite) and committed as the
+same single-file `dashboard_real.html`. Ids, roles and data attributes are
+unchanged, so the rubric below still applies, and the browser suite that
+produced it was run again on Chromium after the port: every assertion passes,
+including 0 axe violations in both themes, both dialogs, the command palette and
+390x844; no sideways scroll at 1440/1280/390; no rendered text below 11px.
+
+The port added a motion layer — staggered panel and stat entrances, count-up
+statistics, pane and legend reveals, toast/palette transitions, a pulsing live
+dot and a slow star-field drift. Everything animates opacity and transform
+only, and `prefers-reduced-motion: reduce` switches the layer off in a single
+rule. The browser suite waits for entrance animations to settle before
+measuring contrast, exactly as it did for the previous dialog fade.
+
 ## Scores
 
 | Area | Score | Evidence |

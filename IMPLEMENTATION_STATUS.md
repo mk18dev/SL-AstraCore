@@ -80,6 +80,23 @@ in `docs/UI_AUDIT.md`.
 Screenshots produced by the browser test are written to `ui-artifacts/`, which is
 ignored; they are local artefacts, not published documentation.
 
+## React rewrite (v2.0.0, 2026-12-04)
+
+The dashboard source moved from a 3,283-line single file to `web/src` (React 19
++ Vite). `web/build.mjs` compiles it back into the same self-contained
+`dashboard_real.html` that `astra serve`, the static exporter and the wheel
+ship, so no install needs Node.
+
+| Item | Implementation | Evidence | Status |
+|---|---|---|---|
+| DOM contract preserved | Every id, role, class and data attribute the browser suite asserts on is unchanged; React owns rendering, `web/src/controllers.js` owns fetching, sequencing and keyboard state | `tests/test_ui_browser.py` passes unmodified on Chromium locally; CI runs the three-engine matrix | Verified locally; CI on push |
+| No raw HTML injection | Every panel is JSX; `dangerouslySetInnerHTML` and `innerHTML` are absent, including the chart tooltip, which builds nodes once | `test_no_raw_html_injection` and the axe pass | Source-level and browser |
+| Static contract retargeted | `tests/test_dashboard_frontend.py` reads `web/src` and keeps the same invariants (rAF termination, polling, sequence guards, focus management, error states, sprite pairing) | 40 static tests alongside the reachability and snapshot suites | Verified locally; CI on push |
+| Motion layer | Staggered panel/stat entrances, count-up statistics, pane and legend reveals, toast/palette transitions, two ambient loops; opacity and transform only | `prefers-reduced-motion` disables the layer in one rule; the browser suite still measures 0 axe violations and no sideways scroll | Verified locally; CI on push |
+
+Screenshots produced by the browser test are written to `ui-artifacts/`, which is
+ignored; they are local artefacts, not published documentation.
+
 ## Hardening pass (2026-12-01)
 
 A read-only audit produced eight defects that were invisible from the API's point

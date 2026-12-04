@@ -67,25 +67,42 @@ def test_every_api_endpoint_is_reachable_from_the_page():
     )
 
 
+def has_attr(name: str, value: str) -> bool:
+    """Whether the built page carries ``name="value"``.
+
+    The page is a compiled React bundle, so an attribute appears either as
+    ``id="x"`` in plain markup or as ``id:`x``` in the jsx call. Both are the
+    same shipped attribute; only the spelling differs.
+    """
+    return bool(
+        re.search(rf"\b{name}\s*[=:]\s*[\"'`]{re.escape(value)}[\"'`]", HTML)
+    )
+
+
 def test_the_patch_apply_button_is_wired():
     """It was disabled with a title that admitted nothing could enable it."""
-    assert 'id="patchApplyBtn"' in HTML, "the apply button is gone"
-    assert "patchApplyBtn').disabled = false" in HTML, (
-        "the apply button is never enabled, so the panel is read-only"
+    assert has_attr("id", "patchApplyBtn"), "the apply button is gone"
+    frontend = (REPO / "web" / "src" / "controllers.js").read_text(encoding="utf-8")
+    assert "applyDisabled: false" in frontend, (
+        "analysis never enables the apply button, so the panel is read-only"
     )
-    assert "disabled title=\"Compose old_text/new_text first\"" not in HTML, (
+    assert "if (!p.analysis || !p.analyzed)" in frontend, (
+        "apply no longer requires a fresh analysis"
+    )
+    assert "/api/patch/apply" in frontend
+    assert 'disabled title="Compose old_text/new_text first"' not in HTML, (
         "the dead placeholder is still there"
     )
 
 
 def test_the_patch_panel_offers_the_textareas_apply_needs():
-    for element in ('id="patchOld"', 'id="patchNew"', 'id="patchAnalysis"'):
-        assert element in HTML, element
+    for element in ("patchOld", "patchNew", "patchAnalysis"):
+        assert has_attr("id", element), element
 
 
 def test_the_agent_proposal_panel_exists_and_calls_the_endpoint():
-    assert 'id="agentReply"' in HTML
-    assert 'id="agentResult"' in HTML
+    assert has_attr("id", "agentReply")
+    assert has_attr("id", "agentResult")
     assert "/api/agent/propose" in HTML, (
         "the endpoint is served but the page never calls it"
     )
@@ -98,16 +115,21 @@ def test_the_agent_panel_says_it_writes_nothing():
 
 def test_panel_indices_are_unique():
     """Adding a panel renumbered the rest; a duplicate is a copy-paste slip."""
-    indices = re.findall(r'class="plate-index">(\d+)<', HTML)
+    indices = re.findall(r'plate-index[`\'"]?\s*,\s*children:\s*[`\'"](\d+)', HTML)
+    if not indices:
+        indices = re.findall(r'class="plate-index">(\d+)<', HTML)
     numbers = [int(i) for i in indices if len(i) == 2]
+    assert numbers, "no panel index plates found in the built page"
     assert numbers == sorted(numbers), f"panels are out of order: {numbers}"
     assert len(set(numbers)) == len(numbers), f"duplicate panel indices: {numbers}"
 
 
 def test_every_panel_element_exists_in_the_dom():
     """A getElementById on an id that is not there returns null, silently."""
-    for element in re.findall(r"\$\('([a-zA-Z]+)'\)", HTML):
-        assert f'id="{element}"' in HTML, f"$('{element}') has no element in the page"
+    looked_up = set(re.findall(r"getElementById\(\s*[`'\"]([A-Za-z][A-Za-z0-9]*)[`'\"]\s*\)", HTML))
+    assert looked_up, "the page no longer resolves anything by id"
+    for element in sorted(looked_up):
+        assert has_attr("id", element), f"getElementById('{element}') has no element in the page"
 
 
 @pytest.mark.parametrize("endpoint", ["/api/patch/analyze", "/api/patch/apply",
