@@ -257,7 +257,7 @@ ruleset. The dashboard has its own checks under `web/`: ESLint, Prettier,
 workflow gate includes a job that re-runs all of it, rebuilds the page and fails
 on any diff against the committed `dashboard_real.html`.
 
-The v2.1.0 run
+The 2.0.0 hardening run
 [47416600500](https://github.com/mk18dev/SL-AstraCore/actions/runs/47416600500)
 is green in all 18 jobs, including the new front-end job (lint, format, types,
 54 unit tests, a fresh build and the `git diff` drift check) and the
@@ -270,7 +270,7 @@ The v2.0.0 run measured **953 passing non-browser tests (6 skipped on Windows,
 the 9 browser tests deselected; the benchmark file runs separately)** plus the
 same **9 real-browser tests on Chromium, Firefox and WebKit**, at **94.8%
 statement coverage** (6,719 / 6,999) and **90.4% branch coverage** (1,733 /
-1,918) over the `astra/` package. v2.1.0 re-measured the same 94.8 / 90.4 on the
+1,918) over the `astra/` package. The hardening commit re-measured the same 94.8 / 90.4 on the
 hardened tree, with 966 non-browser tests.
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
