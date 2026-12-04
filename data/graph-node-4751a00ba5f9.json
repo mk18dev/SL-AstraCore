@@ -1,0 +1,93 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli.py",
+ "name": "test_cli.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli.py",
+  "language": "python",
+  "line_count": 129,
+  "byte_size": 4490,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   },
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "subprocess",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   },
+   {
+    "target_module": "sys",
+    "kind": "import",
+    "line": 17,
+    "level": 0
+   },
+   {
+    "target_module": "tempfile",
+    "kind": "import",
+    "line": 18,
+    "level": 0
+   },
+   {
+    "target_module": "pathlib",
+    "kind": "import",
+    "line": 19,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 21,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli.py::symbol:cli:80",
+   "name": "cli"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli.py::symbol:test_help_lists_the_subcommands:94",
+   "name": "test_help_lists_the_subcommands"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli.py::symbol:test_index_then_context_on_a_small_repo:100",
+   "name": "test_index_then_context_on_a_small_repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli.py::symbol:test_a_failed_index_exits_nonzero:107",
+   "name": "test_a_failed_index_exits_nonzero"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli.py::symbol:test_a_bad_invocation_exits_nonzero:113",
+   "name": "test_a_bad_invocation_exits_nonzero"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli.py::symbol:test_serve_help_needs_no_repository:118",
+   "name": "test_serve_help_needs_no_repository"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli.py::symbol:test_serve_prints_a_bearer_token_without_putting_it_in_the_url:124",
+   "name": "test_serve_prints_a_bearer_token_without_putting_it_in_the_url"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 8
+}

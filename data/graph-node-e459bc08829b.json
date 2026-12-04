@@ -1,0 +1,76 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_before_first_index.py",
+ "name": "test_query_before_first_index.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_before_first_index.py",
+  "language": "python",
+  "line_count": 85,
+  "byte_size": 2904,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "logging",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "threading",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "pathlib",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_before_first_index.py::symbol:_repo:16",
+   "name": "_repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_before_first_index.py::symbol:test_querying_a_freshly_registered_repo_indexes_it:25",
+   "name": "test_querying_a_freshly_registered_repo_indexes_it"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_before_first_index.py::symbol:test_a_query_racing_a_first_index_never_raises:41",
+   "name": "test_a_query_racing_a_first_index_never_raises"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_before_first_index.py::symbol:test_a_query_on_an_unindexed_repo_is_not_silently_empty:72",
+   "name": "test_a_query_on_an_unindexed_repo_is_not_silently_empty"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_before_first_index.py::symbol:index:49",
+   "name": "index"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_before_first_index.py::symbol:query:53",
+   "name": "query"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 7
+}

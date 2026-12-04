@@ -1,0 +1,99 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:RuntimeMode:5",
+   "name": "RuntimeMode",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:ProjectHealth:13",
+   "name": "ProjectHealth",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:DashboardView:25",
+   "name": "DashboardView",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:BrainAnswer:37",
+   "name": "BrainAnswer",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:ExecutionPlan:49",
+   "name": "ExecutionPlan",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:DebugTraceReport:59",
+   "name": "DebugTraceReport",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:RuntimeResponse:69",
+   "name": "RuntimeResponse",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "name": "__init__.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 9,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:RuntimeMode:5",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:ProjectHealth:13",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:DashboardView:25",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:BrainAnswer:37",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:ExecutionPlan:49",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:DebugTraceReport:59",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py::symbol:RuntimeResponse:69",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\runtime.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

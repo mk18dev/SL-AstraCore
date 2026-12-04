@@ -1,0 +1,169 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\context_pack.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\context_pack.py::symbol:ContextPack:5",
+   "name": "ContextPack",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "name": "context_selector.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "name": "__init__.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:ContextSelector:9",
+   "name": "ContextSelector",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:__init__:10",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:select:14",
+   "name": "select",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_collect_seeds:112",
+   "name": "_collect_seeds",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_collect_configs:120",
+   "name": "_collect_configs",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_extract_files:127",
+   "name": "_extract_files",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_build_dependency_snapshot:139",
+   "name": "_build_dependency_snapshot",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_build_risk_summary:164",
+   "name": "_build_risk_summary",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_detect_hidden_risks:189",
+   "name": "_detect_hidden_risks",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_critical_edges:204",
+   "name": "_critical_edges",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "name": "context_engine.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py",
+   "name": "test_context_selector.py",
+   "type": "FILE"
+  }
+ ],
+ "affected_count": 16,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\context_pack.py::symbol:ContextPack:5",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\context_pack.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\context_pack.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\context_pack.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\context_pack.py",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:ContextSelector:9",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:__init__:10",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:select:14",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_collect_seeds:112",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_collect_configs:120",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_extract_files:127",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_build_dependency_snapshot:139",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_build_risk_summary:164",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_detect_hidden_risks:189",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py::symbol:_critical_edges:204",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "type": "IMPORTS"
+  }
+ ]
+}

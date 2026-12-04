@@ -1,0 +1,569 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:CheckpointEngine:5",
+   "name": "CheckpointEngine",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:__init__:6",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:load:11",
+   "name": "load",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:load_state:14",
+   "name": "load_state",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:mark:34",
+   "name": "mark",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:mark_file:37",
+   "name": "mark_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:mark_file_path:52",
+   "name": "mark_file_path",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:is_unchanged:60",
+   "name": "is_unchanged",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:deleted_paths:69",
+   "name": "deleted_paths",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:retain_only:73",
+   "name": "retain_only",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:save:81",
+   "name": "save",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:_normalize:92",
+   "name": "_normalize",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "name": "repository_scanner.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "name": "test_core_contracts.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "name": "test_ignore_checkpoint.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:RepositoryScanner:29",
+   "name": "RepositoryScanner",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:__init__:30",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:scan_iter:69",
+   "name": "scan_iter",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:scan_repository:105",
+   "name": "scan_repository",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_record_scan_item:187",
+   "name": "_record_scan_item",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:scan:211",
+   "name": "scan",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:export_json:214",
+   "name": "export_json",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:export_jsonl:219",
+   "name": "export_jsonl",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_build_file_metadata:223",
+   "name": "_build_file_metadata",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_consume_pending:234",
+   "name": "_consume_pending",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_classify:241",
+   "name": "_classify",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_record_tree_dir:260",
+   "name": "_record_tree_dir",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_record_tree_file:265",
+   "name": "_record_tree_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_normalize_rel:283",
+   "name": "_normalize_rel",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_cfg:288",
+   "name": "_cfg",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\__init__.py",
+   "name": "__init__.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_language_detector_handles_case_unknown_and_supported_filter:18",
+   "name": "test_language_detector_handles_case_unknown_and_supported_filter",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_lifecycle_transitions_and_stats_are_isolated:31",
+   "name": "test_lifecycle_transitions_and_stats_are_isolated",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_strategy_engine_has_task_specific_strategies_and_fallback:54",
+   "name": "test_strategy_engine_has_task_specific_strategies_and_fallback",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_node_ir_mapping_and_safe_fallback:72",
+   "name": "test_graph_node_ir_mapping_and_safe_fallback",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_file_terms_split_identifiers_filter_stopwords_and_bound_reads:84",
+   "name": "test_file_terms_split_identifiers_filter_stopwords_and_bound_reads",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_v2_persistence_and_incremental_operations:102",
+   "name": "test_checkpoint_engine_v2_persistence_and_incremental_operations",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_reads_legacy_v1_and_normalizes_paths:147",
+   "name": "test_checkpoint_engine_reads_legacy_v1_and_normalizes_paths",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_without_path_is_a_noop:155",
+   "name": "test_checkpoint_engine_without_path_is_a_noop",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:_graph_fixture:164",
+   "name": "_graph_fixture",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_query_indexes_search_path_and_traversal:205",
+   "name": "test_graph_query_indexes_search_path_and_traversal",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_query_related_concepts_conflicts_patterns_and_stemming:219",
+   "name": "test_graph_query_related_concepts_conflicts_patterns_and_stemming",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:FakeFile:16",
+   "name": "FakeFile",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_default_directories_and_extensions_are_ignored:28",
+   "name": "test_default_directories_and_extensions_are_ignored",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_custom_pattern_matches_a_path_component:36",
+   "name": "test_a_custom_pattern_matches_a_path_component",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_custom_pattern_matches_a_whole_path:44",
+   "name": "test_a_custom_pattern_matches_a_whole_path",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_blank_and_negated_lines_are_skipped:50",
+   "name": "test_blank_and_negated_lines_are_skipped",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_an_unreadable_ignore_file_is_a_warning_not_a_crash:58",
+   "name": "test_an_unreadable_ignore_file_is_a_warning_not_a_crash",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_missing_ignore_file_leaves_the_defaults:65",
+   "name": "test_a_missing_ignore_file_leaves_the_defaults",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_marking_a_path_writes_a_checkpoint_on_its_interval:72",
+   "name": "test_marking_a_path_writes_a_checkpoint_on_its_interval",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_marking_without_a_path_is_a_no_op:81",
+   "name": "test_marking_without_a_path_is_a_no_op",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_mark_file_records_the_hash_and_saves:88",
+   "name": "test_mark_file_records_the_hash_and_saves",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_an_unchanged_file_is_recognised_after_a_reload:98",
+   "name": "test_an_unchanged_file_is_recognised_after_a_reload",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_deleted_and_retained_paths:108",
+   "name": "test_deleted_and_retained_paths",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:__init__:17",
+   "name": "__init__",
+   "type": "FUNCTION"
+  }
+ ],
+ "affected_count": 56,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:CheckpointEngine:5",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:__init__:6",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:load:11",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:load_state:14",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:mark:34",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:mark_file:37",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:mark_file_path:52",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:is_unchanged:60",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:deleted_paths:69",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:retain_only:73",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:save:81",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py::symbol:_normalize:92",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:RepositoryScanner:29",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:__init__:30",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:scan_iter:69",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:scan_repository:105",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_record_scan_item:187",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:scan:211",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:export_json:214",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:export_jsonl:219",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_build_file_metadata:223",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_consume_pending:234",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_classify:241",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_record_tree_dir:260",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_record_tree_file:265",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_normalize_rel:283",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_cfg:288",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\__init__.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_language_detector_handles_case_unknown_and_supported_filter:18",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_lifecycle_transitions_and_stats_are_isolated:31",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_strategy_engine_has_task_specific_strategies_and_fallback:54",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_node_ir_mapping_and_safe_fallback:72",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_file_terms_split_identifiers_filter_stopwords_and_bound_reads:84",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_v2_persistence_and_incremental_operations:102",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_reads_legacy_v1_and_normalizes_paths:147",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_without_path_is_a_noop:155",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:_graph_fixture:164",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_query_indexes_search_path_and_traversal:205",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_query_related_concepts_conflicts_patterns_and_stemming:219",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:FakeFile:16",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_default_directories_and_extensions_are_ignored:28",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_custom_pattern_matches_a_path_component:36",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_custom_pattern_matches_a_whole_path:44",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_blank_and_negated_lines_are_skipped:50",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_an_unreadable_ignore_file_is_a_warning_not_a_crash:58",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_missing_ignore_file_leaves_the_defaults:65",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_marking_a_path_writes_a_checkpoint_on_its_interval:72",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_marking_without_a_path_is_a_no_op:81",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_mark_file_records_the_hash_and_saves:88",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_an_unchanged_file_is_recognised_after_a_reload:98",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_deleted_and_retained_paths:108",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:__init__:17",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  }
+ ]
+}

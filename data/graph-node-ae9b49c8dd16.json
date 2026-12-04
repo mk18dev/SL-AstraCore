@@ -1,0 +1,124 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py",
+ "name": "tree_sitter_adapter.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py",
+  "language": "python",
+  "line_count": 280,
+  "byte_size": 11247,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "pathlib",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "astra.core.logger",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 6,
+    "level": 0
+   },
+   {
+    "target_module": "typing",
+    "kind": "import",
+    "line": 76,
+    "level": 0
+   },
+   {
+    "target_module": "tree_sitter_language_pack",
+    "kind": "import",
+    "line": 77,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\logger.py",
+   "name": "logger.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py::symbol:_get_parser:65",
+   "name": "_get_parser"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py::symbol:_find_name:85",
+   "name": "_find_name"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py::symbol:_walk:101",
+   "name": "_walk"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py::symbol:_strip_quotes:107",
+   "name": "_strip_quotes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py::symbol:_import_target:116",
+   "name": "_import_target"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py::symbol:TreeSitterAdapter:149",
+   "name": "TreeSitterAdapter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py::symbol:__init__:152",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py::symbol:can_parse:157",
+   "name": "can_parse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py::symbol:syntax_error:160",
+   "name": "syntax_error"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py::symbol:parse:177",
+   "name": "parse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py",
+   "name": "registry.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+   "name": "test_multilang_parsers.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_adapter.py",
+   "name": "test_tree_sitter_adapter.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+   "name": "test_tree_sitter_helpers.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 15
+}

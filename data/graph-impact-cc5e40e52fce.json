@@ -1,0 +1,169 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:ScannerConfig:12",
+   "name": "ScannerConfig",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:RepositoryScannerPhase1Tests:20",
+   "name": "RepositoryScannerPhase1Tests",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:__init__:13",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:get:16",
+   "name": "get",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_scan_repository_builds_contract:21",
+   "name": "test_scan_repository_builds_contract",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_export_json_and_resume_checkpoint:49",
+   "name": "test_export_json_and_resume_checkpoint",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_resume_tracks_changed_deleted_and_unchanged_files:73",
+   "name": "test_resume_tracks_changed_deleted_and_unchanged_files",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_gitignore_rules_apply_to_repository_scanner:103",
+   "name": "test_gitignore_rules_apply_to_repository_scanner",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_repository_index_store_persists_index:117",
+   "name": "test_repository_index_store_persists_index",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_streaming_scan_handles_many_files_deterministically:130",
+   "name": "test_streaming_scan_handles_many_files_deterministically",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_follow_symlinks_protects_against_directory_cycles:146",
+   "name": "test_follow_symlinks_protects_against_directory_cycles",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_legacy_scan_returns_file_nodes:161",
+   "name": "test_legacy_scan_returns_file_nodes",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_jsonl_export_streams_files:171",
+   "name": "test_jsonl_export_streams_files",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:_write:183",
+   "name": "_write",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:_write_bytes:189",
+   "name": "_write_bytes",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 16,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:ScannerConfig:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:RepositoryScannerPhase1Tests:20",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:__init__:13",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:get:16",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_scan_repository_builds_contract:21",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_export_json_and_resume_checkpoint:49",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_resume_tracks_changed_deleted_and_unchanged_files:73",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_gitignore_rules_apply_to_repository_scanner:103",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_repository_index_store_persists_index:117",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_streaming_scan_handles_many_files_deterministically:130",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_follow_symlinks_protects_against_directory_cycles:146",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_legacy_scan_returns_file_nodes:161",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:test_jsonl_export_streams_files:171",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:_write:183",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py::symbol:_write_bytes:189",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

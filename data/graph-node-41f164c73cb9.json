@@ -1,0 +1,102 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py",
+ "name": "repository.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py",
+  "language": "python",
+  "line_count": 116,
+  "byte_size": 2970,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "dataclasses",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "enum",
+    "kind": "import",
+    "line": 2,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.file_node",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\file_node.py",
+   "name": "file_node.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py::symbol:FileKind:7",
+   "name": "FileKind"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py::symbol:FileMetadata:16",
+   "name": "FileMetadata"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py::symbol:TreeNode:61",
+   "name": "TreeNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py::symbol:RepositoryTree:70",
+   "name": "RepositoryTree"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py::symbol:LanguageSummary:76",
+   "name": "LanguageSummary"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py::symbol:ScanFailure:84",
+   "name": "ScanFailure"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py::symbol:ScanMetadata:91",
+   "name": "ScanMetadata"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py::symbol:RepositoryIndex:106",
+   "name": "RepositoryIndex"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py::symbol:to_file_node:36",
+   "name": "to_file_node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py::symbol:to_file_nodes:114",
+   "name": "to_file_nodes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "name": "__init__.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py",
+   "name": "metadata_extractor.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "name": "repository_scanner.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\statistics_engine.py",
+   "name": "statistics_engine.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "name": "test_repository_scanner_phase1.py"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 17
+}

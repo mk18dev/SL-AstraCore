@@ -1,0 +1,109 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:_build_probe_repo:43",
+   "name": "_build_probe_repo",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:_synthetic_repo:125",
+   "name": "_synthetic_repo",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:test_the_right_file_leads_a_real_question:156",
+   "name": "test_the_right_file_leads_a_real_question",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:test_a_second_question_lands_on_its_own_file:175",
+   "name": "test_a_second_question_lands_on_its_own_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:test_unrelated_files_do_not_lead_a_question:194",
+   "name": "test_unrelated_files_do_not_lead_a_question",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:test_each_question_ranks_its_answer_near_the_top:217",
+   "name": "test_each_question_ranks_its_answer_near_the_top",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:self_index:245",
+   "name": "self_index",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:_indexed_file_names:266",
+   "name": "_indexed_file_names",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:test_each_question_also_works_on_this_repository:296",
+   "name": "test_each_question_also_works_on_this_repository",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 10,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:_build_probe_repo:43",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:_synthetic_repo:125",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:test_the_right_file_leads_a_real_question:156",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:test_a_second_question_lands_on_its_own_file:175",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:test_unrelated_files_do_not_lead_a_question:194",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:test_each_question_ranks_its_answer_near_the_top:217",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:self_index:245",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:_indexed_file_names:266",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py::symbol:test_each_question_also_works_on_this_repository:296",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

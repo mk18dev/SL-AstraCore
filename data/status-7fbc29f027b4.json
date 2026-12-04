@@ -1,0 +1,68 @@
+{
+ "status": "healthy",
+ "repos": 1,
+ "nodes": 2751,
+ "edges": 3155,
+ "runtime": "active",
+ "memory_mb": 57.80859375,
+ "parsers": {
+  "languages": [
+   "c",
+   "cpp",
+   "csharp",
+   "go",
+   "java",
+   "javascript",
+   "markdown",
+   "php",
+   "python",
+   "ruby",
+   "rust"
+  ],
+  "extensions": [
+   ".c",
+   ".cc",
+   ".cjs",
+   ".cpp",
+   ".cs",
+   ".cxx",
+   ".go",
+   ".h",
+   ".hh",
+   ".hpp",
+   ".java",
+   ".js",
+   ".jsx",
+   ".markdown",
+   ".md",
+   ".mjs",
+   ".php",
+   ".py",
+   ".rb",
+   ".rs",
+   ".ts",
+   ".tsx"
+  ]
+ },
+ "repos_detail": [
+  {
+   "name": "SL-AstraCore",
+   "path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore",
+   "status": "active",
+   "nodes": 2751,
+   "edges": 3155,
+   "files": 269,
+   "backend": "duckdb",
+   "last_indexed": "2026-12-04T19:37:00.481323+00:00",
+   "error": null,
+   "warnings": [
+    "incremental: 0 of 269 files changed"
+   ]
+  }
+ ],
+ "metrics": {
+  "counters": {},
+  "snapshots": []
+ },
+ "events": []
+}

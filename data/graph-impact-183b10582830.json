@@ -1,0 +1,119 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py::symbol:RepositoryIndexStore:7",
+   "name": "RepositoryIndexStore",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py::symbol:__init__:8",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py::symbol:save:12",
+   "name": "save",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py::symbol:load_dict:22",
+   "name": "load_dict",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py::symbol:exists:26",
+   "name": "exists",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\__init__.py",
+   "name": "__init__.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\duckdb_backend.py",
+   "name": "duckdb_backend.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sqlite_backend.py",
+   "name": "sqlite_backend.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "name": "test_repository_scanner_phase1.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_storage_edge_cases.py",
+   "name": "test_storage_edge_cases.py",
+   "type": "FILE"
+  }
+ ],
+ "affected_count": 11,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py::symbol:RepositoryIndexStore:7",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py::symbol:__init__:8",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py::symbol:save:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py::symbol:load_dict:22",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py::symbol:exists:26",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\__init__.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\repository_index_store.py",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\duckdb_backend.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\__init__.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sqlite_backend.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\__init__.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repository_scanner_phase1.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\__init__.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_storage_edge_cases.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\__init__.py",
+   "type": "IMPORTS"
+  }
+ ]
+}

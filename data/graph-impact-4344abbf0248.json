@@ -1,0 +1,59 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py::symbol:_html:22",
+   "name": "_html",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py::symbol:test_the_page_is_a_single_self_contained_file:26",
+   "name": "test_the_page_is_a_single_self_contained_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py::symbol:test_the_page_stays_inside_the_bundle_budget:37",
+   "name": "test_the_page_stays_inside_the_bundle_budget",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py::symbol:test_the_page_ships_no_source_map_or_debug_asset:50",
+   "name": "test_the_page_ships_no_source_map_or_debug_asset",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 5,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py::symbol:_html:22",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py::symbol:test_the_page_is_a_single_self_contained_file:26",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py::symbol:test_the_page_stays_inside_the_bundle_budget:37",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py::symbol:test_the_page_ships_no_source_map_or_debug_asset:50",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_bundle_budget.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

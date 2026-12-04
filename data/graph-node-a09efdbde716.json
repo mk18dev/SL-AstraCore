@@ -1,0 +1,78 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+ "name": "test_agent_roundtrip.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py",
+  "language": "python",
+  "line_count": 105,
+  "byte_size": 3587,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.cli",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\cli\\__init__.py",
+   "name": "__init__.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:repo:16",
+   "name": "repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:a_reply:24",
+   "name": "a_reply"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_propose_then_apply_changes_the_file:30",
+   "name": "test_propose_then_apply_changes_the_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_refuses_a_proposal_the_file_has_outgrown:48",
+   "name": "test_apply_refuses_a_proposal_the_file_has_outgrown"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_refuses_an_unreviewed_proposal:66",
+   "name": "test_apply_refuses_an_unreviewed_proposal"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_reports_an_unreadable_proposal:82",
+   "name": "test_apply_reports_an_unreadable_proposal"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_apply_of_an_empty_proposal_is_a_no_op:86",
+   "name": "test_apply_of_an_empty_proposal_is_a_no_op"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_roundtrip.py::symbol:test_the_emitted_proposal_carries_the_fingerprints:95",
+   "name": "test_the_emitted_proposal_carries_the_fingerprints"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 9
+}

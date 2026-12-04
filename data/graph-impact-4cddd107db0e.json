@@ -1,0 +1,269 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:repo:23",
+   "name": "repo",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:a_reply:32",
+   "name": "a_reply",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_plain_json_object_is_read:38",
+   "name": "test_a_plain_json_object_is_read",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_fenced_reply_is_read:48",
+   "name": "test_a_fenced_reply_is_read",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_prose_with_no_json_warns_rather_than_raises:57",
+   "name": "test_prose_with_no_json_warns_rather_than_raises",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_reply_with_no_edits_warns:63",
+   "name": "test_a_reply_with_no_edits_warns",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_missing_a_field_is_dropped_and_reported:69",
+   "name": "test_an_edit_missing_a_field_is_dropped_and_reported",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_malformed_json_warns:78",
+   "name": "test_malformed_json_warns",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_well_anchored_edit_is_accepted:86",
+   "name": "test_a_well_anchored_edit_is_accepted",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_whose_anchor_is_absent_is_rejected:100",
+   "name": "test_an_edit_whose_anchor_is_absent_is_rejected",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_that_does_not_parse_is_rejected:113",
+   "name": "test_an_edit_that_does_not_parse_is_rejected",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_to_a_missing_file_is_reported:125",
+   "name": "test_an_edit_to_a_missing_file_is_reported",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_that_changes_nothing_is_reported:132",
+   "name": "test_an_edit_that_changes_nothing_is_reported",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_apply_to_is_a_no_op_when_the_anchor_is_missing:141",
+   "name": "test_apply_to_is_a_no_op_when_the_anchor_is_missing",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_apply_to_replaces_a_unique_occurrence:146",
+   "name": "test_apply_to_replaces_a_unique_occurrence",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_apply_to_refuses_an_ambiguous_anchor:151",
+   "name": "test_apply_to_refuses_an_ambiguous_anchor",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_apply_to_refuses_an_empty_anchor:161",
+   "name": "test_apply_to_refuses_an_empty_anchor",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_downstream_count_reaches_the_risk_score:167",
+   "name": "test_downstream_count_reaches_the_risk_score",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_the_prompt_carries_the_source_and_the_question:183",
+   "name": "test_the_prompt_carries_the_source_and_the_question",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_the_prompt_truncates_a_single_huge_node:208",
+   "name": "test_the_prompt_truncates_a_single_huge_node",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_the_loop_returns_a_review_and_writes_nothing:231",
+   "name": "test_the_loop_returns_a_review_and_writes_nothing",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_model_returning_prose_produces_a_warning_not_a_crash:261",
+   "name": "test_a_model_returning_prose_produces_a_warning_not_a_crash",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:many_dependents:171",
+   "name": "many_dependents",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:model:195",
+   "name": "model",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:model:243",
+   "name": "model",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 26,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:repo:23",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:a_reply:32",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_plain_json_object_is_read:38",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_fenced_reply_is_read:48",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_prose_with_no_json_warns_rather_than_raises:57",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_reply_with_no_edits_warns:63",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_missing_a_field_is_dropped_and_reported:69",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_malformed_json_warns:78",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_well_anchored_edit_is_accepted:86",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_whose_anchor_is_absent_is_rejected:100",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_that_does_not_parse_is_rejected:113",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_to_a_missing_file_is_reported:125",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_that_changes_nothing_is_reported:132",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_apply_to_is_a_no_op_when_the_anchor_is_missing:141",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_apply_to_replaces_a_unique_occurrence:146",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_apply_to_refuses_an_ambiguous_anchor:151",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_apply_to_refuses_an_empty_anchor:161",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_downstream_count_reaches_the_risk_score:167",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_the_prompt_carries_the_source_and_the_question:183",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_the_prompt_truncates_a_single_huge_node:208",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_the_loop_returns_a_review_and_writes_nothing:231",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_model_returning_prose_produces_a_warning_not_a_crash:261",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:many_dependents:171",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:model:195",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:model:243",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_security.py",
+ "name": "test_repo_path_security.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_security.py",
+  "language": "python",
+  "line_count": 65,
+  "byte_size": 2024,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "astra.core.paths",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\paths.py",
+   "name": "paths.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_security.py::symbol:test_unsafe_paths_are_rejected:21",
+   "name": "test_unsafe_paths_are_rejected"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_security.py::symbol:test_normal_repository_relative_path_is_resolved:26",
+   "name": "test_normal_repository_relative_path_is_resolved"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_security.py::symbol:test_backslash_separators_are_normalized:34",
+   "name": "test_backslash_separators_are_normalized"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_security.py::symbol:test_symlink_cannot_escape_repository:42",
+   "name": "test_symlink_cannot_escape_repository"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_security.py::symbol:test_root_may_be_missing_until_the_actual_file_access:57",
+   "name": "test_root_may_be_missing_until_the_actual_file_access"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 6
+}

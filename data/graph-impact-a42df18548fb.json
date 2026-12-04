@@ -1,0 +1,269 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:_read:23",
+   "name": "_read",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:_function_body:40",
+   "name": "_function_body",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_rendering_loop_can_actually_stop:62",
+   "name": "test_rendering_loop_can_actually_stop",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_event_log_is_actually_polled:71",
+   "name": "test_event_log_is_actually_polled",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_no_synthetic_progress_bar:77",
+   "name": "test_no_synthetic_progress_bar",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_context_requests_cannot_render_out_of_order:86",
+   "name": "test_context_requests_cannot_render_out_of_order",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_overview_poll_keeps_the_selected_repo_current:92",
+   "name": "test_overview_poll_keeps_the_selected_repo_current",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_failed_requests_render_an_error_state:98",
+   "name": "test_failed_requests_render_an_error_state",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_imperative_dom_access_lives_in_one_adapter:107",
+   "name": "test_imperative_dom_access_lives_in_one_adapter",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_an_error_boundary_protects_the_shell:126",
+   "name": "test_an_error_boundary_protects_the_shell",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_no_raw_html_injection:136",
+   "name": "test_no_raw_html_injection",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_canvas_is_keyboard_reachable:144",
+   "name": "test_canvas_is_keyboard_reachable",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:_canvas_input:152",
+   "name": "_canvas_input",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_canvas_supports_pointer_wheel_and_touch:164",
+   "name": "test_canvas_supports_pointer_wheel_and_touch",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_canvas_has_keyboard_pan_and_zoom:170",
+   "name": "test_canvas_has_keyboard_pan_and_zoom",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_chart_has_a_text_alternative_per_star:178",
+   "name": "test_chart_has_a_text_alternative_per_star",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_tree_is_keyboard_navigable:196",
+   "name": "test_tree_is_keyboard_navigable",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_modal_manages_focus:206",
+   "name": "test_modal_manages_focus",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_switching_files_clears_the_previous_patch:218",
+   "name": "test_switching_files_clears_the_previous_patch",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_apply_requires_an_analysis_of_the_current_text:228",
+   "name": "test_apply_requires_an_analysis_of_the_current_text",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_runtime_memory_survives_the_health_refresh:234",
+   "name": "test_runtime_memory_survives_the_health_refresh",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_a_file_click_does_not_overwrite_a_typed_question:240",
+   "name": "test_a_file_click_does_not_overwrite_a_typed_question",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_runtime_stream_uses_bearer_fetch_not_eventsource:244",
+   "name": "test_runtime_stream_uses_bearer_fetch_not_eventsource",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_every_icon_use_resolves_to_a_symbol_in_the_inline_sprite:252",
+   "name": "test_every_icon_use_resolves_to_a_symbol_in_the_inline_sprite",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_provider_settings_and_ai_review_are_exposed_in_the_spa:268",
+   "name": "test_provider_settings_and_ai_review_are_exposed_in_the_spa",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 26,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:_read:23",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:_function_body:40",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_rendering_loop_can_actually_stop:62",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_event_log_is_actually_polled:71",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_no_synthetic_progress_bar:77",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_context_requests_cannot_render_out_of_order:86",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_overview_poll_keeps_the_selected_repo_current:92",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_failed_requests_render_an_error_state:98",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_imperative_dom_access_lives_in_one_adapter:107",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_an_error_boundary_protects_the_shell:126",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_no_raw_html_injection:136",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_canvas_is_keyboard_reachable:144",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:_canvas_input:152",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_canvas_supports_pointer_wheel_and_touch:164",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_canvas_has_keyboard_pan_and_zoom:170",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_chart_has_a_text_alternative_per_star:178",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_tree_is_keyboard_navigable:196",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_modal_manages_focus:206",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_switching_files_clears_the_previous_patch:218",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_apply_requires_an_analysis_of_the_current_text:228",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_runtime_memory_survives_the_health_refresh:234",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_a_file_click_does_not_overwrite_a_typed_question:240",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_runtime_stream_uses_bearer_fetch_not_eventsource:244",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_every_icon_use_resolves_to_a_symbol_in_the_inline_sprite:252",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py::symbol:test_provider_settings_and_ai_review_are_exposed_in_the_spa:268",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_frontend.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

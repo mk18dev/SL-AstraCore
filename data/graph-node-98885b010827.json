@@ -1,0 +1,76 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py",
+ "name": "test_markdown_links.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py",
+  "language": "python",
+  "line_count": 73,
+  "byte_size": 2744,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.markdown_adapter",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\markdown_adapter.py",
+   "name": "markdown_adapter.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py::symbol:_concepts:15",
+   "name": "_concepts"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py::symbol:test_a_link_to_a_file_is_a_code_link:20",
+   "name": "test_a_link_to_a_file_is_a_code_link"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py::symbol:test_a_link_to_a_heading_is_a_concept_link:26",
+   "name": "test_a_link_to_a_heading_is_a_concept_link"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py::symbol:test_a_label_is_not_part_of_the_target:32",
+   "name": "test_a_label_is_not_part_of_the_target"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py::symbol:test_an_anchor_is_not_part_of_the_target:37",
+   "name": "test_an_anchor_is_not_part_of_the_target"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py::symbol:test_a_link_belongs_to_the_section_it_was_written_in:42",
+   "name": "test_a_link_belongs_to_the_section_it_was_written_in"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py::symbol:test_repeated_links_are_recorded_once:56",
+   "name": "test_repeated_links_are_recorded_once"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py::symbol:test_a_file_with_no_links_still_produces_its_headings:61",
+   "name": "test_a_file_with_no_links_still_produces_its_headings"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_markdown_links.py::symbol:test_more_links_make_a_stronger_concept_but_never_past_one:68",
+   "name": "test_more_links_make_a_stronger_concept_but_never_past_one"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 10
+}

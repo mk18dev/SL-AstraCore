@@ -1,0 +1,112 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py",
+ "name": "test_concurrent_access.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py",
+  "language": "python",
+  "line_count": 155,
+  "byte_size": 5351,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "logging",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "threading",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "pathlib",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.models",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\models.py",
+   "name": "models.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py::symbol:_repo:19",
+   "name": "_repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py::symbol:_race_two_indexes:28",
+   "name": "_race_two_indexes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py::symbol:test_the_lock_is_actually_held_during_an_index:45",
+   "name": "test_the_lock_is_actually_held_during_an_index"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py::symbol:test_two_concurrent_indexes_both_succeed:79",
+   "name": "test_two_concurrent_indexes_both_succeed"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py::symbol:test_a_query_during_an_index_waits_instead_of_failing:97",
+   "name": "test_a_query_during_an_index_waits_instead_of_failing"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py::symbol:test_index_failure_keeps_the_exception_type:129",
+   "name": "test_index_failure_keeps_the_exception_type"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py::symbol:index:33",
+   "name": "index"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py::symbol:watch:58",
+   "name": "watch"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py::symbol:index:106",
+   "name": "index"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py::symbol:query:110",
+   "name": "query"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py::symbol:explode:137",
+   "name": "explode"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 12
+}

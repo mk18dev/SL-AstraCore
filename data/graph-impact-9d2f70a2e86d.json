@@ -1,0 +1,199 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_defaults_apply_when_no_file_exists:13",
+   "name": "test_defaults_apply_when_no_file_exists",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_nested_yaml_overrides_only_the_keys_it_names:23",
+   "name": "test_nested_yaml_overrides_only_the_keys_it_names",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_comments_and_blank_lines_are_ignored:38",
+   "name": "test_comments_and_blank_lines_are_ignored",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_values_are_coerced_to_their_yaml_types:48",
+   "name": "test_values_are_coerced_to_their_yaml_types",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_dotted_keys_report_a_missing_path_instead_of_raising:65",
+   "name": "test_dotted_keys_report_a_missing_path_instead_of_raising",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_raw_exposes_the_file_as_parsed:74",
+   "name": "test_raw_exposes_the_file_as_parsed",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_raw_is_empty_without_a_file:86",
+   "name": "test_raw_is_empty_without_a_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_project_path_is_the_directory_it_was_given:91",
+   "name": "test_project_path_is_the_directory_it_was_given",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_a_malformed_file_does_not_crash:96",
+   "name": "test_a_malformed_file_does_not_crash",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_an_unreadable_file_falls_back_to_the_defaults:106",
+   "name": "test_an_unreadable_file_falls_back_to_the_defaults",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:_without_pyyaml:133",
+   "name": "_without_pyyaml",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_the_fallback_parser_reads_nesting_and_scalars:139",
+   "name": "test_the_fallback_parser_reads_nesting_and_scalars",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_the_fallback_parser_ignores_comments_and_blanks:159",
+   "name": "test_the_fallback_parser_ignores_comments_and_blanks",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_the_fallback_parser_mangles_yaml_lists:169",
+   "name": "test_the_fallback_parser_mangles_yaml_lists",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_an_inline_yaml_list_stays_a_string:192",
+   "name": "test_an_inline_yaml_list_stays_a_string",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_the_fallback_parser_coerces_scalars:201",
+   "name": "test_the_fallback_parser_coerces_scalars",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_both_parsers_agree_on_the_same_file:216",
+   "name": "test_both_parsers_agree_on_the_same_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:refuse:115",
+   "name": "refuse",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 19,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_defaults_apply_when_no_file_exists:13",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_nested_yaml_overrides_only_the_keys_it_names:23",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_comments_and_blank_lines_are_ignored:38",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_values_are_coerced_to_their_yaml_types:48",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_dotted_keys_report_a_missing_path_instead_of_raising:65",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_raw_exposes_the_file_as_parsed:74",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_raw_is_empty_without_a_file:86",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_project_path_is_the_directory_it_was_given:91",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_a_malformed_file_does_not_crash:96",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_an_unreadable_file_falls_back_to_the_defaults:106",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:_without_pyyaml:133",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_the_fallback_parser_reads_nesting_and_scalars:139",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_the_fallback_parser_ignores_comments_and_blanks:159",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_the_fallback_parser_mangles_yaml_lists:169",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_an_inline_yaml_list_stays_a_string:192",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_the_fallback_parser_coerces_scalars:201",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:test_both_parsers_agree_on_the_same_file:216",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py::symbol:refuse:115",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_config_loading.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

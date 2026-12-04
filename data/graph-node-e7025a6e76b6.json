@@ -1,0 +1,102 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py",
+ "name": "token_budget.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py",
+  "language": "python",
+  "line_count": 132,
+  "byte_size": 4157,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "importlib",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "typing",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.core.logger",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\logger.py",
+   "name": "logger.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:_TiktokenCounter:23",
+   "name": "_TiktokenCounter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:exact_counter:37",
+   "name": "exact_counter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:TokenBudget:65",
+   "name": "TokenBudget"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:__init__:26",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:__call__:30",
+   "name": "__call__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:__init__:66",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:budget:79",
+   "name": "budget"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:used:83",
+   "name": "used"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:remaining:87",
+   "name": "remaining"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:counter_name:91",
+   "name": "counter_name"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:count:95",
+   "name": "count"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:estimate:102",
+   "name": "estimate"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:reserve:115",
+   "name": "reserve"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:can_fit:122",
+   "name": "can_fit"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py::symbol:reset:125",
+   "name": "reset"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 22
+}

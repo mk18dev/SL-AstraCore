@@ -1,0 +1,709 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:te:12",
+   "name": "te",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:_:12",
+   "name": "_",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ee:12",
+   "name": "ee",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ne:12",
+   "name": "ne",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:re:12",
+   "name": "re",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ae:12",
+   "name": "ae",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:oe:12",
+   "name": "oe",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ie:12",
+   "name": "ie",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:le:12",
+   "name": "le",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ue:12",
+   "name": "ue",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:se:12",
+   "name": "se",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ce:12",
+   "name": "ce",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:de:12",
+   "name": "de",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:pe:12",
+   "name": "pe",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:b:12",
+   "name": "b",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:w:12",
+   "name": "w",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:fe:12",
+   "name": "fe",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:h:12",
+   "name": "h",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:D:12",
+   "name": "D",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:me:12",
+   "name": "me",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:he:12",
+   "name": "he",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ge:12",
+   "name": "ge",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:be:12",
+   "name": "be",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ve:12",
+   "name": "ve",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ye:12",
+   "name": "ye",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:x:12",
+   "name": "x",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:we:12",
+   "name": "we",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:De:12",
+   "name": "De",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:e:12",
+   "name": "e",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:_e:12",
+   "name": "_e",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:Me:12",
+   "name": "Me",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:Pe:12",
+   "name": "Pe",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:Ie:12",
+   "name": "Ie",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:n:12",
+   "name": "n",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:o:12",
+   "name": "o",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:):12",
+   "name": ")",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:t:12",
+   "name": "t",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:():12",
+   "name": "()",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:i:12",
+   "name": "i",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:,:12",
+   "name": ",",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{:12",
+   "name": "{",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:n,:12",
+   "name": "n,",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:t):12",
+   "name": "t)",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:e,:12",
+   "name": "e,",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{r:12",
+   "name": "{r",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:e):12",
+   "name": "e)",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{f:12",
+   "name": "{f",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{v:12",
+   "name": "{v",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:t,:12",
+   "name": "t,",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:tor(){re:12",
+   "name": "tor(){re",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:try(){re:12",
+   "name": "try(){re",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:(){re:12",
+   "name": "(){re",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:nt(){re:12",
+   "name": "nt(){re",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{e:12",
+   "name": "{e",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:}f:12",
+   "name": "}f",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{i:12",
+   "name": "{i",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:r:12",
+   "name": "r",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:va:12",
+   "name": "va",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{n:12",
+   "name": "{n",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{E:12",
+   "name": "{E",
+   "type": "FUNCTION"
+  }
+ ],
+ "affected_count": 93,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:te:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:_:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ee:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ne:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:re:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ae:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:oe:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ie:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:le:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ue:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:se:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ce:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:de:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:pe:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:b:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:w:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:fe:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:h:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:D:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:me:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:he:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ge:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:be:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ve:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ye:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:x:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:we:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:De:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:e:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:_e:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:Me:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:Pe:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:Ie:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:n:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:o:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:):12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:t:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:():12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:i:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:,:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:n,:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:t):12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:e,:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{r:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:e):12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{f:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{v:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:t,:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:tor(){re:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:try(){re:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:(){re:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:nt(){re:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{e:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:}f:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{i:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:r:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:va:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{n:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{E:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:a,:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:n):12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:v:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:fo:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:a):12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ar:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol: :12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{O:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:r :12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:or:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:et:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:{1:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:tu:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:(w:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:(:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:o):12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:o,:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:=A:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:p:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:un:12",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+   "type": "BELONGS_TO"
+  }
+ ]
+}

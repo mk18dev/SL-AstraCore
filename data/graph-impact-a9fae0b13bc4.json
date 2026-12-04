@@ -1,0 +1,179 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:client:17",
+   "name": "client",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_foreign_origin_is_refused:21",
+   "name": "test_foreign_origin_is_refused",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_local_origin_is_allowed:28",
+   "name": "test_local_origin_is_allowed",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_no_origin_header_is_allowed:33",
+   "name": "test_no_origin_header_is_allowed",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_get_endpoints_do_not_register_unknown_paths:38",
+   "name": "test_get_endpoints_do_not_register_unknown_paths",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_explicit_registration_still_works:50",
+   "name": "test_explicit_registration_still_works",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_every_api_route_requires_a_token:70",
+   "name": "test_every_api_route_requires_a_token",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_wrong_token_is_refused:85",
+   "name": "test_wrong_token_is_refused",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_valid_token_is_accepted:90",
+   "name": "test_valid_token_is_accepted",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_shell_is_public_without_disclosing_the_token:94",
+   "name": "test_shell_is_public_without_disclosing_the_token",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_query_parameter_cannot_authenticate_api_requests:102",
+   "name": "test_query_parameter_cannot_authenticate_api_requests",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_disable_auth_environment_flag_is_ignored:108",
+   "name": "test_disable_auth_environment_flag_is_ignored",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_assets_stay_public:114",
+   "name": "test_assets_stay_public",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_server_binds_to_loopback_by_default:121",
+   "name": "test_server_binds_to_loopback_by_default",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_server_network_binding_requires_explicit_configuration:126",
+   "name": "test_server_network_binding_requires_explicit_configuration",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_cli_server_uses_dashboard_host_policy:132",
+   "name": "test_cli_server_uses_dashboard_host_policy",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 17,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:client:17",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_foreign_origin_is_refused:21",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_local_origin_is_allowed:28",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_no_origin_header_is_allowed:33",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_get_endpoints_do_not_register_unknown_paths:38",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_explicit_registration_still_works:50",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_every_api_route_requires_a_token:70",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_wrong_token_is_refused:85",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_valid_token_is_accepted:90",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_shell_is_public_without_disclosing_the_token:94",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_query_parameter_cannot_authenticate_api_requests:102",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_disable_auth_environment_flag_is_ignored:108",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_assets_stay_public:114",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_server_binds_to_loopback_by_default:121",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_server_network_binding_requires_explicit_configuration:126",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_cli_server_uses_dashboard_host_policy:132",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

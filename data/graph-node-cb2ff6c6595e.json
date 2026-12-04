@@ -1,0 +1,69 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+ "name": "blueprint.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+  "language": "python",
+  "line_count": 95,
+  "byte_size": 2867,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "dataclasses",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:ArchitectureOverview:5",
+   "name": "ArchitectureOverview"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:ModuleBlueprint:14",
+   "name": "ModuleBlueprint"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:FileBlueprint:26",
+   "name": "FileBlueprint"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:TechnologyStack:37",
+   "name": "TechnologyStack"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:BuildStep:49",
+   "name": "BuildStep"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:MvpSpec:58",
+   "name": "MvpSpec"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:RiskReport:65",
+   "name": "RiskReport"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:DependencyMap:74",
+   "name": "DependencyMap"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:ImplementationBlueprint:82",
+   "name": "ImplementationBlueprint"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "name": "__init__.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 11
+}

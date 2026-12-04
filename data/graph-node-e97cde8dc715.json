@@ -1,0 +1,178 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py",
+ "name": "registry.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py",
+  "language": "python",
+  "line_count": 174,
+  "byte_size": 6330,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "abc",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "typing",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 7,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.markdown_adapter",
+    "kind": "import",
+    "line": 154,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.python_adapter",
+    "kind": "import",
+    "line": 155,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.tree_sitter_adapter",
+    "kind": "import",
+    "line": 156,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.tree_sitter_adapter",
+    "kind": "import",
+    "line": 111,
+    "level": 0
+   },
+   {
+    "target_module": "typing",
+    "kind": "import",
+    "line": 119,
+    "level": 0
+   },
+   {
+    "target_module": "tree_sitter_language_pack",
+    "kind": "import",
+    "line": 120,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.jsts_adapter",
+    "kind": "import",
+    "line": 165,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.jsts_adapter",
+    "kind": "import",
+    "line": 168,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\markdown_adapter.py",
+   "name": "markdown_adapter.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\python_adapter.py",
+   "name": "python_adapter.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py",
+   "name": "tree_sitter_adapter.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\jsts_adapter.py",
+   "name": "jsts_adapter.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:ParserAdapter:10",
+   "name": "ParserAdapter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:ParserRegistry:28",
+   "name": "ParserRegistry"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:get_parser_registry:96",
+   "name": "get_parser_registry"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:_JSTSTreeSitterAdapter:107",
+   "name": "_JSTSTreeSitterAdapter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:build_default_parser_registry:153",
+   "name": "build_default_parser_registry"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:language:15",
+   "name": "language"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:file_extensions:19",
+   "name": "file_extensions"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:can_parse:22",
+   "name": "can_parse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:parse:25",
+   "name": "parse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:__init__:31",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:register:35",
+   "name": "register"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:get_by_language:40",
+   "name": "get_by_language"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:get_by_file_path:43",
+   "name": "get_by_file_path"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:can_parse:47",
+   "name": "can_parse"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py::symbol:parse:50",
+   "name": "parse"
+  }
+ ],
+ "dependency_count": 5,
+ "dependent_count": 36
+}

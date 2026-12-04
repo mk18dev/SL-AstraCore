@@ -1,0 +1,128 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py",
+ "name": "test_context_selector.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py",
+  "language": "python",
+  "line_count": 247,
+  "byte_size": 9605,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "types",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.context_selector",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_node",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_edge",
+    "kind": "import",
+    "line": 190,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "name": "context_selector.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_node.py",
+   "name": "graph_node.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_edge.py",
+   "name": "graph_edge.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:FakeGraphQuery:19",
+   "name": "FakeGraphQuery"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:FakeRanking:56",
+   "name": "FakeRanking"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:task:68",
+   "name": "task"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:node:80",
+   "name": "node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:selector:89",
+   "name": "selector"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:test_scope_and_keyword_hits_become_seeds:95",
+   "name": "test_scope_and_keyword_hits_become_seeds"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:test_without_seeds_the_entry_points_are_used:108",
+   "name": "test_without_seeds_the_entry_points_are_used"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:test_a_task_with_no_seeds_and_no_entry_points_yields_an_empty_pack:114",
+   "name": "test_a_task_with_no_seeds_and_no_entry_points_yields_an_empty_pack"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:test_query_keywords_are_passed_to_the_ranking_lowercased:124",
+   "name": "test_query_keywords_are_passed_to_the_ranking_lowercased"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:test_no_keywords_means_no_terms:131",
+   "name": "test_no_keywords_means_no_terms"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:test_a_decision_node_is_reported_as_a_decision:140",
+   "name": "test_a_decision_node_is_reported_as_a_decision"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:test_a_file_node_without_properties_falls_back_to_its_id:146",
+   "name": "test_a_file_node_without_properties_falls_back_to_its_id"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:test_a_non_file_node_without_a_path_reports_an_empty_path:152",
+   "name": "test_a_non_file_node_without_a_path_reports_an_empty_path"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:test_the_relevance_score_is_kept_on_the_node:158",
+   "name": "test_the_relevance_score_is_kept_on_the_node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_selector.py::symbol:test_config_nodes_are_included_only_when_asked:166",
+   "name": "test_config_nodes_are_included_only_when_asked"
+  }
+ ],
+ "dependency_count": 3,
+ "dependent_count": 34
+}

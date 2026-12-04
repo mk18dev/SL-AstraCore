@@ -1,0 +1,128 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py",
+ "name": "test_mutation_paths.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py",
+  "language": "python",
+  "line_count": 263,
+  "byte_size": 8730,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "contextlib",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.core.paths",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   },
+   {
+    "target_module": "astra.graph.mutator",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 20,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\paths.py",
+   "name": "paths.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\mutator.py",
+   "name": "mutator.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:FakeStorage:23",
+   "name": "FakeStorage"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:_node:75",
+   "name": "_node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:_edge:81",
+   "name": "_edge"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_a_new_node_is_added:87",
+   "name": "test_a_new_node_is_added"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_a_changed_node_is_updated:94",
+   "name": "test_a_changed_node_is_updated"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_an_unchanged_node_is_left_alone:102",
+   "name": "test_an_unchanged_node_is_left_alone"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_deleting_a_missing_node_is_a_no_op:110",
+   "name": "test_deleting_a_missing_node_is_a_no_op"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_deleting_a_node_counts_the_edges_that_went_with_it:114",
+   "name": "test_deleting_a_node_counts_the_edges_that_went_with_it"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_a_new_edge_is_added:126",
+   "name": "test_a_new_edge_is_added"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_a_changed_edge_is_updated:132",
+   "name": "test_a_changed_edge_is_updated"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_an_unchanged_edge_is_left_alone:140",
+   "name": "test_an_unchanged_edge_is_left_alone"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_deleting_an_absent_edge_is_a_no_op:148",
+   "name": "test_deleting_an_absent_edge_is_a_no_op"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_a_batch_reports_every_kind_of_change:156",
+   "name": "test_a_batch_reports_every_kind_of_change"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_a_batch_without_bulk_support_falls_back_to_single_operations:176",
+   "name": "test_a_batch_without_bulk_support_falls_back_to_single_operations"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_mutation_paths.py::symbol:test_compute_diff_finds_added_changed_and_deleted_nodes:199",
+   "name": "test_compute_diff_finds_added_changed_and_deleted_nodes"
+  }
+ ],
+ "dependency_count": 3,
+ "dependent_count": 37
+}

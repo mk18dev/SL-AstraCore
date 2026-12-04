@@ -1,0 +1,709 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:createChart:8",
+   "name": "createChart",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:bestVisibleNode:40",
+   "name": "bestVisibleNode",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:starLabel:48",
+   "name": "starLabel",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:announceStar:52",
+   "name": "announceStar",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:stats:57",
+   "name": "stats",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:selectNode:67",
+   "name": "selectNode",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:setSelected:76",
+   "name": "setSelected",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:stepStar:81",
+   "name": "stepStar",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:acceptStar:113",
+   "name": "acceptStar",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:pressEnter:117",
+   "name": "pressEnter",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:initLayout:123",
+   "name": "initLayout",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:tickGraph:138",
+   "name": "tickGraph",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:wake:218",
+   "name": "wake",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:redraw:226",
+   "name": "redraw",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:drawBackdrop:231",
+   "name": "drawBackdrop",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:fitView:265",
+   "name": "fitView",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:starRadius:295",
+   "name": "starRadius",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:worldToScreen:300",
+   "name": "worldToScreen",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:neighborsOf:304",
+   "name": "neighborsOf",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:drawGraph:313",
+   "name": "drawGraph",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:drawLabels:417",
+   "name": "drawLabels",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:nodeAt:479",
+   "name": "nodeAt",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:ensureTipParts:493",
+   "name": "ensureTipParts",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:moveTip:503",
+   "name": "moveTip",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:zoomG:518",
+   "name": "zoomG",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:centerG:525",
+   "name": "centerG",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:relayout:529",
+   "name": "relayout",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onPointerDown:538",
+   "name": "onPointerDown",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onPointerMove:548",
+   "name": "onPointerMove",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:endDrag:572",
+   "name": "endDrag",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onWheel:577",
+   "name": "onWheel",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onTouchMove:593",
+   "name": "onTouchMove",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onClick:613",
+   "name": "onClick",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onKeyDown:624",
+   "name": "onKeyDown",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onFocus:689",
+   "name": "onFocus",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onBlur:699",
+   "name": "onBlur",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:setupCanvas:713",
+   "name": "setupCanvas",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:setGraph:733",
+   "name": "setGraph",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:setHiddenTypes:757",
+   "name": "setHiddenTypes",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:destroy:764",
+   "name": "destroy",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:selectedId:796",
+   "name": "selectedId",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:destroyed:799",
+   "name": "destroyed",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "name": "controllers.js",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:oasts ──────:69",
+   "name": "oasts ──────",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:!== i:75",
+   "name": "!== i",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:plyTheme(the:81",
+   "name": "plyTheme(the",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:yTheme(get:86",
+   "name": "yTheme(get",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:ll, \"\", \"#\":99",
+   "name": "ll, \"\", \"#\"",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:.tab\", :103",
+   "name": ".tab\", ",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:──────────:122",
+   "name": "──────────",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:nounce }) {\n  :126",
+   "name": "nounce }) {\n  ",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:nnounce,\n  :130",
+   "name": "nnounce,\n  ",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:on fitChart:135",
+   "name": "on fitChart",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:type);\n :152",
+   "name": "type);\n ",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:...hidde:156",
+   "name": "...hidde",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:rt?.setHidd:159",
+   "name": "rt?.setHidd",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:─────────────:162",
+   "name": "─────────────",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol: async fu:165",
+   "name": " async fu",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:pi(\"GET\", \"/api/:169",
+   "name": "pi(\"GET\", \"/api/",
+   "type": "FUNCTION"
+  }
+ ],
+ "affected_count": 136,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:createChart:8",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:bestVisibleNode:40",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:starLabel:48",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:announceStar:52",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:stats:57",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:selectNode:67",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:setSelected:76",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:stepStar:81",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:acceptStar:113",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:pressEnter:117",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:initLayout:123",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:tickGraph:138",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:wake:218",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:redraw:226",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:drawBackdrop:231",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:fitView:265",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:starRadius:295",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:worldToScreen:300",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:neighborsOf:304",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:drawGraph:313",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:drawLabels:417",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:nodeAt:479",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:ensureTipParts:493",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:moveTip:503",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:zoomG:518",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:centerG:525",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:relayout:529",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onPointerDown:538",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onPointerMove:548",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:endDrag:572",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onWheel:577",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onTouchMove:593",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onClick:613",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onKeyDown:624",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onFocus:689",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:onBlur:699",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:setupCanvas:713",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:setGraph:733",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:setHiddenTypes:757",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:destroy:764",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:selectedId:796",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:destroyed:799",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:oasts ──────:69",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:!== i:75",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:plyTheme(the:81",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:yTheme(get:86",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:ll, \"\", \"#\":99",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:.tab\", :103",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:──────────:122",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:nounce }) {\n  :126",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:nnounce,\n  :130",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:on fitChart:135",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:type);\n :152",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:...hidde:156",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:rt?.setHidd:159",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:─────────────:162",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol: async fu:165",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:pi(\"GET\", \"/api/:169",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:   preferred:179",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:usy: true,:216",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:sync function loa:273",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:ath)}&limit=:292",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol: || typeC:303",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:sy: true, erro:344",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:   });\n :351",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:catch (e) {\n:358",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:repository.\":362",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:ind((x) => x.data:389",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:      x.t:393",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:\n    return:399",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:────────────:408",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:tchText(field:412",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:;\n}\n\nexport asy:427",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:tchSlice(\":436",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:eq) return;\n:444",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:loading::454",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:or: `Anal:501",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:te().curRepo:506",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+   "type": "BELONGS_TO"
+  }
+ ]
+}

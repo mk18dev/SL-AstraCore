@@ -1,0 +1,84 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+ "name": "test_multilang_parsers.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py",
+  "language": "python",
+  "line_count": 87,
+  "byte_size": 2244,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "astra.parser.jsts_adapter",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.markdown_adapter",
+    "kind": "import",
+    "line": 2,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.registry",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.tree_sitter_adapter",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\jsts_adapter.py",
+   "name": "jsts_adapter.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\markdown_adapter.py",
+   "name": "markdown_adapter.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py",
+   "name": "registry.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py",
+   "name": "tree_sitter_adapter.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_jsts_parser_extracts_symbols_and_imports:7",
+   "name": "test_jsts_parser_extracts_symbols_and_imports"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_markdown_parser_extracts_headings:28",
+   "name": "test_markdown_parser_extracts_headings"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_registry_multi_language_support:44",
+   "name": "test_registry_multi_language_support"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_javascript_import_extraction_ignores_regular_function_calls:57",
+   "name": "test_javascript_import_extraction_ignores_regular_function_calls"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_multilang_parsers.py::symbol:test_php_parser_extracts_namespace_use_imports:76",
+   "name": "test_php_parser_extracts_namespace_use_imports"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 4,
+ "dependent_count": 6
+}

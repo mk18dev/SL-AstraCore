@@ -1,0 +1,118 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+ "name": "test_dashboard_security.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py",
+  "language": "python",
+  "line_count": 139,
+  "byte_size": 5439,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "fastapi.testclient",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "dashboard_app",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "fastapi.routing",
+    "kind": "import",
+    "line": 71,
+    "level": 0
+   },
+   {
+    "target_module": "astra.cli",
+    "kind": "import",
+    "line": 133,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "name": "dashboard_app.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\cli\\__init__.py",
+   "name": "__init__.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:client:17",
+   "name": "client"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_foreign_origin_is_refused:21",
+   "name": "test_foreign_origin_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_local_origin_is_allowed:28",
+   "name": "test_local_origin_is_allowed"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_no_origin_header_is_allowed:33",
+   "name": "test_no_origin_header_is_allowed"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_get_endpoints_do_not_register_unknown_paths:38",
+   "name": "test_get_endpoints_do_not_register_unknown_paths"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_explicit_registration_still_works:50",
+   "name": "test_explicit_registration_still_works"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_every_api_route_requires_a_token:70",
+   "name": "test_every_api_route_requires_a_token"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_wrong_token_is_refused:85",
+   "name": "test_wrong_token_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_valid_token_is_accepted:90",
+   "name": "test_valid_token_is_accepted"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_shell_is_public_without_disclosing_the_token:94",
+   "name": "test_shell_is_public_without_disclosing_the_token"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_query_parameter_cannot_authenticate_api_requests:102",
+   "name": "test_query_parameter_cannot_authenticate_api_requests"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_disable_auth_environment_flag_is_ignored:108",
+   "name": "test_disable_auth_environment_flag_is_ignored"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_assets_stay_public:114",
+   "name": "test_assets_stay_public"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_server_binds_to_loopback_by_default:121",
+   "name": "test_server_binds_to_loopback_by_default"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_dashboard_security.py::symbol:test_server_network_binding_requires_explicit_configuration:126",
+   "name": "test_server_network_binding_requires_explicit_configuration"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 17
+}

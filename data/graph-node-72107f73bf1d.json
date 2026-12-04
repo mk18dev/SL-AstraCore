@@ -1,0 +1,142 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py",
+ "name": "test_repo_lock_stale.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py",
+  "language": "python",
+  "line_count": 255,
+  "byte_size": 8833,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "subprocess",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "sys",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "time",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "pathlib",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.repo_lock",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.repo_lock",
+    "kind": "import",
+    "line": 17,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime",
+    "kind": "import",
+    "line": 215,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\repo_lock.py",
+   "name": "repo_lock.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\__init__.py",
+   "name": "__init__.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_the_lock_is_exclusive:28",
+   "name": "test_the_lock_is_exclusive"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_the_lock_is_released_afterwards:34",
+   "name": "test_the_lock_is_released_afterwards"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_the_lock_is_released_even_when_the_body_raises:41",
+   "name": "test_the_lock_is_released_even_when_the_body_raises"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_the_lock_file_records_the_owner:48",
+   "name": "test_the_lock_file_records_the_owner"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_a_missing_parent_directory_is_created:54",
+   "name": "test_a_missing_parent_directory_is_created"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_waiting_longer_than_the_timeout_raises:60",
+   "name": "test_waiting_longer_than_the_timeout_raises"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_the_default_timeout_is_long_enough_to_cover_an_index:71",
+   "name": "test_the_default_timeout_is_long_enough_to_cover_an_index"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_a_lock_from_this_process_is_not_stale:77",
+   "name": "test_a_lock_from_this_process_is_not_stale"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_a_lock_from_a_dead_process_is_stale:83",
+   "name": "test_a_lock_from_a_dead_process_is_stale"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_a_lock_from_a_live_process_is_not_stale:90",
+   "name": "test_a_lock_from_a_live_process_is_not_stale"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_a_lock_with_no_readable_pid_is_not_stale:96",
+   "name": "test_a_lock_with_no_readable_pid_is_not_stale"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_a_lock_whose_owner_cannot_be_signalled_is_not_stale:106",
+   "name": "test_a_lock_whose_owner_cannot_be_signalled_is_not_stale"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_an_unexpected_error_from_the_pid_check_is_not_stale:119",
+   "name": "test_an_unexpected_error_from_the_pid_check_is_not_stale"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_a_pid_outside_the_platform_range_cannot_be_running:131",
+   "name": "test_a_pid_outside_the_platform_range_cannot_be_running"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_stale.py::symbol:test_tasklist_failing_is_not_read_as_a_live_process:139",
+   "name": "test_tasklist_failing_is_not_read_as_a_live_process"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 28
+}

@@ -1,0 +1,90 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+ "name": "chart.js",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+  "language": "javascript",
+  "line_count": 804,
+  "byte_size": 23084,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "./format.js",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\format.js",
+   "name": "format.js"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:createChart:8",
+   "name": "createChart"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:bestVisibleNode:40",
+   "name": "bestVisibleNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:starLabel:48",
+   "name": "starLabel"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:announceStar:52",
+   "name": "announceStar"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:stats:57",
+   "name": "stats"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:selectNode:67",
+   "name": "selectNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:setSelected:76",
+   "name": "setSelected"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:stepStar:81",
+   "name": "stepStar"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:acceptStar:113",
+   "name": "acceptStar"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:pressEnter:117",
+   "name": "pressEnter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:initLayout:123",
+   "name": "initLayout"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:tickGraph:138",
+   "name": "tickGraph"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:wake:218",
+   "name": "wake"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:redraw:226",
+   "name": "redraw"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js::symbol:drawBackdrop:231",
+   "name": "drawBackdrop"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 44
+}

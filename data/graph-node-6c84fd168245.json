@@ -1,0 +1,130 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+ "name": "controllers.js",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js",
+  "language": "javascript",
+  "line_count": 1502,
+  "byte_size": 45579,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "./api.js",
+    "kind": "import",
+    "line": 7,
+    "level": 0
+   },
+   {
+    "target_module": "./chart.js",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "./format.js",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "./store.js",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "./dom.js",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\api.js",
+   "name": "api.js"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\chart.js",
+   "name": "chart.js"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\format.js",
+   "name": "format.js"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\store.js",
+   "name": "store.js"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\dom.js",
+   "name": "dom.js"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:oasts ──────:69",
+   "name": "oasts ──────"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:!== i:75",
+   "name": "!== i"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:plyTheme(the:81",
+   "name": "plyTheme(the"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:yTheme(get:86",
+   "name": "yTheme(get"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:ll, \"\", \"#\":99",
+   "name": "ll, \"\", \"#\""
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:.tab\", :103",
+   "name": ".tab\", "
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:──────────:122",
+   "name": "──────────"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:nounce }) {\n  :126",
+   "name": "nounce }) {\n  "
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:nnounce,\n  :130",
+   "name": "nnounce,\n  "
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:on fitChart:135",
+   "name": "on fitChart"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:type);\n :152",
+   "name": "type);\n "
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:...hidde:156",
+   "name": "...hidde"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:rt?.setHidd:159",
+   "name": "rt?.setHidd"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol:─────────────:162",
+   "name": "─────────────"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\web\\src\\controllers.js::symbol: async fu:165",
+   "name": " async fu"
+  }
+ ],
+ "dependency_count": 5,
+ "dependent_count": 93
+}
