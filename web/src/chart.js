@@ -38,9 +38,11 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
   const visibleNodes = () => graph.nodes.filter(typeVisible);
 
   function bestVisibleNode() {
-    return visibleNodes()
-      .slice()
-      .sort((a, b) => (degree[b.id] || 0) - (degree[a.id] || 0))[0] || null;
+    return (
+      visibleNodes()
+        .slice()
+        .sort((a, b) => (degree[b.id] || 0) - (degree[a.id] || 0))[0] || null
+    );
   }
 
   function starLabel(n) {
@@ -81,8 +83,7 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
       .slice()
       .sort(
         (a, b) =>
-          (degree[b.id] || 0) - (degree[a.id] || 0) ||
-          String(a.name).localeCompare(String(b.name)),
+          (degree[b.id] || 0) - (degree[a.id] || 0) || String(a.name).localeCompare(String(b.name)),
       );
     if (!order.length) {
       announceStar(null);

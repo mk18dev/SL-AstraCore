@@ -1,6 +1,8 @@
+// @ts-check
 // Presentation helpers shared by the chart and the React tree.
 
 // ir.models.NodeType is an auto() int enum; the graph API serialises .value.
+/** @type {Record<number, string>} */
 export const TYPE_BY_ID = {
   1: "File",
   2: "Function",
@@ -16,6 +18,7 @@ export const TYPE_BY_ID = {
   12: "Config",
 };
 
+/** @type {Record<string, string>} */
 export const TYPE_COLOR = {
   File: "#d9a84e",
   Function: "#63d3ea",
@@ -31,18 +34,34 @@ export const TYPE_COLOR = {
   Config: "#c9a227",
 };
 
+/**
+ * @param {number | string | undefined} t
+ * @returns {string}
+ */
 export const typeName = (t) =>
   typeof t === "number"
     ? TYPE_BY_ID[t] || "Node"
-    : TYPE_BY_ID[+t] || String(t).charAt(0).toUpperCase() + String(t).slice(1);
+    : TYPE_BY_ID[Number(t)] || String(t).charAt(0).toUpperCase() + String(t).slice(1);
 
+/**
+ * @param {number | string | undefined} t
+ * @returns {string}
+ */
 export const typeColor = (t) => TYPE_COLOR[typeName(t)] || "#8891b8";
 
+/**
+ * @param {number | null | undefined} n
+ * @returns {string}
+ */
 export const fmt = (n) => (n ?? 0).toLocaleString();
 
+/**
+ * @param {string | number | null | undefined} s
+ * @returns {string}
+ */
 export function ago(s) {
   if (!s) return "\u2014";
-  const d = Math.round((Date.now() - new Date(s)) / 1000);
+  const d = Math.round((Date.now() - new Date(s).getTime()) / 1000);
   return d < 60
     ? d + "s ago"
     : d < 3600
@@ -52,9 +71,22 @@ export function ago(s) {
         : Math.round(d / 86400) + "d ago";
 }
 
-export const fileName = (p) => String(p || "").split("/").pop().split("\\").pop();
+/**
+ * @param {string | null | undefined} p
+ * @returns {string}
+ */
+export const fileName = (p) =>
+  String(p || "")
+    .split("/")
+    .pop()
+    ?.split("\\")
+    .pop() ?? "";
 
 // "Saved" is not a security property: say where the key actually lives.
+/**
+ * @param {string | undefined} scheme
+ * @returns {string}
+ */
 export function keyAtRestLabel(scheme) {
   switch (scheme) {
     case "keyring":

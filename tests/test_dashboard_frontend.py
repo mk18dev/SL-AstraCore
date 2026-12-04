@@ -24,7 +24,11 @@ def _read(name: str) -> str:
     return (SRC / name).read_text(encoding="utf-8")
 
 
-APP = _read("App.jsx")
+APP = "\n".join(
+    path.read_text(encoding="utf-8")
+    for path in sorted(SRC.glob("*.jsx"))
+    if not path.name.endswith(".test.jsx")
+)
 CONTROLLERS = _read("controllers.js")
 CHART = _read("chart.js")
 STORE = _read("store.js")
@@ -87,7 +91,7 @@ def test_context_requests_cannot_render_out_of_order():
 
 def test_overview_poll_keeps_the_selected_repo_current():
     body = _function_body(CONTROLLERS, "loadOverview")
-    assert "window.curRepo = nextRepo" in body, "curRepo is never re-pointed at the refreshed record"
+    assert "curRepo: nextRepo" in body, "curRepo is never re-pointed at the refreshed record"
     assert "still" in body, "the refreshed record is not looked up by path"
 
 
@@ -98,6 +102,35 @@ def test_failed_requests_render_an_error_state():
         assert "error" in body, f"{name} leaves a spinner on failure"
     # Each error state is rendered, not merely stored.
     assert 'className="empty"' in APP
+
+
+def test_imperative_dom_access_lives_in_one_adapter():
+    """React owns rendering; the few imperative escapes are auditable in one place.
+
+    The single-file dashboard read the DOM from anywhere. The rewrite keeps that
+    out of React and out of the controllers: `dom.js` is the only module besides
+    the canvas engine that may name `document` or `window`, which is what lets
+    the controller layer be reasoned about (and later tested) without a browser.
+    """
+    assert "document." not in CONTROLLERS, "the controller layer must not touch the DOM directly"
+    assert "window." not in CONTROLLERS, "the controller layer must not touch globals directly"
+    for path in sorted(SRC.glob("*.jsx")):
+        if path.name.endswith(".test.jsx"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        assert "document." not in text, f"{path.name} bypasses dom.js for the DOM"
+        assert "window." not in text, f"{path.name} bypasses dom.js for a global"
+    assert "dom.js" in APP, "the adapter is not even imported"
+
+
+def test_an_error_boundary_protects_the_shell():
+    """A thrown render used to blank the page with no explanation."""
+    boundary = _read("ErrorBoundary.jsx")
+    assert "getDerivedStateFromError" in boundary
+    assert "componentDidCatch" in boundary
+    assert 'role="alert"' in boundary
+    main = _read("main.jsx")
+    assert "<ErrorBoundary>" in main, "the boundary must wrap the application"
 
 
 def test_no_raw_html_injection():

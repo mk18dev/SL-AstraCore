@@ -261,6 +261,63 @@ def _open_dashboard(page, base: str, name: str) -> None:
 
 
 @pytest.mark.ui
+def test_reduced_motion_switches_the_animation_layer_off(live_server):
+    """The documented one-rule off switch is checked in computed style.
+
+    A stylesheet can contain the rule and still lose to a more specific one,
+    so the assertion is on what the engine actually resolves. Both contexts
+    are measured: without reduced motion the layer must be running, otherwise
+    a page that never animated would pass the reduced case by accident.
+    """
+    base, _headers = live_server
+
+    def measure(context) -> dict:
+        page = context.new_page()
+        page.goto(base + "/docs")
+        page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
+        page.goto(base)
+        playwright_api.expect(page.locator(".stat").first).to_be_visible(timeout=20000)
+        return page.evaluate(
+            """() => {
+                const read = (selector) => {
+                    const el = document.querySelector(selector);
+                    if (!el) return null;
+                    const s = getComputedStyle(el);
+                    return {
+                        animationName: s.animationName,
+                        transitionDuration: parseFloat(s.transitionDuration) || 0,
+                    };
+                };
+                return { stat: read('.stat'), panel: read('.panel'), dot: read('.live-dot') };
+            }"""
+        )
+
+    with playwright_api.sync_playwright() as playwright:
+        browser = _launch(_engine(playwright))
+        try:
+            moving_context = browser.new_context(viewport={"width": 1280, "height": 900})
+            moving = measure(moving_context)
+            moving_context.close()
+
+            still_context = browser.new_context(
+                viewport={"width": 1280, "height": 900}, reduced_motion="reduce"
+            )
+            still = measure(still_context)
+            still_context.close()
+        finally:
+            browser.close()
+
+    assert moving["stat"]["animationName"] not in ("", "none"), moving
+    assert moving["dot"]["animationName"] not in ("", "none"), moving
+    assert moving["stat"]["transitionDuration"] >= 0.1, moving
+
+    for selector in ("stat", "panel", "dot"):
+        assert still[selector] is not None, f"{selector} is missing from the page"
+        assert still[selector]["animationName"] == "none", (selector, still[selector])
+        assert still[selector]["transitionDuration"] <= 0.002, (selector, still[selector])
+
+
+@pytest.mark.ui
 def test_the_workspace_switches_panels_without_clipping(live_server):
     """Every panel opens fully, and the layout never spills sideways.
 
@@ -563,8 +620,11 @@ def test_the_ai_panel_streams_the_reply_before_the_review(live_server, tmp_path)
                 # Another test may have registered the project itself first, so
                 # the dashboard's selection is not necessarily this repository.
                 page.select_option("#repoSelect", value=registered["path"])
+                # The select is controlled by the store, so its value only holds
+                # if the change reached the store; 2.1.0 removed the `curRepo`
+                # debug global this used to wait on.
                 page.wait_for_function(
-                    "path => typeof curRepo !== 'undefined' && curRepo && curRepo.path === path",
+                    "path => document.getElementById('repoSelect').value === path",
                     arg=registered["path"],
                 )
                 page.fill("#ctxQuery", "fix the off-by-one error in charge")
