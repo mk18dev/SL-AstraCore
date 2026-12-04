@@ -29,12 +29,12 @@ that carries this file, and from the CI run on that commit.
 | Tests (CI matrix job, `ui` deselected) | 943 passed, 6 skipped |
 | Tests (CI matrix) | 9/9 green — Ubuntu, macOS, Windows × Python 3.11, 3.12, 3.13 |
 | Ruff | Passed — all checks passed |
-| mypy | Passed — no issues in 107 source files (Windows and `--platform linux`) |
-| Coverage for astra/ | 95.2% statements (6,631 / 6,878), 90.7% branches (1,701 / 1,876) |
+| mypy | Passed — no issues in 108 source files (Windows and `--platform linux`) |
+| Coverage for astra/ | 94.8% statements (6,719 / 6,999), 90.4% branches (1,733 / 1,918) |
 | Coverage gate | 94% statements / 88% branches |
 | Graph ground truth | 10 language corpora; symbols, lines, recorded imports, resolved `IMPORTS` edges and `BELONGS_TO` compared for equality |
 | Retrieval quality | MRR 0.94, top-1 0.89 on the gold-set corpus; gated at 0.80 / 0.70 |
-| Browser UI | 8 tests on each of Chromium, Firefox and WebKit (24 runs): live data, panel layout, shortcuts/tree filters, streamed AI review, model-settings round trip with the reported key backend, protocol switching, a 4-width × 2-theme render matrix, and a vendored axe-core audit with zero violations in six states |
+| Browser UI | 10 tests on each of Chromium, Firefox and WebKit (30 runs): live data, panel layout, shortcuts/tree filters, streamed AI review, model-settings round trip with the reported key backend, protocol switching, a 4-width × 2-theme render matrix, and a vendored axe-core audit with zero violations in six states |
 | Performance KPIs | Passed locally with `STRICT_KPI=1`: batch 100 writes 0.057s, 100 single upserts 1.08s, 50-file context 0.126s cold / 0.06s warm, 10-file pipeline 0.256s |
 | Docker build and smoke | Passed in CI |
 | CodeQL and dependency audit | Passed in CI |
@@ -50,9 +50,9 @@ The dashboard is now exercised automatically: `tests/test_ui_browser.py`
 starts uvicorn, drives a real browser engine (the same eight tests run on
 Chromium, Firefox and WebKit), and fails if the star chart paints nothing, if
 the runtime panel stops matching `/api/status`, or if the page logs an error.
-The same session against this repository produced 1,929 nodes and 2,250 edges
-from 207 files, the live parser registry (11 languages / 22 extensions) and a
-5,768-token pack against an 8,000-token budget.
+The same session against this repository produced 2,751 nodes and 3,155 edges
+from 269 files, the live parser registry (11 languages / 22 extensions) and a
+5,841-token pack (12 nodes) against an 8,000-token budget.
 
 Coverage is measured with the `coverage` package in branch mode. The
 standard-library line tracer remains as a fallback when the package is absent,
@@ -79,6 +79,31 @@ in `docs/UI_AUDIT.md`.
 
 Screenshots produced by the browser test are written to `ui-artifacts/`, which is
 ignored; they are local artefacts, not published documentation.
+
+## Hardening release (v2.1.0, 2026-12-04)
+
+The 2.0.0 page was correct but unverified at the source level: no linter, no
+formatter, no type check, no JS unit tests, and no CI step that rebuilt the
+committed page. 2.1.0 closes that gap without changing the DOM contract.
+
+CI run [47416600500](https://github.com/mk18dev/SL-AstraCore/actions/runs/47416600500)
+is green in all 18 jobs, including the new `front-end lint, tests, build` job and
+the three-engine browser matrix.
+
+| Item | Change | Evidence |
+|---|---|---|
+| Front-end checks | ESLint flat config, Prettier, `tsc --checkJs` over `format.js`/`store.js`/`api.js`/`dom.js`, Vitest with v8 thresholds | `npm run check` exits 0: 54 tests, 96.7% statements / 95.7% branches over the checked modules |
+| Build cannot drift | New `web` CI job runs `npm ci`, lint, format, types, tests, `npm run build`, then `git diff --exit-code dashboard_real.html` | The committed page is byte-identical to a fresh build (`DE8CB3A1…` when rebuilt twice) |
+| Component split | `App.jsx` 1,659 → 100 lines over `ui`, `Stats`, `Topbar`, `Explorer`, `Workspace`, `Panes`, `Dock`, `Footer`, `Overlays` | `tests/test_dashboard_frontend.py` reads the whole JSX tree |
+| One DOM adapter | `web/src/dom.js`; `controllers.js` contains no `document` or `window` reference | `test_imperative_dom_access_lives_in_one_adapter` fails if one returns |
+| Error boundary | `ErrorBoundary.jsx` renders a readable fallback and logs the fault | 3 unit tests render a throwing child and assert the fallback |
+| Reduced motion, measured | Browser test reads computed `animation-name`/`transition-duration` with and without `reduced_motion="reduce"` | `test_ui_browser.py` on Chromium, Firefox and WebKit |
+| Bundle budget | `tests/test_bundle_budget.py`: 420 KB raw / 130 KB gzip ceiling, single-file audit | 355,808 bytes raw / 104.75 KB gzip |
+| Version single source | `web/package.json` must equal `astra.__version__` | `test_hardening.py` |
+| Supply chain | job runs `npm audit --audit-level=high`; Dependabot covers npm | 0 vulnerabilities on the locked tree |
+
+The browser suite grew to ten tests per engine, run on Chromium, Firefox and
+WebKit: the nine existing checks plus the measured reduced-motion case.
 
 ## React rewrite (v2.0.0, 2026-12-04)
 

@@ -1,13 +1,30 @@
+// @ts-check
 // The one place the page talks to the server (or to a recorded snapshot).
 
-export const SNAPSHOT = window.ASTRA_SNAPSHOT || "";
+/**
+ * The window carries two extra properties when the page is a static snapshot.
+ *
+ * @typedef {Window & {
+ *   ASTRA_SNAPSHOT?: string,
+ *   ASTRA_SNAPSHOT_FILES?: Record<string, string>,
+ * }} AstraWindow
+ */
 
+const win = /** @type {AstraWindow} */ (window);
+
+export const SNAPSHOT = win.ASTRA_SNAPSHOT || "";
+
+/**
+ * @param {string} path
+ * @returns {string}
+ */
 export function snapshotKey(path) {
   const u = new URL(path, location.href);
   u.searchParams.sort();
   return u.pathname + (u.search ? "?" + u.searchParams.toString() : "");
 }
 
+/** @type {string} */
 let token = "";
 try {
   token = sessionStorage.getItem("astra.token") || "";
@@ -15,16 +32,26 @@ try {
   token = "";
 }
 
+/** @type {() => void} */
 let expiredHandler = () => {};
 
+/**
+ * @param {() => void} fn
+ * @returns {void}
+ */
 export function setExpiredHandler(fn) {
   expiredHandler = fn;
 }
 
+/** @returns {string} */
 export function getToken() {
   return token;
 }
 
+/**
+ * @param {string} value
+ * @returns {void}
+ */
 export function setToken(value) {
   token = value;
   try {
@@ -34,6 +61,7 @@ export function setToken(value) {
   }
 }
 
+/** @returns {void} */
 export function clearToken() {
   token = "";
   try {
@@ -43,8 +71,13 @@ export function clearToken() {
   }
 }
 
+import { askText } from "./dom.js";
+
+/**
+ * @returns {boolean} whether a token is now present
+ */
 export function promptForToken() {
-  const supplied = window.prompt(
+  const supplied = askText(
     "Paste the dashboard access token printed in the SL-AstraCore terminal:",
   );
   if (!supplied || !supplied.trim()) return false;
@@ -52,11 +85,17 @@ export function promptForToken() {
   return true;
 }
 
+/**
+ * @param {string} method
+ * @param {string} path
+ * @param {any} [body]
+ * @returns {Promise<any>}
+ */
 export async function api(method, path, body) {
   if (SNAPSHOT) {
     if (method !== "GET")
       throw new Error("This is a static snapshot: changes need the live server (astra serve).");
-    const file = (window.ASTRA_SNAPSHOT_FILES || {})[snapshotKey(path)];
+    const file = (win.ASTRA_SNAPSHOT_FILES || {})[snapshotKey(path)];
     if (!file) throw new Error("Not captured in this snapshot.");
     const cached = await fetch(SNAPSHOT + "/" + file, { headers: { Accept: "application/json" } });
     if (!cached.ok) throw new Error("Snapshot data is missing for this view.");
@@ -66,6 +105,7 @@ export async function api(method, path, body) {
     expiredHandler();
     throw new Error("dashboard access token is required");
   }
+  /** @type {{ headers: Record<string, string>, method?: string, body?: string }} */
   const opts = { headers: { Accept: "application/json", Authorization: "Bearer " + token } };
   if (body) {
     opts.method = "POST";

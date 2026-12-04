@@ -233,10 +233,50 @@ jobs:
           PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
         run: python -m pytest tests/test_ui_browser.py -q -s
 
+  web:
+    name: front-end lint, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        working-directory: web
+        run: npm ci
+      - name: Lint
+        working-directory: web
+        run: npm run lint
+      - name: Formatting
+        working-directory: web
+        run: npm run format:check
+      - name: Types
+        working-directory: web
+        run: npm run typecheck
+      - name: Unit tests
+        working-directory: web
+        run: npm test
+      - name: Build the page
+        working-directory: web
+        run: npm run build
+      # The page is committed so a Python install never needs Node. That makes
+      # the build reproducible-or-broken: a source change that was not rebuilt
+      # would otherwise ship a stale page and no Python test would notice.
+      - name: The committed page must match a fresh build
+        run: git diff --exit-code -- dashboard_real.html
+      - name: Dependency audit
+        working-directory: web
+        run: npm audit --audit-level=high
+
   ci-gate:
     name: CI required gate
     if: always()
-    needs: [test, security, docker, codeql, performance, ui]
+    needs: [test, security, docker, codeql, performance, ui, web]
     runs-on: ubuntu-latest
     steps:
       - name: Require every upstream job
@@ -247,11 +287,13 @@ jobs:
           CODEQL_RESULT: ${{ needs.codeql.result }}
           PERFORMANCE_RESULT: ${{ needs.performance.result }}
           UI_RESULT: ${{ needs.ui.result }}
+          WEB_RESULT: ${{ needs.web.result }}
         run: |
-          echo "test=$TEST_RESULT security=$SECURITY_RESULT docker=$DOCKER_RESULT codeql=$CODEQL_RESULT performance=$PERFORMANCE_RESULT ui=$UI_RESULT"
+          echo "test=$TEST_RESULT security=$SECURITY_RESULT docker=$DOCKER_RESULT codeql=$CODEQL_RESULT performance=$PERFORMANCE_RESULT ui=$UI_RESULT web=$WEB_RESULT"
           test "$TEST_RESULT" = "success"
           test "$SECURITY_RESULT" = "success"
           test "$DOCKER_RESULT" = "success"
           test "$CODEQL_RESULT" = "success" || test "$CODEQL_RESULT" = "skipped"
           test "$PERFORMANCE_RESULT" = "success"
           test "$UI_RESULT" = "success"
+          test "$WEB_RESULT" = "success"
