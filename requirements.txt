@@ -8,5 +8,12 @@ watchdog==7.1.1
 PyYAML==6.0.4
 psutil==7.2.2
 fastapi==0.165.0
+# FastAPI 0.165.0's built-in telemetry still calls `opentelemetry._logs.get_logger`
+# with the pre-1.46 signature, and `opentelemetry-api` 1.46.0 deprecated that
+# module for `opentelemetry.logs`. Without this pin a fresh install resolves
+# 1.46.0 and every dashboard route answers 500 (TypeError inside FastAPI's ASGI
+# wrapper). CI caught that on 2026-12-04; the pin is the fix, raise it only
+# together with a FastAPI release that uses the new module.
+opentelemetry-api==1.45.2
 uvicorn==0.54.0
 sse-starlette==3.7.1
