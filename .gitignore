@@ -6,6 +6,7 @@ __pycache__/
 *.egg-info/
 .claude/
 .venv/
+.vercel/
 venv/
 
 # Local scratch. Dot-prefixed Python files in the repository root are
