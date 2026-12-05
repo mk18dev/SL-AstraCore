@@ -350,8 +350,10 @@ export function TokenExpired() {
           Dashboard access token required
         </h1>
         <p style={{ color: "var(--dim)", fontSize: ".85rem", lineHeight: 1.6 }}>
-          Paste the current token printed in the terminal where SL-AstraCore is running. The token
-          is kept only for this browser tab and is never placed in the address bar.
+          Paste the token from the link you were given — a hosted dashboard is reached as{" "}
+          <code>…/?token=…</code> — or the one printed in the terminal where SL-AstraCore is
+          running. The token is kept only for this browser tab and is never placed in the address
+          bar.
         </p>
         <button
           className="btn btn-primary"

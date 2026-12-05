@@ -16,3 +16,7 @@ coverage-report.txt
 coverage.py
 tests-output-dashboard.png
 .astraignore
+# Vercel installs from pyproject.toml with uv when it is present; the function
+# only imports the source tree, so requirements.txt is enough and keeps the
+# installed environment the same as CI's.
+pyproject.toml
