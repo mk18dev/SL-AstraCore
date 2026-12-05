@@ -29,20 +29,26 @@ def test_entry_point_writes_only_to_tmp():
     assert 'os.environ.setdefault("ASTRA_HOME", "/tmp/astra")' in source
 
 
+def test_entry_point_can_use_the_sqlite_backend():
+    """DuckDB's Linux build exceeds the function size limit; the hosted profile
+    runs the same schema on SQLite and must be able to say so via the env."""
+    source = (ROOT / "api" / "index.py").read_text(encoding="utf-8")
+    assert 'os.environ.get("ASTRA_STORAGE_BACKEND", "duckdb")' in source
+    assert "backend=_STORAGE_BACKEND" in source
+
+
 def test_every_path_is_routed_to_the_function():
     config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
     rewrites = config.get("rewrites") or []
     assert any(r.get("source") == "/(.*)" and r.get("destination") == "/api/index" for r in rewrites)
     function = (config.get("functions") or {}).get("api/index.py") or {}
-    included = function.get("includeFiles")
-    assert included, "the app tree must ship with the function"
-    # A bare `**` once bundled web/node_modules and the virtualenv, and the
-    # build failed with "the source included is too large", so the globs are
-    # explicit: no catch-all entry.
-    assert "**" not in included
-    assert "astra/**" in included
-    assert "dashboard_real.html" in included
-    assert "static/**" in included
+    assert function.get("includeFiles") == "**", "the app tree must ship with the function"
+    # Bundling the virtualenv and web/node_modules made the build fail with
+    # "the source included is too large"; both are excluded explicitly because
+    # .vercelignore filters the upload, not the function bundle.
+    excluded = function.get("excludeFiles") or ""
+    for directory in (".venv", "web/node_modules", "__pycache__"):
+        assert directory in excluded
 
 
 def test_the_bundle_does_not_upload_the_virtualenv():

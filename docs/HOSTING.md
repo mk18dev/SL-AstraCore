@@ -37,23 +37,28 @@ curl -s https://mk18dev.github.io/SL-AstraCore/ | grep -c ASTRA_SNAPSHOT
 
 ## Vercel
 
-Vercel can serve the same directory as a static project; no build step is
-needed. Either point a project at `gh-pages` or deploy the output directory with
-`vercel deploy --prebuilt` after `vercel build`. The snapshot is read-only, so
-there is no database or environment variable to configure.
+The live dashboard runs here: <https://sl-astracore-eight.vercel.app/?token=RO85M7pqbogAza4hQrNKdXTWSlIt9eUZ>
+(the production alias of the `sl-astracore` project). It is the real FastAPI app,
+not a snapshot: `api/index.py` is the single function, `vercel.json` rewrites
+every path to it, and the cold start registers and indexes the deployed tree, so
+the page shows a real graph.
 
-It can also host the **live** server, which is what `api/index.py` and
-`vercel.json` in this repository do: every path is rewritten to one Python
-function, that function imports `dashboard_app:app`, and `includeFiles: "**"`
-ships the source tree with it. At cold start the entry point registers and
-indexes the deployed tree (about 2 seconds for 269 files), so the hosted page
-shows a real graph instead of a recording.
+`prepare_vercel.py` builds the directory that is deployed, because two things
+about a function host differ from a checkout:
+
+- DuckDB's Linux build alone is larger than the 225 MB function limit. The
+  staged `requirements.txt` therefore omits it and the instance runs the same
+  graph schema on SQLite (`ASTRA_STORAGE_BACKEND=sqlite` in the project).
+- Local build state (virtualenv, `node_modules`, caches, `pyproject.toml`) is
+  copied out; everything else in the staged tree is also what gets indexed, so
+  shipping junk would show up as junk in the graph.
 
 ```bash
-vercel deploy --prod          # after `vercel link` to the project
+python scripts/prepare_vercel.py --out ../vercel-stage
+vercel deploy --prod ../vercel-stage
 ```
 
-Two details are not optional on a function host:
+Three details are not optional on a function host:
 
 - `ASTRA_HOME=/tmp/astra` (set in `api/index.py`): the filesystem is read-only
   except `/tmp`, and the graph database, registry and journal are written there.
@@ -62,10 +67,20 @@ Two details are not optional on a function host:
   reaches a terminal log, which a hosted instance does not have. Share the link
   as `https://<host>/?token=<ASTRA_TOKEN>`; the page stores it in
   `sessionStorage` and removes it from the address bar.
+- `_vendor/` and `___vc/` in `.astraignore`: the function installs its own
+  dependencies next to the source, and without those lines the indexer counted
+  989 files instead of 274.
 
 The hosted instance can only index what is inside its own bundle. "Add
 repository" with a path from your machine is a local-server feature; on a
 function host the path does not exist and the route answers 400.
+
+Limits worth knowing: a function instance lives for at most 60 seconds
+(`maxDuration`), so the SSE connection drops and the footer switches from
+`stream: live` to `retrying` until the client reconnects; and the instance
+filesystem is per-invocation, so the first request after a recycle pays the
+~2 second index. Neither affects the page, which reads `/tmp/astra` on
+whichever instance answers.
 
 ## Railway, Render, Fly.io
 

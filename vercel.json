@@ -2,28 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.py": {
-      "includeFiles": [
-        "astra/**",
-        "api/**",
-        "docs/**",
-        "scripts/**",
-        "static/**",
-        "tests/**",
-        "web/src/**",
-        "dashboard_app.py",
-        "dashboard_real.html",
-        "manifest.webmanifest",
-        "favicon.ico",
-        "README.md",
-        "CHANGELOG.md",
-        "CONTRIBUTING.md",
-        "SECURITY.md",
-        "pyproject.toml",
-        "requirements.txt",
-        "astra.yaml",
-        "docker-compose.yml",
-        "Dockerfile"
-      ],
+      "includeFiles": "**",
+      "excludeFiles": "{.venv,web/node_modules,web/dist,dist,build,.git,ui-artifacts,.pytest_cache,.mypy_cache,.ruff_cache,__pycache__,.vercel}/**",
       "maxDuration": 60
     }
   },

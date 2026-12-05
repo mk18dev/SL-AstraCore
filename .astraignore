@@ -8,6 +8,12 @@ __pycache__/
 .venv/
 venv/
 env/
+.vercel/
+# A hosted function installs its dependencies next to the source (_vendor,
+# ___vc). They are not this repository, and indexing them turned 300 files into
+# 989. Neither directory exists in a checkout.
+_vendor/
+___vc/
 *.egg-info/
 .coverage
 htmlcov/
