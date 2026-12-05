@@ -27,6 +27,11 @@ else:  # pragma: no cover - only reachable with a broken bundle
 
 from dashboard_app import _orchestrator, app  # noqa: E402
 
+# DuckDB is the production backend, but its Linux build alone is larger than
+# Vercel's 225 MB function limit. A hosted instance runs the SQLite backend,
+# which is the same graph schema and passes the same suite.
+_STORAGE_BACKEND = os.environ.get("ASTRA_STORAGE_BACKEND", "duckdb")
+
 
 def _bootstrap_repository() -> None:
     """Register and index the deployed tree so the dashboard has real data."""
@@ -34,7 +39,7 @@ def _bootstrap_repository() -> None:
         existing = _orchestrator.list_repos()
         if existing and existing[0].status.value == "active":
             return
-        record = _orchestrator.register_repo(_APP_ROOT)
+        record = _orchestrator.register_repo(_APP_ROOT, backend=_STORAGE_BACKEND)
         if record.status.value != "active":
             _orchestrator.index_repo(_APP_ROOT)
     except Exception:  # noqa: BLE001 - a failed bootstrap must not 500 the page

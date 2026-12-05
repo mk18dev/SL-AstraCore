@@ -194,6 +194,28 @@ capped at 2,000 edges. Empty and failed panels name the state and the next step
 — "No repository open yet" with an **Add repository** action, or
 "Could not list <repo>" with the underlying message.
 
+### Live on Vercel
+
+The dashboard is also deployed as the real server: `api/index.py` is one Python
+function, `vercel.json` routes every path to it, and the cold start registers
+and indexes the deployed tree before the first request is answered.
+
+- Live: <https://sl-astracore-eight.vercel.app/?token=RO85M7pqbogAza4hQrNKdXTWSlIt9eUZ>
+- The page takes the token from the link, keeps it in `sessionStorage` and
+  removes it from the address bar.
+
+```bash
+python scripts/prepare_vercel.py --out ../vercel-stage   # source only, hosted deps
+vercel deploy --prod ../vercel-stage
+```
+
+Two things differ from a checkout, and only two: the hosted profile installs
+`requirements.txt` without DuckDB (its Linux wheel alone is larger than the
+225 MB function limit, so the instance runs the same schema on SQLite), and its
+graph database lives under `/tmp/astra`, so an instance recycle rebuilds it.
+`stream:` in the footer reads `live` while the SSE connection is up and
+`retrying` while the client reconnects after a function timeout.
+
 ### Static snapshot
 
 A static host cannot run the indexer, so the dashboard can be exported as a
