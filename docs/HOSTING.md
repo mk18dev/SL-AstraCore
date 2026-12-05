@@ -42,6 +42,31 @@ needed. Either point a project at `gh-pages` or deploy the output directory with
 `vercel deploy --prebuilt` after `vercel build`. The snapshot is read-only, so
 there is no database or environment variable to configure.
 
+It can also host the **live** server, which is what `api/index.py` and
+`vercel.json` in this repository do: every path is rewritten to one Python
+function, that function imports `dashboard_app:app`, and `includeFiles: "**"`
+ships the source tree with it. At cold start the entry point registers and
+indexes the deployed tree (about 2 seconds for 269 files), so the hosted page
+shows a real graph instead of a recording.
+
+```bash
+vercel deploy --prod          # after `vercel link` to the project
+```
+
+Two details are not optional on a function host:
+
+- `ASTRA_HOME=/tmp/astra` (set in `api/index.py`): the filesystem is read-only
+  except `/tmp`, and the graph database, registry and journal are written there.
+  An instance recycle rebuilds them; no state survives and none is meant to.
+- `ASTRA_TOKEN` as a project environment variable. A generated token only
+  reaches a terminal log, which a hosted instance does not have. Share the link
+  as `https://<host>/?token=<ASTRA_TOKEN>`; the page stores it in
+  `sessionStorage` and removes it from the address bar.
+
+The hosted instance can only index what is inside its own bundle. "Add
+repository" with a path from your machine is a local-server feature; on a
+function host the path does not exist and the route answers 400.
+
 ## Railway, Render, Fly.io
 
 These run a process, so they can host the *live* dashboard instead of a

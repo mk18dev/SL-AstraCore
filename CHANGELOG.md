@@ -4,6 +4,29 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### The dashboard can be hosted as a live server
+
+The published page used to be a recording: `astra/snapshot.py` captured every
+response and the page replayed the files, so "Add repository", context packs and
+agent runs explained that they needed a server. `api/index.py` and `vercel.json`
+now deploy the FastAPI app itself as a Python function. The function indexes the
+deployed tree at cold start (2 s for 269 files), keeps its graph database and
+registry under `/tmp/astra` because the function filesystem is read-only, and
+serves the same routes the local server does.
+
+Two things had to change for a hosted instance to be usable rather than
+merely reachable:
+
+- A link can carry the access token as `?token=…`. The page adopts it at boot
+  and strips it from the address bar immediately, so it does not stay in
+  history or leak through a referrer.
+- The cross-origin guard compared `Origin` only against loopback names, so
+  every POST from a tunnel or a real hostname was refused with 403. It now also
+  accepts an `Origin` whose host equals the request's own `Host`; a foreign
+  origin still fails both checks, and a lookalike host is refused.
+
 ## [2.0.0] - 2026-12-04
 
 The React dashboard and the hardening that made it verifiable.

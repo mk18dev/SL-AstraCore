@@ -1,0 +1,51 @@
+"""The hosted entry point must stay wired to the real app.
+
+The published dashboard is a live serverless function, not the recorded
+snapshot, and that only holds while three things stay true: the entry point
+imports `dashboard_app:app`, it redirects ASTRA_HOME to the one writable
+directory a function has, and every request is routed to it. Each of those is a
+one-line change away from silently reverting to a page with no data, so they are
+asserted here instead of trusted.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_entry_point_imports_the_real_app():
+    source = (ROOT / "api" / "index.py").read_text(encoding="utf-8")
+    assert "from dashboard_app import" in source
+    assert "app" in source.split("from dashboard_app import", 1)[1]
+    # A relative import would break when Vercel builds index.py at bundle root.
+    assert "dashboard_app" in source
+
+
+def test_entry_point_writes_only_to_tmp():
+    source = (ROOT / "api" / "index.py").read_text(encoding="utf-8")
+    assert 'os.environ.setdefault("ASTRA_HOME", "/tmp/astra")' in source
+
+
+def test_every_path_is_routed_to_the_function():
+    config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+    rewrites = config.get("rewrites") or []
+    assert any(r.get("source") == "/(.*)" and r.get("destination") == "/api/index" for r in rewrites)
+    function = (config.get("functions") or {}).get("api/index.py") or {}
+    included = function.get("includeFiles")
+    assert included, "the app tree must ship with the function"
+    # A bare `**` once bundled web/node_modules and the virtualenv, and the
+    # build failed with "the source included is too large", so the globs are
+    # explicit: no catch-all entry.
+    assert "**" not in included
+    assert "astra/**" in included
+    assert "dashboard_real.html" in included
+    assert "static/**" in included
+
+
+def test_the_bundle_does_not_upload_the_virtualenv():
+    ignore = (ROOT / ".vercelignore").read_text(encoding="utf-8").splitlines()
+    assert ".venv/" in [line.strip() for line in ignore]
+    assert "web/node_modules/" in [line.strip() for line in ignore]

@@ -35,6 +35,22 @@ def test_no_origin_header_is_allowed(client):
     assert client.get("/api/status").status_code == 200
 
 
+def test_same_host_origin_is_allowed_behind_a_proxy(client):
+    """A tunnel or a real hostname serves the SPA from its own origin, so the
+    browser sends that Origin on every POST. The request's Host defines it."""
+    for method_path in ("/api/status", "/api/repos"):
+        response = client.get(
+            method_path,
+            headers={"origin": "https://astra.example.ts.net", "host": "astra.example.ts.net"},
+        )
+        assert response.status_code == 200, response.text
+    lookalike = client.get(
+        "/api/status",
+        headers={"origin": "https://astra.example.ts.net.evil", "host": "astra.example.ts.net"},
+    )
+    assert lookalike.status_code == 403
+
+
 def test_get_endpoints_do_not_register_unknown_paths(client, tmp_path):
     probe = tmp_path / "secret.txt"
     probe.write_text("sensitive", encoding="utf-8")
