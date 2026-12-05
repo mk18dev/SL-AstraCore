@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  adoptTokenFromLocation,
   api,
   clearToken,
   getToken,
@@ -159,6 +160,33 @@ describe("api", () => {
   it("sorts query parameters into a stable snapshot key", () => {
     expect(snapshotKey("/api/context?b=2&a=1")).toBe("/api/context?a=1&b=2");
     expect(snapshotKey("/api/health")).toBe("/api/health");
+  });
+});
+
+describe("adopting a token from a shared link", () => {
+  beforeEach(() => {
+    clearToken();
+    window.history.replaceState(null, "", "/");
+  });
+
+  it("takes the token and strips it from the address bar", () => {
+    const href = `${location.origin}/?token=link-token&view=graph#chart`;
+    expect(adoptTokenFromLocation(href)).toBe(true);
+    expect(getToken()).toBe("link-token");
+    expect(location.search).toBe("?view=graph");
+    expect(location.hash).toBe("#chart");
+  });
+
+  it("does nothing when the link carries no token", () => {
+    window.history.replaceState(null, "", "/?view=graph");
+    expect(adoptTokenFromLocation(`${location.origin}/?view=graph`)).toBe(false);
+    expect(getToken()).toBe("");
+    expect(location.search).toBe("?view=graph");
+  });
+
+  it("ignores a blank token", () => {
+    expect(adoptTokenFromLocation(`${location.origin}/?token=%20%20`)).toBe(false);
+    expect(getToken()).toBe("");
   });
 });
 

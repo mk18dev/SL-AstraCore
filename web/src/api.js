@@ -43,6 +43,36 @@ export function setExpiredHandler(fn) {
   expiredHandler = fn;
 }
 
+/**
+ * A shared link can carry the access token as `?token=…`, which is the only way
+ * to hand someone a working link to a server that mints its token at startup.
+ * Adopt it once, then strip it from the address bar so it does not linger in
+ * history, bookmarks or referrers.
+ *
+ * @param {string} [href]
+ * @returns {boolean} whether a token was adopted
+ */
+export function adoptTokenFromLocation(href = window.location.href) {
+  /** @type {URL} */
+  let url;
+  try {
+    url = new URL(href);
+  } catch {
+    return false;
+  }
+  const supplied = (url.searchParams.get("token") || "").trim();
+  if (!supplied) return false;
+  setToken(supplied);
+  url.searchParams.delete("token");
+  const query = url.searchParams.toString();
+  try {
+    window.history.replaceState(null, "", url.pathname + (query ? "?" + query : "") + url.hash);
+  } catch {
+    /* sandboxed frame: keep the token, leave the URL alone */
+  }
+  return true;
+}
+
 /** @returns {string} */
 export function getToken() {
   return token;

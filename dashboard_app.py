@@ -162,7 +162,17 @@ async def _guard_requests(request: Request, call_next):
     if origin:
         host = origin.split("//", 1)[-1].split("/", 1)[0]
         hostname = host.rsplit(":", 1)[0] if ":" in host else host
-        if hostname.lower() not in _ALLOWED_ORIGIN_HOSTS:
+        # Same-origin is the rule, not "localhost": behind a tunnel or a real
+        # hostname the browser sends Origin for every POST, and the request's own
+        # Host is what defines this origin. A foreign origin still fails both.
+        request_host = request.headers.get("host", "")
+        request_hostname = (
+            request_host.rsplit(":", 1)[0] if ":" in request_host else request_host
+        ).lower()
+        if (
+            hostname.lower() not in _ALLOWED_ORIGIN_HOSTS
+            and hostname.lower() != request_hostname
+        ):
             from fastapi.responses import JSONResponse
             return JSONResponse(
                 status_code=403,
