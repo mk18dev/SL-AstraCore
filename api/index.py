@@ -32,6 +32,10 @@ from dashboard_app import _orchestrator, app  # noqa: E402
 # which is the same graph schema and passes the same suite.
 _STORAGE_BACKEND = os.environ.get("ASTRA_STORAGE_BACKEND", "duckdb")
 
+# The function bundle is mounted at /var/task, so the basename of the indexed
+# root is "task"; register the project under its real name instead.
+_DISPLAY_NAME = "SL-AstraCore"
+
 
 def _bootstrap_repository() -> None:
     """Register and index the deployed tree so the dashboard has real data."""
@@ -39,7 +43,9 @@ def _bootstrap_repository() -> None:
         existing = _orchestrator.list_repos()
         if existing and existing[0].status.value == "active":
             return
-        record = _orchestrator.register_repo(_APP_ROOT, backend=_STORAGE_BACKEND)
+        record = _orchestrator.register_repo(
+            _APP_ROOT, name=_DISPLAY_NAME, backend=_STORAGE_BACKEND
+        )
         if record.status.value != "active":
             _orchestrator.index_repo(_APP_ROOT)
     except Exception:  # noqa: BLE001 - a failed bootstrap must not 500 the page

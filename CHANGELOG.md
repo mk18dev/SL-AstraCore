@@ -4,7 +4,42 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-04
+
+The React dashboard and the hardening that made it verifiable.
+
+### The console is rebuilt as an instrument - 2026-12-06
+
+The dashboard was dense but not legible. Six equal KPI boxes read as a table,
+the bottom drawer cut its own tabs on a tablet, tree rows were 26 px tall with
+one icon for every file, and the chart drew 180 of 2,372 nodes with no labels,
+so the centre of the page said the least.
+
+The shell is now a single instrument surface: a 58 px command bar, a KPI strip
+that steps from six columns to three to two, a three-pane workspace and a
+console drawer that folds to its tab strip when the viewport is short. The
+inspector opens on a repository summary with KPI tiles and a graph-density
+bar, and switches to links-in/links-out, dependencies and blast radius once a
+star is selected. Tree rows carry their file kind - code, test, doc, config -
+and the search field reports `n of total` while filtering.
+
+The chart was rewritten around the same contract: phyllotaxis seeding, a
+cooling force layout with distance-capped repulsion, curved edges cached as
+depth buckets, per-colour glow sprites instead of `shadowBlur`, collision-tested
+labels with leader lines, and a 240-node sample instead of 180 so the graph has
+structure rather than a single hub. Selected stars get a double ring,
+neighbours stay lit and the rest fade. The layout has no rim clamp: clamped
+stars used to collect into an evenly spaced bead necklace along the canvas
+edge, and the camera now frames the cloud instead. The page's decorative drift
+and spark animations were removed: they kept the compositor busy every frame
+(33.6 ms vs 16.4 ms per frame measured) and the chart itself costs about 2 ms.
+
+Verified at 390, 768, 1024 and 1440 px: no horizontal overflow, zero axe
+WCAG A/AA violations, seven icon-only console tabs on a phone, `prefers-
+reduced-motion` honoured. The hosted build was re-deployed and checked on
+https://sl-astracore-eight.vercel.app: page hash equals the local bundle,
+240 stars / 598 links, 274 files / 3,179 nodes / 3,582 edges, LIVE pill,
+`stream: live`, zero console errors and zero 4xx.
 
 ### The dashboard can be hosted as a live server
 
@@ -26,10 +61,6 @@ merely reachable:
   every POST from a tunnel or a real hostname was refused with 403. It now also
   accepts an `Origin` whose host equals the request's own `Host`; a foreign
   origin still fails both checks, and a lookalike host is refused.
-
-## [2.0.0] - 2026-12-04
-
-The React dashboard and the hardening that made it verifiable.
 
 ### Hardening - 2026-12-04
 

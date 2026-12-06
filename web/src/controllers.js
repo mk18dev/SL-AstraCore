@@ -305,7 +305,7 @@ export async function loadGraph() {
   if (!repo) return;
   set({ chartCount: "loading…" });
   try {
-    const d = await api("GET", `/api/graph/sample?path=${encodeURIComponent(repo.path)}&limit=180`);
+    const d = await api("GET", `/api/graph/sample?path=${encodeURIComponent(repo.path)}&limit=240`);
     graph = {
       nodes: Array.isArray(d.nodes) ? d.nodes : [],
       edges: Array.isArray(d.edges) ? d.edges : [],
