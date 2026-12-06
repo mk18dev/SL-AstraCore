@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Icon } from "./ui.jsx";
 import { activeElement } from "./dom.js";
 import {
@@ -26,8 +26,13 @@ export function Dock() {
     signals: "newest first",
   };
   const containerRef = useRef(null);
+  // The drawer is chrome, not the instrument: on a short screen it starts
+  // collapsed so the chart and the tree get the height instead.
+  const [open, setOpen] = useState(() =>
+    typeof window === "undefined" ? true : window.innerHeight >= 860,
+  );
   return (
-    <section className="dock" aria-label="Workspace panels">
+    <section className={"dock" + (open ? "" : " is-collapsed")} aria-label="Workspace panels">
       <div className="dock-bar">
         <div
           className="dock-tabs"
@@ -62,12 +67,17 @@ export function Dock() {
                 id={`tabbtn-${slug}`}
                 aria-controls={`tab-${slug}`}
                 aria-selected={on ? "true" : "false"}
+                aria-label={TAB_LABEL_TEXT[slug]}
+                title={TAB_LABEL_TEXT[slug]}
                 data-tab={slug}
                 tabIndex={on ? 0 : -1}
-                onClick={() => showTab(slug)}
+                onClick={() => {
+                  showTab(slug);
+                  setOpen(true);
+                }}
               >
                 <Icon name={`i-${slug}`} />
-                {TAB_LABEL_TEXT[slug]}
+                <span className="tab-label">{TAB_LABEL_TEXT[slug]}</span>
                 <span className="tab-badge" aria-hidden="true" />
               </button>
             );
@@ -76,8 +86,21 @@ export function Dock() {
         <div className="dock-meta" id="dockMeta">
           {hints[s.activeTab] || ""}
         </div>
+        <button
+          className={"dock-toggle" + (open ? " is-open" : "")}
+          id="dockToggle"
+          aria-expanded={open ? "true" : "false"}
+          aria-controls="dockPanes"
+          title={open ? "Collapse the workspace panels" : "Expand the workspace panels"}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <Icon name="i-caret" />
+          <span className="sr-only">
+            {open ? "Collapse workspace panels" : "Expand workspace panels"}
+          </span>
+        </button>
       </div>
-      <div className="dock-panes">
+      <div className="dock-panes" id="dockPanes" hidden={!open}>
         <ContextPane />
         <MonitorPane />
         <PatchPane />

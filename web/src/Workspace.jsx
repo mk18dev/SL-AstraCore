@@ -88,7 +88,7 @@ export function ChartPanel() {
                 <span className="hud-sep" />
                 <span>{fmt(stats.links)} links</span>
                 <span className="hud-sep" />
-                <span>{stats.zoom}%</span>
+                <span>zoom {stats.zoom}%</span>
               </span>
             </>
           )}
@@ -130,6 +130,12 @@ export function ChartPanel() {
           })}
         </div>
         <div className="chart-tip" id="chartTip" role="status" aria-live="off" ref={tipRef} />
+        <div className="chart-hint" aria-hidden="true">
+          <kbd>drag</kbd> pan
+          <kbd>scroll</kbd> zoom
+          <kbd>N</kbd>
+          <kbd>P</kbd> cycle
+        </div>
         <div
           className="sr-only"
           id="chartAnnounce"
@@ -146,6 +152,7 @@ export function Inspector() {
   const s = useStore();
   const { node, details, impact, pathTarget, pathResult, pipeline } = s.inspector;
   const graphNodes = s.graphNodes || [];
+  const density = pipeline?.nodes ? (pipeline.edges || 0) / pipeline.nodes : 0;
   return (
     <section className="panel inspector" aria-labelledby="inspTitle">
       <div className="panel-head">
@@ -330,6 +337,20 @@ export function Inspector() {
           </>
         ) : pipeline && !pipeline.error ? (
           <>
+            <div className="inspector-kpis three">
+              <div className="kpi">
+                <div className="kpi-lbl">Files</div>
+                <div className="kpi-val">{fmt(pipeline.files)}</div>
+              </div>
+              <div className="kpi">
+                <div className="kpi-lbl">Nodes</div>
+                <div className="kpi-val">{fmt(pipeline.nodes)}</div>
+              </div>
+              <div className="kpi">
+                <div className="kpi-lbl">Edges</div>
+                <div className="kpi-val">{fmt(pipeline.edges)}</div>
+              </div>
+            </div>
             <div className="detail-row">
               <span className="detail-lbl">Repository</span>
               <span className="detail-val accent">{pipeline.repo}</span>
@@ -339,20 +360,21 @@ export function Inspector() {
               <span className="detail-val ok">{pipeline.status}</span>
             </div>
             <div className="detail-row">
-              <span className="detail-lbl">Files</span>
-              <span className="detail-val">{fmt(pipeline.files)}</span>
-            </div>
-            <div className="detail-row">
-              <span className="detail-lbl">Nodes</span>
-              <span className="detail-val">{fmt(pipeline.nodes)}</span>
-            </div>
-            <div className="detail-row">
-              <span className="detail-lbl">Edges</span>
-              <span className="detail-val">{fmt(pipeline.edges)}</span>
-            </div>
-            <div className="detail-row">
               <span className="detail-lbl">Last indexed</span>
               <span className="detail-val">{ago(pipeline.last_indexed)}</span>
+            </div>
+            <div className="health">
+              <div className="health-row">
+                <span>Graph density</span>
+                <b>{density ? `${density.toFixed(2)} links/node` : "no edges yet"}</b>
+              </div>
+              <div className="health-bar">
+                <span
+                  className="health-fill"
+                  data-tone="ok"
+                  style={{ width: `${Math.min(100, Math.round((density / 3) * 100))}%` }}
+                />
+              </div>
             </div>
             <div className="detail-block">
               <span className="detail-lbl">Tip</span>
