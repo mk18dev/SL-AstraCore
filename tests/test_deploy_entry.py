@@ -37,6 +37,14 @@ def test_entry_point_can_use_the_sqlite_backend():
     assert "backend=_STORAGE_BACKEND" in source
 
 
+def test_the_hosted_repo_keeps_the_project_name():
+    """The bundle mounts at /var/task; registering the basename named the repo
+    "task" in every heading."""
+    source = (ROOT / "api" / "index.py").read_text(encoding="utf-8")
+    assert '_DISPLAY_NAME = "SL-AstraCore"' in source
+    assert "name=_DISPLAY_NAME" in source
+
+
 def test_every_path_is_routed_to_the_function():
     config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
     rewrites = config.get("rewrites") or []

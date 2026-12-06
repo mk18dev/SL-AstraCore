@@ -30,6 +30,63 @@ export function treePathOf(n) {
   return n.path || n.name;
 }
 
+/* A file's colour in the tree carries its role, the way an editor's icon strip
+   does: code, tests, docs and configuration read apart at a glance. */
+const KIND_BY_EXT = {
+  js: "code",
+  jsx: "code",
+  mjs: "code",
+  cjs: "code",
+  ts: "code",
+  tsx: "code",
+  py: "code",
+  go: "code",
+  rs: "code",
+  c: "code",
+  h: "code",
+  cpp: "code",
+  java: "code",
+  rb: "code",
+  php: "code",
+  sh: "code",
+  ps1: "code",
+  sql: "code",
+  css: "code",
+  scss: "code",
+  html: "code",
+  md: "doc",
+  mdx: "doc",
+  rst: "doc",
+  txt: "doc",
+  json: "config",
+  yaml: "config",
+  yml: "config",
+  toml: "config",
+  ini: "config",
+  cfg: "config",
+  lock: "config",
+  png: "asset",
+  jpg: "asset",
+  jpeg: "asset",
+  svg: "asset",
+  ico: "asset",
+  webp: "asset",
+  woff: "asset",
+  woff2: "asset",
+};
+
+export function fileKind(name, path) {
+  const lower = String(path || name || "").toLowerCase();
+  if (
+    /(^|[\\/])(tests?|__tests__|specs?)[\\/]/.test(lower) ||
+    /\.(test|spec)\.[a-z0-9]+$/.test(lower)
+  ) {
+    return "test";
+  }
+  const ext = lower.includes(".") ? lower.slice(lower.lastIndexOf(".") + 1) : "";
+  return KIND_BY_EXT[ext] || "asset";
+}
+
 export function buildRows(tree, filter, collapsed) {
   const q = filter.trim().toLowerCase();
   const hasMatch = (n) => {
@@ -108,7 +165,7 @@ export function Explorer() {
           <span className="plate-index">01</span>
           <h2 id="expTitle">Explorer</h2>
           <span className="count" id="explorerCount" title={`${fmt(count)} entries`}>
-            {fmt(count)}
+            {q ? `${fmt(rows.length)} of ${fmt(count)}` : fmt(count)}
           </span>
         </span>
         <span className="panel-actions">
@@ -202,6 +259,7 @@ export function Explorer() {
                 }
                 data-path={row.path}
                 data-dir={row.isDir ? "1" : "0"}
+                data-kind={row.isDir ? undefined : fileKind(row.node.name, row.path)}
                 role="treeitem"
                 aria-selected={row.isDir ? undefined : on ? "true" : "false"}
                 aria-expanded={row.isDir ? (row.kids ? String(!row.folded) : "false") : undefined}

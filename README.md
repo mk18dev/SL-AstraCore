@@ -164,16 +164,16 @@ The page has a dark **Observatory console** theme and a light alternative. The
 header toggle is remembered across reloads in `localStorage` (`astra.theme`), and
 an inline head script applies the saved choice before the page paints. Sizes
 step from a 4px rhythm and rendered text is never below 11px; the workspace
-dock shows one panel at a time and the layout reflows to two columns below
-1180px and one below 720px.
+dock shows one panel at a time, folds to its tab strip on a short screen, and
+the layout reflows to two columns below 1220px and one below 900px.
 
 Motion is a layer, not decoration scattered through the components: panels and
 stat cards enter staggered, numeric statistics count up when a poll changes
-them, panes cross-fade, legend and file rows reveal, the live dot pulses and the
-star field drifts slowly behind everything. Every animation is opacity or
-transform, none of it runs while idle except those two ambient loops, and the
-`prefers-reduced-motion` media query disables all of it in one rule at the end
-of `web/src/styles.css`.
+them, panes cross-fade, legend and file rows reveal, and the live dot breathes.
+Every animation is opacity or transform and all of it is off while idle; the
+`prefers-reduced-motion` media query disables the rest in one rule at the end
+of `web/src/styles.css`. The page-wide drift and spark loops were removed after
+they measured 33.6 ms per frame against 16.4 ms without them.
 
 The Explorer tree and the panel tab strip are keyboard operable. Tree items are
 `role="treeitem"`: arrows move focus, `←`/`→` collapse and expand a folder, and
