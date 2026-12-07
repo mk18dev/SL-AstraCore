@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import shutil
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,13 +80,36 @@ def _wanted(path: Path) -> bool:
     return path.is_file()
 
 
+def _tracked() -> set[Path]:
+    """Files git knows about, or an empty set outside a checkout.
+
+    Copying the working tree shipped local litter - a Windows `desktop.ini` and
+    a screenshot a test left behind - into the deployed tree, where they turned
+    up in the explorer next to the real source. The index and the deployment
+    should describe the repository, so stage what is tracked.
+    """
+    try:
+        raw = subprocess.run(
+            ["git", "ls-files", "-z"],
+            cwd=ROOT,
+            capture_output=True,
+            check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return set()
+    names = [name for name in raw.decode("utf-8", "replace").split("\0") if name]
+    return {ROOT / name for name in names}
+
+
 def prepare(out: Path) -> dict[str, int]:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     copied = 0
     total = 0
-    for path in ROOT.rglob("*"):
+    tracked = _tracked()
+    candidates = tracked if tracked else set(ROOT.rglob("*"))
+    for path in sorted(candidates):
         if not _wanted(path):
             continue
         target = out / path.relative_to(ROOT)

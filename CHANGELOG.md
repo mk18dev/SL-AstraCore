@@ -34,12 +34,36 @@ edge, and the camera now frames the cloud instead. The page's decorative drift
 and spark animations were removed: they kept the compositor busy every frame
 (33.6 ms vs 16.4 ms per frame measured) and the chart itself costs about 2 ms.
 
+### The hosted tree describes the repository - 2026-12-07
+
+Serving the app from `/var/task` exposed four things a checkout hides:
+
+- The explorer listed the directory it was mounted in: a `task` root and 1,185
+  entries, including the function's own `_vendor` dependencies, next to "274
+  files indexed". It now applies the scanner's `.astraignore` rules and takes
+  its root name from the repository record.
+- `scripts/prepare_vercel.py` copied the working tree, so a Windows
+  `desktop.ini` and a screenshot left behind by a test shipped as source. It
+  stages `git ls-files` instead.
+- The chart sample grew from the highest-degree node, and on the deployed tree
+  that node was `tests/vendor/axe.min.js` (553 KB, 193 definition edges), then
+  `naming:snake_case` (202 links). Generated bundles and derived annotations no
+  longer seed the sample; they stay in the graph and can still appear as
+  neighbours.
+- The snapshot exporter still captured `limit=180` after the chart began asking
+  for 240, so an exported page had no graph at all. Both numbers are one
+  constant now, with a test that compares it to the client.
+
+The browser suite's legibility check also caught the new shell: the micro-type
+was 9.5-10.5 px. Every rendered label is at least 11 px again.
+
 Verified at 390, 768, 1024 and 1440 px: no horizontal overflow, zero axe
 WCAG A/AA violations, seven icon-only console tabs on a phone, `prefers-
 reduced-motion` honoured. The hosted build was re-deployed and checked on
 https://sl-astracore-eight.vercel.app: page hash equals the local bundle,
-240 stars / 598 links, 274 files / 3,179 nodes / 3,582 edges, LIVE pill,
-`stream: live`, zero console errors and zero 4xx.
+240 stars / 635 links, 273 files / 3,193 nodes / 3,597 edges, LIVE pill,
+`stream: live`, zero console errors and zero 4xx. The full Python suite is
+990 passed, 6 skipped.
 
 ### The dashboard can be hosted as a live server
 

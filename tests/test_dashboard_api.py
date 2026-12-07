@@ -109,3 +109,39 @@ class TestReplayRoundTrip:
             assert body["count"] >= 1
             types = [e["event_type"] for e in body["events"]]
             assert "patch_apply" in types
+
+
+class TestExplorerTree:
+    """The tree must describe the repository, not the directory it is mounted in.
+
+    On Vercel the app is mounted at /var/task and the function keeps its
+    dependencies beside the source in _vendor, so the pane said "task" and
+    listed 1,185 entries against "274 files indexed".
+    """
+
+    def _register(self, client, tmp):
+        with open(os.path.join(tmp, ".astraignore"), "w", encoding="utf-8") as f:
+            f.write("_vendor/\n")
+        os.makedirs(os.path.join(tmp, "pkg"))
+        os.makedirs(os.path.join(tmp, "_vendor"))
+        with open(os.path.join(tmp, "pkg", "m.py"), "w", encoding="utf-8") as f:
+            f.write("x = 1\n")
+        with open(os.path.join(tmp, "_vendor", "dep.js"), "w", encoding="utf-8") as f:
+            f.write("x\n")
+        assert client.post("/api/repos/add", json={"path": tmp}).status_code == 200
+        return client.get("/api/explorer", params={"path": tmp}).json()["tree"]
+
+    def test_the_tree_uses_the_same_ignore_rules_as_the_index(self, client):
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = self._register(client, tmp)
+            names = [child["name"] for child in tree["children"]]
+            assert "pkg" in names
+            assert "_vendor" not in names
+
+    def test_the_root_is_named_after_the_repository_record(self, client):
+        with tempfile.TemporaryDirectory() as tmp:
+            self._register(client, tmp)
+            record = dashboard_app._orchestrator.get_repo(os.path.realpath(tmp))
+            record.name = "SL-AstraCore"
+            tree = client.get("/api/explorer", params={"path": tmp}).json()["tree"]
+            assert tree["name"] == "SL-AstraCore"

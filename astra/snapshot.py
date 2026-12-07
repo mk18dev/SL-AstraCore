@@ -34,10 +34,15 @@ GLOBAL_PATHS: tuple[str, ...] = (
     "/api/logs?limit=24",
 )
 
+#: How many stars the app asks the chart endpoint for. The client sends this
+#: literal (`web/src/controllers.js`), and a snapshot that captured a different
+#: number would answer "not captured" to the only chart request the page makes.
+CHART_SAMPLE_LIMIT = 240
+
 #: Responses captured once per indexed repository. ``{path}`` is url-encoded.
 REPO_PATHS: tuple[str, ...] = (
     "/api/explorer?path={path}",
-    "/api/graph/sample?path={path}&limit=180",
+    f"/api/graph/sample?path={{path}}&limit={CHART_SAMPLE_LIMIT}",
     "/api/execution?path={path}",
 )
 
@@ -149,7 +154,7 @@ def export_snapshot(
         for pattern in REPO_PATHS:
             captured.update(_collect(call, [pattern.format(path=quoted)]))
 
-        sample_key = canonical_key(f"/api/graph/sample?path={quoted}&limit=180")
+        sample_key = canonical_key(f"/api/graph/sample?path={quoted}&limit={CHART_SAMPLE_LIMIT}")
         for node_id in _node_ids(captured.get(sample_key)):
             node = urlencode({"node_id": node_id})[len("node_id=") :]
             for pattern in NODE_PATHS:

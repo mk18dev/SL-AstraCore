@@ -14,6 +14,7 @@ from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from astra.runtime.orchestrator import RuntimeOrchestrator
+from astra.scanner.ignore_engine import IgnoreEngine
 from astra.runtime.metrics import MetricsCollector
 from astra.runtime.event_bus import EventBus, RuntimeEvent
 from astra.runtime.journal import ExecutionJournal
@@ -347,6 +348,38 @@ async def add_repo(payload: dict):
     }
 
 
+def _is_generated(node: Any) -> bool:
+    """True for vendored or minified bundles.
+
+    A 553 KB `tests/vendor/axe.min.js` carries 193 definition edges, so it was
+    the highest-degree node in the deployed tree and the chart's neighbourhood
+    grew out of it as a dandelion. Generated files stay in the graph and in the
+    explorer; they just do not seed the sample.
+    """
+    name = str(getattr(node, "name", "") or "").lower()
+    if name.endswith((".min.js", ".min.mjs", ".min.css")):
+        return True
+    label = str(getattr(node, "id", "") or "").replace("\\", "/").lower()
+    return any(
+        marker in label
+        for marker in ("/vendor/", "/vendored/", "/node_modules/", "/_vendor/", "/___vc/")
+    )
+
+
+_ANNOTATION_TYPES = frozenset({"vault_concept", "decision", "pattern", "conflict", "config"})
+
+
+def _is_annotation(node: Any) -> bool:
+    """True for the derived nodes the enrichers add to the graph.
+
+    A convention like `naming:snake_case` links to every function that follows
+    it, so it out-degrees every real file and the sample turned into another
+    dandelion. Annotations stay in the picture as neighbours, not as seeds.
+    """
+    kind = getattr(node, "type", None)
+    return str(getattr(kind, "value", kind) or "").lower() in _ANNOTATION_TYPES
+
+
 def _connected_sample(
     nodes: Sequence[Any], edges: Sequence[Any], limit: int
 ) -> tuple[list[Any], list[Any]]:
@@ -373,7 +406,14 @@ def _connected_sample(
     if len(by_id) <= limit:
         chosen = list(by_id.values())
     else:
-        seeds = sorted(degree, key=lambda node_id: (-degree[node_id], node_id))[
+        seed_pool = [
+            node_id
+            for node_id in degree
+            if not _is_generated(by_id[node_id]) and not _is_annotation(by_id[node_id])
+        ]
+        if not seed_pool:
+            seed_pool = list(degree)
+        seeds = sorted(seed_pool, key=lambda node_id: (-degree[node_id], node_id))[
             : max(1, limit // 5)
         ]
         chosen_ids: set[str] = set()
@@ -581,8 +621,17 @@ def metrics_snapshot():
 
 @app.get("/api/explorer")
 def explore_repo(path: str):
-    """Filesystem-backed tree for a repo."""
-    root = str(Path(path).resolve())
+    """Filesystem-backed tree for a repo, pruned by the same rules as the index.
+
+    A hosted function keeps its dependencies next to the source (`_vendor`,
+    `___vc`), so a raw directory listing showed deployment internals the graph
+    had never indexed and a count - 1,185 - that contradicted "files indexed:
+    274". The tree now applies `.astraignore`, like the scanner does.
+    """
+    root = _confine_to_registered_repo(str(Path(path).resolve()))
+    record = _orchestrator.get_repo(root)
+    root_name = record.name if record else os.path.basename(root)
+    checker = IgnoreEngine(root)
     budget = [_EXPLORER_MAX_ENTRIES]
 
     def _build(p, depth):
@@ -600,14 +649,22 @@ def explore_repo(path: str):
                 continue
             if budget[0] <= 0:
                 break
-            budget[0] -= 1
             fp = os.path.join(p, e)
             if os.path.islink(fp):
                 continue
+            rel = os.path.relpath(fp, root).replace("\\", "/")
+            if os.path.isdir(fp):
+                if checker.is_ignored_dir(e):
+                    continue
+            elif checker.is_ignored(rel):
+                continue
+            budget[0] -= 1
             children.append(_build(fp, depth + 1))
         return {"name": os.path.basename(p), "path": p, "children": children}
-    root = _confine_to_registered_repo(root)
-    return {"tree": _build(root, 0)}
+
+    tree = _build(root, 0)
+    tree["name"] = root_name
+    return {"tree": tree}
 
 
 @app.post("/api/repos/remove")
