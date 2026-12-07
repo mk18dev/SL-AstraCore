@@ -54,6 +54,14 @@ export const documentElement = () => document.documentElement;
 export const isPageHidden = () => document.hidden;
 
 /**
+ * The height a drawer or the chart has to fit into. Zero while rendering
+ * without a window, which only happens in tests.
+ *
+ * @returns {number}
+ */
+export const viewportHeight = () => (typeof window === "undefined" ? 0 : window.innerHeight);
+
+/**
  * @param {string} type
  * @param {EventListenerOrEventListenerObject} handler
  * @param {boolean | AddEventListenerOptions} [options]

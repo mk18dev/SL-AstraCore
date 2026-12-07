@@ -336,8 +336,13 @@ export async function loadGraph() {
     });
     chart?.setGraph(graph);
   } catch {
-    set({ chartCount: "", graphStats: { shown: 0, links: 0, zoom: 100, types: [] } });
-    setStreamState("retrying");
+    // A recorded snapshot may not contain this view; that is not a stream
+    // failure, and the footer must keep saying "snapshot".
+    set({
+      chartCount: SNAPSHOT ? "not in this snapshot" : "",
+      graphStats: { shown: 0, links: 0, zoom: 100, types: [] },
+    });
+    if (!SNAPSHOT) setStreamState("retrying");
   }
 }
 

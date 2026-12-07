@@ -18,6 +18,13 @@ class Node:
 
 
 @dataclass
+class TypedNode:
+    id: str
+    name: str
+    type: str
+
+
+@dataclass
 class Edge:
     from_node: str
     to_node: str
@@ -79,3 +86,37 @@ def test_a_graph_without_edges_still_returns_nodes():
     picked, kept = dashboard_app._connected_sample(nodes, [], 10)
     assert len(picked) == 10
     assert kept == []
+
+
+def test_a_vendored_bundle_does_not_seed_the_sample():
+    """A minified library carries a definition edge per symbol, so it outranks
+    the real modules and the neighbourhood grew out of it as a dandelion."""
+    axe = Node("file:/repo/tests/vendor/axe.min.js", "axe.min.js")
+    symbols = [Node(f"d{i}", f"symbol{i}") for i in range(40)]
+    modules = [Node(f"c{i}", f"mod{i}.py") for i in range(40)]
+    edges = [Edge(axe.id, symbol.id) for symbol in symbols]
+    edges += [Edge(f"c{i}", f"c{(i + 1) % 40}") for i in range(40)]
+    picked, _ = dashboard_app._connected_sample([axe, *symbols, *modules], edges, 20)
+    names = {node.name for node in picked}
+    assert "axe.min.js" not in names
+    assert all(name.startswith("mod") for name in names)
+
+
+def test_generated_files_are_recognised():
+    assert dashboard_app._is_generated(Node("file:/a/b/axe.min.js", "axe.min.js"))
+    assert dashboard_app._is_generated(Node("file:/a/_vendor/pkg/x.js", "x.js"))
+    assert dashboard_app._is_generated(Node("file:C:/repo/tests/vendor/axe.js", "axe.js"))
+    assert not dashboard_app._is_generated(Node("file:/a/astra/models.py", "models.py"))
+
+def test_a_convention_node_does_not_seed_the_sample():
+    """`naming:snake_case` links to every function that follows it, so it
+    out-degrees the files it describes."""
+    pattern = TypedNode("pattern:naming", "naming:snake_case", "PATTERN")
+    functions = [TypedNode(f"f{i}", f"fn{i}", "FUNCTION") for i in range(40)]
+    modules = [TypedNode(f"c{i}", f"mod{i}.py", "FILE") for i in range(40)]
+    edges = [Edge(pattern.id, fn.id) for fn in functions]
+    edges += [Edge(f"c{i}", f"c{(i + 1) % 40}") for i in range(40)]
+    picked, _ = dashboard_app._connected_sample([pattern, *functions, *modules], edges, 20)
+    names = {node.name for node in picked}
+    assert "naming:snake_case" not in names
+    assert all(name.startswith("mod") for name in names)
