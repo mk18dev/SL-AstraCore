@@ -16,6 +16,7 @@ from typing import Any
 import pytest
 
 from astra.snapshot import (
+    CHART_SAMPLE_LIMIT,
     GLOBAL_PATHS,
     canonical_key,
     export_snapshot,
@@ -108,7 +109,7 @@ def test_export_captures_repo_scoped_and_node_scoped_answers(tmp_path: Path):
 
     quoted = "C%3A%5Cwork%5Cdemo"
     assert canonical_key(f"/api/explorer?path={quoted}") in manifest
-    assert canonical_key(f"/api/graph/sample?path={quoted}&limit=180") in manifest
+    assert canonical_key(f"/api/graph/sample?path={quoted}&limit={CHART_SAMPLE_LIMIT}") in manifest
     assert canonical_key(f"/api/graph/node?path={quoted}&node_id=n1") in manifest
     assert canonical_key(f"/api/graph/impact?path={quoted}&node_id=n2&depth=2") in manifest
 
@@ -190,3 +191,16 @@ def test_every_head_asset_link_resolves_inside_the_export(tmp_path: Path):
     for link in local:
         assert not link.startswith("/"), link
         assert (out / link).is_file(), link
+
+
+def test_the_snapshot_captures_the_sample_size_the_app_requests():
+    """One URL is requested and one is captured; if the limits drift, every
+    exported chart answers "not captured" and the star map is blank."""
+    from pathlib import Path
+
+    source = (Path(__file__).resolve().parents[1] / "web" / "src" / "controllers.js").read_text(
+        encoding="utf-8"
+    )
+    match = re.search(r"graph/sample\?[^`\"]*limit=(\d+)", source)
+    assert match, "the chart no longer requests /api/graph/sample with a limit"
+    assert int(match.group(1)) == CHART_SAMPLE_LIMIT

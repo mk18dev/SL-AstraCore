@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Icon } from "./ui.jsx";
-import { activeElement } from "./dom.js";
+import { activeElement, viewportHeight } from "./dom.js";
 import {
   ContextPane,
   MonitorPane,
@@ -28,9 +28,7 @@ export function Dock() {
   const containerRef = useRef(null);
   // The drawer is chrome, not the instrument: on a short screen it starts
   // collapsed so the chart and the tree get the height instead.
-  const [open, setOpen] = useState(() =>
-    typeof window === "undefined" ? true : window.innerHeight >= 860,
-  );
+  const [open, setOpen] = useState(() => viewportHeight() >= 860);
   return (
     <section className={"dock" + (open ? "" : " is-collapsed")} aria-label="Workspace panels">
       <div className="dock-bar">

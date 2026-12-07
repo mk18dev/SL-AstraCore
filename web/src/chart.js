@@ -472,7 +472,7 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
   }
 
   function tickGraph() {
-    animId = 0;
+    animId = null;
     if (destroyed) return;
     if (!n) {
       settled = true;
@@ -545,15 +545,20 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
     onStats?.({ shown, links: edges.length, zoom, types: typeList });
   }
 
+  /** The sentence the live region reads: colour must never be the only cue. */
+  function starLabel(node) {
+    const i = indexOf.get(String(node.id));
+    const links = i === undefined ? 0 : degree[i] || 0;
+    return `${node.name}, ${typeName(node.type)}, ${fmt(links)} links. Press Enter to inspect.`;
+  }
+
   function announceStar(node) {
     if (!announce) return;
     if (!node) {
       announce.textContent = "No stars shown.";
       return;
     }
-    const i = indexOf.get(String(node.id));
-    const links = i === undefined ? 0 : degree[i] || 0;
-    announce.textContent = `${node.name}, ${typeName(node.type)}, ${fmt(links)} links. Press Enter to inspect.`;
+    announce.textContent = starLabel(node);
   }
 
   function selectNode(node) {
@@ -589,9 +594,15 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
     return null;
   }
 
-  function stepStar(dir) {
+  /** The stars currently on screen, in degree order: the keyboard path's list. */
+  function visibleNodes() {
     const order = [];
     for (let r = 0; r < n; r++) if (vis[ranked[r]]) order.push(ranked[r]);
+    return order;
+  }
+
+  function stepStar(dir) {
+    const order = visibleNodes();
     if (!order.length) {
       announceStar(null);
       return;
