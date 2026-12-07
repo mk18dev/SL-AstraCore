@@ -75,11 +75,7 @@ def reconstruct_parse_results(
     wanted = {f"file:{p}" for p in paths}
     by_id = {node.id: node for node in storage.get_all_nodes()}
 
-    file_by_id = {
-        node_id: _as_file_node(node)
-        for node_id, node in by_id.items()
-        if node_id in wanted
-    }
+    file_by_id = {node_id: _as_file_node(node) for node_id, node in by_id.items() if node_id in wanted}
 
     # Symbols hang off their file through a BELONGS_TO edge; group them so one
     # pass over the edges serves every file.

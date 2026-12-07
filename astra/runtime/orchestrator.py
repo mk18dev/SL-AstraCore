@@ -66,12 +66,8 @@ class RuntimeOrchestrator:
         # that preserve both timestamps and file size.
         self._file_stamps: dict[str, dict[str, tuple[int, int, str]]] = {}
         self._graph_cache: dict[str, tuple] = {}
-        astra_home = os.environ.get("ASTRA_HOME") or os.path.join(
-            os.path.expanduser("~"), ".astra"
-        )
-        self._metadata_db_path = metadata_db_path or os.path.join(
-            astra_home, "runtime.db"
-        )
+        astra_home = os.environ.get("ASTRA_HOME") or os.path.join(os.path.expanduser("~"), ".astra")
+        self._metadata_db_path = metadata_db_path or os.path.join(astra_home, "runtime.db")
 
         # Ensure runtime metadata directory exists
         os.makedirs(os.path.dirname(self._metadata_db_path), exist_ok=True)
@@ -224,14 +220,9 @@ class RuntimeOrchestrator:
                         contents[file_path] = content
 
             changed_set = set(changed)
-            skipped_paths = [
-                path for path in all_files
-                if path in current and path not in changed_set
-            ]
+            skipped_paths = [path for path in all_files if path in current and path not in changed_set]
             if previous:
-                record.warnings.append(
-                    f"incremental: {len(changed)} of {len(all_files)} files changed"
-                )
+                record.warnings.append(f"incremental: {len(changed)} of {len(all_files)} files changed")
             files = changed
 
             # 2. Parse changed files. Unchanged files retain their graph nodes
@@ -331,9 +322,7 @@ class RuntimeOrchestrator:
             # left stale edges behind last time this was tried.
             resolution_input = list(parse_results)
             if skipped_paths:
-                reconstructed = self._reconstruct_for_resolution(
-                    storage, skipped_paths
-                )
+                reconstructed = self._reconstruct_for_resolution(storage, skipped_paths)
                 resolution_input.extend(reconstructed)
                 # A skipped file produces edges too, so its node id has to be
                 # resolvable. Without this the edge out of it was dropped by
@@ -341,9 +330,7 @@ class RuntimeOrchestrator:
                 for result in reconstructed:
                     if result.file_node:
                         path_to_node_id[result.file_node.file_path] = result.file_node.id
-            _, dep_edges = resolve_imports_into_edges(
-                resolution_input, root=record.root_path
-            )
+            _, dep_edges = resolve_imports_into_edges(resolution_input, root=record.root_path)
             edges_to_upsert = [
                 IREdge(
                     from_node=path_to_node_id[edge.from_node],
@@ -363,11 +350,7 @@ class RuntimeOrchestrator:
             # made every incremental index shrink the analysis to the handful
             # of files that changed, silently deleting repository-level
             # patterns and their edges.
-            file_nodes_for_enrichment = [
-                result.file_node
-                for result in resolution_input
-                if result.file_node
-            ]
+            file_nodes_for_enrichment = [result.file_node for result in resolution_input if result.file_node]
             extra_nodes, extra_edges, enrich_warnings = enrich_graph(file_nodes_for_enrichment)
             record.warnings.extend(enrich_warnings)
             # A full run with nothing changed re-parses nothing, and a failed
@@ -377,12 +360,11 @@ class RuntimeOrchestrator:
             fresh_file_ids = {n.id for n in nodes_to_upsert}
             retained_file_ids = {f"file:{path}" for path in skipped_paths}
             extra_edges = [
-                e for e in extra_edges
-                if e.from_node and e.to_node and (
-                    not e.to_node.startswith("file:")
-                    or e.to_node in fresh_file_ids
-                    or e.to_node in retained_file_ids
-                )
+                e
+                for e in extra_edges
+                if e.from_node
+                and e.to_node
+                and (not e.to_node.startswith("file:") or e.to_node in fresh_file_ids or e.to_node in retained_file_ids)
             ]
             nodes_to_upsert.extend(extra_nodes)
             edges_to_upsert.extend(extra_edges)
@@ -405,11 +387,7 @@ class RuntimeOrchestrator:
             # then dropped: the concepts never became nodes, so a [[link]]
             # pointed at nothing and the README's "wiki-link semantics" was not
             # in the graph at all.
-            vault_concepts = [
-                concept
-                for result in parse_results
-                for concept in getattr(result, "vault_concepts", ())
-            ]
+            vault_concepts = [concept for result in parse_results for concept in getattr(result, "vault_concepts", ())]
             concept_nodes = []
             for concept in vault_concepts:
                 file_id = path_to_node_id.get(concept.file_path)
@@ -443,9 +421,7 @@ class RuntimeOrchestrator:
                 )
                 for node in concept_nodes
             )
-            edges_to_upsert.extend(
-                resolve_vault_edges(vault_concepts, path_to_node_id)
-            )
+            edges_to_upsert.extend(resolve_vault_edges(vault_concepts, path_to_node_id))
 
             # 6. Drop nodes for files removed since the last index, cascades
             # edges, then persist everything in one atomic batch. Only a file
@@ -464,30 +440,22 @@ class RuntimeOrchestrator:
             }
             preserved_ids = {nid for nid in existing_ids if nid in preserved_file_ids}
             preserved_ids |= {
-                nid
-                for nid in existing_ids
-                if any(nid.startswith(f"{fid}::") for fid in preserved_file_ids)
+                nid for nid in existing_ids if any(nid.startswith(f"{fid}::") for fid in preserved_file_ids)
             }
             # Concepts are named by file and heading, not by a file:... prefix,
             # so a skipped markdown file needs its own prefix rule or its
             # concepts would vanish on the first incremental run.
-            preserved_vault_prefixes = tuple(
-                f"vault:{path}:" for path in (*unreadable_files, *skipped_paths)
-            )
+            preserved_vault_prefixes = tuple(f"vault:{path}:" for path in (*unreadable_files, *skipped_paths))
             if preserved_vault_prefixes:
-                preserved_ids |= {
-                    nid
-                    for nid in existing_ids
-                    if nid.startswith(preserved_vault_prefixes)
-                }
+                preserved_ids |= {nid for nid in existing_ids if nid.startswith(preserved_vault_prefixes)}
             # Analytic nodes describe the repository rather than one file, so
             # they are not covered by the per-file skip. They are rebuilt on
             # every run that could enrich, from every file the run can see.
-            preserved_ids |= {
-                nid
-                for nid in existing_ids
-                if nid.startswith("pattern:") or nid.startswith("conflict:")
-            } if analytic_preserved else set()
+            preserved_ids |= (
+                {nid for nid in existing_ids if nid.startswith("pattern:") or nid.startswith("conflict:")}
+                if analytic_preserved
+                else set()
+            )
             stale_ids = sorted(existing_ids - fresh_ids - preserved_ids)
 
             # 5d. Edges between surviving nodes also go stale: remove an import
@@ -517,15 +485,10 @@ class RuntimeOrchestrator:
             # strands the surviving nodes; they are not stale, they are simply
             # untouched this run.
             def _between_skipped(edge) -> bool:
-                return (
-                    edge.from_node in preserved_ids and edge.to_node in preserved_ids
-                )
+                return edge.from_node in preserved_ids and edge.to_node in preserved_ids
 
             def _is_analytic(edge) -> bool:
-                return any(
-                    node_id.startswith(("pattern:", "conflict:"))
-                    for node_id in (edge.from_node, edge.to_node)
-                )
+                return any(node_id.startswith(("pattern:", "conflict:")) for node_id in (edge.from_node, edge.to_node))
 
             stale_edges = sorted(
                 (e.from_node, e.to_node, e.type)
@@ -690,9 +653,7 @@ class RuntimeOrchestrator:
             # arrived mid-index used to fail outright instead of reading the
             # graph the index just wrote.
             if record.status != RepoStatus.ACTIVE:
-                raise RuntimeError(
-                    f"Repository not active: {root_path} (status={record.status.value})"
-                )
+                raise RuntimeError(f"Repository not active: {root_path} (status={record.status.value})")
             storage = StorageProvider(
                 backend=record.storage_backend,
                 db_path=record.db_path,
@@ -701,18 +662,14 @@ class RuntimeOrchestrator:
 
             try:
                 if seed_node_ids:
-                    engine = SeededContextEngine(
-                        storage, repo_root=record.root_path, model=model
-                    )
+                    engine = SeededContextEngine(storage, repo_root=record.root_path, model=model)
                     return engine.generate_context_pack(
                         query_intent=query_intent,
                         seed_nodes=list(seed_node_ids),
                         max_tokens=max_tokens,
                     )
 
-                return self._build_task_context_pack(
-                    record, storage, query_intent, max_tokens, model
-                )
+                return self._build_task_context_pack(record, storage, query_intent, max_tokens, model)
             finally:
                 storage.close()
 

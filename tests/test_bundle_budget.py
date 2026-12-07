@@ -42,8 +42,7 @@ def test_the_page_stays_inside_the_bundle_budget():
         "Trim a dependency or raise the budget on purpose."
     )
     assert len(packed) <= MAX_GZIP_BYTES, (
-        f"dashboard_real.html is {len(packed):,} bytes gzipped; the budget is "
-        f"{MAX_GZIP_BYTES:,}."
+        f"dashboard_real.html is {len(packed):,} bytes gzipped; the budget is {MAX_GZIP_BYTES:,}."
     )
 
 

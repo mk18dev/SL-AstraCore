@@ -109,6 +109,7 @@ class _JSTSTreeSitterAdapter:
 
     def __init__(self) -> None:
         from astra.parser.tree_sitter_adapter import TreeSitterAdapter
+
         self._js = TreeSitterAdapter("javascript")
         self._ts = TreeSitterAdapter("typescript")
         self._tsx = TreeSitterAdapter("tsx") if self._has_parser("tsx") else None
@@ -118,6 +119,7 @@ class _JSTSTreeSitterAdapter:
         try:
             from typing import cast
             from tree_sitter_language_pack import SupportedLanguage, get_parser
+
             return get_parser(cast(SupportedLanguage, language)) is not None
         except Exception:
             return False
@@ -133,8 +135,10 @@ class _JSTSTreeSitterAdapter:
 
     def syntax_error(self, file_path: str, content: str) -> str | None:
         suffix = os.path.splitext(file_path)[1].lower()
-        adapter = self._ts if suffix == ".ts" or (suffix == ".tsx" and self._tsx is None) else (
-            self._tsx if suffix == ".tsx" else self._js
+        adapter = (
+            self._ts
+            if suffix == ".ts" or (suffix == ".tsx" and self._tsx is None)
+            else (self._tsx if suffix == ".tsx" else self._js)
         )
         validate = getattr(adapter, "syntax_error", None)
         return validate(file_path, content) if validate is not None else None
@@ -163,9 +167,11 @@ def build_default_parser_registry() -> ParserRegistry:
             registry.register(_JSTSTreeSitterAdapter())
         else:
             from astra.parser.jsts_adapter import JSTSParserAdapter
+
             registry.register(JSTSParserAdapter())
     except Exception:
         from astra.parser.jsts_adapter import JSTSParserAdapter
+
         registry.register(JSTSParserAdapter())
     for language in _TREE_SITTER_LANGUAGES:
         if _JSTSTreeSitterAdapter._has_parser(language):

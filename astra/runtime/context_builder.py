@@ -127,36 +127,42 @@ def _index_analytic_node(graph: KnowledgeGraph, node, properties: dict) -> None:
     """
     if node.type == NodeType.PATTERN:
         locations = list(properties.get("locations") or ())
-        graph.patterns.patterns.append(PatternGraphNode(
-            id=node.id,
-            name=node.name or node.id,
-            pattern_type=str(properties.get("pattern_type") or ""),
-            occurrences=int(properties.get("occurrences") or len(locations)),
-            locations=locations,
-            affects=[f"file:{location}" for location in locations],
-            confidence=node.confidence,
-        ))
+        graph.patterns.patterns.append(
+            PatternGraphNode(
+                id=node.id,
+                name=node.name or node.id,
+                pattern_type=str(properties.get("pattern_type") or ""),
+                occurrences=int(properties.get("occurrences") or len(locations)),
+                locations=locations,
+                affects=[f"file:{location}" for location in locations],
+                confidence=node.confidence,
+            )
+        )
     elif node.type == NodeType.CONFLICT:
-        graph.conflicts.conflicts.append(ConflictGraphNode(
-            id=node.id,
-            source_a=str(properties.get("source_a") or ""),
-            source_b=str(properties.get("source_b") or ""),
-            conflict_type=str(properties.get("conflict_type") or ""),
-            severity=str(properties.get("severity") or "medium"),
-            evidence=str(properties.get("evidence") or ""),
-            confidence=node.confidence,
-        ))
+        graph.conflicts.conflicts.append(
+            ConflictGraphNode(
+                id=node.id,
+                source_a=str(properties.get("source_a") or ""),
+                source_b=str(properties.get("source_b") or ""),
+                conflict_type=str(properties.get("conflict_type") or ""),
+                severity=str(properties.get("severity") or "medium"),
+                evidence=str(properties.get("evidence") or ""),
+                confidence=node.confidence,
+            )
+        )
     elif node.type == NodeType.DECISION:
-        graph.decisions.decisions.append(DecisionGraphNode(
-            id=node.id,
-            decision=str(properties.get("decision") or node.name or ""),
-            reason=str(properties.get("reason") or ""),
-            impact=str(properties.get("impact") or ""),
-            related_files=list(properties.get("related_files") or ()),
-            related_concepts=list(properties.get("related_concepts") or ()),
-            timestamp=str(properties.get("timestamp") or ""),
-            confidence=node.confidence,
-        ))
+        graph.decisions.decisions.append(
+            DecisionGraphNode(
+                id=node.id,
+                decision=str(properties.get("decision") or node.name or ""),
+                reason=str(properties.get("reason") or ""),
+                impact=str(properties.get("impact") or ""),
+                related_files=list(properties.get("related_files") or ()),
+                related_concepts=list(properties.get("related_concepts") or ()),
+                timestamp=str(properties.get("timestamp") or ""),
+                confidence=node.confidence,
+            )
+        )
 
 
 def build_task_context_pack(
@@ -177,9 +183,7 @@ def build_task_context_pack(
     else:
         frequency, files_indexed = None, None
 
-    effective_budget = (
-        max_tokens if max_tokens and max_tokens > 0 else _DEFAULT_TOKEN_BUDGET
-    )
+    effective_budget = max_tokens if max_tokens and max_tokens > 0 else _DEFAULT_TOKEN_BUDGET
     engine = ContextEngine(
         graph,
         document_frequency=frequency,
@@ -197,12 +201,8 @@ def build_task_context_pack(
     summary_each = max(1, int(effective_budget * 0.05))
     task_summary = _truncate_to_tokens(analysis.task, summary_each, counter)
     required_files = _fit_text_items(pack.required_files, summary_each, counter)
-    dependency_summary = _fit_text_items(
-        pack.critical_dependencies[:20], summary_each, counter
-    )
-    risk_items = [
-        getattr(risk, "node_id", str(risk)) for risk in risks.medium_risk_nodes[:10]
-    ]
+    dependency_summary = _fit_text_items(pack.critical_dependencies[:20], summary_each, counter)
+    risk_items = [getattr(risk, "node_id", str(risk)) for risk in risks.medium_risk_nodes[:10]]
     hidden_risks = _fit_text_items(risk_items, summary_each, counter)
     summary_tokens = sum(
         counter(value)
@@ -251,11 +251,8 @@ def build_task_context_pack(
                 int(properties.get("line_end") or start_line),
                 start_line + _SNIPPET_MAX_LINES - 1,
             )
-            body = lines[start_line - 1:end_line]
-            header = (
-                f"# {node.get('label', source_file.name)} — "
-                f"{source_file.name}:{start_line}-{end_line}"
-            )
+            body = lines[start_line - 1 : end_line]
+            header = f"# {node.get('label', source_file.name)} — {source_file.name}:{start_line}-{end_line}"
             excerpt = "\n".join([header, *body])
         else:
             excerpt = "\n".join(lines[:_SNIPPET_MAX_LINES])
@@ -281,11 +278,7 @@ def build_task_context_pack(
         nodes_with_snippets.append(
             ContextNodeRef(
                 node_id=entry["id"],
-                node_type=(
-                    _ir_node_type(entry["id"])
-                    if entry["id"] in graph.node_index
-                    else NodeType.FILE
-                ),
+                node_type=(_ir_node_type(entry["id"]) if entry["id"] in graph.node_index else NodeType.FILE),
                 name=entry.get("label", ""),
                 file_path=_file_path_of(entry),
                 snippet=snippet,

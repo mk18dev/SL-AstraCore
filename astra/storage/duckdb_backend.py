@@ -32,6 +32,7 @@ def _silence_duckdb_pandas_probe() -> None:
         return
     sys.modules["pandas"] = types.ModuleType("pandas")
 
+
 _NODE_DDL = """
 CREATE TABLE IF NOT EXISTS graph_nodes (
     id TEXT PRIMARY KEY,
@@ -120,8 +121,7 @@ class DuckDBBackend:
         # One staging table per target, created here rather than per batch.
         for target in ("graph_nodes", "graph_edges"):
             self._conn.execute(
-                f"CREATE TEMP TABLE IF NOT EXISTS _astra_batch_{target} "
-                f"AS SELECT * FROM {target} LIMIT 0"
+                f"CREATE TEMP TABLE IF NOT EXISTS _astra_batch_{target} AS SELECT * FROM {target} LIMIT 0"
             )
 
     def close(self) -> None:
@@ -145,14 +145,11 @@ class DuckDBBackend:
             "type = excluded.type, name = excluded.name, "
             "source = excluded.source, confidence = excluded.confidence, "
             "metadata = excluded.metadata",
-            [node.id, node.type.name, node.name, node.source,
-             node.confidence, json.dumps(node.metadata, default=str)],
+            [node.id, node.type.name, node.name, node.source, node.confidence, json.dumps(node.metadata, default=str)],
         )
 
     def get_node(self, node_id: str) -> Optional[IRNode]:
-        rows = self.conn.execute(
-            "SELECT * FROM graph_nodes WHERE id = ?", [node_id]
-        ).fetchall()
+        rows = self.conn.execute("SELECT * FROM graph_nodes WHERE id = ?", [node_id]).fetchall()
         return _node_from_row(rows[0]) if rows else None
 
     def delete_node(self, node_id: str) -> None:
@@ -171,8 +168,14 @@ class DuckDBBackend:
             "ON CONFLICT (from_node, to_node, type) DO UPDATE SET "
             "weight = excluded.weight, confidence = excluded.confidence, "
             "metadata = excluded.metadata",
-            [edge.from_node, edge.to_node, edge.type.name,
-             edge.weight, edge.confidence, json.dumps(edge.metadata, default=str)],
+            [
+                edge.from_node,
+                edge.to_node,
+                edge.type.name,
+                edge.weight,
+                edge.confidence,
+                json.dumps(edge.metadata, default=str),
+            ],
         )
 
     def get_edges(
@@ -230,19 +233,14 @@ class DuckDBBackend:
     def add_nodes(self, nodes: Sequence[IRNode]) -> None:
         if not nodes:
             return
-        rows = [
-            [n.id, n.type.name, n.name, n.source,
-             n.confidence, json.dumps(n.metadata, default=str)]
-            for n in nodes
-        ]
+        rows = [[n.id, n.type.name, n.name, n.source, n.confidence, json.dumps(n.metadata, default=str)] for n in nodes]
         self._upsert_rows("graph_nodes", "id", rows)
 
     def add_edges(self, edges: Sequence[IREdge]) -> None:
         if not edges:
             return
         rows = [
-            [e.from_node, e.to_node, e.type.name,
-             e.weight, e.confidence, json.dumps(e.metadata, default=str)]
+            [e.from_node, e.to_node, e.type.name, e.weight, e.confidence, json.dumps(e.metadata, default=str)]
             for e in edges
         ]
         self._upsert_rows("graph_edges", ["from_node", "to_node", "type"], rows)
@@ -279,9 +277,7 @@ class DuckDBBackend:
         )
         self.conn.execute(
             f"DELETE FROM {table} WHERE EXISTS ("
-            f"SELECT 1 FROM {staging} WHERE "
-            + " AND ".join(f"{staging}.{k} = {table}.{k}" for k in keys)
-            + ")"
+            f"SELECT 1 FROM {staging} WHERE " + " AND ".join(f"{staging}.{k} = {table}.{k}" for k in keys) + ")"
         )
         self.conn.execute(f"INSERT INTO {table} SELECT * FROM {staging}")
 

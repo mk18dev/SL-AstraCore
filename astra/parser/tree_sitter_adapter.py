@@ -15,18 +15,36 @@ from astra.ir.models import (
 
 logger = get_logger("astra.parser.tree_sitter_adapter")
 
-_NAME_NODE_TYPES = frozenset({
-    "identifier", "name", "type_identifier", "constant", "property_identifier",
-})
+_NAME_NODE_TYPES = frozenset(
+    {
+        "identifier",
+        "name",
+        "type_identifier",
+        "constant",
+        "property_identifier",
+    }
+)
 
-_FUNCTION_NODES = frozenset({
-    "function_declaration", "function_item", "function_definition",
-    "method_declaration", "method_definition", "method", "function_signature",
-})
+_FUNCTION_NODES = frozenset(
+    {
+        "function_declaration",
+        "function_item",
+        "function_definition",
+        "method_declaration",
+        "method_definition",
+        "method",
+        "function_signature",
+    }
+)
 
-_CLASS_NODES = frozenset({
-    "class_declaration", "class_specifier", "struct_item", "class",
-})
+_CLASS_NODES = frozenset(
+    {
+        "class_declaration",
+        "class_specifier",
+        "struct_item",
+        "class",
+    }
+)
 
 _IMPORT_NODES = {
     "go": ("import_spec",),
@@ -75,6 +93,7 @@ def _get_parser(language: str):
     try:
         from typing import cast
         from tree_sitter_language_pack import get_parser, SupportedLanguage
+
         parser = get_parser(cast(SupportedLanguage, language))
     except Exception:
         parser = None
@@ -87,10 +106,13 @@ def _find_name(node, source: str) -> str:
     # the name; prefer a direct identifier/name child, fall back to recursion.
     for child in node.named_children:
         if child.type in ("identifier", "name", "property_identifier"):
-            return source[child.start_byte:child.end_byte]
+            return source[child.start_byte : child.end_byte]
     for child in node.named_children:
-        if child.type in ("type_identifier", "constant",):
-            return source[child.start_byte:child.end_byte]
+        if child.type in (
+            "type_identifier",
+            "constant",
+        ):
+            return source[child.start_byte : child.end_byte]
     for child in node.named_children:
         name = _find_name(child, source)
         if name:
@@ -123,19 +145,19 @@ def _import_target(node, source: str) -> str:
     """
     for child in _walk(node):
         if child.type == "string_fragment":
-            return source[child.start_byte:child.end_byte]
+            return source[child.start_byte : child.end_byte]
         if child.type in ("interpreted_string_literal", "string_literal", "raw_string_literal"):
             inner = [c for c in child.named_children if c.type in ("string_fragment", "interpreted_string_fragment")]
             if inner:
-                return source[inner[0].start_byte:inner[0].end_byte]
-            return _strip_quotes(source[child.start_byte:child.end_byte])
+                return source[inner[0].start_byte : inner[0].end_byte]
+            return _strip_quotes(source[child.start_byte : child.end_byte])
         if child.type in ("string", "interpreted_string", "system_lib_string"):
             inner = [c for c in child.named_children if c.type in ("string_fragment", "interpreted_string_fragment")]
             if inner:
-                return source[inner[0].start_byte:inner[0].end_byte]
-            return _strip_quotes(source[child.start_byte:child.end_byte])
+                return source[inner[0].start_byte : inner[0].end_byte]
+            return _strip_quotes(source[child.start_byte : child.end_byte])
 
-    text = source[node.start_byte:node.end_byte].strip()
+    text = source[node.start_byte : node.end_byte].strip()
     # Go's import_spec is itself the quoted string; C's preproc_include is a
     # keyword plus an angle-bracketed path. Both are single tokens already.
     if node.type in ("import_spec", "preproc_include", "system_lib_string"):
@@ -193,30 +215,32 @@ class TreeSitterAdapter:
                 if node.type in _FUNCTION_NODES:
                     name = _find_name(node, content)
                     if name:
-                        symbols.append(IRSymbol(
-                            name=name,
-                            kind=SymbolKind.FUNCTION,
-                            file_path=file_path,
-                            line_start=node.start_point[0] + 1,
-                            line_end=node.end_point[0] + 1,
-                        ))
+                        symbols.append(
+                            IRSymbol(
+                                name=name,
+                                kind=SymbolKind.FUNCTION,
+                                file_path=file_path,
+                                line_start=node.start_point[0] + 1,
+                                line_end=node.end_point[0] + 1,
+                            )
+                        )
                 elif node.type in _CLASS_NODES:
                     name = _find_name(node, content)
                     if name:
-                        symbols.append(IRSymbol(
-                            name=name,
-                            kind=SymbolKind.CLASS,
-                            file_path=file_path,
-                            line_start=node.start_point[0] + 1,
-                            line_end=node.end_point[0] + 1,
-                        ))
+                        symbols.append(
+                            IRSymbol(
+                                name=name,
+                                kind=SymbolKind.CLASS,
+                                file_path=file_path,
+                                line_start=node.start_point[0] + 1,
+                                line_end=node.end_point[0] + 1,
+                            )
+                        )
                 elif node.type in import_nodes and self.language != "ruby":
                     if node.type == "call_expression":
                         function = node.child_by_field_name("function")
                         callee = (
-                            content[function.start_byte:function.end_byte].strip()
-                            if function is not None
-                            else ""
+                            content[function.start_byte : function.end_byte].strip() if function is not None else ""
                         )
                         # call_expression is included for CommonJS require() and
                         # dynamic import(), not arbitrary application calls.
@@ -224,15 +248,17 @@ class TreeSitterAdapter:
                             continue
                     module = _import_target(node, content)
                     if module:
-                        dependencies.append(IRDependency(
-                            source_file=file_path,
-                            target_module=module,
-                            kind="import",
-                            line=node.start_point[0] + 1,
-                        ))
+                        dependencies.append(
+                            IRDependency(
+                                source_file=file_path,
+                                target_module=module,
+                                kind="import",
+                                line=node.start_point[0] + 1,
+                            )
+                        )
                 elif self.language == "ruby" and node.type == "call":
                     callee = node.named_children[0] if node.named_children else None
-                    callee_name = content[callee.start_byte:callee.end_byte] if callee is not None else ""
+                    callee_name = content[callee.start_byte : callee.end_byte] if callee is not None else ""
                     if callee_name in ("require", "require_relative"):
                         args = node.child_by_field_name("arguments")
                         # argument_list spans e.g. ("json"); take the inner string token.
@@ -242,15 +268,17 @@ class TreeSitterAdapter:
                                 if tok.type == "string":
                                     inner = [c for c in tok.named_children if c.type == "string_content"]
                                     if inner:
-                                        target = content[inner[0].start_byte:inner[0].end_byte]
+                                        target = content[inner[0].start_byte : inner[0].end_byte]
                                     break
                         if target:
-                            dependencies.append(IRDependency(
-                                source_file=file_path,
-                                target_module=target,
-                                kind="import",
-                                line=node.start_point[0] + 1,
-                            ))
+                            dependencies.append(
+                                IRDependency(
+                                    source_file=file_path,
+                                    target_module=target,
+                                    kind="import",
+                                    line=node.start_point[0] + 1,
+                                )
+                            )
         except Exception as exc:
             errors.append(str(exc))
 

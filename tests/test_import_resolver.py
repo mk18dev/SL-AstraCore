@@ -118,7 +118,6 @@ def test_idempotent_resolution():
     assert first == second
 
 
-
 def test_duplicate_basenames_resolve_using_source_directory():
     auth_main = _make_result(
         "src/auth/main.py",

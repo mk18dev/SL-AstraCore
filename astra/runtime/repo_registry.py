@@ -134,6 +134,4 @@ class RepoRegistry:
 
     def counts(self) -> Sequence[tuple[str, int]]:
         with self._lock, self._connect() as connection:
-            return connection.execute(
-                "SELECT status, COUNT(*) FROM repos GROUP BY status"
-            ).fetchall()
+            return connection.execute("SELECT status, COUNT(*) FROM repos GROUP BY status").fetchall()

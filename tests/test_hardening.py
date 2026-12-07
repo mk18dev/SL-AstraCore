@@ -24,6 +24,7 @@ from astra.runtime.repo_registry import RepoRegistry
 
 # ── language-aware review ──────────────────────────────────────────────────
 
+
 def test_a_broken_python_edit_is_refused():
     assert syntax_error("m.py", "def broken(:\n") is not None
     assert syntax_error("m.py", "def ok():\n    return 1\n") is None
@@ -51,17 +52,16 @@ def test_the_registry_lists_its_adapters():
 
 # ── version ────────────────────────────────────────────────────────────────
 
+
 def test_the_package_version_has_one_source_of_truth():
     import tomllib
 
     import astra
 
     assert astra.__version__.count(".") == 2
-    project = tomllib.loads(
-        (Path(__file__).resolve().parent.parent / "pyproject.toml").read_text(
-            encoding="utf-8"
-        )
-    )["project"]
+    project = tomllib.loads((Path(__file__).resolve().parent.parent / "pyproject.toml").read_text(encoding="utf-8"))[
+        "project"
+    ]
     assert "version" not in project, "the version must not be duplicated"
     assert project["dynamic"] == ["version"]
 
@@ -89,15 +89,14 @@ def test_the_distribution_name_is_the_free_one_on_pypi():
     """
     import tomllib
 
-    project = tomllib.loads(
-        (Path(__file__).resolve().parent.parent / "pyproject.toml").read_text(
-            encoding="utf-8"
-        )
-    )["project"]
+    project = tomllib.loads((Path(__file__).resolve().parent.parent / "pyproject.toml").read_text(encoding="utf-8"))[
+        "project"
+    ]
     assert project["name"] == "sl-astracore"
 
 
 # ── durable apply ──────────────────────────────────────────────────────────
+
 
 def test_apply_writes_a_recovery_copy_that_outlives_the_call(tmp_path):
     target = tmp_path / "billing.py"
@@ -140,30 +139,31 @@ def test_only_the_most_recent_backups_are_kept(tmp_path):
     target.write_text("value = 0\n", encoding="utf-8")
     for step in range(1, 24):
         target.write_text(f"value = {step}\n", encoding="utf-8")
-        apply_edit(ProposedEdit(path="counter.py", old_text=f"value = {step}", new_text="value = 0"),
-                   str(tmp_path))
+        apply_edit(ProposedEdit(path="counter.py", old_text=f"value = {step}", new_text="value = 0"), str(tmp_path))
     runs = [entry for entry in (tmp_path / ".astra" / "backups").iterdir() if entry.is_dir()]
     assert len(runs) <= 20
 
 
 # ── patch endpoints ────────────────────────────────────────────────────────
 
+
 @pytest.fixture
 def endpoint_repo(tmp_path):
-    (tmp_path / "billing.py").write_text(
-        "def charge(amount):\n    return amount - 1\n", encoding="utf-8"
-    )
+    (tmp_path / "billing.py").write_text("def charge(amount):\n    return amount - 1\n", encoding="utf-8")
     da._orchestrator.register_repo(str(tmp_path))
     return tmp_path
 
 
 def test_patch_apply_writes_through_the_safe_path(auth_client, endpoint_repo):
-    response = auth_client.post("/api/patch/apply", json={
-        "path": str(endpoint_repo),
-        "file_path": "billing.py",
-        "old_text": "return amount - 1",
-        "new_text": "return amount",
-    })
+    response = auth_client.post(
+        "/api/patch/apply",
+        json={
+            "path": str(endpoint_repo),
+            "file_path": "billing.py",
+            "old_text": "return amount - 1",
+            "new_text": "return amount",
+        },
+    )
     assert response.status_code == 200, response.text
     assert response.json()["status"] == "applied"
     assert "return amount\n" in (endpoint_repo / "billing.py").read_text(encoding="utf-8")
@@ -172,10 +172,15 @@ def test_patch_apply_writes_through_the_safe_path(auth_client, endpoint_repo):
 
 def test_patch_apply_refuses_an_empty_anchor(auth_client, endpoint_repo):
     before = (endpoint_repo / "billing.py").read_text(encoding="utf-8")
-    response = auth_client.post("/api/patch/apply", json={
-        "path": str(endpoint_repo), "file_path": "billing.py",
-        "old_text": "", "new_text": "everything",
-    })
+    response = auth_client.post(
+        "/api/patch/apply",
+        json={
+            "path": str(endpoint_repo),
+            "file_path": "billing.py",
+            "old_text": "",
+            "new_text": "everything",
+        },
+    )
     assert response.status_code == 409
     assert "empty old_text" in response.json()["detail"]
     assert (endpoint_repo / "billing.py").read_text(encoding="utf-8") == before
@@ -183,28 +188,43 @@ def test_patch_apply_refuses_an_empty_anchor(auth_client, endpoint_repo):
 
 def test_patch_apply_refuses_an_ambiguous_anchor(auth_client, endpoint_repo):
     (endpoint_repo / "billing.py").write_text("x = 1\nx = 1\n", encoding="utf-8")
-    response = auth_client.post("/api/patch/apply", json={
-        "path": str(endpoint_repo), "file_path": "billing.py",
-        "old_text": "x = 1", "new_text": "x = 2",
-    })
+    response = auth_client.post(
+        "/api/patch/apply",
+        json={
+            "path": str(endpoint_repo),
+            "file_path": "billing.py",
+            "old_text": "x = 1",
+            "new_text": "x = 2",
+        },
+    )
     assert response.status_code == 409
     assert "include more surrounding context" in response.json()["detail"]
 
 
 def test_patch_analyze_rejects_an_edit_that_would_not_parse(auth_client, endpoint_repo):
-    response = auth_client.post("/api/patch/analyze", json={
-        "path": str(endpoint_repo), "file_path": "billing.py",
-        "old_text": "return amount - 1", "new_text": "return amount -",
-    })
+    response = auth_client.post(
+        "/api/patch/analyze",
+        json={
+            "path": str(endpoint_repo),
+            "file_path": "billing.py",
+            "old_text": "return amount - 1",
+            "new_text": "return amount -",
+        },
+    )
     assert response.status_code == 400
     assert "does not parse" in response.json()["detail"]
 
 
 def test_patch_analyze_reports_a_language_aware_diff(auth_client, endpoint_repo):
-    response = auth_client.post("/api/patch/analyze", json={
-        "path": str(endpoint_repo), "file_path": "billing.py",
-        "old_text": "return amount - 1", "new_text": "return amount",
-    })
+    response = auth_client.post(
+        "/api/patch/analyze",
+        json={
+            "path": str(endpoint_repo),
+            "file_path": "billing.py",
+            "old_text": "return amount - 1",
+            "new_text": "return amount",
+        },
+    )
     assert response.status_code == 200, response.text
     body = response.json()
     assert body["status"] == "analyzed"
@@ -214,6 +234,7 @@ def test_patch_analyze_reports_a_language_aware_diff(auth_client, endpoint_repo)
 
 
 # ── public surface and response hardening ──────────────────────────────────
+
 
 def test_security_headers_are_attached_to_api_responses(auth_client):
     headers = auth_client.get("/api/health").headers
@@ -249,9 +270,7 @@ def test_status_reports_the_live_parser_registry(auth_client):
     assert len(parsers["languages"]) == len(set(parsers["languages"]))
 
 
-def test_context_reports_its_own_token_estimate_and_the_budget_separately(
-    auth_client, endpoint_repo
-):
+def test_context_reports_its_own_token_estimate_and_the_budget_separately(auth_client, endpoint_repo):
     response = auth_client.get(
         "/api/context",
         params={"path": str(endpoint_repo), "query": "billing", "max_tokens": 8000},
@@ -265,12 +284,16 @@ def test_context_reports_its_own_token_estimate_and_the_budget_separately(
 
 # ── corrupt journal ────────────────────────────────────────────────────────
 
+
 def test_a_corrupt_journal_line_does_not_hide_the_valid_ones(tmp_path):
     journal_path = tmp_path / "journal.jsonl"
     journal_path.write_text(
-        json.dumps({"type": "A", "data": {}, "sequence": 1}) + "\n"
-        + '{"type": "B", "data": ' + "\n"
-        + json.dumps({"type": "C", "data": {}, "sequence": 3}) + "\n",
+        json.dumps({"type": "A", "data": {}, "sequence": 1})
+        + "\n"
+        + '{"type": "B", "data": '
+        + "\n"
+        + json.dumps({"type": "C", "data": {}, "sequence": 3})
+        + "\n",
         encoding="utf-8",
     )
     journal = ExecutionJournal(str(journal_path))
@@ -282,9 +305,7 @@ def test_a_corrupt_journal_line_does_not_hide_the_valid_ones(tmp_path):
 def test_a_json_value_that_is_not_an_object_is_skipped(tmp_path):
     journal_path = tmp_path / "journal.jsonl"
     journal_path.write_text(
-        json.dumps({"type": "A", "data": {}, "sequence": 1}) + "\n"
-        + "42\n"
-        + '["not", "an", "object"]\n',
+        json.dumps({"type": "A", "data": {}, "sequence": 1}) + "\n" + "42\n" + '["not", "an", "object"]\n',
         encoding="utf-8",
     )
     journal = ExecutionJournal(str(journal_path))
@@ -296,8 +317,10 @@ def test_a_json_value_that_is_not_an_object_is_skipped(tmp_path):
 def test_repair_removes_corrupt_lines_and_keeps_the_rest(tmp_path):
     journal_path = tmp_path / "journal.jsonl"
     journal_path.write_text(
-        json.dumps({"type": "A", "data": {}, "sequence": 1}) + "\nnot json\n"
-        + json.dumps({"type": "B", "data": {}, "sequence": 2}) + "\n",
+        json.dumps({"type": "A", "data": {}, "sequence": 1})
+        + "\nnot json\n"
+        + json.dumps({"type": "B", "data": {}, "sequence": 2})
+        + "\n",
         encoding="utf-8",
     )
     journal = ExecutionJournal(str(journal_path))
@@ -328,6 +351,7 @@ def test_new_events_continue_the_sequence_after_a_corrupt_line(tmp_path):
 
 
 # ── durable registry ───────────────────────────────────────────────────────
+
 
 def _record(root: Path) -> RepoRecord:
     return RepoRecord(
@@ -394,6 +418,7 @@ def test_a_removed_record_is_deleted(tmp_path):
 
 
 # ── local embeddings ───────────────────────────────────────────────────────
+
 
 def test_embeddings_bridge_morphology_without_a_model():
     embedder = HashingEmbedder()

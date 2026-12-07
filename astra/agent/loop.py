@@ -95,7 +95,6 @@ def syntax_error(path: str, content: str) -> str | None:
     return get_parser_registry().syntax_error(path, content)
 
 
-
 def render_pack(pack: IRContextPack, *, max_chars: int = 24000) -> str:
     """The pack as source text, in the order an agent should read it.
 
@@ -144,7 +143,7 @@ def parse_edits(reply: str) -> tuple[list[ProposedEdit], tuple[str, ...]]:
         end = body.rfind("}")
         if start == -1 or end <= start:
             return [], ("the reply contained no JSON object",)
-        body = body[start:end + 1]
+        body = body[start : end + 1]
 
     try:
         payload = json.loads(body)
@@ -207,16 +206,12 @@ def review(
 
         if not edit.old_text.strip():
             warnings.append(
-                f"{edit.path}: an empty old_text would replace the whole file; "
-                "quote the exact code to change"
+                f"{edit.path}: an empty old_text would replace the whole file; quote the exact code to change"
             )
             continue
         occurrences = source.count(edit.old_text)
         if occurrences == 0:
-            warnings.append(
-                f"{edit.path}: the quoted code is not in the file, so the edit "
-                "was not applied"
-            )
+            warnings.append(f"{edit.path}: the quoted code is not in the file, so the edit was not applied")
             continue
         if occurrences > 1:
             warnings.append(
@@ -272,7 +267,7 @@ def build_prompt(question: str, pack: IRContextPack, *, max_chars: int = 24000) 
         "- old_text must appear verbatim and exactly once in the file you name.\n"
         "- Never send an empty old_text: this tool does not rewrite whole files.\n"
         "- Change only what the task needs, and keep the file's syntax valid.\n"
-        "- If no change is needed, reply {\"edits\": []}.\n\n"
+        '- If no change is needed, reply {"edits": []}.\n\n'
         f"QUESTION: {question}\n\n"
         f"{render_pack(pack, max_chars=max_chars)}"
     )
@@ -311,14 +306,18 @@ def run(
 
 if __name__ == "__main__":
     # A model that returns exactly the requested shape.
-    reply = json.dumps({
-        "edits": [{
-            "path": "sample.py",
-            "old_text": "def add(a, b):\n    return a - b",
-            "new_text": "def add(a, b):\n    return a + b",
-            "reason": "add was subtracting",
-        }]
-    })
+    reply = json.dumps(
+        {
+            "edits": [
+                {
+                    "path": "sample.py",
+                    "old_text": "def add(a, b):\n    return a - b",
+                    "new_text": "def add(a, b):\n    return a + b",
+                    "reason": "add was subtracting",
+                }
+            ]
+        }
+    )
 
     import shutil
     import tempfile

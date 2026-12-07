@@ -53,13 +53,15 @@ def make_node(rel_path, name=None, file_path="__default__", **metadata):
 
 def record(root, nodes=1, edges=0):
     return RepoRecord(
-        root_path=str(root), name="repo", node_count=nodes,
-        edge_count=edges, last_indexed="2026-01-01T00:00:00",
+        root_path=str(root),
+        name="repo",
+        node_count=nodes,
+        edge_count=edges,
+        last_indexed="2026-01-01T00:00:00",
     )
 
 
-def build(root, storage, query="explain the app", max_tokens=4000, graph_cache=None,
-          frequency_cache=None):
+def build(root, storage, query="explain the app", max_tokens=4000, graph_cache=None, frequency_cache=None):
     return build_task_context_pack(
         record(root, nodes=len(storage._nodes), edges=len(storage._edges)),
         storage,
@@ -71,6 +73,7 @@ def build(root, storage, query="explain the app", max_tokens=4000, graph_cache=N
 
 
 # ── helpers ───────────────────────────────────────────────────────────────
+
 
 def test_a_zero_token_limit_truncates_to_nothing():
     assert _truncate_to_tokens("hello world", 0) == ""
@@ -90,6 +93,7 @@ def test_text_items_stop_at_the_limit():
 
 # ── graph assembly ────────────────────────────────────────────────────────
 
+
 def test_the_graph_is_built_once_and_reused(tmp_path):
     node = make_node("app.py")
     record_obj = record(tmp_path, nodes=1)
@@ -104,20 +108,17 @@ def test_the_graph_is_built_once_and_reused(tmp_path):
 
 
 def test_a_file_node_without_a_path_takes_it_from_the_id(tmp_path):
-    node = IRFileNode(
-        id="file:src/mod.py", type=NodeType.FILE, name="mod.py", source="test"
-    )
+    node = IRFileNode(id="file:src/mod.py", type=NodeType.FILE, name="mod.py", source="test")
     graph = _graph_for(record(tmp_path, nodes=1), FakeStorage([node]), {})
     assert graph.node_index["file:src/mod.py"].properties["file_path"] == "src/mod.py"
 
 
 # ── pack shape ────────────────────────────────────────────────────────────
 
+
 @pytest.fixture
 def repo_with_file(tmp_path):
-    (tmp_path / "app.py").write_text(
-        "def main():\n" + "".join(f"    x{i} = {i}\n" for i in range(8)), encoding="utf-8"
-    )
+    (tmp_path / "app.py").write_text("def main():\n" + "".join(f"    x{i} = {i}\n" for i in range(8)), encoding="utf-8")
     nodes = [make_node("app.py")]
     return tmp_path, FakeStorage(nodes)
 
@@ -125,9 +126,7 @@ def repo_with_file(tmp_path):
 def test_the_pack_maps_nodes_and_edges(repo_with_file):
     root, storage = repo_with_file
     storage._nodes.append(make_node("util.py"))
-    storage._edges.append(
-        IREdge(from_node="file:app.py", to_node="file:util.py", type=EdgeType.IMPORTS)
-    )
+    storage._edges.append(IREdge(from_node="file:app.py", to_node="file:util.py", type=EdgeType.IMPORTS))
 
     pack = build(root, storage)
 
@@ -212,6 +211,7 @@ def test_the_frequency_cache_is_reused_for_the_same_signature(tmp_path):
     first = frequency_cache[str(tmp_path)]
     build(tmp_path, storage, graph_cache=graph_cache, frequency_cache=frequency_cache)
     assert frequency_cache[str(tmp_path)] == first
+
 
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-q"]))

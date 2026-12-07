@@ -56,7 +56,9 @@ class MetricsCollector:
         return samples[int(len(samples) * 0.99)]
 
     def throughput(self, name: str, window_seconds: float = 60.0) -> float:
-        recent = [s for s in self._snapshots if s.name == f"counter:{name}" and time.time() - s.timestamp < window_seconds]
+        recent = [
+            s for s in self._snapshots if s.name == f"counter:{name}" and time.time() - s.timestamp < window_seconds
+        ]
         return len(recent) / max(window_seconds, 0.001)
 
     def error_rate(self, name: str) -> float:

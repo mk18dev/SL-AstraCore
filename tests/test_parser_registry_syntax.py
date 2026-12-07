@@ -38,6 +38,7 @@ class FakeAdapter:
 
 # ── C headers: accepted if either grammar accepts ─────────────────────────
 
+
 def test_a_header_is_accepted_when_either_grammar_accepts_it():
     registry = ParserRegistry()
     registry.register(FakeAdapter("cpp", (".h",), error="cpp rejects"))
@@ -59,6 +60,7 @@ def test_a_header_without_any_adapter_is_unknown_not_valid():
 
 # ── unknown files ─────────────────────────────────────────────────────────
 
+
 def test_an_unknown_extension_is_reported_as_unknown():
     registry = build_default_parser_registry()
     assert registry.syntax_error("data.zzz", "???") is None
@@ -66,6 +68,7 @@ def test_an_unknown_extension_is_reported_as_unknown():
 
 
 # ── JS/TS wrapper ─────────────────────────────────────────────────────────
+
 
 def _wrapper(tsx=None):
     wrapper = _JSTSTreeSitterAdapter.__new__(_JSTSTreeSitterAdapter)
@@ -100,10 +103,9 @@ def test_the_wrapper_declares_every_js_extension():
 
 # ── tree-sitter availability ──────────────────────────────────────────────
 
+
 def test_javascript_falls_back_to_the_regex_parser_without_tree_sitter(monkeypatch):
-    monkeypatch.setattr(
-        _JSTSTreeSitterAdapter, "_has_parser", staticmethod(lambda _language: False)
-    )
+    monkeypatch.setattr(_JSTSTreeSitterAdapter, "_has_parser", staticmethod(lambda _language: False))
     registry = build_default_parser_registry()
     assert registry.language_for_path("app.ts") == "javascript"
     assert registry.syntax_error("app.ts", "any text") is None, (
@@ -112,9 +114,7 @@ def test_javascript_falls_back_to_the_regex_parser_without_tree_sitter(monkeypat
 
 
 def test_a_broken_tree_sitter_import_falls_back_instead_of_crashing(monkeypatch):
-    monkeypatch.setattr(
-        _JSTSTreeSitterAdapter, "_has_parser", staticmethod(lambda _language: True)
-    )
+    monkeypatch.setattr(_JSTSTreeSitterAdapter, "_has_parser", staticmethod(lambda _language: True))
 
     def boom(self):
         raise RuntimeError("native parser missing")
@@ -126,6 +126,7 @@ def test_a_broken_tree_sitter_import_falls_back_instead_of_crashing(monkeypatch)
 
 
 # ── the process-wide registry ─────────────────────────────────────────────
+
 
 def test_the_global_registry_is_shared_and_complete():
     registry = get_parser_registry()

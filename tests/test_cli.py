@@ -71,22 +71,22 @@ CASES = {
     "bad_invocation": ["context"],
 }
 
-BILLING = json.dumps(
-    '"""Charging customers."""\n\n\ndef charge(amount):\n    return amount\n'
-)
+BILLING = json.dumps('"""Charging customers."""\n\n\ndef charge(amount):\n    return amount\n')
 
 
 @pytest.fixture(scope="module")
 def cli():
     result = subprocess.run(
         [sys.executable, "-c", RUNNER, str(REPO), json.dumps(CASES), BILLING],
-        capture_output=True, text=True, cwd=str(REPO), timeout=300,
+        capture_output=True,
+        text=True,
+        cwd=str(REPO),
+        timeout=300,
         env={**os.environ, "ASTRA_HOME": tempfile.mkdtemp(prefix="astra_cli_home_")},
     )
     marker = "<<<RESULTS>>>"
     assert marker in result.stdout, (
-        f"the runner produced no results; stdout={result.stdout[-400:]} "
-        f"stderr={result.stderr[-600:]}"
+        f"the runner produced no results; stdout={result.stdout[-400:]} stderr={result.stderr[-600:]}"
     )
     return json.loads(result.stdout.split(marker, 1)[1])
 
@@ -118,7 +118,6 @@ def test_a_bad_invocation_exits_nonzero(cli):
 def test_serve_help_needs_no_repository(cli):
     assert cli["serve_help"]["code"] == 0
     assert "--port" in cli["serve_help"]["out"]
-
 
 
 def test_serve_prints_a_bearer_token_without_putting_it_in_the_url(cli):

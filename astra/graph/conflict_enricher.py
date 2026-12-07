@@ -37,14 +37,16 @@ def detect_naming_conflicts(files: Sequence[IRFileNode]) -> Sequence[ConflictMat
         for i in range(len(nodes)):
             for j in range(i + 1, len(nodes)):
                 if _different_modules(nodes[i].file_path, nodes[j].file_path):
-                    conflicts.append(ConflictMatch(
-                        source_a=nodes[i].file_path,
-                        source_b=nodes[j].file_path,
-                        category="naming",
-                        severity="low",
-                        confidence=0.8,
-                        description=f"same base name '{name}' in different modules",
-                    ))
+                    conflicts.append(
+                        ConflictMatch(
+                            source_a=nodes[i].file_path,
+                            source_b=nodes[j].file_path,
+                            category="naming",
+                            severity="low",
+                            confidence=0.8,
+                            description=f"same base name '{name}' in different modules",
+                        )
+                    )
 
     return sorted(conflicts, key=lambda c: (c.source_a, c.source_b))
 
@@ -70,14 +72,16 @@ def detect_circular_dependencies(deps: Sequence[IRDependency]) -> Sequence[Confl
             cycle_canonical = tuple(sorted(cycle[:-1]))
             if cycle_canonical not in seen_cycles:
                 seen_cycles.add(cycle_canonical)
-                conflicts.append(ConflictMatch(
-                    source_a=cycle[0],
-                    source_b=cycle[-2],
-                    category="circular_dependency",
-                    severity="high",
-                    confidence=0.9,
-                    description=f"circular dependency: {' -> '.join(cycle[:5])}",
-                ))
+                conflicts.append(
+                    ConflictMatch(
+                        source_a=cycle[0],
+                        source_b=cycle[-2],
+                        category="circular_dependency",
+                        severity="high",
+                        confidence=0.9,
+                        description=f"circular dependency: {' -> '.join(cycle[:5])}",
+                    )
+                )
             return
         if node in visited:
             return

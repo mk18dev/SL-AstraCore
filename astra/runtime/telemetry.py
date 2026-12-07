@@ -37,21 +37,18 @@ class TelemetryEngine:
                 "errors": dict(self.metrics._errors),
             },
             "traces": self.tracer.export_spans(),
-            "events": [
-                {"type": e.event_type, "source": e.source, "span_id": e.span_id}
-                for e in self.events.log()
-            ],
+            "events": [{"type": e.event_type, "source": e.source, "span_id": e.span_id} for e in self.events.log()],
         }
 
     def export_prometheus(self) -> str:
         """Export metrics in Prometheus exposition format."""
         lines: list[str] = []
         for counter_name, counter_value in self.metrics._counters.items():
-            lines.append(f'astra_counter_{counter_name} {counter_value}')
+            lines.append(f"astra_counter_{counter_name} {counter_value}")
         for gauge_name, gauge_value in self.metrics._gauges.items():
-            lines.append(f'astra_gauge_{gauge_name} {gauge_value}')
+            lines.append(f"astra_gauge_{gauge_name} {gauge_value}")
         for error_name, error_count in self.metrics._errors.items():
-            lines.append(f'astra_error_{error_name} {error_count}')
+            lines.append(f"astra_error_{error_name} {error_count}")
         return "\n".join(lines)
 
     def emit_event(self, event_type: str, payload: Any, source: str = "") -> None:

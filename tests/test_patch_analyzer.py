@@ -105,6 +105,7 @@ def test_top_level_names_reads_functions_and_classes():
 
 # ── non-Python edits ──────────────────────────────────────────────────────
 
+
 def test_a_broken_python_file_is_still_compared_line_by_line():
     """The UI shows a diff for every language, not only the ones with a grammar."""
     diff = diff_source(

@@ -51,6 +51,7 @@ MIN_BRANCH_PERCENT = 88.0
 # Standard-library fallback
 # ──────────────────────────────────────────────
 
+
 def executable_lines(path: Path) -> set[int]:
     """Statement lines: what a test could plausibly exercise."""
     tree = ast.parse(path.read_text(encoding="utf-8", errors="replace"))
@@ -58,11 +59,7 @@ def executable_lines(path: Path) -> set[int]:
     for node in ast.walk(tree):
         if not isinstance(node, ast.stmt):
             continue
-        if (
-            isinstance(node, ast.Expr)
-            and isinstance(node.value, ast.Constant)
-            and isinstance(node.value.value, str)
-        ):
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
             continue  # a docstring, not code
         lines.add(node.lineno)
     return lines
@@ -150,6 +147,7 @@ def measure_line_only() -> dict:
 # Branch-aware measurement
 # ──────────────────────────────────────────────
 
+
 def _load_coverage_package():
     """Import the installed ``coverage`` package despite this file's name.
 
@@ -230,9 +228,7 @@ def measure_branch(coverage_package) -> dict:
             "covered_branches": totals.get("covered_branches", 0),
             "percent": round(totals.get("percent_covered", 0.0), 1),
             "branch_percent": round(
-                100
-                * totals.get("covered_branches", 0)
-                / max(totals.get("num_branches", 0), 1),
+                100 * totals.get("covered_branches", 0) / max(totals.get("num_branches", 0), 1),
                 1,
             ),
         },
@@ -244,6 +240,7 @@ def measure_branch(coverage_package) -> dict:
 # Reporting and gate
 # ──────────────────────────────────────────────
 
+
 def _format_report(report: dict, show_all: bool) -> str:
     total = report["total"]
     mode = report["mode"]
@@ -253,19 +250,11 @@ def _format_report(report: dict, show_all: bool) -> str:
             "WARNING: branch coverage needs the 'coverage' package "
             "(pip install coverage); this run measured line coverage only."
         )
-    lines.append(
-        f"COVERAGE ({mode}): {total['covered_lines']}/{total['statements']} statements"
-        f" = {total['percent']}%"
-    )
+    lines.append(f"COVERAGE ({mode}): {total['covered_lines']}/{total['statements']} statements = {total['percent']}%")
     if mode == "branch":
-        lines.append(
-            f"BRANCHES: {total['covered_branches']}/{total['branches']} arcs"
-            f" = {total['branch_percent']}%"
-        )
+        lines.append(f"BRANCHES: {total['covered_branches']}/{total['branches']} arcs = {total['branch_percent']}%")
 
-    rows = sorted(
-        report["files"].items(), key=lambda kv: kv[1].get("percent", 100.0)
-    )
+    rows = sorted(report["files"].items(), key=lambda kv: kv[1].get("percent", 100.0))
     if not show_all:
         rows = [row for row in rows if row[1]["statements"] >= 40][:15]
         lines.append("")
@@ -275,15 +264,10 @@ def _format_report(report: dict, show_all: bool) -> str:
         lines.append("all measured modules:")
     for name, data in rows:
         bar = "#" * int(data["percent"] / 5)
-        lines.append(
-            f"  {data['percent']:5.1f}%  {data['covered_lines']:4}/"
-            f"{data['statements']:<4} {name:48} {bar}"
-        )
+        lines.append(f"  {data['percent']:5.1f}%  {data['covered_lines']:4}/{data['statements']:<4} {name:48} {bar}")
 
     uncovered = [
-        name
-        for name, data in report["files"].items()
-        if data["statements"] >= 15 and data["covered_lines"] == 0
+        name for name, data in report["files"].items() if data["statements"] >= 15 and data["covered_lines"] == 0
     ]
     lines.append("")
     lines.append(f"modules with no coverage (15+ statements): {len(uncovered)}")
@@ -302,11 +286,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     coverage_package = _load_coverage_package()
-    report = (
-        measure_branch(coverage_package)
-        if coverage_package is not None
-        else measure_line_only()
-    )
+    report = measure_branch(coverage_package) if coverage_package is not None else measure_line_only()
 
     text = _format_report(report, show_all=args.report)
     print("\n" + text + "\n")
@@ -316,8 +296,7 @@ def main(argv: list[str] | None = None) -> int:
     total = report["total"]
     if total["percent"] < MIN_TOTAL_PERCENT:
         print(
-            f"Coverage gate failed: {total['percent']}% is below the required "
-            f"{MIN_TOTAL_PERCENT:.1f}%",
+            f"Coverage gate failed: {total['percent']}% is below the required {MIN_TOTAL_PERCENT:.1f}%",
             file=sys.stderr,
         )
         return 1

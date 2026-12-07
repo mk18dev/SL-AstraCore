@@ -127,9 +127,7 @@ def test_an_unstatable_directory_falls_back_to_its_real_path(tmp_path, monkeypat
 
     monkeypatch.setattr(os, "stat", failing_stat)
     walker = FilesystemWalker(tmp_path, Ignore())
-    assert walker._dir_identity(str(tmp_path / "gone")) == os.path.realpath(
-        str(tmp_path / "gone")
-    )
+    assert walker._dir_identity(str(tmp_path / "gone")) == os.path.realpath(str(tmp_path / "gone"))
 
 
 if __name__ == "__main__":

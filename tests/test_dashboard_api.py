@@ -89,12 +89,15 @@ class TestReplayRoundTrip:
             reg = client.post("/api/repos/add", json={"path": tmp})
             assert reg.status_code == 200
 
-            applied = client.post("/api/patch/apply", json={
-                "path": tmp,
-                "file_path": "app.py",
-                "old_text": "value = 1",
-                "new_text": "value = 2",
-            })
+            applied = client.post(
+                "/api/patch/apply",
+                json={
+                    "path": tmp,
+                    "file_path": "app.py",
+                    "old_text": "value = 1",
+                    "new_text": "value = 2",
+                },
+            )
             assert applied.json()["status"] == "applied"
             with open(src, encoding="utf-8") as f:
                 assert f.read() == "value = 2\n"

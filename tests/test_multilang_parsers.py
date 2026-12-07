@@ -7,7 +7,7 @@ from astra.parser.tree_sitter_adapter import TreeSitterAdapter
 def test_jsts_parser_extracts_symbols_and_imports():
     adapter = JSTSParserAdapter()
 
-    content = '''
+    content = """
 import React from "react"
 import { useState } from "react"
 
@@ -16,7 +16,7 @@ export function hello() {}
 export const world = () => {}
 
 export class Greeter {}
-'''
+"""
 
     result = adapter.parse("app.ts", content)
 
@@ -28,11 +28,11 @@ export class Greeter {}
 def test_markdown_parser_extracts_headings():
     adapter = MarkdownParserAdapter()
 
-    content = '''
+    content = """
 # Architecture
 ## Decisions
 ### Runtime
-'''
+"""
 
     result = adapter.parse("notes.md", content)
 
@@ -53,15 +53,14 @@ def test_registry_multi_language_support():
     assert "markdown" in registry.supported_languages()
 
 
-
 def test_javascript_import_extraction_ignores_regular_function_calls():
     adapter = TreeSitterAdapter("javascript")
-    content = '''
+    content = """
 import React from "react";
 const value = format("not-an-import");
 const common = require("common-module");
 const dynamic = import("dynamic-module");
-'''
+"""
     result = adapter.parse("app.js", content)
 
     assert result.parse_errors == ()
@@ -72,7 +71,6 @@ const dynamic = import("dynamic-module");
     }
 
 
-
 def test_php_parser_extracts_namespace_use_imports():
     adapter = TreeSitterAdapter("php")
     result = adapter.parse(
@@ -81,6 +79,4 @@ def test_php_parser_extracts_namespace_use_imports():
     )
 
     assert result.parse_errors == ()
-    assert [dep.target_module for dep in result.dependencies] == [
-        "App\\Services\\AuthService"
-    ]
+    assert [dep.target_module for dep in result.dependencies] == ["App\\Services\\AuthService"]

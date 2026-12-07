@@ -15,12 +15,14 @@ from astra.runtime.replay_engine import ReplayEngine
 
 def write_journal(path, entries):
     lines = [
-        json.dumps({
-            "event_type": name,
-            "payload": payload,
-            "timestamp": index,
-            "sequence": index,
-        })
+        json.dumps(
+            {
+                "event_type": name,
+                "payload": payload,
+                "timestamp": index,
+                "sequence": index,
+            }
+        )
         for index, (name, payload) in enumerate(entries)
     ]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -45,9 +47,7 @@ def test_a_truncated_final_line_does_not_lose_the_journal(tmp_path):
     engine = ReplayEngine(str(journal))
     events = engine.load_journal()
 
-    assert [e.event_type for e in events] == ["A", "B", "C"], (
-        "a truncated line cost the events before it"
-    )
+    assert [e.event_type for e in events] == ["A", "B", "C"], "a truncated line cost the events before it"
     assert engine.skipped_lines == 1
 
 
@@ -93,8 +93,7 @@ def test_journal_entries_use_their_own_field_names(tmp_path):
     """ExecutionJournal writes type/data, not event_type/payload."""
     journal = tmp_path / "j.jsonl"
     journal.write_text(
-        json.dumps({"type": "SCAN_STARTED", "data": {"repo": "x"},
-                    "timestamp": 1.0, "sequence": 1}) + "\n",
+        json.dumps({"type": "SCAN_STARTED", "data": {"repo": "x"}, "timestamp": 1.0, "sequence": 1}) + "\n",
         encoding="utf-8",
     )
     events = ReplayEngine(str(journal)).load_journal()
@@ -106,8 +105,7 @@ def test_journal_entries_use_their_own_field_names(tmp_path):
 def test_an_iso_timestamp_is_converted(tmp_path):
     journal = tmp_path / "j.jsonl"
     journal.write_text(
-        json.dumps({"event_type": "A", "payload": None,
-                    "timestamp": "2026-01-01T00:00:00", "sequence": 1}) + "\n",
+        json.dumps({"event_type": "A", "payload": None, "timestamp": "2026-01-01T00:00:00", "sequence": 1}) + "\n",
         encoding="utf-8",
     )
     events = ReplayEngine(str(journal)).load_journal()
@@ -118,14 +116,14 @@ def test_an_iso_timestamp_is_converted(tmp_path):
 def test_an_unparsable_timestamp_becomes_zero(tmp_path):
     journal = tmp_path / "j.jsonl"
     journal.write_text(
-        json.dumps({"event_type": "A", "payload": None,
-                    "timestamp": "not a date", "sequence": 1}) + "\n",
+        json.dumps({"event_type": "A", "payload": None, "timestamp": "not a date", "sequence": 1}) + "\n",
         encoding="utf-8",
     )
     assert ReplayEngine(str(journal)).load_journal()[0].timestamp == 0.0
 
 
 # ── the two API traps ──────────────────────────────────────────────────────
+
 
 def test_replay_from_sequence_loads_the_journal_itself(tmp_path):
     """The caller asking "replay from where I left off" has not loaded it yet."""
@@ -164,9 +162,7 @@ def test_get_last_sequence_on_a_written_journal(tmp_path):
 
 
 def test_filter_events_by_type(tmp_path):
-    journal = write_journal(
-        tmp_path / "j.jsonl", [("A", {}), ("B", {}), ("A", {}), ("C", {})]
-    )
+    journal = write_journal(tmp_path / "j.jsonl", [("A", {}), ("B", {}), ("A", {}), ("C", {})])
     # No load_journal: filtering is the obvious way to use this, so it has to
     # work on a fresh engine.
     engine = ReplayEngine(str(journal))

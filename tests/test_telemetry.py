@@ -107,8 +107,10 @@ class TestEventBus:
 
     def test_unsubscribe(self):
         bus = EventBus()
+
         def handler(e):
             return None
+
         bus.subscribe("test", handler)
         bus.unsubscribe("test", handler)
         bus.emit(RuntimeEvent(event_type="test", payload="x"))

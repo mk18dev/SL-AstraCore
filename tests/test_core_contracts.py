@@ -185,12 +185,10 @@ def _graph_fixture(tmp_path):
         SimpleNamespace(from_node="file:alpha.py", to_node="concept:auth", type=SimpleNamespace(value="related")),
         SimpleNamespace(from_node="file:beta.py", to_node="function:resolve", type=SimpleNamespace(value="calls")),
     ]
-    conflicts = SimpleNamespace(conflicts=[
-        SimpleNamespace(id="conflict:one", source_a="alpha.py", source_b="other.py")
-    ])
-    patterns = SimpleNamespace(patterns=[
-        SimpleNamespace(id="pattern:one", affects=["file:alpha.py"])
-    ])
+    conflicts = SimpleNamespace(
+        conflicts=[SimpleNamespace(id="conflict:one", source_a="alpha.py", source_b="other.py")]
+    )
+    patterns = SimpleNamespace(patterns=[SimpleNamespace(id="pattern:one", affects=["file:alpha.py"])])
     kg = SimpleNamespace(
         nodes=nodes,
         edges=edges,
@@ -207,9 +205,7 @@ def test_graph_query_indexes_search_path_and_traversal(tmp_path):
     query = GraphQuery(kg)
     assert set(query.find_by_keyword("resolve")) == {"file:alpha.py", "function:resolve"}
     assert query.find_by_path("./src/alpha.py") == ["file:alpha.py"]
-    assert set(query.neighbors("file:alpha.py", max_depth=1)) == {
-        "file:beta.py", "concept:auth"
-    }
+    assert set(query.neighbors("file:alpha.py", max_depth=1)) == {"file:beta.py", "concept:auth"}
     assert query.downstream("file:alpha.py", max_depth=2)
     assert query.upstream("function:resolve", max_depth=2)
     assert query.get_node("file:alpha.py") is kg.nodes[0]

@@ -128,9 +128,7 @@ def _propose(path: str, args) -> int:
         print(f"error: {record.error}", file=sys.stderr)
         return 1
 
-    pack = orchestrator.query_context(
-        path, seed_node_ids=[], query_intent=args.query, max_tokens=args.budget
-    )
+    pack = orchestrator.query_context(path, seed_node_ids=[], query_intent=args.query, max_tokens=args.budget)
 
     edits, warnings = parse_edits(reply)
     if warnings:
@@ -142,11 +140,12 @@ def _propose(path: str, args) -> int:
     result = review(tuple(edits), path)
 
     print(f"task: {pack.task_summary}")
-    print(f"proposed: {len(result.edits)} edit(s)  risk: {result.risk}  "
-          f"confidence: {result.confidence:.2f}")
-    for (edited, (_edited_path, diff)) in zip(result.edits, result.diffs, strict=False):
-        print(f"  {edited.path}: +{diff.added} -{diff.removed} ~{diff.modified}"
-              f"{'  ' + edited.reason if edited.reason else ''}")
+    print(f"proposed: {len(result.edits)} edit(s)  risk: {result.risk}  confidence: {result.confidence:.2f}")
+    for edited, (_edited_path, diff) in zip(result.edits, result.diffs, strict=False):
+        print(
+            f"  {edited.path}: +{diff.added} -{diff.removed} ~{diff.modified}"
+            f"{'  ' + edited.reason if edited.reason else ''}"
+        )
     for warning in result.warnings:
         print(f"  rejected: {warning}", file=sys.stderr)
     if not result.applies_cleanly:
@@ -205,9 +204,7 @@ def _apply(path: str, args) -> int:
 
     raw_edits = payload.get("edits")
     fingerprints = payload.get("fingerprints")
-    if not isinstance(raw_edits, list) or (
-        raw_edits and not isinstance(fingerprints, dict)
-    ):
+    if not isinstance(raw_edits, list) or (raw_edits and not isinstance(fingerprints, dict)):
         print("error: the proposal is missing its edits or review fingerprints", file=sys.stderr)
         return 1
     if not raw_edits and fingerprints is None:
@@ -216,8 +213,7 @@ def _apply(path: str, args) -> int:
     edits = []
     for entry in raw_edits:
         if not isinstance(entry, dict) or not all(
-            isinstance(entry.get(key, ""), str)
-            for key in ("path", "old_text", "new_text", "reason")
+            isinstance(entry.get(key, ""), str) for key in ("path", "old_text", "new_text", "reason")
         ):
             print("error: the proposal contains an invalid edit entry", file=sys.stderr)
             return 1
@@ -284,8 +280,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "index":
         orchestrator.register_repo(path)
         record = orchestrator.index_repo(path)
-        print(f"{record.name}: status={record.status.value} files={record.file_count} "
-              f"nodes={record.node_count} edges={record.edge_count}")
+        print(
+            f"{record.name}: status={record.status.value} files={record.file_count} "
+            f"nodes={record.node_count} edges={record.edge_count}"
+        )
         if record.status.value == "failed":
             print(f"error: {record.error}", file=sys.stderr)
             return 1
@@ -311,8 +309,10 @@ def main(argv: list[str] | None = None) -> int:
 
     pack = orchestrator.query_context(path, seed_node_ids=[], query_intent=args.query)
     print(f"task: {pack.task_summary}")
-    print(f"nodes: {len(pack.nodes)}  edges: {len(pack.edges)}  "
-          f"tokens~{pack.total_tokens}/{pack.token_budget}  confidence={pack.confidence:.2f}")
+    print(
+        f"nodes: {len(pack.nodes)}  edges: {len(pack.edges)}  "
+        f"tokens~{pack.total_tokens}/{pack.token_budget}  confidence={pack.confidence:.2f}"
+    )
     for ref in pack.nodes[:20]:
         loc = f" ({ref.file_path})" if ref.file_path else ""
         print(f"  {ref.relevance_score:.2f}  {ref.node_id}  {ref.name}{loc}")

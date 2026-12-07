@@ -14,9 +14,7 @@ import dashboard_app as da
 
 @pytest.fixture
 def repo(tmp_path):
-    (tmp_path / "billing.py").write_text(
-        "def charge(amount):\n    return amount - 1\n", encoding="utf-8"
-    )
+    (tmp_path / "billing.py").write_text("def charge(amount):\n    return amount - 1\n", encoding="utf-8")
     return tmp_path
 
 
@@ -27,12 +25,18 @@ def client(auth_client):
 
 def test_a_well_formed_edit_is_reviewed(client, repo):
     da._orchestrator.register_repo(str(repo))
-    reply = json.dumps({"edits": [{
-        "path": "billing.py",
-        "old_text": "return amount - 1",
-        "new_text": "return amount",
-        "reason": "off by one",
-    }]})
+    reply = json.dumps(
+        {
+            "edits": [
+                {
+                    "path": "billing.py",
+                    "old_text": "return amount - 1",
+                    "new_text": "return amount",
+                    "reason": "off by one",
+                }
+            ]
+        }
+    )
 
     response = client.post("/api/agent/propose", json={"path": str(repo), "reply": reply})
     assert response.status_code == 200, response.text
@@ -48,24 +52,36 @@ def test_proposing_writes_nothing(client, repo):
     da._orchestrator.register_repo(str(repo))
     before = (repo / "billing.py").read_text(encoding="utf-8")
 
-    reply = json.dumps({"edits": [{
-        "path": "billing.py", "old_text": "return amount - 1", "new_text": "return amount",
-    }]})
+    reply = json.dumps(
+        {
+            "edits": [
+                {
+                    "path": "billing.py",
+                    "old_text": "return amount - 1",
+                    "new_text": "return amount",
+                }
+            ]
+        }
+    )
     response = client.post("/api/agent/propose", json={"path": str(repo), "reply": reply})
 
     assert response.status_code == 200
-    assert (repo / "billing.py").read_text(encoding="utf-8") == before, (
-        "proposing an edit must not write it"
-    )
+    assert (repo / "billing.py").read_text(encoding="utf-8") == before, "proposing an edit must not write it"
 
 
 def test_an_unanchored_edit_is_rejected(client, repo):
     da._orchestrator.register_repo(str(repo))
-    reply = json.dumps({"edits": [{
-        "path": "billing.py",
-        "old_text": "def never_existed(): ...",
-        "new_text": "pass",
-    }]})
+    reply = json.dumps(
+        {
+            "edits": [
+                {
+                    "path": "billing.py",
+                    "old_text": "def never_existed(): ...",
+                    "new_text": "pass",
+                }
+            ]
+        }
+    )
 
     body = client.post("/api/agent/propose", json={"path": str(repo), "reply": reply}).json()
     assert body["status"] == "rejected"
@@ -74,9 +90,7 @@ def test_an_unanchored_edit_is_rejected(client, repo):
 
 def test_a_reply_that_is_not_json_is_rejected(client, repo):
     da._orchestrator.register_repo(str(repo))
-    body = client.post(
-        "/api/agent/propose", json={"path": str(repo), "reply": "sure, here you go"}
-    ).json()
+    body = client.post("/api/agent/propose", json={"path": str(repo), "reply": "sure, here you go"}).json()
     assert body["status"] == "rejected"
     assert body["warnings"]
 
@@ -95,7 +109,8 @@ def test_the_endpoint_requires_a_token(client, repo):
     """Proposing an edit must sit behind the same guard as everything else."""
     reply = json.dumps({"edits": []})
     response = client.post(
-        "/api/agent/propose", json={"path": str(repo), "reply": reply},
+        "/api/agent/propose",
+        json={"path": str(repo), "reply": reply},
         headers={"X-Astra-Token": "wrong"},
     )
     assert response.status_code in (401, 403), response.status_code

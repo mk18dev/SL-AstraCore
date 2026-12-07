@@ -40,15 +40,7 @@ def test_an_anchor_is_not_part_of_the_target():
 
 
 def test_a_link_belongs_to_the_section_it_was_written_in():
-    concepts = _concepts(
-        "# Billing\n"
-        "\n"
-        "See [[Charging]].\n"
-        "\n"
-        "## Charging\n"
-        "\n"
-        "See [[Refunds]].\n"
-    )
+    concepts = _concepts("# Billing\n\nSee [[Charging]].\n\n## Charging\n\nSee [[Refunds]].\n")
     assert concepts["Billing"].related_concepts == ("Charging",)
     assert concepts["Charging"].related_concepts == ("Refunds",)
 

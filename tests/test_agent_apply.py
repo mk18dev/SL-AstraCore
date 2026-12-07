@@ -6,7 +6,6 @@ its only real use was tested. These call it directly, and the point of most
 of them is the refusals: applying is the one part of the loop that writes.
 """
 
-
 import os
 
 import pytest
@@ -22,9 +21,7 @@ from astra.agent.loop import EditReview, ProposedEdit
 
 @pytest.fixture
 def repo(tmp_path):
-    (tmp_path / "billing.py").write_text(
-        "def charge(amount):\n    return amount - 1\n", encoding="utf-8"
-    )
+    (tmp_path / "billing.py").write_text("def charge(amount):\n    return amount - 1\n", encoding="utf-8")
     (tmp_path / "tax.py").write_text("TAX = 0.2\n", encoding="utf-8")
     return tmp_path
 
@@ -34,6 +31,7 @@ def an_edit(path="billing.py", old="return amount - 1", new="return amount"):
 
 
 # ── the happy path ─────────────────────────────────────────────────────────
+
 
 def test_a_clean_review_writes_the_file(repo):
     edit = an_edit()
@@ -53,6 +51,7 @@ def test_two_edits_both_land(repo):
 
 
 # ── the refusals ──────────────────────────────────────────────────────────
+
 
 def test_a_dirty_review_is_not_applied_at_all(repo):
     before = (repo / "billing.py").read_text(encoding="utf-8")
@@ -83,9 +82,7 @@ def test_a_file_that_changed_since_the_review_is_refused(repo):
     fingerprints = fingerprint_files(EditReview(edits=(edit,)), str(repo))
 
     # Someone else edits the same line region after the review.
-    (repo / "billing.py").write_text(
-        "def charge(amount, currency=None):\n    return amount - 1\n", encoding="utf-8"
-    )
+    (repo / "billing.py").write_text("def charge(amount, currency=None):\n    return amount - 1\n", encoding="utf-8")
     before = (repo / "billing.py").read_text(encoding="utf-8")
 
     with pytest.raises(ApplyError, match="changed since it was reviewed"):
@@ -107,15 +104,13 @@ def test_an_edit_to_a_missing_file_is_refused(repo):
 
 
 def test_an_edit_that_changes_nothing_is_refused(repo):
-    edit = ProposedEdit(path="billing.py", old_text="return amount - 1",
-                        new_text="return amount - 1")
+    edit = ProposedEdit(path="billing.py", old_text="return amount - 1", new_text="return amount - 1")
     with pytest.raises(ApplyError, match="changes nothing"):
         apply_edit(edit, str(repo))
 
 
 def test_an_edit_that_would_not_parse_is_refused(repo):
-    edit = ProposedEdit(path="billing.py", old_text="return amount - 1",
-                        new_text="return amount -")
+    edit = ProposedEdit(path="billing.py", old_text="return amount - 1", new_text="return amount -")
     with pytest.raises(ApplyError, match="does not parse"):
         apply_edit(edit, str(repo))
     assert "return amount - 1" in (repo / "billing.py").read_text(encoding="utf-8")
@@ -170,6 +165,7 @@ def test_a_review_with_no_edits_applies_nothing(repo):
 
 # ── fingerprints ───────────────────────────────────────────────────────────
 
+
 def test_fingerprints_cover_the_edits_and_skip_unreadable_ones(repo):
     fingerprints = fingerprint_files(
         EditReview(edits=(an_edit(), ProposedEdit(path="gone.py", old_text="", new_text="x"))),
@@ -197,13 +193,9 @@ def test_a_fingerprint_is_stable_across_reads(repo):
 
 def test_the_fingerprint_map_is_keyed_by_path(repo):
     """Applying one file's edit must not satisfy another file's check."""
-    (repo / "refund.py").write_text(
-        "def refund(amount):\n    return -amount\n", encoding="utf-8"
-    )
+    (repo / "refund.py").write_text("def refund(amount):\n    return -amount\n", encoding="utf-8")
     edit = an_edit()
-    other = ProposedEdit(
-        path="refund.py", old_text="return -amount", new_text="return 0"
-    )
+    other = ProposedEdit(path="refund.py", old_text="return -amount", new_text="return 0")
     prints = fingerprint_files(EditReview(edits=(edit, other)), str(repo))
 
     assert set(prints) == {"billing.py", "refund.py"}
@@ -238,9 +230,7 @@ def test_apply_refuses_parent_directory_traversal(repo):
     assert outside.read_text(encoding="utf-8") == before
 
 
-def test_apply_review_rolls_back_earlier_files_when_a_later_replace_fails(
-    repo, monkeypatch
-):
+def test_apply_review_rolls_back_earlier_files_when_a_later_replace_fails(repo, monkeypatch):
     from astra.agent import apply as apply_module
 
     before_billing = (repo / "billing.py").read_text(encoding="utf-8")
@@ -371,9 +361,7 @@ def test_apply_review_preserves_backup_when_rollback_itself_fails(repo, monkeypa
 def test_fingerprint_files_ignores_unsafe_paths(repo):
     from astra.agent.apply import fingerprint_files
 
-    reviewed = EditReview(
-        edits=(ProposedEdit(path="../outside.py", old_text="x = 1", new_text="x = 2"),)
-    )
+    reviewed = EditReview(edits=(ProposedEdit(path="../outside.py", old_text="x = 1", new_text="x = 2"),))
     assert fingerprint_files(reviewed, str(repo)) == {}
 
 

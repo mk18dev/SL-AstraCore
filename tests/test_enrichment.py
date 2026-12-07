@@ -72,6 +72,7 @@ def test_nothing_to_enrich_is_silent_and_normal(monkeypatch):
 
 def test_enrichment_crash_is_reported_not_swallowed(monkeypatch, caplog):
     """A bug inside enrichment must never be indistinguishable from 'nothing found'."""
+
     def boom(_nodes):
         raise RuntimeError("pattern matcher blew up")
 

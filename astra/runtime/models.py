@@ -5,7 +5,6 @@ from enum import Enum
 from typing import Optional
 
 
-
 class RepoStatus(Enum):
     UNKNOWN = "unknown"
     REGISTERED = "registered"

@@ -56,9 +56,7 @@ def test_relative_imports_resolve_to_the_module_they_name(tmp_path):
     (package / "__init__.py").write_text("", encoding="utf-8")
     (package / "utils.py").write_text("def a():\n    return 1\n", encoding="utf-8")
     (package / "sub" / "__init__.py").write_text("", encoding="utf-8")
-    (package / "sub" / "utils.py").write_text(
-        "def a():\n    return 2\n", encoding="utf-8"
-    )
+    (package / "sub" / "utils.py").write_text("def a():\n    return 2\n", encoding="utf-8")
     (package / "sub" / "sibling.py").write_text("VALUE = 3\n", encoding="utf-8")
     (package / "sub" / "mod.py").write_text(
         "from ..utils import a\nfrom . import sibling\n\nVALUE = a() + sibling.VALUE\n",
@@ -71,11 +69,7 @@ def test_relative_imports_resolve_to_the_module_they_name(tmp_path):
     assert record.status.value == "active"
 
     edges = _edge_names(record.db_path)
-    mod = next(
-        frm
-        for frm, _to, kind in edges
-        if kind == "IMPORTS" and frm.endswith("/pkg/sub/mod.py")
-    )
+    mod = next(frm for frm, _to, kind in edges if kind == "IMPORTS" and frm.endswith("/pkg/sub/mod.py"))
     targets = {to for frm, to, kind in edges if kind == "IMPORTS" and frm == mod}
 
     assert any(t.endswith("/pkg/utils.py") for t in targets), (
@@ -84,9 +78,7 @@ def test_relative_imports_resolve_to_the_module_they_name(tmp_path):
     assert not any(t.endswith("/pkg/sub/utils.py") for t in targets), (
         "the relative import resolved to the sibling package's file"
     )
-    assert any(t.endswith("/pkg/sub/sibling.py") for t in targets), (
-        "`from . import sibling` was dropped"
-    )
+    assert any(t.endswith("/pkg/sub/sibling.py") for t in targets), "`from . import sibling` was dropped"
 
 
 # ── Incremental indexing keeps repository-wide analysis ──────────────────
@@ -96,20 +88,12 @@ def test_relative_imports_resolve_to_the_module_they_name(tmp_path):
 def analysed_repo(tmp_path):
     repositories = tmp_path / "repositories"
     repositories.mkdir()
-    (repositories / "user_repository.py").write_text(
-        "class UserRepository:\n    pass\n", encoding="utf-8"
-    )
-    (repositories / "item_repository.py").write_text(
-        "class ItemRepository:\n    pass\n", encoding="utf-8"
-    )
+    (repositories / "user_repository.py").write_text("class UserRepository:\n    pass\n", encoding="utf-8")
+    (repositories / "item_repository.py").write_text("class ItemRepository:\n    pass\n", encoding="utf-8")
     (tmp_path / "services").mkdir()
-    (tmp_path / "services" / "handler.py").write_text(
-        "def handle():\n    return 1\n", encoding="utf-8"
-    )
+    (tmp_path / "services" / "handler.py").write_text("def handle():\n    return 1\n", encoding="utf-8")
     (tmp_path / "api").mkdir()
-    (tmp_path / "api" / "handler.py").write_text(
-        "def handle():\n    return 2\n", encoding="utf-8"
-    )
+    (tmp_path / "api" / "handler.py").write_text("def handle():\n    return 2\n", encoding="utf-8")
     runtime = RuntimeOrchestrator(metadata_db_path=str(tmp_path / "state" / "runtime.db"))
     runtime.register_repo(str(tmp_path))
     record = runtime.index_repo(str(tmp_path))
@@ -127,16 +111,11 @@ def test_incremental_reindex_keeps_patterns_from_unchanged_files(analysed_repo):
         "the fixture should detect at least one naming conflict"
     )
 
-    (repo / "services" / "handler.py").write_text(
-        "def handle():\n    return 10\n", encoding="utf-8"
-    )
+    (repo / "services" / "handler.py").write_text("def handle():\n    return 10\n", encoding="utf-8")
     runtime.index_repo(str(repo))
 
     after = _node_ids(record.db_path)
-    assert before <= after, (
-        "an incremental index deleted repository-wide pattern nodes: "
-        f"{sorted(before - after)}"
-    )
+    assert before <= after, f"an incremental index deleted repository-wide pattern nodes: {sorted(before - after)}"
     assert any(nid.startswith("conflict:") for nid in after), (
         "an incremental index deleted repository-wide conflict nodes"
     )
@@ -157,15 +136,11 @@ def test_context_pack_returns_the_patterns_and_conflicts_it_detected(analysed_re
         query_intent="where is the repository pattern and the handler conflict",
     )
     assert pack.patterns, "patterns were detected but the pack dropped them"
-    assert all(pattern.locations for pattern in pack.patterns), (
-        "a pattern without its locations cannot be acted on"
-    )
+    assert all(pattern.locations for pattern in pack.patterns), "a pattern without its locations cannot be acted on"
     assert pack.conflicts, "conflicts were detected but the pack dropped them"
     conflict = pack.conflicts[0]
     assert conflict.source_a and conflict.source_b
-    assert "services" in conflict.source_a.replace("\\", "/") or (
-        "api" in conflict.source_a.replace("\\", "/")
-    )
+    assert "services" in conflict.source_a.replace("\\", "/") or ("api" in conflict.source_a.replace("\\", "/"))
 
 
 # ── Ranking caches follow the file ───────────────────────────────────────
@@ -179,9 +154,7 @@ def test_invalidate_file_caches_drops_only_the_changed_file():
     try:
         ranking.invalidate_file_caches("/repo/a.py")
         assert "/repo/a.py" not in ranking._SOURCE_TERMS_CACHE
-        assert "/repo/b.py" in ranking._SOURCE_TERMS_CACHE, (
-            "an unrelated file's cache was thrown away"
-        )
+        assert "/repo/b.py" in ranking._SOURCE_TERMS_CACHE, "an unrelated file's cache was thrown away"
         assert ("/repo/a.py", NodeType.FILE, "a.py") not in ranking._VECTOR_CACHE
         assert ("/repo/b.py", NodeType.FILE, "b.py") in ranking._VECTOR_CACHE
     finally:
@@ -192,9 +165,7 @@ def test_a_reindex_invalidates_the_ranking_cache(tmp_path, monkeypatch):
     """Nothing called the invalidation, so a file that gained the word the user
     asked about kept its old vocabulary until the process restarted."""
     calls: list[tuple] = []
-    monkeypatch.setattr(
-        ranking, "invalidate_file_caches", lambda *paths: calls.append(paths)
-    )
+    monkeypatch.setattr(ranking, "invalidate_file_caches", lambda *paths: calls.append(paths))
     (tmp_path / "a.py").write_text("VALUE = 1\n", encoding="utf-8")
     runtime = RuntimeOrchestrator(metadata_db_path=str(tmp_path / "state" / "runtime.db"))
     runtime.register_repo(str(tmp_path))
@@ -206,9 +177,7 @@ def test_a_reindex_invalidates_the_ranking_cache(tmp_path, monkeypatch):
 
 
 def test_replay_rejects_a_non_integer_sequence(auth_client):
-    response = auth_client.post(
-        "/api/executions/replay", json={"from_sequence": "not-a-number"}
-    )
+    response = auth_client.post("/api/executions/replay", json={"from_sequence": "not-a-number"})
     assert response.status_code == 400
     assert "from_sequence" in response.json()["detail"]
 
@@ -249,9 +218,7 @@ def test_a_patch_larger_than_the_cap_is_refused(auth_client, tmp_path):
 def test_a_dotfile_and_a_dotless_name_get_different_ids(tmp_path):
     """`lstrip("./")` strips characters, not the prefix, so ".env" became
     "env" and shared an id with the plain file of that name."""
-    extractor = MetadataExtractor(
-        str(tmp_path), None, None, HashEngine(), max_file_size_kb=64
-    )
+    extractor = MetadataExtractor(str(tmp_path), None, None, HashEngine(), max_file_size_kb=64)
     assert extractor.deterministic_id(".env") != extractor.deterministic_id("env")
     # The actual normalisation the id depends on still happens.
     assert extractor.deterministic_id("./a.py") == extractor.deterministic_id("a.py")

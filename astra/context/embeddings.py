@@ -55,7 +55,7 @@ class HashingEmbedder:
             if len(word) >= 5:
                 add(f"p:{word[:5]}", 0.5)
             for offset in range(len(word) - 2):
-                add(f"c:{word[offset:offset + 3]}", 0.35)
+                add(f"c:{word[offset : offset + 3]}", 0.35)
             if index + 1 < len(words):
                 add(f"b:{word}_{words[index + 1]}", 0.7)
 

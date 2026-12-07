@@ -61,9 +61,7 @@ class _FakeStorage:
 
 
 def _build_pack(root: Path, model: str | None):
-    (root / "app.py").write_text(
-        "def main():\n    return 1\n", encoding="utf-8"
-    )
+    (root / "app.py").write_text("def main():\n    return 1\n", encoding="utf-8")
     node = IRFileNode(
         id="file:app.py",
         type=NodeType.FILE,

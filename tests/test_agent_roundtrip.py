@@ -14,31 +14,46 @@ import astra.cli as cli
 
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
-    (tmp_path / "billing.py").write_text(
-        "def charge(amount):\n    return amount - 1\n", encoding="utf-8"
-    )
+    (tmp_path / "billing.py").write_text("def charge(amount):\n    return amount - 1\n", encoding="utf-8")
     monkeypatch.setenv("ASTRA_HOME", str(tmp_path / "home"))
     return tmp_path
 
 
 def a_reply(old="return amount - 1", new="return amount"):
-    return json.dumps({"edits": [{
-        "path": "billing.py", "old_text": old, "new_text": new, "reason": "off by one",
-    }]})
+    return json.dumps(
+        {
+            "edits": [
+                {
+                    "path": "billing.py",
+                    "old_text": old,
+                    "new_text": new,
+                    "reason": "off by one",
+                }
+            ]
+        }
+    )
 
 
 def test_propose_then_apply_changes_the_file(repo, tmp_path, capsys):
     proposal = tmp_path / "proposal.json"
 
-    assert cli.main([
-        "propose", str(repo), "charge amount",
-        "--reply", a_reply(), "--emit", str(proposal),
-    ]) == 0
+    assert (
+        cli.main(
+            [
+                "propose",
+                str(repo),
+                "charge amount",
+                "--reply",
+                a_reply(),
+                "--emit",
+                str(proposal),
+            ]
+        )
+        == 0
+    )
 
     # Between the two commands nothing has changed.
-    assert (repo / "billing.py").read_text(encoding="utf-8") == (
-        "def charge(amount):\n    return amount - 1\n"
-    )
+    assert (repo / "billing.py").read_text(encoding="utf-8") == ("def charge(amount):\n    return amount - 1\n")
     assert proposal.exists(), "the proposal was not written"
 
     assert cli.main(["apply", str(repo), str(proposal)]) == 0
@@ -47,33 +62,43 @@ def test_propose_then_apply_changes_the_file(repo, tmp_path, capsys):
 
 def test_apply_refuses_a_proposal_the_file_has_outgrown(repo, tmp_path):
     proposal = tmp_path / "proposal.json"
-    cli.main([
-        "propose", str(repo), "charge amount",
-        "--reply", a_reply(), "--emit", str(proposal),
-    ])
+    cli.main(
+        [
+            "propose",
+            str(repo),
+            "charge amount",
+            "--reply",
+            a_reply(),
+            "--emit",
+            str(proposal),
+        ]
+    )
 
     # Someone edits the file after the review but before the apply.
-    (repo / "billing.py").write_text(
-        "def charge(amount):\n    return amount - 99\n", encoding="utf-8"
-    )
+    (repo / "billing.py").write_text("def charge(amount):\n    return amount - 99\n", encoding="utf-8")
 
     assert cli.main(["apply", str(repo), str(proposal)]) == 1
-    assert "amount - 99" in (repo / "billing.py").read_text(encoding="utf-8"), (
-        "a stale proposal was applied anyway"
-    )
+    assert "amount - 99" in (repo / "billing.py").read_text(encoding="utf-8"), "a stale proposal was applied anyway"
 
 
 def test_apply_refuses_an_unreviewed_proposal(repo, tmp_path):
     proposal = tmp_path / "proposal.json"
-    proposal.write_text(json.dumps({
-        "clean": False,
-        "warnings": ["the edit was not anchored"],
-        "edits": [{
-            "path": "billing.py",
-            "old_text": "return amount - 1",
-            "new_text": "return amount",
-        }],
-    }), encoding="utf-8")
+    proposal.write_text(
+        json.dumps(
+            {
+                "clean": False,
+                "warnings": ["the edit was not anchored"],
+                "edits": [
+                    {
+                        "path": "billing.py",
+                        "old_text": "return amount - 1",
+                        "new_text": "return amount",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
 
     assert cli.main(["apply", str(repo), str(proposal)]) == 1
     assert "return amount - 1" in (repo / "billing.py").read_text(encoding="utf-8")
@@ -94,9 +119,17 @@ def test_apply_of_an_empty_proposal_is_a_no_op(repo, tmp_path, capsys):
 
 def test_the_emitted_proposal_carries_the_fingerprints(repo, tmp_path):
     proposal = tmp_path / "proposal.json"
-    cli.main([
-        "propose", str(repo), "charge amount", "--reply", a_reply(), "--emit", str(proposal),
-    ])
+    cli.main(
+        [
+            "propose",
+            str(repo),
+            "charge amount",
+            "--reply",
+            a_reply(),
+            "--emit",
+            str(proposal),
+        ]
+    )
     payload = json.loads(proposal.read_text(encoding="utf-8"))
 
     assert payload["clean"] is True

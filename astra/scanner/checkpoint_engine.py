@@ -18,17 +18,11 @@ class CheckpointEngine:
         with open(self.path, "r", encoding="utf-8") as f:
             data = json.load(f)
         if "files" in data:
-            self._files = {
-                self._normalize(path): dict(state)
-                for path, state in data.get("files", {}).items()
-            }
+            self._files = {self._normalize(path): dict(state) for path, state in data.get("files", {}).items()}
             return dict(self._files)
 
         # Backward compatibility for v1 checkpoints that only stored paths.
-        self._files = {
-            self._normalize(path): {"rel_path": self._normalize(path)}
-            for path in data.get("seen", [])
-        }
+        self._files = {self._normalize(path): {"rel_path": self._normalize(path)} for path in data.get("seen", [])}
         return dict(self._files)
 
     def mark(self, rel_path, count):
@@ -72,11 +66,7 @@ class CheckpointEngine:
 
     def retain_only(self, current_paths):
         normalized_current = {self._normalize(path) for path in current_paths}
-        self._files = {
-            path: state
-            for path, state in self._files.items()
-            if path in normalized_current
-        }
+        self._files = {path: state for path, state in self._files.items() if path in normalized_current}
 
     def save(self):
         if not self.path:

@@ -111,7 +111,7 @@ def _node_ids(sample: Any) -> list[str]:
 def _inject(template: str, files: dict[str, str], banner: str) -> str:
     """Add the snapshot manifest to the page and a read-only banner to the body."""
     script = (
-        "<script id=\"astra-snapshot\">\n"
+        '<script id="astra-snapshot">\n'
         "window.ASTRA_SNAPSHOT = '.';\n"
         f"window.ASTRA_SNAPSHOT_FILES = {json.dumps(files, ensure_ascii=False, indent=1)};\n"
         "</script>\n"

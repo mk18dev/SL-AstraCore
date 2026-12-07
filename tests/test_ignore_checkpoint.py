@@ -25,6 +25,7 @@ class FakeFile:
 
 # ── ignore engine ─────────────────────────────────────────────────────────
 
+
 def test_default_directories_and_extensions_are_ignored(tmp_path):
     engine = IgnoreEngine(str(tmp_path))
     assert engine.is_ignored_dir("node_modules")
@@ -48,9 +49,7 @@ def test_a_custom_pattern_matches_a_whole_path(tmp_path):
 
 
 def test_blank_and_negated_lines_are_skipped(tmp_path):
-    (tmp_path / ".astraignore").write_text(
-        "\n# a comment\n!important.log\n*.log\n", encoding="utf-8"
-    )
+    (tmp_path / ".astraignore").write_text("\n# a comment\n!important.log\n*.log\n", encoding="utf-8")
     engine = IgnoreEngine(str(tmp_path))
     assert engine._custom_patterns == ["*.log"]
 
@@ -68,6 +67,7 @@ def test_a_missing_ignore_file_leaves_the_defaults(tmp_path):
 
 
 # ── checkpoint ────────────────────────────────────────────────────────────
+
 
 def test_marking_a_path_writes_a_checkpoint_on_its_interval(tmp_path):
     path = tmp_path / "checkpoint.json"

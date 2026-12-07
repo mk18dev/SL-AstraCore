@@ -8,19 +8,31 @@ class MemoryGraphStorage:
     def __init__(self):
         self.nodes = {
             "file:a.py": IRNode(
-                id="file:a.py", type=NodeType.FILE, name="a.py", source="parser",
+                id="file:a.py",
+                type=NodeType.FILE,
+                name="a.py",
+                source="parser",
                 metadata={"language": "python"},
             ),
             "file:b.py": IRNode(
-                id="file:b.py", type=NodeType.FILE, name="b.py", source="parser",
+                id="file:b.py",
+                type=NodeType.FILE,
+                name="b.py",
+                source="parser",
                 metadata={"language": "python"},
             ),
             "symbol:run": IRNode(
-                id="symbol:run", type=NodeType.FUNCTION, name="run", source="parser",
+                id="symbol:run",
+                type=NodeType.FUNCTION,
+                name="run",
+                source="parser",
                 metadata={"language": "python"},
             ),
             "file:orphan.rs": IRNode(
-                id="file:orphan.rs", type=NodeType.FILE, name="orphan.rs", source="parser",
+                id="file:orphan.rs",
+                type=NodeType.FILE,
+                name="orphan.rs",
+                source="parser",
                 metadata={"language": "rust"},
             ),
         }
@@ -44,7 +56,8 @@ class MemoryGraphStorage:
 
     def get_edges(self, from_node=None, to_node=None, edge_type=None):
         return [
-            edge for edge in self.edges
+            edge
+            for edge in self.edges
             if (from_node is None or edge.from_node == from_node)
             and (to_node is None or edge.to_node == to_node)
             and (edge_type is None or edge.type == edge_type)
@@ -80,13 +93,9 @@ def test_graph_query_engine_bfs_paths_and_induced_subgraph():
     storage = MemoryGraphStorage()
     engine = GraphQueryEngine(storage)
     bfs = engine.bfs("file:a.py", max_depth=2)
-    assert {node.id for node in bfs.nodes} == {
-        "file:a.py", "file:b.py", "symbol:run"
-    }
+    assert {node.id for node in bfs.nodes} == {"file:a.py", "file:b.py", "symbol:run"}
     assert engine.shortest_path("file:a.py", "file:a.py") == ["file:a.py"]
-    assert engine.shortest_path("file:a.py", "symbol:run") == [
-        "file:a.py", "file:b.py", "symbol:run"
-    ]
+    assert engine.shortest_path("file:a.py", "symbol:run") == ["file:a.py", "file:b.py", "symbol:run"]
     assert engine.shortest_path("file:a.py", "file:orphan.rs") is None
 
     subgraph = engine.extract_subgraph(["file:a.py", "file:b.py"])

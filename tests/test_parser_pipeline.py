@@ -32,7 +32,6 @@ def test_registry_integration():
     assert "python" in registry.supported_languages()
 
 
-
 def test_registry_extension_lookup_is_case_insensitive():
     registry = get_parser_registry()
     adapter = PythonParserAdapter()

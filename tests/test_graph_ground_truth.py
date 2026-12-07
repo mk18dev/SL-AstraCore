@@ -50,16 +50,8 @@ CORPORA: dict[str, Corpus] = {
     "python": Corpus(
         files={
             "pkg/__init__.py": '"""Sample package."""\n',
-            "pkg/charge.py": (
-                "def charge_card(amount):\n"
-                "    return amount\n"
-            ),
-            "app.py": (
-                "from pkg.charge import charge_card\n"
-                "\n"
-                "def run():\n"
-                "    return charge_card(1)\n"
-            ),
+            "pkg/charge.py": ("def charge_card(amount):\n    return amount\n"),
+            "app.py": ("from pkg.charge import charge_card\n\ndef run():\n    return charge_card(1)\n"),
         },
         symbols={
             "app.py": [("FUNCTION", "run", 3)],
@@ -70,17 +62,9 @@ CORPORA: dict[str, Corpus] = {
     ),
     "javascript": Corpus(
         files={
-            "billing/charge.js": (
-                "export function chargeCard(amount) {\n"
-                "  return amount;\n"
-                "}\n"
-            ),
+            "billing/charge.js": ("export function chargeCard(amount) {\n  return amount;\n}\n"),
             "app.js": (
-                "import { chargeCard } from './billing/charge';\n"
-                "\n"
-                "function run() {\n"
-                "  return chargeCard(1);\n"
-                "}\n"
+                "import { chargeCard } from './billing/charge';\n\nfunction run() {\n  return chargeCard(1);\n}\n"
             ),
         },
         symbols={
@@ -124,13 +108,7 @@ CORPORA: dict[str, Corpus] = {
     ),
     "go": Corpus(
         files={
-            "billing/charge.go": (
-                "package billing\n"
-                "\n"
-                "func Charge(amount int) int {\n"
-                "\treturn amount\n"
-                "}\n"
-            ),
+            "billing/charge.go": ("package billing\n\nfunc Charge(amount int) int {\n\treturn amount\n}\n"),
             "main.go": (
                 "package main\n"
                 "\n"
@@ -152,18 +130,8 @@ CORPORA: dict[str, Corpus] = {
     ),
     "rust": Corpus(
         files={
-            "src/billing.rs": (
-                "pub fn charge(amount: i64) -> i64 {\n"
-                "    amount\n"
-                "}\n"
-            ),
-            "src/main.rs": (
-                "use crate::billing;\n"
-                "\n"
-                "fn main() {\n"
-                "    let _ = billing::charge(1);\n"
-                "}\n"
-            ),
+            "src/billing.rs": ("pub fn charge(amount: i64) -> i64 {\n    amount\n}\n"),
+            "src/main.rs": ("use crate::billing;\n\nfn main() {\n    let _ = billing::charge(1);\n}\n"),
         },
         symbols={
             "src/billing.rs": [("FUNCTION", "charge", 1)],
@@ -205,9 +173,7 @@ CORPORA: dict[str, Corpus] = {
                 ("FUNCTION", "main", 6),
             ],
         },
-        dependencies={
-            "com/shop/app/Main.java": [("com.shop.billing.Charge", "import", 3)]
-        },
+        dependencies={"com/shop/app/Main.java": [("com.shop.billing.Charge", "import", 3)]},
         imports={("com/shop/app/Main.java", "com/shop/billing/Charge.java")},
     ),
     "csharp": Corpus(
@@ -222,12 +188,7 @@ CORPORA: dict[str, Corpus] = {
                 "}\n"
             ),
             "Shop/App/Main.cs": (
-                "using Shop.Billing;\n"
-                "\n"
-                "public class Main {\n"
-                "    public static void Main() {\n"
-                "    }\n"
-                "}\n"
+                "using Shop.Billing;\n\npublic class Main {\n    public static void Main() {\n    }\n}\n"
             ),
         },
         symbols={
@@ -246,13 +207,7 @@ CORPORA: dict[str, Corpus] = {
     "c": Corpus(
         files={
             "src/billing.h": "int charge(int amount);\n",
-            "src/charge.c": (
-                '#include "billing.h"\n'
-                "\n"
-                "int charge(int amount) {\n"
-                "    return amount;\n"
-                "}\n"
-            ),
+            "src/charge.c": ('#include "billing.h"\n\nint charge(int amount) {\n    return amount;\n}\n'),
         },
         symbols={"src/charge.c": [("FUNCTION", "charge", 3)]},
         dependencies={"src/charge.c": [("billing.h", "import", 1)]},
@@ -260,19 +215,8 @@ CORPORA: dict[str, Corpus] = {
     ),
     "cpp": Corpus(
         files={
-            "src/billing.hpp": (
-                "class Billing {\n"
-                "public:\n"
-                "    int charge(int amount);\n"
-                "};\n"
-            ),
-            "src/main.cpp": (
-                '#include "billing.hpp"\n'
-                "\n"
-                "int main() {\n"
-                "    return 0;\n"
-                "}\n"
-            ),
+            "src/billing.hpp": ("class Billing {\npublic:\n    int charge(int amount);\n};\n"),
+            "src/main.cpp": ('#include "billing.hpp"\n\nint main() {\n    return 0;\n}\n'),
         },
         symbols={
             "src/billing.hpp": [("CLASS", "Billing", 1)],
@@ -283,16 +227,8 @@ CORPORA: dict[str, Corpus] = {
     ),
     "ruby": Corpus(
         files={
-            "lib/billing.rb": (
-                "def charge(amount)\n"
-                "  amount\n"
-                "end\n"
-            ),
-            "app.rb": (
-                "require_relative 'lib/billing'\n"
-                "\n"
-                "charge(1)\n"
-            ),
+            "lib/billing.rb": ("def charge(amount)\n  amount\nend\n"),
+            "app.rb": ("require_relative 'lib/billing'\n\ncharge(1)\n"),
         },
         symbols={"lib/billing.rb": [("FUNCTION", "charge", 1)]},
         dependencies={"app.rb": [("lib/billing", "import", 1)]},
@@ -310,12 +246,7 @@ CORPORA: dict[str, Corpus] = {
                 "    }\n"
                 "}\n"
             ),
-            "app.php": (
-                "<?php\n"
-                "use Shop\\Billing\\Charge;\n"
-                "\n"
-                "$charge = new Charge();\n"
-            ),
+            "app.php": ("<?php\nuse Shop\\Billing\\Charge;\n\n$charge = new Charge();\n"),
         },
         symbols={
             "Shop/Billing/Charge.php": [
@@ -388,13 +319,10 @@ def built(request, tmp_path_factory):
     orchestrator.register_repo(str(root))
     record = orchestrator.index_repo(str(root))
     assert record.file_count == len(corpus.files), (
-        f"{language}: indexed {record.file_count} of {len(corpus.files)} files; "
-        f"warnings={record.warnings}"
+        f"{language}: indexed {record.file_count} of {len(corpus.files)} files; warnings={record.warnings}"
     )
 
-    storage = StorageProvider(
-        backend=record.storage_backend, db_path=record.db_path
-    ).create()
+    storage = StorageProvider(backend=record.storage_backend, db_path=record.db_path).create()
     storage.connect()
     try:
         nodes = storage.get_all_nodes()
@@ -480,16 +408,20 @@ def built(request, tmp_path_factory):
             continue
         concept_edges.add((source, target, edge.type.name))
 
-    return language, corpus, Graph(
-        file_paths=file_paths,
-        symbols=symbols,
-        dependencies=dependencies,
-        imports=imports,
-        belongs_to=belongs_to,
-        concepts=concepts,
-        concept_edges=concept_edges,
-        node_count=record.node_count,
-        edge_count=record.edge_count,
+    return (
+        language,
+        corpus,
+        Graph(
+            file_paths=file_paths,
+            symbols=symbols,
+            dependencies=dependencies,
+            imports=imports,
+            belongs_to=belongs_to,
+            concepts=concepts,
+            concept_edges=concept_edges,
+            node_count=record.node_count,
+            edge_count=record.edge_count,
+        ),
     )
 
 
@@ -508,9 +440,7 @@ def test_recorded_import_strings_match_ground_truth(built):
     language, corpus, graph = built
     for rel_path in corpus.files:
         expected = corpus.dependencies.get(rel_path, [])
-        assert graph.dependencies.get(rel_path, []) == expected, (
-            f"{language}/{rel_path}: recorded dependencies changed"
-        )
+        assert graph.dependencies.get(rel_path, []) == expected, f"{language}/{rel_path}: recorded dependencies changed"
 
 
 def test_resolved_imports_match_ground_truth(built):
@@ -529,9 +459,7 @@ def test_no_import_edge_points_outside_the_corpus(built):
 def test_every_symbol_belongs_to_the_file_that_declares_it(built):
     language, corpus, graph = built
     expected_owners = {
-        (name, line): rel_path
-        for rel_path, symbols in corpus.symbols.items()
-        for _kind, name, line in symbols
+        (name, line): rel_path for rel_path, symbols in corpus.symbols.items() for _kind, name, line in symbols
     }
     seen = 0
     for symbol_id, owners in graph.belongs_to.items():
@@ -544,12 +472,8 @@ def test_every_symbol_belongs_to_the_file_that_declares_it(built):
         if expected is None:
             continue
         seen += 1
-        assert owners == {expected}, (
-            f"{language}: {name}@{line} belongs to {owners}, expected {expected}"
-        )
-    assert seen == len(expected_owners), (
-        f"{language}: {seen} of {len(expected_owners)} symbols have a BELONGS_TO edge"
-    )
+        assert owners == {expected}, f"{language}: {name}@{line} belongs to {owners}, expected {expected}"
+    assert seen == len(expected_owners), f"{language}: {seen} of {len(expected_owners)} symbols have a BELONGS_TO edge"
 
 
 @pytest.mark.parametrize("built", ["markdown"], indirect=True)
@@ -567,9 +491,7 @@ def _write(root: Path, files: dict[str, str]) -> None:
 
 
 def _read_graph(record, root: Path):
-    storage = StorageProvider(
-        backend=record.storage_backend, db_path=record.db_path
-    ).create()
+    storage = StorageProvider(backend=record.storage_backend, db_path=record.db_path).create()
     storage.connect()
     try:
         return storage.get_all_nodes(), storage.get_all_edges()
@@ -610,13 +532,7 @@ def test_an_ambiguous_package_import_is_left_unresolved(tmp_path):
             "billing/charge.go": "package billing\n\nfunc Charge() int {\n\treturn 1\n}\n",
             "billing/refund.go": "package billing\n\nfunc Refund() int {\n\treturn 2\n}\n",
             "main.go": (
-                "package main\n"
-                "\n"
-                'import "example.com/shop/billing"\n'
-                "\n"
-                "func main() {\n"
-                "\t_ = billing.Charge()\n"
-                "}\n"
+                'package main\n\nimport "example.com/shop/billing"\n\nfunc main() {\n\t_ = billing.Charge()\n}\n'
             ),
         },
     )
@@ -625,8 +541,5 @@ def test_an_ambiguous_package_import_is_left_unresolved(tmp_path):
     record = orchestrator.index_repo(str(root))
 
     _nodes, edges = _read_graph(record, root)
-    resolved = [
-        e for e in edges
-        if e.type == EdgeType.IMPORTS and e.from_node.endswith("main.go")
-    ]
+    resolved = [e for e in edges if e.type == EdgeType.IMPORTS and e.from_node.endswith("main.go")]
     assert resolved == [], "an ambiguous import must not produce an edge"

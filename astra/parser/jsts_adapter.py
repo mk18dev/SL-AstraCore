@@ -15,17 +15,17 @@ from astra.ir.models import (
 
 
 _FUNCTION_RE = re.compile(
-    r'(?:export\s+)?(?:async\s+)?function\s+(\w+)\s*\(',
+    r"(?:export\s+)?(?:async\s+)?function\s+(\w+)\s*\(",
     re.MULTILINE,
 )
 
 _ARROW_RE = re.compile(
-    r'(?:export\s+)?(?:const|let|var)\s+(\w+)\s*=\s*(?:async\s*)?\([^)]*\)\s*=>',
+    r"(?:export\s+)?(?:const|let|var)\s+(\w+)\s*=\s*(?:async\s*)?\([^)]*\)\s*=>",
     re.MULTILINE,
 )
 
 _CLASS_RE = re.compile(
-    r'(?:export\s+)?class\s+(\w+)',
+    r"(?:export\s+)?class\s+(\w+)",
     re.MULTILINE,
 )
 
@@ -44,7 +44,7 @@ _IMPORT_RE = re.compile(
 
 
 _CLASS_METHOD_RE = re.compile(
-    r'^\s+(?:async\s+)?(\w+)\s*\([^)]*\)\s*(?::\s*\S+)?\s*\{',
+    r"^\s+(?:async\s+)?(\w+)\s*\([^)]*\)\s*(?::\s*\S+)?\s*\{",
     re.MULTILINE,
 )
 
@@ -64,31 +64,37 @@ class JSTSParserAdapter:
         symbols: list[IRSymbol] = []
 
         for m in _FUNCTION_RE.finditer(content):
-            symbols.append(IRSymbol(
-                name=m.group(1),
-                kind=SymbolKind.FUNCTION,
-                file_path=file_path,
-                line_start=content[:m.start()].count("\n") + 1,
-                line_end=content[:m.start()].count("\n") + 1,
-            ))
+            symbols.append(
+                IRSymbol(
+                    name=m.group(1),
+                    kind=SymbolKind.FUNCTION,
+                    file_path=file_path,
+                    line_start=content[: m.start()].count("\n") + 1,
+                    line_end=content[: m.start()].count("\n") + 1,
+                )
+            )
 
         for m in _ARROW_RE.finditer(content):
-            symbols.append(IRSymbol(
-                name=m.group(1),
-                kind=SymbolKind.FUNCTION,
-                file_path=file_path,
-                line_start=content[:m.start()].count("\n") + 1,
-                line_end=content[:m.start()].count("\n") + 1,
-            ))
+            symbols.append(
+                IRSymbol(
+                    name=m.group(1),
+                    kind=SymbolKind.FUNCTION,
+                    file_path=file_path,
+                    line_start=content[: m.start()].count("\n") + 1,
+                    line_end=content[: m.start()].count("\n") + 1,
+                )
+            )
 
         for m in _CLASS_RE.finditer(content):
-            symbols.append(IRSymbol(
-                name=m.group(1),
-                kind=SymbolKind.CLASS,
-                file_path=file_path,
-                line_start=content[:m.start()].count("\n") + 1,
-                line_end=content[:m.start()].count("\n") + 1,
-            ))
+            symbols.append(
+                IRSymbol(
+                    name=m.group(1),
+                    kind=SymbolKind.CLASS,
+                    file_path=file_path,
+                    line_start=content[: m.start()].count("\n") + 1,
+                    line_end=content[: m.start()].count("\n") + 1,
+                )
+            )
 
         dependencies: list[IRDependency] = []
 
@@ -99,12 +105,14 @@ class JSTSParserAdapter:
             )
 
             if target:
-                dependencies.append(IRDependency(
-                    source_file=file_path,
-                    target_module=target,
-                    kind="import",
-                    line=content[:m.start()].count("\n") + 1,
-                ))
+                dependencies.append(
+                    IRDependency(
+                        source_file=file_path,
+                        target_module=target,
+                        kind="import",
+                        line=content[: m.start()].count("\n") + 1,
+                    )
+                )
 
         errors: list[str] = []
 

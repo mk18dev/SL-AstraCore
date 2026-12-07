@@ -58,9 +58,12 @@ def _mk(fp: str, deps: list[IRDependency], language: str = "python") -> IRFilePa
 
 
 def test_python_relative_same_dir():
-    src = _mk(_p("pkg", "sub", "mod.py"), [
-        IRDependency(source_file=_p("pkg", "sub", "mod.py"), target_module=".helpers", kind="importfrom", line=1),
-    ])
+    src = _mk(
+        _p("pkg", "sub", "mod.py"),
+        [
+            IRDependency(source_file=_p("pkg", "sub", "mod.py"), target_module=".helpers", kind="importfrom", line=1),
+        ],
+    )
     helper = _mk(_p("pkg", "sub", "helpers.py"), [])
     _, edges = resolve_imports_into_edges([src, helper])
     assert [(e.from_node, e.to_node) for e in edges] == [
@@ -71,7 +74,9 @@ def test_python_relative_same_dir():
 def test_python_relative_parent_dir_via_dots_and_level():
     src_deps = [
         IRDependency(source_file=_p("pkg", "sub", "mod.py"), target_module="..up", kind="importfrom", line=1),
-        IRDependency(source_file=_p("pkg", "sub", "mod.py"), target_module="sibling", kind="importfrom", line=2, level=1),
+        IRDependency(
+            source_file=_p("pkg", "sub", "mod.py"), target_module="sibling", kind="importfrom", line=2, level=1
+        ),
     ]
     src = _mk(_p("pkg", "sub", "mod.py"), src_deps)
     up = _mk(_p("pkg", "up.py"), [])
@@ -83,9 +88,12 @@ def test_python_relative_parent_dir_via_dots_and_level():
 
 
 def test_python_relative_package_init():
-    src = _mk(_p("app", "main.py"), [
-        IRDependency(source_file=_p("app", "main.py"), target_module=".subpkg", kind="importfrom", line=1),
-    ])
+    src = _mk(
+        _p("app", "main.py"),
+        [
+            IRDependency(source_file=_p("app", "main.py"), target_module=".subpkg", kind="importfrom", line=1),
+        ],
+    )
     init = _mk(_p("app", "subpkg", "__init__.py"), [])
     _, edges = resolve_imports_into_edges([src, init])
     assert len(edges) == 1
@@ -93,9 +101,12 @@ def test_python_relative_package_init():
 
 
 def test_single_dir_repo_intra_package_import_yields_edge():
-    main = _mk(_p("db", "main.py"), [
-        IRDependency(source_file=_p("db", "main.py"), target_module="db.helpers", kind="import", line=1),
-    ])
+    main = _mk(
+        _p("db", "main.py"),
+        [
+            IRDependency(source_file=_p("db", "main.py"), target_module="db.helpers", kind="import", line=1),
+        ],
+    )
     helper = _mk(_p("db", "helpers.py"), [])
     initf = _mk(_p("db", "__init__.py"), [])
     _, edges = resolve_imports_into_edges([main, helper, initf])
@@ -105,9 +116,12 @@ def test_single_dir_repo_intra_package_import_yields_edge():
 
 
 def test_single_dir_repo_flat_stem_import_still_resolves():
-    main = _mk(_p("db", "main.py"), [
-        IRDependency(source_file=_p("db", "main.py"), target_module="helpers", kind="import", line=1),
-    ])
+    main = _mk(
+        _p("db", "main.py"),
+        [
+            IRDependency(source_file=_p("db", "main.py"), target_module="helpers", kind="import", line=1),
+        ],
+    )
     helper = _mk(_p("db", "helpers.py"), [])
     _, edges = resolve_imports_into_edges([main, helper])
     assert len(edges) == 1
@@ -115,10 +129,14 @@ def test_single_dir_repo_flat_stem_import_still_resolves():
 
 
 def test_js_relative_import_extensions():
-    app = _mk(_p("src", "app.ts"), [
-        IRDependency(source_file=_p("src", "app.ts"), target_module="./utils", kind="import", line=1),
-        IRDependency(source_file=_p("src", "app.ts"), target_module="../lib/mod.js", kind="import", line=2),
-    ], language="typescript")
+    app = _mk(
+        _p("src", "app.ts"),
+        [
+            IRDependency(source_file=_p("src", "app.ts"), target_module="./utils", kind="import", line=1),
+            IRDependency(source_file=_p("src", "app.ts"), target_module="../lib/mod.js", kind="import", line=2),
+        ],
+        language="typescript",
+    )
     utils = _mk(_p("src", "utils.ts"), [], language="typescript")
     mod = _mk(_p("lib", "mod.js"), [], language="javascript")
     _, edges = resolve_imports_into_edges([app, utils, mod])
@@ -130,9 +148,13 @@ def test_js_relative_import_extensions():
 
 
 def test_js_relative_index_resolution():
-    page = _mk(_p("src", "page.js"), [
-        IRDependency(source_file=_p("src", "page.js"), target_module="./components/button", kind="import", line=1),
-    ], language="javascript")
+    page = _mk(
+        _p("src", "page.js"),
+        [
+            IRDependency(source_file=_p("src", "page.js"), target_module="./components/button", kind="import", line=1),
+        ],
+        language="javascript",
+    )
     button = _mk(_p("src", "components", "button", "index.tsx"), [], language="javascript")
     _, edges = resolve_imports_into_edges([page, button])
     assert len(edges) == 1
@@ -141,10 +163,7 @@ def test_js_relative_index_resolution():
 
 def test_perf_full_resolve_under_1s():
     root = Path(__file__).resolve().parents[1]
-    py_files = [
-        p for p in root.rglob("*.py")
-        if "__pycache__" not in p.parts and ".venv" not in p.parts
-    ]
+    py_files = [p for p in root.rglob("*.py") if "__pycache__" not in p.parts and ".venv" not in p.parts]
     results = []
     for p in py_files:
         fp = p.as_posix()

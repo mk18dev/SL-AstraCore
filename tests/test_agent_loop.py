@@ -35,10 +35,9 @@ def a_reply(edits):
 
 # ── parsing the model's reply ─────────────────────────────────────────────
 
+
 def test_a_plain_json_object_is_read():
-    edits, warnings = parse_edits(a_reply([
-        {"path": "billing.py", "old_text": "x", "new_text": "y", "reason": "r"}
-    ]))
+    edits, warnings = parse_edits(a_reply([{"path": "billing.py", "old_text": "x", "new_text": "y", "reason": "r"}]))
     assert not warnings
     assert len(edits) == 1
     assert edits[0].path == "billing.py"
@@ -46,9 +45,11 @@ def test_a_plain_json_object_is_read():
 
 
 def test_a_fenced_reply_is_read():
-    reply = "Here you go:\n```json\n" + a_reply([
-        {"path": "billing.py", "old_text": "x", "new_text": "y"}
-    ]) + "\n```\nHope that helps."
+    reply = (
+        "Here you go:\n```json\n"
+        + a_reply([{"path": "billing.py", "old_text": "x", "new_text": "y"}])
+        + "\n```\nHope that helps."
+    )
     edits, warnings = parse_edits(reply)
     assert not warnings
     assert edits[0].path == "billing.py"
@@ -67,10 +68,14 @@ def test_a_reply_with_no_edits_warns():
 
 
 def test_an_edit_missing_a_field_is_dropped_and_reported():
-    edits, warnings = parse_edits(a_reply([
-        {"path": "billing.py", "new_text": "y"},
-        {"path": "", "old_text": "x", "new_text": "y"},
-    ]))
+    edits, warnings = parse_edits(
+        a_reply(
+            [
+                {"path": "billing.py", "new_text": "y"},
+                {"path": "", "old_text": "x", "new_text": "y"},
+            ]
+        )
+    )
     assert len(warnings) == 2
     assert edits == [] or all(e.path for e in edits)
 
@@ -82,6 +87,7 @@ def test_malformed_json_warns():
 
 
 # ── reviewing against the real source ─────────────────────────────────────
+
 
 def test_a_well_anchored_edit_is_accepted(repo):
     edit = ProposedEdit(
@@ -130,9 +136,7 @@ def test_an_edit_to_a_missing_file_is_reported(repo):
 
 
 def test_an_edit_that_changes_nothing_is_reported(repo):
-    edit = ProposedEdit(
-        path="billing.py", old_text="return amount - 1", new_text="return amount - 1"
-    )
+    edit = ProposedEdit(path="billing.py", old_text="return amount - 1", new_text="return amount - 1")
     result = review((edit,), root=str(repo))
     assert not result.applies_cleanly
     assert any("changes nothing" in w for w in result.warnings)
@@ -165,9 +169,8 @@ def test_apply_to_refuses_an_empty_anchor():
 
 
 def test_downstream_count_reaches_the_risk_score(repo):
-    edit = ProposedEdit(
-        path="billing.py", old_text="return amount - 1", new_text="return amount"
-    )
+    edit = ProposedEdit(path="billing.py", old_text="return amount - 1", new_text="return amount")
+
     def many_dependents(_path):
         return 12
 
@@ -180,15 +183,14 @@ def test_downstream_count_reaches_the_risk_score(repo):
 
 # ── rendering the pack for the model ──────────────────────────────────────
 
+
 def test_the_prompt_carries_the_source_and_the_question(repo):
     from astra.runtime.orchestrator import RuntimeOrchestrator
 
     orchestrator = RuntimeOrchestrator()
     orchestrator.register_repo(str(repo))
     orchestrator.index_repo(str(repo))
-    pack = orchestrator.query_context(
-        str(repo), seed_node_ids=[], query_intent="charge", max_tokens=4000
-    )
+    pack = orchestrator.query_context(str(repo), seed_node_ids=[], query_intent="charge", max_tokens=4000)
 
     seen = {}
 
@@ -228,6 +230,7 @@ def test_the_prompt_truncates_a_single_huge_node(tmp_path):
 
 # ── the loop end to end, with a scripted model ────────────────────────────
 
+
 def test_the_loop_returns_a_review_and_writes_nothing(repo):
     before = (repo / "billing.py").read_text(encoding="utf-8")
 
@@ -236,17 +239,19 @@ def test_the_loop_returns_a_review_and_writes_nothing(repo):
     orchestrator = RuntimeOrchestrator()
     orchestrator.register_repo(str(repo))
     orchestrator.index_repo(str(repo))
-    pack = orchestrator.query_context(
-        str(repo), seed_node_ids=[], query_intent="charge", max_tokens=4000
-    )
+    pack = orchestrator.query_context(str(repo), seed_node_ids=[], query_intent="charge", max_tokens=4000)
 
     def model(_prompt):
-        return a_reply([{
-            "path": "billing.py",
-            "old_text": "return amount - 1",
-            "new_text": "return amount",
-            "reason": "off by one",
-        }])
+        return a_reply(
+            [
+                {
+                    "path": "billing.py",
+                    "old_text": "return amount - 1",
+                    "new_text": "return amount",
+                    "reason": "off by one",
+                }
+            ]
+        )
 
     result = run("fix the charge", model, pack, root=str(repo))
 
@@ -264,9 +269,7 @@ def test_a_model_returning_prose_produces_a_warning_not_a_crash(repo):
     orchestrator = RuntimeOrchestrator()
     orchestrator.register_repo(str(repo))
     orchestrator.index_repo(str(repo))
-    pack = orchestrator.query_context(
-        str(repo), seed_node_ids=[], query_intent="charge", max_tokens=4000
-    )
+    pack = orchestrator.query_context(str(repo), seed_node_ids=[], query_intent="charge", max_tokens=4000)
 
     result = run("fix it", lambda _p: "I cannot help with that.", pack, root=str(repo))
     assert result.edits == ()

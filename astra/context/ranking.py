@@ -69,10 +69,18 @@ def _is_test_file(node) -> bool:
 # ignore rules defined" — it says the same sentence. A context pack is source
 # for an agent to read; prose about the source is a pointer to it.
 _PROSE_SUFFIXES = (".md", ".markdown", ".rst", ".txt", ".adoc")
-_CONFIG_NAMES = frozenset({
-    "pyproject.toml", "setup.cfg", "setup.py", "requirements.txt",
-    "dockerfile", "makefile", "tox.ini", "noxfile.py",
-})
+_CONFIG_NAMES = frozenset(
+    {
+        "pyproject.toml",
+        "setup.cfg",
+        "setup.py",
+        "requirements.txt",
+        "dockerfile",
+        "makefile",
+        "tox.ini",
+        "noxfile.py",
+    }
+)
 
 
 def _is_prose(node) -> bool:
@@ -110,9 +118,7 @@ class Ranking:
         self._exact_symbol_names: frozenset = frozenset()
 
     def _count_files(self) -> int:
-        return sum(
-            1 for n in self._kg.node_index.values() if n.node_type == NodeType.FILE
-        ) or 1
+        return sum(1 for n in self._kg.node_index.values() if n.node_type == NodeType.FILE) or 1
 
     def _compute_document_frequency(self) -> dict:
         """How many files contain each stem, across the graph.
@@ -150,6 +156,7 @@ class Ranking:
 
     def _build(self):
         from collections import defaultdict
+
         self._adj = defaultdict(int)
         self._reverse_adj = defaultdict(int)
         for edge in self._kg.edges:
@@ -395,9 +402,7 @@ class Ranking:
         query = self._query_vector_of(terms)
         if not query:
             return 0.0
-        path = str(
-            node.metadata.get("file_path", "") or node.properties.get("file_path", "")
-        )
+        path = str(node.metadata.get("file_path", "") or node.properties.get("file_path", ""))
         key = (path, node.node_type, node.label or "")
         vector = _VECTOR_CACHE.get(key)
         if vector is None:
@@ -459,9 +464,7 @@ class Ranking:
         if not wanted:
             return frozenset()
         for other in self._kg.node_index.values():
-            if other.node_type in (NodeType.FUNCTION, NodeType.CLASS) and name_stems(
-                other.label or ""
-            ) == wanted:
+            if other.node_type in (NodeType.FUNCTION, NodeType.CLASS) and name_stems(other.label or "") == wanted:
                 return frozenset({frozenset(wanted)})
         return frozenset()
 

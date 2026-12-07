@@ -93,15 +93,18 @@ class SQLiteBackend:
     def add_node(self, node: IRNode) -> None:
         self.conn.execute(
             "INSERT OR REPLACE INTO graph_nodes VALUES (?, ?, ?, ?, ?, ?)",
-            [node.id, node.type.name, node.name, node.source,
-             node.confidence,
-             json.dumps(_normalize_meta(node.metadata), default=str)],
+            [
+                node.id,
+                node.type.name,
+                node.name,
+                node.source,
+                node.confidence,
+                json.dumps(_normalize_meta(node.metadata), default=str),
+            ],
         )
 
     def get_node(self, node_id: str) -> Optional[IRNode]:
-        cur = self.conn.execute(
-            "SELECT * FROM graph_nodes WHERE id = ?", [node_id]
-        )
+        cur = self.conn.execute("SELECT * FROM graph_nodes WHERE id = ?", [node_id])
         row = cur.fetchone()
         return _node_from_row(row) if row else None
 
@@ -118,9 +121,14 @@ class SQLiteBackend:
     def add_edge(self, edge: IREdge) -> None:
         self.conn.execute(
             "INSERT OR REPLACE INTO graph_edges VALUES (?, ?, ?, ?, ?, ?)",
-            [edge.from_node, edge.to_node, edge.type.name,
-             edge.weight, edge.confidence,
-             json.dumps(_normalize_meta(edge.metadata), default=str)],
+            [
+                edge.from_node,
+                edge.to_node,
+                edge.type.name,
+                edge.weight,
+                edge.confidence,
+                json.dumps(_normalize_meta(edge.metadata), default=str),
+            ],
         )
 
     def get_edges(
@@ -180,9 +188,17 @@ class SQLiteBackend:
             return
         self.conn.executemany(
             "INSERT OR REPLACE INTO graph_nodes VALUES (?, ?, ?, ?, ?, ?)",
-            [(n.id, n.type.name, n.name, n.source,
-              n.confidence, json.dumps(_normalize_meta(n.metadata), default=str))
-             for n in nodes],
+            [
+                (
+                    n.id,
+                    n.type.name,
+                    n.name,
+                    n.source,
+                    n.confidence,
+                    json.dumps(_normalize_meta(n.metadata), default=str),
+                )
+                for n in nodes
+            ],
         )
 
     def add_edges(self, edges: Sequence[IREdge]) -> None:
@@ -190,9 +206,17 @@ class SQLiteBackend:
             return
         self.conn.executemany(
             "INSERT OR REPLACE INTO graph_edges VALUES (?, ?, ?, ?, ?, ?)",
-            [(e.from_node, e.to_node, e.type.name,
-              e.weight, e.confidence, json.dumps(_normalize_meta(e.metadata), default=str))
-             for e in edges],
+            [
+                (
+                    e.from_node,
+                    e.to_node,
+                    e.type.name,
+                    e.weight,
+                    e.confidence,
+                    json.dumps(_normalize_meta(e.metadata), default=str),
+                )
+                for e in edges
+            ],
         )
 
     def transaction(self):

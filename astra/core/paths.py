@@ -11,7 +11,10 @@ class UnsafeRepositoryPath(ValueError):
 
 
 _WINDOWS_RESERVED = {
-    "aux", "con", "nul", "prn",
+    "aux",
+    "con",
+    "nul",
+    "prn",
     *(f"com{number}" for number in range(1, 10)),
     *(f"lpt{number}" for number in range(1, 10)),
 }

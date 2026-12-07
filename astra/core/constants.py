@@ -6,15 +6,36 @@ ASTRAIGNORE_PATH = os.path.join(ROOT_DIR, ".astraignore")
 CONFIG_PATH = os.path.join(ROOT_DIR, "astra.yaml")
 
 DEFAULT_IGNORE_DIRS = {
-    ".git", "__pycache__", "node_modules", "dist", "build",
-    ".venv", "venv", "env", ".mypy_cache", ".ruff_cache",
-    ".eggs", "*.egg-info", ".tox", ".nox", "htmlcov",
-    ".coverage", ".pytest_cache", ".astra",
+    ".git",
+    "__pycache__",
+    "node_modules",
+    "dist",
+    "build",
+    ".venv",
+    "venv",
+    "env",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".eggs",
+    "*.egg-info",
+    ".tox",
+    ".nox",
+    "htmlcov",
+    ".coverage",
+    ".pytest_cache",
+    ".astra",
 }
 
 DEFAULT_IGNORE_EXTENSIONS = {
-    ".pyc", ".pyo", ".so", ".dylib", ".dll",
-    ".exe", ".bin", ".wasm", ".lock",
+    ".pyc",
+    ".pyo",
+    ".so",
+    ".dylib",
+    ".dll",
+    ".exe",
+    ".bin",
+    ".wasm",
+    ".lock",
 }
 
 LANGUAGE_MAP = {
@@ -65,11 +86,37 @@ LANGUAGE_MAP = {
 }
 
 SOURCE_EXTENSIONS = {
-    ".py", ".js", ".jsx", ".ts", ".tsx", ".go", ".rs",
-    ".java", ".kt", ".swift", ".c", ".h", ".cpp", ".cc",
-    ".cxx", ".hpp", ".cs", ".rb", ".php", ".r", ".R",
-    ".lua", ".sh", ".bash", ".zsh", ".ps1", ".sql",
-    ".html", ".css", ".scss", ".less",
+    ".py",
+    ".js",
+    ".jsx",
+    ".ts",
+    ".tsx",
+    ".go",
+    ".rs",
+    ".java",
+    ".kt",
+    ".swift",
+    ".c",
+    ".h",
+    ".cpp",
+    ".cc",
+    ".cxx",
+    ".hpp",
+    ".cs",
+    ".rb",
+    ".php",
+    ".r",
+    ".R",
+    ".lua",
+    ".sh",
+    ".bash",
+    ".zsh",
+    ".ps1",
+    ".sql",
+    ".html",
+    ".css",
+    ".scss",
+    ".less",
 }
 
 MARKDOWN_EXTENSIONS = {".md", ".rst", ".mdx"}
@@ -81,13 +128,26 @@ DATA_EXTENSIONS = {".sql", ".csv"}
 DOCUMENT_EXTENSIONS = {".pdf", ".doc", ".docx", ".rtf"}
 
 ASSET_EXTENSIONS = {
-    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico",
-    ".bmp", ".tiff", ".avif",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".svg",
+    ".ico",
+    ".bmp",
+    ".tiff",
+    ".avif",
 }
 
 SYSTEM_EXTENSIONS = {
-    ".dockerfile", ".sh", ".bash", ".zsh", ".ps1",
-    ".tf", ".proto",
+    ".dockerfile",
+    ".sh",
+    ".bash",
+    ".zsh",
+    ".ps1",
+    ".tf",
+    ".proto",
 }
 
 FILE_CATEGORY_MAP = {

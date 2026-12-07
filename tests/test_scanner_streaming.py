@@ -35,11 +35,11 @@ def write(root, rel_path, content="X = 1\n"):
 
 # ── streaming with resume ─────────────────────────────────────────────────
 
+
 def test_scan_iter_resume_skips_unchanged_files(tmp_path):
     write(tmp_path, "a.py")
     write(tmp_path, "b.py")
-    checkpoint = {"scanner.checkpoint_path": str(tmp_path / ".astra" / "cp.json"),
-                  "scanner.checkpoint_every": 10}
+    checkpoint = {"scanner.checkpoint_path": str(tmp_path / ".astra" / "cp.json"), "scanner.checkpoint_every": 10}
     first = RepositoryScanner(tmp_path, Config(checkpoint))
     assert len(list(first.scan_iter())) == 2
 
@@ -71,6 +71,7 @@ def test_an_oversized_file_is_counted_and_reported(tmp_path):
 
 
 # ── metadata errors ───────────────────────────────────────────────────────
+
 
 def test_a_permission_error_becomes_a_scan_failure(tmp_path):
     write(tmp_path, "p.py")
@@ -108,6 +109,7 @@ def _pending(scanner, rel_path, full_path):
 
 
 # ── classification ────────────────────────────────────────────────────────
+
 
 @pytest.mark.parametrize(
     "name,language,expected",

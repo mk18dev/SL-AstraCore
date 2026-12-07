@@ -184,7 +184,9 @@ class RepositoryScanner:
             failures=failures,
         )
 
-    def _record_scan_item(self, item, files, failures, stats, tree, metadata, indexed_count, resume=False, resume_stats=None):
+    def _record_scan_item(
+        self, item, files, failures, stats, tree, metadata, indexed_count, resume=False, resume_stats=None
+    ):
         if isinstance(item, ScanFailure):
             metadata.failures_count += 1
             if "exceeds max_file_size_kb" in item.error:
@@ -260,7 +262,9 @@ class RepositoryScanner:
     def _record_tree_dir(self, tree, rel_path):
         rel_path = self._normalize_rel(rel_path)
         key = rel_path or "."
-        tree.nodes.setdefault(key, TreeNode(path=rel_path, name=os.path.basename(rel_path) or ".", node_type="directory"))
+        tree.nodes.setdefault(
+            key, TreeNode(path=rel_path, name=os.path.basename(rel_path) or ".", node_type="directory")
+        )
 
     def _record_tree_file(self, tree, file_meta):
         rel_path = self._normalize_rel(file_meta.rel_path)

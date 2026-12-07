@@ -39,6 +39,7 @@ def names(parsed):
 
 # ── python ────────────────────────────────────────────────────────────────
 
+
 def test_python_functions_are_found(parser, tmp_path):
     meta = write(tmp_path, "billing.py", "def charge(a):\n    return a\n", language="python")
     assert "charge" in names(parser.parse_file(meta))
@@ -46,7 +47,8 @@ def test_python_functions_are_found(parser, tmp_path):
 
 def test_python_classes_and_methods_are_found(parser, tmp_path):
     meta = write(
-        tmp_path, "billing.py",
+        tmp_path,
+        "billing.py",
         "import os\n\nclass Invoice:\n    def total(self):\n        return 0\n",
         language="python",
     )
@@ -79,10 +81,14 @@ def test_a_large_file_is_truncated_rather_than_read_whole(tmp_path):
 
 # ── markdown ──────────────────────────────────────────────────────────────
 
+
 def test_markdown_headings_are_found(parser, tmp_path):
     meta = write(
-        tmp_path, "README.md", "# Title\n\n## Section\n\nbody\n",
-        category=FileCategory.KNOWLEDGE, language="markdown",
+        tmp_path,
+        "README.md",
+        "# Title\n\n## Section\n\nbody\n",
+        category=FileCategory.KNOWLEDGE,
+        language="markdown",
     )
     found = names(parser.parse_file(meta))
     assert "Title" in found and "Section" in found, found
@@ -90,18 +96,25 @@ def test_markdown_headings_are_found(parser, tmp_path):
 
 def test_markdown_without_headings_still_yields_an_element(parser, tmp_path):
     meta = write(
-        tmp_path, "notes.md", "just prose\n",
-        category=FileCategory.KNOWLEDGE, language="markdown",
+        tmp_path,
+        "notes.md",
+        "just prose\n",
+        category=FileCategory.KNOWLEDGE,
+        language="markdown",
     )
     assert parser.parse_file(meta).elements
 
 
 # ── config files ──────────────────────────────────────────────────────────
 
+
 def test_a_json_config_yields_its_keys(parser, tmp_path):
     meta = write(
-        tmp_path, "app.json", json.dumps({"service": {"port": 8080, "host": "local"}}),
-        category=FileCategory.CONFIG, language="json",
+        tmp_path,
+        "app.json",
+        json.dumps({"service": {"port": 8080, "host": "local"}}),
+        category=FileCategory.CONFIG,
+        language="json",
     )
     found = names(parser.parse_file(meta))
     assert any("port" in n for n in found), found
@@ -110,16 +123,22 @@ def test_a_json_config_yields_its_keys(parser, tmp_path):
 
 def test_a_yaml_config_yields_its_keys(parser, tmp_path):
     meta = write(
-        tmp_path, "app.yaml", "service:\n  port: 8080\n  host: local\n",
-        category=FileCategory.CONFIG, language="yaml",
+        tmp_path,
+        "app.yaml",
+        "service:\n  port: 8080\n  host: local\n",
+        category=FileCategory.CONFIG,
+        language="yaml",
     )
     assert any("port" in n for n in names(parser.parse_file(meta)))
 
 
 def test_a_toml_config_yields_its_keys(parser, tmp_path):
     meta = write(
-        tmp_path, "app.toml", "[service]\nport = 8080\n",
-        category=FileCategory.CONFIG, language="toml",
+        tmp_path,
+        "app.toml",
+        "[service]\nport = 8080\n",
+        category=FileCategory.CONFIG,
+        language="toml",
     )
     assert any("port" in n for n in names(parser.parse_file(meta)))
 
@@ -127,43 +146,63 @@ def test_a_toml_config_yields_its_keys(parser, tmp_path):
 def test_malformed_json_falls_back_to_line_scanning(parser, tmp_path):
     """Broken json is no reason to lose the keys that are legible."""
     meta = write(
-        tmp_path, "app.json", '{"port": 8080,,,}',
-        category=FileCategory.CONFIG, language="json",
+        tmp_path,
+        "app.json",
+        '{"port": 8080,,,}',
+        category=FileCategory.CONFIG,
+        language="json",
     )
     assert parser.parse_file(meta).elements
 
 
 def test_a_config_with_no_keys_still_yields_an_element(parser, tmp_path):
     meta = write(
-        tmp_path, "empty.yaml", "\n\n", category=FileCategory.CONFIG, language="yaml",
+        tmp_path,
+        "empty.yaml",
+        "\n\n",
+        category=FileCategory.CONFIG,
+        language="yaml",
     )
     assert parser.parse_file(meta).elements
 
 
 def test_a_comment_is_not_a_config_key(parser, tmp_path):
     meta = write(
-        tmp_path, "app.yaml", "# a comment\nport: 8080\n",
-        category=FileCategory.CONFIG, language="yaml",
+        tmp_path,
+        "app.yaml",
+        "# a comment\nport: 8080\n",
+        category=FileCategory.CONFIG,
+        language="yaml",
     )
     assert "port" in names(parser.parse_file(meta))
 
 
 def test_a_structured_config_reports_more_confidence_than_a_flat_one(parser, tmp_path):
     structured = write(
-        tmp_path, "app.json", json.dumps({"port": 1}),
-        category=FileCategory.CONFIG, language="json",
+        tmp_path,
+        "app.json",
+        json.dumps({"port": 1}),
+        category=FileCategory.CONFIG,
+        language="json",
     )
     flat = write(
-        tmp_path, "weird.conf", "port = 1\n", category=FileCategory.CONFIG, language="conf",
+        tmp_path,
+        "weird.conf",
+        "port = 1\n",
+        category=FileCategory.CONFIG,
+        language="conf",
     )
     assert parser.parse_file(structured).confidence > parser.parse_file(flat).confidence
 
 
 # ── dependency signals ────────────────────────────────────────────────────
 
+
 def test_python_calls_become_dependency_signals(parser, tmp_path):
     meta = write(
-        tmp_path, "x.py", "def run():\n    helper()\n    service.charge()\n",
+        tmp_path,
+        "x.py",
+        "def run():\n    helper()\n    service.charge()\n",
         language="python",
     )
     parsed = parser.parse_file(meta)
@@ -173,7 +212,9 @@ def test_python_calls_become_dependency_signals(parser, tmp_path):
 
 def test_an_import_binds_the_module_not_the_aliases(parser, tmp_path):
     meta = write(
-        tmp_path, "x.py", "from pkg.helpers import a, b\nimport os\n",
+        tmp_path,
+        "x.py",
+        "from pkg.helpers import a, b\nimport os\n",
         language="python",
     )
     parsed = parser.parse_file(meta)
@@ -183,8 +224,11 @@ def test_an_import_binds_the_module_not_the_aliases(parser, tmp_path):
 
 def test_markdown_wiki_links_become_link_signals(parser, tmp_path):
     meta = write(
-        tmp_path, "notes.md", "# Note\n\nSee [[Other Note|alias]] and [[Plain]].\n",
-        category=FileCategory.KNOWLEDGE, language="markdown",
+        tmp_path,
+        "notes.md",
+        "# Note\n\nSee [[Other Note|alias]] and [[Plain]].\n",
+        category=FileCategory.KNOWLEDGE,
+        language="markdown",
     )
     parsed = parser.parse_file(meta)
     links = {d.target for d in parsed.dependencies if d.signal_type == "links_to"}
@@ -192,6 +236,7 @@ def test_markdown_wiki_links_become_link_signals(parser, tmp_path):
 
 
 # ── generic files ─────────────────────────────────────────────────────────
+
 
 def test_a_binary_file_is_flagged_rather_than_decoded(parser, tmp_path):
     meta = write(tmp_path, "blob.bin", "not really binary\n")
@@ -203,8 +248,11 @@ def test_a_binary_file_is_flagged_rather_than_decoded(parser, tmp_path):
 
 def test_a_flat_config_still_yields_its_keys(parser, tmp_path):
     meta = write(
-        tmp_path, "service.conf", "host = local\nport: 8080\n",
-        category=FileCategory.CONFIG, language="conf",
+        tmp_path,
+        "service.conf",
+        "host = local\nport: 8080\n",
+        category=FileCategory.CONFIG,
+        language="conf",
     )
     found = names(parser.parse_file(meta))
     assert {"host", "port"} <= found, found
@@ -216,6 +264,7 @@ def test_an_unknown_extension_still_yields_an_element(parser, tmp_path):
 
 
 # ── whole repositories ────────────────────────────────────────────────────
+
 
 def _index(files):
     return type("Index", (), {"files": files})()
@@ -235,7 +284,9 @@ def test_parse_repository_returns_every_file(parser, tmp_path):
 def test_parse_repository_records_a_failure_without_losing_the_rest(parser, tmp_path):
     good = write(tmp_path, "a.py", "def f(): pass\n", language="python")
     missing = FileNode(
-        path=str(tmp_path / "gone.py"), rel_path="gone.py", language="python",
+        path=str(tmp_path / "gone.py"),
+        rel_path="gone.py",
+        language="python",
         category=FileCategory.UNKNOWN,
     )
 

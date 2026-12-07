@@ -10,6 +10,7 @@ from typing import Any, Callable
 @dataclass
 class ReplayEvent:
     """A single event in the replay log."""
+
     event_type: str
     payload: Any
     timestamp: float
@@ -113,12 +114,14 @@ class ReplayEngine:
                 ts = datetime.fromisoformat(ts).timestamp()
             except ValueError:
                 ts = 0.0
-        self._events.append(ReplayEvent(
-            event_type=data.get("event_type") or data.get("type", ""),
-            payload=data.get("payload", data.get("data", {})),
-            timestamp=float(ts),
-            sequence=data.get("sequence", 0),
-        ))
+        self._events.append(
+            ReplayEvent(
+                event_type=data.get("event_type") or data.get("type", ""),
+                payload=data.get("payload", data.get("data", {})),
+                timestamp=float(ts),
+                sequence=data.get("sequence", 0),
+            )
+        )
 
     def _events_or_load(self) -> list[ReplayEvent]:
         """The events, loading the journal if nothing has been read yet.
@@ -138,12 +141,16 @@ class ReplayEngine:
     def export_replay(self, output_path: str) -> None:
         """Export replay log to JSON."""
         with open(output_path, "w", encoding="utf-8") as f:
-            json.dump([
-                {
-                    "event_type": e.event_type,
-                    "payload": e.payload,
-                    "timestamp": e.timestamp,
-                    "sequence": e.sequence,
-                }
-                for e in self._events_or_load()
-            ], f, indent=2)
+            json.dump(
+                [
+                    {
+                        "event_type": e.event_type,
+                        "payload": e.payload,
+                        "timestamp": e.timestamp,
+                        "sequence": e.sequence,
+                    }
+                    for e in self._events_or_load()
+                ],
+                f,
+                indent=2,
+            )

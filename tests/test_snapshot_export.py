@@ -198,9 +198,7 @@ def test_the_snapshot_captures_the_sample_size_the_app_requests():
     exported chart answers "not captured" and the star map is blank."""
     from pathlib import Path
 
-    source = (Path(__file__).resolve().parents[1] / "web" / "src" / "controllers.js").read_text(
-        encoding="utf-8"
-    )
+    source = (Path(__file__).resolve().parents[1] / "web" / "src" / "controllers.js").read_text(encoding="utf-8")
     match = re.search(r"graph/sample\?[^`\"]*limit=(\d+)", source)
     assert match, "the chart no longer requests /api/graph/sample with a limit"
     assert int(match.group(1)) == CHART_SAMPLE_LIMIT

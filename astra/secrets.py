@@ -84,13 +84,9 @@ def _dpapi_transform(payload: bytes, *, protect: bool) -> bytes:
 
     crypt32 = windll.crypt32
     if protect:
-        ok = crypt32.CryptProtectData(
-            byref(source), None, None, None, None, 0x1, byref(result)
-        )
+        ok = crypt32.CryptProtectData(byref(source), None, None, None, None, 0x1, byref(result))
     else:
-        ok = crypt32.CryptUnprotectData(
-            byref(source), None, None, None, None, 0x1, byref(result)
-        )
+        ok = crypt32.CryptUnprotectData(byref(source), None, None, None, None, 0x1, byref(result))
     if not ok:
         raise OSError("Windows data protection refused the operation")
     try:
@@ -100,9 +96,7 @@ def _dpapi_transform(payload: bytes, *, protect: bool) -> bytes:
 
 
 def _dpapi_protect(secret: str) -> str:
-    return base64.b64encode(
-        _dpapi_transform(secret.encode("utf-8"), protect=True)
-    ).decode("ascii")
+    return base64.b64encode(_dpapi_transform(secret.encode("utf-8"), protect=True)).decode("ascii")
 
 
 def _dpapi_unprotect(value: str) -> str:
@@ -160,19 +154,15 @@ def unseal(scheme: str, value: str) -> str:
         module = _keyring_module()
         if module is None:
             raise SecretError(
-                "the saved API key lives in the OS credential store, but the "
-                "'keyring' package is not installed here"
+                "the saved API key lives in the OS credential store, but the 'keyring' package is not installed here"
             )
         try:
             stored = module.get_password(KEYRING_SERVICE, KEYRING_ACCOUNT)
         except Exception as exc:  # noqa: BLE001 - backend-specific failures
-            raise SecretError(
-                f"the OS credential store could not be read: {type(exc).__name__}"
-            ) from None
+            raise SecretError(f"the OS credential store could not be read: {type(exc).__name__}") from None
         if not stored:
             raise SecretError(
-                "the OS credential store has no entry for this API key; "
-                "enter the key again to restore it"
+                "the OS credential store has no entry for this API key; enter the key again to restore it"
             )
         return str(stored)
     if scheme == SCHEME_DPAPI:
@@ -185,7 +175,6 @@ def unseal(scheme: str, value: str) -> str:
             return _dpapi_unprotect(value)
         except (OSError, ValueError):
             raise SecretError(
-                "the encrypted API key could not be decrypted for this user "
-                "account; enter the key again"
+                "the encrypted API key could not be decrypted for this user account; enter the key again"
             ) from None
     raise SecretError(f"unknown key protection scheme {scheme!r}")

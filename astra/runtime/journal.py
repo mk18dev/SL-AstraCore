@@ -68,9 +68,7 @@ class ExecutionJournal:
             return []
         self.skipped_lines = skipped
         if skipped:
-            logger.warning(
-                "skipped %d corrupt line(s) in journal %s", skipped, self.journal_path
-            )
+            logger.warning("skipped %d corrupt line(s) in journal %s", skipped, self.journal_path)
         return entries
 
     def repair(self) -> int:
@@ -81,9 +79,7 @@ class ExecutionJournal:
         if not removed:
             return 0
         directory = os.path.dirname(self.journal_path) or "."
-        fd, temporary = tempfile.mkstemp(
-            prefix=".astra-journal-", suffix=".tmp", dir=directory
-        )
+        fd, temporary = tempfile.mkstemp(prefix=".astra-journal-", suffix=".tmp", dir=directory)
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as stream:
                 for entry in entries:
