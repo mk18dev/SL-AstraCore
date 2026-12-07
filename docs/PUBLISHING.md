@@ -1,8 +1,20 @@
 # Publishing a release
 
 Two artifacts come out of a release: a GitHub Release and, optionally, a PyPI
-upload. Both are produced by `.github/workflows/release.yml`, which only runs
-on a `v*` tag and validates that the tag matches `astra.__version__`.
+upload. Both are produced by `.github/workflows/release.yml`; the workflow is
+started manually on a `v*` tag and refuses to publish when the tag does not
+match `astra.__version__`.
+
+## 0. Tags are immutable
+
+Once `v2.0.0` is pushed, the commit it points at never changes. Moving a
+published tag gives two different trees the same version, breaks every lock
+file and image digest that pinned it, and makes the GitHub Release body a
+description of something else. If a release is wrong, bump the version
+(`2.0.1`) and tag that; do not re-point the old tag.
+
+A tag may only be corrected before anyone has consumed it, and that exception
+must be recorded in the changelog entry for that release.
 
 ## 1. Bump the version
 

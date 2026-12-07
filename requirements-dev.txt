@@ -1,0 +1,12 @@
+# Development and test dependencies. Runtime pins live in requirements.txt;
+# `pip install -e ".[dev]"` installs the same set from pyproject.toml.
+-r requirements.txt
+
+coverage==7.17.5
+httpx2==2.16.2
+mypy==2.4.1
+playwright==1.65.2
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.6
+types-PyYAML==6.0.12.20261122

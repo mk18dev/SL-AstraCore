@@ -46,9 +46,13 @@ Requires Python 3.11+.
 ```bash
 git clone https://github.com/mk18dev/SL-AstraCore.git
 cd SL-AstraCore
-pip install -r requirements.txt
-pip install -e .
+pip install -e ".[dev]"
 ```
+
+`requirements.txt` pins the runtime and `requirements-dev.txt` pins the test
+and check tooling at the versions CI uses; the `dev` extra installs both. A
+plain `pip install -e .` is enough to run the app, but the test suite needs the
+extra (`httpx2`, `pytest`, `ruff`, `mypy`, `coverage`).
 
 The distribution name reserved on PyPI is `sl-astracore` (the import package
 stays `astra`); no upload has happened yet — see `docs/PUBLISHING.md`.
