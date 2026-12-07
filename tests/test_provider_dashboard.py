@@ -27,30 +27,34 @@ def test_provider_settings_api_never_returns_key(auth_client, monkeypatch, tmp_p
     assert "api_key" not in body
     assert "secret-test-key" not in response.text
 
-    updated = auth_client.post("/api/providers/config", json={
-        "provider": "openai-compatible",
-        "base_url": "https://api.example.com/v1",
-        "model": "new-model",
-        "api_key": "",
-    })
+    updated = auth_client.post(
+        "/api/providers/config",
+        json={
+            "provider": "openai-compatible",
+            "base_url": "https://api.example.com/v1",
+            "model": "new-model",
+            "api_key": "",
+        },
+    )
     assert updated.status_code == 200, updated.text
     assert ProviderConfigStore().load().api_key == "secret-test-key"
 
 
 def test_provider_settings_reject_insecure_remote_http(auth_client, monkeypatch, tmp_path):
     monkeypatch.setenv("ASTRA_HOME", str(tmp_path / ".astra"))
-    response = auth_client.post("/api/providers/config", json={
-        "provider": "openai-compatible",
-        "base_url": "http://remote.example/v1",
-        "model": "model",
-        "api_key": "secret",
-    })
+    response = auth_client.post(
+        "/api/providers/config",
+        json={
+            "provider": "openai-compatible",
+            "base_url": "http://remote.example/v1",
+            "model": "model",
+            "api_key": "secret",
+        },
+    )
     assert response.status_code == 400
 
 
-def test_provider_test_endpoint_reports_connection_without_secret(
-    auth_client, monkeypatch, tmp_path
-):
+def test_provider_test_endpoint_reports_connection_without_secret(auth_client, monkeypatch, tmp_path):
     _save_test_provider(monkeypatch, tmp_path)
 
     class FakeProvider:
@@ -68,9 +72,7 @@ def test_provider_test_endpoint_reports_connection_without_secret(
     assert "secret-test-key" not in response.text
 
 
-def test_agent_run_reviews_provider_output_without_applying(
-    auth_client, monkeypatch, tmp_path
-):
+def test_agent_run_reviews_provider_output_without_applying(auth_client, monkeypatch, tmp_path):
     _save_test_provider(monkeypatch, tmp_path)
     repo = tmp_path / "repo"
     repo.mkdir()
@@ -86,47 +88,56 @@ def test_agent_run_reviews_provider_output_without_applying(
 
         def __call__(self, prompt):
             assert "def charge" in prompt
-            return json.dumps({"edits": [{
-                "path": "billing.py",
-                "old_text": "return amount - 1",
-                "new_text": "return amount",
-                "reason": "remove off-by-one subtraction",
-            }]})
+            return json.dumps(
+                {
+                    "edits": [
+                        {
+                            "path": "billing.py",
+                            "old_text": "return amount - 1",
+                            "new_text": "return amount",
+                            "reason": "remove off-by-one subtraction",
+                        }
+                    ]
+                }
+            )
 
     monkeypatch.setattr(da, "build_provider", lambda config: FakeProvider(config))
     da._orchestrator.register_repo(str(repo))
-    response = auth_client.post("/api/agent/run", json={
-        "path": str(repo),
-        "query": "fix the off by one error in charge",
-        "max_tokens": 2000,
-    })
+    response = auth_client.post(
+        "/api/agent/run",
+        json={
+            "path": str(repo),
+            "query": "fix the off by one error in charge",
+            "max_tokens": 2000,
+        },
+    )
     assert response.status_code == 200, response.text
     body = response.json()
     assert body["status"] == "reviewed", body
     assert body["edits"][0]["path"] == "billing.py"
-    assert source.read_text(encoding="utf-8") == (
-        "def charge(amount):\n    return amount - 1\n"
-    )
+    assert source.read_text(encoding="utf-8") == ("def charge(amount):\n    return amount - 1\n")
 
 
-def test_agent_stream_emits_deltas_then_the_same_review(
-    auth_client, monkeypatch, tmp_path
-):
+def test_agent_stream_emits_deltas_then_the_same_review(auth_client, monkeypatch, tmp_path):
     """The streaming route must produce the run route's review, not a variant."""
     _save_test_provider(monkeypatch, tmp_path)
     repo = tmp_path / "repo"
     repo.mkdir()
     source = repo / "billing.py"
-    source.write_text(
-        "def charge(amount):\n    return amount - 1\n", encoding="utf-8"
-    )
+    source.write_text("def charge(amount):\n    return amount - 1\n", encoding="utf-8")
 
-    reply = json.dumps({"edits": [{
-        "path": "billing.py",
-        "old_text": "return amount - 1",
-        "new_text": "return amount",
-        "reason": "remove off-by-one subtraction",
-    }]})
+    reply = json.dumps(
+        {
+            "edits": [
+                {
+                    "path": "billing.py",
+                    "old_text": "return amount - 1",
+                    "new_text": "return amount",
+                    "reason": "remove off-by-one subtraction",
+                }
+            ]
+        }
+    )
 
     class FakeProvider:
         def __init__(self, config):
@@ -136,28 +147,29 @@ def test_agent_stream_emits_deltas_then_the_same_review(
             assert "def charge" in prompt
             # Deliberately split: the client must see the reply arrive in parts.
             for start in range(0, len(reply), 25):
-                yield reply[start:start + 25]
+                yield reply[start : start + 25]
 
     monkeypatch.setattr(da, "build_provider", lambda config: FakeProvider(config))
     da._orchestrator.register_repo(str(repo))
 
-    response = auth_client.post("/api/agent/stream", json={
-        "path": str(repo),
-        "query": "fix the off by one error in charge",
-        "max_tokens": 2000,
-    })
+    response = auth_client.post(
+        "/api/agent/stream",
+        json={
+            "path": str(repo),
+            "query": "fix the off by one error in charge",
+            "max_tokens": 2000,
+        },
+    )
     assert response.status_code == 200, response.text
     body = response.text
     assert "event: context" in body
     assert "event: delta" in body
     assert "event: review" in body
     review = [
-        json.loads(line[len("data:"):].strip())
+        json.loads(line[len("data:") :].strip())
         for line in body.splitlines()
         if line.startswith("data:") and '"status"' in line
     ][-1]
     assert review["status"] == "reviewed", review
     assert review["edits"][0]["path"] == "billing.py"
-    assert source.read_text(encoding="utf-8") == (
-        "def charge(amount):\n    return amount - 1\n"
-    )
+    assert source.read_text(encoding="utf-8") == ("def charge(amount):\n    return amount - 1\n")

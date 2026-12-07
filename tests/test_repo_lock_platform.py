@@ -25,17 +25,13 @@ def test_windows_process_probe_distinguishes_running_and_missing(monkeypatch):
     monkeypatch.setattr(
         repo_lock.subprocess,
         "run",
-        lambda *args, **kwargs: _Completed(
-            stdout="INFO: No tasks are running which match the specified criteria."
-        ),
+        lambda *args, **kwargs: _Completed(stdout="INFO: No tasks are running which match the specified criteria."),
     )
     assert not repo_lock._process_exists_windows(1234)
 
 
 def test_windows_process_probe_fails_safe_on_empty_or_command_error(monkeypatch):
-    monkeypatch.setattr(
-        repo_lock.subprocess, "run", lambda *args, **kwargs: _Completed()
-    )
+    monkeypatch.setattr(repo_lock.subprocess, "run", lambda *args, **kwargs: _Completed())
     assert repo_lock._process_exists_windows(1234)
 
     def unavailable(*args, **kwargs):

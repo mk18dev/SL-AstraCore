@@ -31,10 +31,10 @@ from astra.runtime.orchestrator import RuntimeOrchestrator
 STRICT_KPI = os.environ.get("STRICT_KPI") == "1"
 
 KPI = {
-    "mutator_batch_100_nodes": 5.0,       # seconds
-    "mutator_single_write_100": 1.0,       # seconds
-    "context_engine_50_nodes": 1.0,        # seconds
-    "full_pipeline_10_files": 5.0,         # seconds
+    "mutator_batch_100_nodes": 5.0,  # seconds
+    "mutator_single_write_100": 1.0,  # seconds
+    "context_engine_50_nodes": 1.0,  # seconds
+    "full_pipeline_10_files": 5.0,  # seconds
 }
 
 # Every KPI above was measured on the Ubuntu runner that enforces them. Only
@@ -54,14 +54,8 @@ def ceiling(name: str) -> float:
 
 
 def _make_graph_data(n: int):
-    nodes = [
-        IRNode(id=f"n{i}", type=NodeType.FILE, name=f"file{i}", source="bench")
-        for i in range(n)
-    ]
-    edges = [
-        IREdge(from_node=f"n{i}", to_node=f"n{(i+1)%n}", type=EdgeType.IMPORTS)
-        for i in range(n)
-    ]
+    nodes = [IRNode(id=f"n{i}", type=NodeType.FILE, name=f"file{i}", source="bench") for i in range(n)]
+    edges = [IREdge(from_node=f"n{i}", to_node=f"n{(i + 1) % n}", type=EdgeType.IMPORTS) for i in range(n)]
     return nodes, edges
 
 
@@ -131,10 +125,14 @@ def test_duckdb_sqlite_throughput():
 
 def test_compute_diff_correctness():
     """compute_diff returns correct upsert/delete sets."""
-    old = {"a": IRNode(id="a", type=NodeType.FILE, name="old", source="t"),
-           "b": IRNode(id="b", type=NodeType.FILE, name="keep", source="t")}
-    new = {"b": IRNode(id="b", type=NodeType.FILE, name="keep", source="t"),
-           "c": IRNode(id="c", type=NodeType.FILE, name="new", source="t")}
+    old = {
+        "a": IRNode(id="a", type=NodeType.FILE, name="old", source="t"),
+        "b": IRNode(id="b", type=NodeType.FILE, name="keep", source="t"),
+    }
+    new = {
+        "b": IRNode(id="b", type=NodeType.FILE, name="keep", source="t"),
+        "c": IRNode(id="c", type=NodeType.FILE, name="new", source="t"),
+    }
     upserts, deletes = compute_diff(old, new)
     assert set(deletes) == {"a"}
     assert len(upserts) == 1
@@ -149,7 +147,6 @@ def test_compute_edge_diff_correctness():
     assert len(deletes) == 1
     assert len(upserts) == 1
     assert upserts[0].type == EdgeType.CALLS
-
 
 
 def test_mutator_single_write_100_nodes():
@@ -169,9 +166,7 @@ def test_mutator_single_write_100_nodes():
         elapsed = time.perf_counter() - t0
         limit = ceiling("mutator_single_write_100")
         print(f"\n  [kpi] single writes 100 nodes {elapsed:.3f}s (limit {limit:.1f}s)")
-        assert elapsed < limit or not STRICT_KPI, (
-            f"100 single upserts took {elapsed:.3f}s, platform limit {limit:.1f}s"
-        )
+        assert elapsed < limit or not STRICT_KPI, f"100 single upserts took {elapsed:.3f}s, platform limit {limit:.1f}s"
         assert storage.node_count() == 100
         storage.close()
     finally:
@@ -183,8 +178,7 @@ def _make_tiny_repository(root: Path, file_count: int) -> Path:
     root.mkdir(parents=True, exist_ok=True)
     for index in range(file_count):
         (root / f"module_{index}.py").write_text(
-            f"def feature_{index}(value):\n"
-            f"    return value + {index}\n",
+            f"def feature_{index}(value):\n    return value + {index}\n",
             encoding="utf-8",
         )
     return root
@@ -193,16 +187,12 @@ def _make_tiny_repository(root: Path, file_count: int) -> Path:
 def test_context_engine_50_file_query_latency(tmp_path):
     """Context retrieval over a 50-file repository stays within its latency KPI."""
     root = _make_tiny_repository(tmp_path / "repo-50", 50)
-    runtime = RuntimeOrchestrator(
-        metadata_db_path=str(tmp_path / "state-50" / "runtime.db")
-    )
+    runtime = RuntimeOrchestrator(metadata_db_path=str(tmp_path / "state-50" / "runtime.db"))
     runtime.register_repo(str(root))
     runtime.index_repo(str(root))
 
     started = time.perf_counter()
-    pack = runtime.query_context(
-        str(root), [], "inspect feature_25 implementation", max_tokens=4000
-    )
+    pack = runtime.query_context(str(root), [], "inspect feature_25 implementation", max_tokens=4000)
     elapsed = time.perf_counter() - started
     print(f"\n  [kpi] context query 50 files {elapsed:.3f}s")
     assert pack.nodes
@@ -213,15 +203,11 @@ def test_context_engine_50_file_query_latency(tmp_path):
 def test_full_pipeline_10_file_latency(tmp_path):
     """Scan, parse, graph mutation, and context retrieval stay bounded."""
     root = _make_tiny_repository(tmp_path / "repo-10", 10)
-    runtime = RuntimeOrchestrator(
-        metadata_db_path=str(tmp_path / "state-10" / "runtime.db")
-    )
+    runtime = RuntimeOrchestrator(metadata_db_path=str(tmp_path / "state-10" / "runtime.db"))
     started = time.perf_counter()
     runtime.register_repo(str(root))
     record = runtime.index_repo(str(root))
-    pack = runtime.query_context(
-        str(root), [], "inspect feature_5 implementation", max_tokens=2000
-    )
+    pack = runtime.query_context(str(root), [], "inspect feature_5 implementation", max_tokens=2000)
     elapsed = time.perf_counter() - started
     print(f"\n  [kpi] full pipeline 10 files {elapsed:.3f}s")
     assert record.file_count >= 10

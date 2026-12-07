@@ -23,7 +23,9 @@ logging.disable(logging.CRITICAL)
 
 def _node(path):
     node = GraphNode(
-        id=f"file:{path}", label=path.rsplit("/", 1)[-1], node_type=NodeType.FILE,
+        id=f"file:{path}",
+        label=path.rsplit("/", 1)[-1],
+        node_type=NodeType.FILE,
         confidence=0.5,
     )
     node.properties = {"file_path": path}
@@ -32,6 +34,7 @@ def _node(path):
 
 
 # ── telling prose and source apart ────────────────────────────────────────
+
 
 def test_documentation_is_prose():
     for path in ("README.md", "docs/guide.rst", "NOTES.txt", "CHANGELOG.markdown"):
@@ -68,16 +71,10 @@ def test_tests_are_detected_and_not_confused_with_prose():
 
 # ── ranking behaviour ─────────────────────────────────────────────────────
 
+
 def _order(engine, root, question, budget=4000):
-    pack = engine.query_context(
-        root, seed_node_ids=[], query_intent=question, max_tokens=budget
-    )
-    return [
-        n.name
-        for n in sorted(
-            [n for n in pack.nodes if n.snippet], key=lambda n: -n.relevance_score
-        )
-    ]
+    pack = engine.query_context(root, seed_node_ids=[], query_intent=question, max_tokens=budget)
+    return [n.name for n in sorted([n for n in pack.nodes if n.snippet], key=lambda n: -n.relevance_score)]
 
 
 def test_a_file_named_after_a_rare_word_of_the_question_comes_first(tmp_path):
@@ -87,9 +84,7 @@ def test_a_file_named_after_a_rare_word_of_the_question_comes_first(tmp_path):
         '"""Default configuration values."""\n\nDEFAULTS = {"a": 1}\n', encoding="utf-8"
     )
     for index in range(30):
-        (tmp_path / f"mod{index}.py").write_text(
-            f"def f{index}():\n    return {index}\n", encoding="utf-8"
-        )
+        (tmp_path / f"mod{index}.py").write_text(f"def f{index}():\n    return {index}\n", encoding="utf-8")
 
     engine = RuntimeOrchestrator()
     engine.register_repo(str(tmp_path))
@@ -108,9 +103,7 @@ def test_the_readme_does_not_outrank_the_code_it_describes():
     engine.register_repo(root)
     engine.index_repo(root)
     try:
-        order = _order(
-            engine, root, "where are the scanner's ignore rules defined"
-        )
+        order = _order(engine, root, "where are the scanner's ignore rules defined")
         if "README.md" not in order:
             return  # nothing to compare against
         assert order.index("repository_scanner.py") < order.index("README.md"), (

@@ -92,14 +92,13 @@ def selector(gq, score=0.5):
 
 # ── seeds ─────────────────────────────────────────────────────────────────
 
+
 def test_scope_and_keyword_hits_become_seeds():
     gq = FakeGraphQuery([node("file:a.py"), node("file:b.py")])
     gq.path_hits["a.py"] = ["file:a.py"]
     gq.keyword_hits["billing"] = ["file:b.py"]
 
-    pack, _, _ = selector(gq).select(
-        task(target_scope=["a.py"], keywords=["billing"]), {"max_nodes": 5}
-    )
+    pack, _, _ = selector(gq).select(task(target_scope=["a.py"], keywords=["billing"]), {"max_nodes": 5})
 
     assert {n["id"] for n in pack.relevant_nodes} == {"file:a.py", "file:b.py"}
     assert pack.metadata["seed_ids"] == {"file:a.py", "file:b.py"}
@@ -121,6 +120,7 @@ def test_a_task_with_no_seeds_and_no_entry_points_yields_an_empty_pack():
 
 # ── keywords drive ranking ────────────────────────────────────────────────
 
+
 def test_query_keywords_are_passed_to_the_ranking_lowercased():
     gq = FakeGraphQuery([node("file:a.py")], entry=["file:a.py"])
     ranking = FakeRanking()
@@ -136,6 +136,7 @@ def test_no_keywords_means_no_terms():
 
 
 # ── node shapes ───────────────────────────────────────────────────────────
+
 
 def test_a_decision_node_is_reported_as_a_decision():
     gq = FakeGraphQuery([node("decision:use-pg", NodeType.DECISION)], entry=["decision:use-pg"])
@@ -163,15 +164,14 @@ def test_the_relevance_score_is_kept_on_the_node():
 
 # ── strategy switches ─────────────────────────────────────────────────────
 
+
 def test_config_nodes_are_included_only_when_asked():
     config = node("config:astra", NodeType.CONFIG, label="astra.yaml")
     # No seeds and no entry points: the only way in is include_config.
     gq = FakeGraphQuery([config])
 
     without = selector(gq).select(task(), {"max_nodes": 5})[0]
-    with_configs = selector(gq).select(
-        task(), {"max_nodes": 5, "include_config": True}
-    )[0]
+    with_configs = selector(gq).select(task(), {"max_nodes": 5, "include_config": True})[0]
 
     assert "config:astra" not in {n["id"] for n in without.relevant_nodes}
     assert "config:astra" in {n["id"] for n in with_configs.relevant_nodes}
@@ -186,20 +186,19 @@ def test_the_node_count_is_capped_by_the_strategy():
 
 # ── dependency snapshot ───────────────────────────────────────────────────
 
+
 def test_critical_edges_are_limited_to_the_selected_nodes():
     from astra.models.graph_edge import EdgeType, GraphEdge
 
     a, b = node("file:a.py"), node("file:b.py")
-    edge = GraphEdge(from_node="file:a.py", to_node="file:b.py",
-                     edge_type=EdgeType.USES)
+    edge = GraphEdge(from_node="file:a.py", to_node="file:b.py", edge_type=EdgeType.USES)
     gq = FakeGraphQuery([a, b], entry=["file:a.py", "file:b.py"], edges=[edge])
     pack, _, _ = selector(gq).select(task(), {"max_nodes": 5})
-    assert pack.critical_dependencies == [
-        {"from": "file:a.py", "to": "file:b.py", "type": "uses", "weight": 1.0}
-    ]
+    assert pack.critical_dependencies == [{"from": "file:a.py", "to": "file:b.py", "type": "uses", "weight": 1.0}]
 
 
 # ── risk summary ──────────────────────────────────────────────────────────
+
 
 def test_high_and_medium_risk_nodes_are_counted():
     high = node("file:h.py", risk="high")
@@ -222,6 +221,7 @@ def test_a_volatile_node_is_listed_in_the_risk_summary():
 
 # ── hidden risks ──────────────────────────────────────────────────────────
 
+
 def test_an_orphan_and_a_volatile_node_are_hidden_risks():
     orphan = GraphNode(id="file:o.py", label="o.py", is_orphan=True)
     volatile = GraphNode(id="file:v.py", label="v.py", properties={"stability": "volatile"})
@@ -235,9 +235,7 @@ def test_conflicts_and_high_risk_nodes_are_hidden_risks():
     high = GraphNode(id="file:h.py", label="h.py", properties={"risk": "high"})
     gq = FakeGraphQuery([high], entry=["file:h.py"])
     gq.find_conflicts_for = lambda _ids: ["c1", "c2"]
-    pack, _, _ = selector(gq).select(
-        task(), {"max_nodes": 5, "include_conflicts": True}
-    )
+    pack, _, _ = selector(gq).select(task(), {"max_nodes": 5, "include_conflicts": True})
     assert "2 related conflict(s) require attention" in pack.hidden_risks
     assert "1 high-risk node(s) in context" in pack.hidden_risks
 

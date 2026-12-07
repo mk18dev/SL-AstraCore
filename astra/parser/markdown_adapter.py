@@ -18,9 +18,31 @@ _WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
 
 # A wiki link that names a file is a code link; anything else names a concept.
 _CODE_SUFFIXES = (
-    ".py", ".pyi", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs",
-    ".go", ".rs", ".java", ".cs", ".c", ".h", ".cpp", ".cc", ".hpp",
-    ".rb", ".php", ".md", ".markdown", ".json", ".yaml", ".yml", ".toml",
+    ".py",
+    ".pyi",
+    ".js",
+    ".jsx",
+    ".ts",
+    ".tsx",
+    ".mjs",
+    ".cjs",
+    ".go",
+    ".rs",
+    ".java",
+    ".cs",
+    ".c",
+    ".h",
+    ".cpp",
+    ".cc",
+    ".hpp",
+    ".rb",
+    ".php",
+    ".md",
+    ".markdown",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
 )
 
 
@@ -54,12 +76,8 @@ class MarkdownParserAdapter:
                 heading = match.group(2).strip()
                 # A concept owns the text between its heading and the next one,
                 # so a [[link]] belongs to the section it was written in.
-                section_end = (
-                    headings[index + 1].start()
-                    if index + 1 < len(headings)
-                    else len(content)
-                )
-                section = content[match.end():section_end]
+                section_end = headings[index + 1].start() if index + 1 < len(headings) else len(content)
+                section = content[match.end() : section_end]
 
                 code_links: list[str] = []
                 concept_links: list[str] = []
@@ -88,7 +106,6 @@ class MarkdownParserAdapter:
                 )
         except Exception as e:
             errors.append(str(e))
-
 
         file_node = IRFileNode(
             id=f"file:{file_path}",

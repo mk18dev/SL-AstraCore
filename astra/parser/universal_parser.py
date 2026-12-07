@@ -39,12 +39,14 @@ class UniversalParser:
                 if parsed:
                     parsed_files.append(parsed)
             except Exception as exc:
-                failures.append(ParserFailure(
-                    file_path=file_meta.rel_path,
-                    parser_name=self._parser_name(file_meta),
-                    error=str(exc),
-                    recoverable=True,
-                ))
+                failures.append(
+                    ParserFailure(
+                        file_path=file_meta.rel_path,
+                        parser_name=self._parser_name(file_meta),
+                        error=str(exc),
+                        recoverable=True,
+                    )
+                )
         return ParseIndex(
             files=parsed_files,
             failures=failures,
@@ -91,40 +93,62 @@ class UniversalParser:
                 confidence=0.2,
             )
         module_id = self._element_id(file_meta, "module", file_meta.rel_path, 1)
-        elements.append(StructuralElement(
-            id=module_id,
-            file_id=_file_id(file_meta),
-            file_path=file_meta.rel_path,
-            name=file_meta.rel_path,
-            kind=StructuralKind.MODULE,
-            line_start=1,
-            line_end=max(1, file_meta.lines_count),
-        ))
+        elements.append(
+            StructuralElement(
+                id=module_id,
+                file_id=_file_id(file_meta),
+                file_path=file_meta.rel_path,
+                name=file_meta.rel_path,
+                kind=StructuralKind.MODULE,
+                line_start=1,
+                line_end=max(1, file_meta.lines_count),
+            )
+        )
         for node in ast.walk(tree):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                elements.append(self._element(file_meta, node.name, StructuralKind.FUNCTION, node.lineno, getattr(node, "end_lineno", node.lineno)))
+                elements.append(
+                    self._element(
+                        file_meta,
+                        node.name,
+                        StructuralKind.FUNCTION,
+                        node.lineno,
+                        getattr(node, "end_lineno", node.lineno),
+                    )
+                )
             elif isinstance(node, ast.ClassDef):
-                elements.append(self._element(file_meta, node.name, StructuralKind.CLASS, node.lineno, getattr(node, "end_lineno", node.lineno)))
+                elements.append(
+                    self._element(
+                        file_meta,
+                        node.name,
+                        StructuralKind.CLASS,
+                        node.lineno,
+                        getattr(node, "end_lineno", node.lineno),
+                    )
+                )
             elif isinstance(node, (ast.Import, ast.ImportFrom)):
                 target = self._import_target(node)
                 elements.append(self._element(file_meta, target, StructuralKind.IMPORT, node.lineno, node.lineno))
-                dependencies.append(DependencySignal(
-                    source_file=file_meta.rel_path,
-                    target=target,
-                    signal_type="import",
-                    line_number=node.lineno,
-                    confidence=0.9,
-                ))
+                dependencies.append(
+                    DependencySignal(
+                        source_file=file_meta.rel_path,
+                        target=target,
+                        signal_type="import",
+                        line_number=node.lineno,
+                        confidence=0.9,
+                    )
+                )
             elif isinstance(node, ast.Call):
                 target = self._call_target(node)
                 if target:
-                    dependencies.append(DependencySignal(
-                        source_file=file_meta.rel_path,
-                        target=target,
-                        signal_type="call",
-                        line_number=getattr(node, "lineno", 0),
-                        confidence=0.5,
-                    ))
+                    dependencies.append(
+                        DependencySignal(
+                            source_file=file_meta.rel_path,
+                            target=target,
+                            signal_type="call",
+                            line_number=getattr(node, "lineno", 0),
+                            confidence=0.5,
+                        )
+                    )
         return ParsedFile(
             file_id=_file_id(file_meta),
             file_path=file_meta.rel_path,
@@ -143,22 +167,26 @@ class UniversalParser:
         for line_no, line in enumerate((source or "").splitlines(), 1):
             heading = heading_re.match(line)
             if heading:
-                elements.append(self._element(
-                    file_meta,
-                    heading.group(2).strip(),
-                    StructuralKind.HEADING,
-                    line_no,
-                    line_no,
-                    metadata={"level": len(heading.group(1))},
-                ))
+                elements.append(
+                    self._element(
+                        file_meta,
+                        heading.group(2).strip(),
+                        StructuralKind.HEADING,
+                        line_no,
+                        line_no,
+                        metadata={"level": len(heading.group(1))},
+                    )
+                )
             for match in wikilink_re.finditer(line):
-                dependencies.append(DependencySignal(
-                    source_file=file_meta.rel_path,
-                    target=match.group(1).strip(),
-                    signal_type="links_to",
-                    line_number=line_no,
-                    confidence=0.8,
-                ))
+                dependencies.append(
+                    DependencySignal(
+                        source_file=file_meta.rel_path,
+                        target=match.group(1).strip(),
+                        signal_type="links_to",
+                        line_number=line_no,
+                        confidence=0.8,
+                    )
+                )
         return ParsedFile(
             file_id=_file_id(file_meta),
             file_path=file_meta.rel_path,

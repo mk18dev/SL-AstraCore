@@ -35,9 +35,7 @@ def resolve_imports_into_edges(
     root_prefix = root if root is not None else _common_root(parse_results)
     module_to_files: dict[str, set[str]] = {}
     parsed_files: dict[str, str] = {
-        _relativize(r.file_node.file_path, root_prefix): r.file_node.file_path
-        for r in parse_results
-        if r.file_node
+        _relativize(r.file_node.file_path, root_prefix): r.file_node.file_path for r in parse_results if r.file_node
     }
 
     for result in parse_results:
@@ -74,7 +72,10 @@ def resolve_imports_into_edges(
 
         for dep in result.dependencies:
             resolved_path = _resolve_one_import(
-                dep, rel_src, module_to_files, parsed_files,
+                dep,
+                rel_src,
+                module_to_files,
+                parsed_files,
             )
             resolved_imports[dep.target_module] = resolved_path or ""
 
@@ -221,6 +222,7 @@ def _resolve_python_relative(
 
     mod = f"{base}.{rest}" if base else rest
     return _unique_module_candidate(mod, module_to_files)
+
 
 def _resolve_js_relative(target: str, source_dir: str, parsed_files: dict[str, str]) -> str | None:
     base = posixpath.normpath(posixpath.join(source_dir, target))

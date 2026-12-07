@@ -17,6 +17,7 @@ class NodeType(Enum):
     CONFIG = "config"
     SYMBOL = "symbol"
 
+
 _IR_TO_GRAPH_NODE_TYPE = {
     1: NodeType.FILE,
     2: NodeType.FUNCTION,
@@ -31,6 +32,7 @@ _IR_TO_GRAPH_NODE_TYPE = {
     11: NodeType.CONFLICT,
     12: NodeType.CONFIG,
 }
+
 
 def node_type_from_ir(ir_type: object) -> "NodeType":
     if hasattr(ir_type, "name"):

@@ -31,9 +31,7 @@ from pathlib import Path
 
 import pytest
 
-playwright_api = pytest.importorskip(
-    "playwright.sync_api", reason="playwright is not installed"
-)
+playwright_api = pytest.importorskip("playwright.sync_api", reason="playwright is not installed")
 
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = "ui-browser-token"
@@ -70,8 +68,16 @@ def live_server(tmp_path_factory):
     )
     process = subprocess.Popen(
         [
-            sys.executable, "-m", "uvicorn", "dashboard_app:app",
-            "--host", "127.0.0.1", "--port", str(port), "--log-level", "warning",
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "dashboard_app:app",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            str(port),
+            "--log-level",
+            "warning",
         ],
         cwd=str(ROOT),
         env=env,
@@ -105,10 +111,7 @@ def _engine(playwright):
     try:
         return getattr(playwright, name)
     except AttributeError:
-        raise SystemExit(
-            f"PLAYWRIGHT_BROWSER={name!r} is not one of "
-            "chromium, firefox, webkit"
-        ) from None
+        raise SystemExit(f"PLAYWRIGHT_BROWSER={name!r} is not one of chromium, firefox, webkit") from None
 
 
 def _launch(browser_type):
@@ -119,9 +122,7 @@ def _launch(browser_type):
 
 
 def _register_and_wait(page, base: str, headers: dict[str, str], path: str = str(ROOT)) -> dict:
-    response = page.request.post(
-        base + "/api/repos/add", headers=headers, data={"path": path}
-    )
+    response = page.request.post(base + "/api/repos/add", headers=headers, data={"path": path})
     assert response.ok, response.text()
     wanted = os.path.normcase(str(Path(path).resolve()))
     deadline = time.monotonic() + 120
@@ -145,18 +146,14 @@ def test_the_dashboard_renders_live_data_in_a_real_browser(live_server):
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.on(
             "console",
-            lambda message: console_errors.append(message.text)
-            if message.type == "error"
-            else None,
+            lambda message: console_errors.append(message.text) if message.type == "error" else None,
         )
         page.on("pageerror", lambda error: console_errors.append(str(error)))
         try:
             # The token lives in sessionStorage, so it has to be set on the
             # origin before the dashboard script runs.
             page.goto(base + "/docs")
-            page.evaluate(
-                "token => sessionStorage.setItem('astra.token', token)", TOKEN
-            )
+            page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
             page.goto(base)
             expect = playwright_api.expect
             expect(page.locator("#repoSelect")).to_be_visible(timeout=20000)
@@ -187,9 +184,7 @@ def test_the_dashboard_renders_live_data_in_a_real_browser(live_server):
             repo = _register_and_wait(page, base, headers)
 
             page.reload()
-            expect(page.locator("#repoSelect")).to_contain_text(
-                repo["name"], timeout=30000
-            )
+            expect(page.locator("#repoSelect")).to_contain_text(repo["name"], timeout=30000)
 
             # The chart is canvas-only: a blank canvas still "exists", so the
             # assertion is on painted pixels.
@@ -226,9 +221,7 @@ def test_the_dashboard_renders_live_data_in_a_real_browser(live_server):
 
             # Relevance arrives on the ranker's own scale; the panel must show
             # a share of the pack, never "2827%".
-            scores = page.eval_on_selector_all(
-                ".tf-score", "els => els.map(e => e.textContent.trim())"
-            )
+            scores = page.eval_on_selector_all(".tf-score", "els => els.map(e => e.textContent.trim())")
             assert scores, "the context pack rendered no file rows"
             for score in scores:
                 assert 0 <= int(score.rstrip("%")) <= 100, score
@@ -255,9 +248,7 @@ def _open_dashboard(page, base: str, name: str) -> None:
     page.goto(base + "/docs")
     page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
     page.goto(base)
-    playwright_api.expect(page.locator("#repoSelect")).to_contain_text(
-        name, timeout=30000
-    )
+    playwright_api.expect(page.locator("#repoSelect")).to_contain_text(name, timeout=30000)
 
 
 @pytest.mark.ui
@@ -299,9 +290,7 @@ def test_reduced_motion_switches_the_animation_layer_off(live_server):
             moving = measure(moving_context)
             moving_context.close()
 
-            still_context = browser.new_context(
-                viewport={"width": 1280, "height": 900}, reduced_motion="reduce"
-            )
+            still_context = browser.new_context(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
             still = measure(still_context)
             still_context.close()
         finally:
@@ -336,9 +325,7 @@ def test_the_workspace_switches_panels_without_clipping(live_server):
         errors: list[str] = []
         page.on(
             "console",
-            lambda message: errors.append(message.text)
-            if message.type == "error"
-            else None,
+            lambda message: errors.append(message.text) if message.type == "error" else None,
         )
         page.on("pageerror", lambda error: errors.append(str(error)))
         try:
@@ -374,8 +361,7 @@ def test_the_workspace_switches_panels_without_clipping(live_server):
                 assert layout["tabIndex"] == 1
                 assert layout["height"] >= 120, f"{slug} pane is only {layout['height']}px"
                 assert layout["bottom"] <= layout["dockBottom"] + 2, (
-                    f"{slug} pane overflows the dock by "
-                    f"{layout['bottom'] - layout['dockBottom']}px"
+                    f"{slug} pane overflows the dock by {layout['bottom'] - layout['dockBottom']}px"
                 )
                 page.screenshot(path=str(out / f"panel-{slug}.png"))
 
@@ -389,9 +375,7 @@ def test_the_workspace_switches_panels_without_clipping(live_server):
                         innerWidth: window.innerWidth,
                     })"""
                 )
-                assert over["scrollWidth"] <= over["innerWidth"] + 1, (
-                    f"page scrolls sideways at {width}px: {over}"
-                )
+                assert over["scrollWidth"] <= over["innerWidth"] + 1, f"page scrolls sideways at {width}px: {over}"
 
             # No readable text may be smaller than 11px.
             page.set_viewport_size({"width": 1440, "height": 900})
@@ -433,9 +417,7 @@ def test_the_shortcuts_palette_and_tree_filters_work(live_server):
         errors: list[str] = []
         page.on(
             "console",
-            lambda message: errors.append(message.text)
-            if message.type == "error"
-            else None,
+            lambda message: errors.append(message.text) if message.type == "error" else None,
         )
         page.on("pageerror", lambda error: errors.append(str(error)))
         try:
@@ -458,9 +440,7 @@ def test_the_shortcuts_palette_and_tree_filters_work(live_server):
             page.evaluate("document.activeElement && document.activeElement.blur()")
             page.keyboard.press("5")
             page.wait_for_timeout(250)
-            assert page.evaluate(
-                "() => !document.getElementById('tab-runtime').hidden"
-            )
+            assert page.evaluate("() => !document.getElementById('tab-runtime').hidden")
 
             # The explorer starts folded and narrows when filtered.
             page.click("#tabbtn-context")
@@ -469,17 +449,13 @@ def test_the_shortcuts_palette_and_tree_filters_work(live_server):
             page.fill("#explorerFilter", "orchestrator")
             page.wait_for_timeout(250)
             filtered = page.eval_on_selector_all(".tree-item", "els => els.length")
-            assert 0 < filtered < all_rows, (
-                f"filter kept {filtered} of {all_rows} rows"
-            )
+            assert 0 < filtered < all_rows, f"filter kept {filtered} of {all_rows} rows"
             assert page.eval_on_selector_all(".tree-item mark", "els => els.length") > 0
             page.screenshot(path=str(out / "explorer-filter.png"))
             page.fill("#explorerFilter", "")
 
             # Roving tabindex: exactly one row is a Tab stop, not every row.
-            stops = page.eval_on_selector_all(
-                '.tree-item[tabindex="0"]', "els => els.length"
-            )
+            stops = page.eval_on_selector_all('.tree-item[tabindex="0"]', "els => els.length")
             assert stops == 1, f"{stops} tree rows are in the Tab order"
 
             # The chart is usable from the keyboard alone: focus it and press
@@ -505,9 +481,7 @@ def test_the_shortcuts_palette_and_tree_filters_work(live_server):
             page.wait_for_selector("#mAdd.open", timeout=5000)
             for _ in range(7):
                 page.keyboard.press("Tab")
-            inside = page.evaluate(
-                "() => document.getElementById('mAdd').contains(document.activeElement)"
-            )
+            inside = page.evaluate("() => document.getElementById('mAdd').contains(document.activeElement)")
             assert inside, "Tab escaped the modal dialog"
             page.keyboard.press("Escape")
             returned = page.evaluate("() => document.activeElement?.textContent || ''")
@@ -516,15 +490,13 @@ def test_the_shortcuts_palette_and_tree_filters_work(live_server):
             # Theme choice survives a reload.
             page.click("#themeToggle")
             page.wait_for_timeout(200)
-            assert page.evaluate(
-                "() => document.documentElement.dataset.theme"
-            ) == "light"
+            assert page.evaluate("() => document.documentElement.dataset.theme") == "light"
             page.screenshot(path=str(out / "light-theme.png"))
             page.reload()
             page.wait_for_timeout(1500)
-            assert page.evaluate(
-                "() => document.documentElement.dataset.theme"
-            ) == "light", "the theme choice did not survive a reload"
+            assert page.evaluate("() => document.documentElement.dataset.theme") == "light", (
+                "the theme choice did not survive a reload"
+            )
             page.click("#themeToggle")
             page.wait_for_timeout(200)
         finally:
@@ -544,12 +516,18 @@ class _FakeChatProvider(BaseHTTPRequestHandler):
     a network or a key.
     """
 
-    reply = json.dumps({"edits": [{
-        "path": "billing.py",
-        "old_text": "    return amount - 1",
-        "new_text": "    return amount",
-        "reason": "remove the off-by-one subtraction",
-    }]})
+    reply = json.dumps(
+        {
+            "edits": [
+                {
+                    "path": "billing.py",
+                    "old_text": "    return amount - 1",
+                    "new_text": "    return amount",
+                    "reason": "remove the off-by-one subtraction",
+                }
+            ]
+        }
+    )
     chunks_sent = 0
 
     def log_message(self, *_args):  # keep the test output readable
@@ -562,7 +540,7 @@ class _FakeChatProvider(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
         for start in range(0, len(self.reply), 24):
-            chunk = self.reply[start:start + 24]
+            chunk = self.reply[start : start + 24]
             frame = json.dumps({"choices": [{"delta": {"content": chunk}}]})
             self.wfile.write(f"data: {frame}\n\n".encode("utf-8"))
             self.wfile.flush()
@@ -580,9 +558,7 @@ def test_the_ai_panel_streams_the_reply_before_the_review(live_server, tmp_path)
     repo = tmp_path / "stream-repo"
     repo.mkdir()
     source = repo / "billing.py"
-    source.write_text(
-        "def charge(amount):\n    return amount - 1\n", encoding="utf-8"
-    )
+    source.write_text("def charge(amount):\n    return amount - 1\n", encoding="utf-8")
 
     provider = ThreadingHTTPServer(("127.0.0.1", 0), _FakeChatProvider)
     provider.daemon_threads = True
@@ -597,9 +573,7 @@ def test_the_ai_panel_streams_the_reply_before_the_review(live_server, tmp_path)
             errors: list[str] = []
             page.on(
                 "console",
-                lambda message: errors.append(message.text)
-                if message.type == "error"
-                else None,
+                lambda message: errors.append(message.text) if message.type == "error" else None,
             )
             page.on("pageerror", lambda error: errors.append(str(error)))
             try:
@@ -628,7 +602,7 @@ def test_the_ai_panel_streams_the_reply_before_the_review(live_server, tmp_path)
                     arg=registered["path"],
                 )
                 page.fill("#ctxQuery", "fix the off-by-one error in charge")
-                page.click("button:has-text(\"AI review\")")
+                page.click('button:has-text("AI review")')
 
                 # The reply is painted as it arrives: the streaming shell only
                 # exists while the request is in flight.
@@ -648,14 +622,10 @@ def test_the_ai_panel_streams_the_reply_before_the_review(live_server, tmp_path)
                 result = page.locator("#agentResult").inner_text()
                 assert "reviewed" in result, result
                 assert "billing.py" in result, result
-                assert _FakeChatProvider.chunks_sent > 2, (
-                    "the reply was not actually split into deltas"
-                )
+                assert _FakeChatProvider.chunks_sent > 2, "the reply was not actually split into deltas"
 
                 # Review is not apply: the file on disk is untouched.
-                assert source.read_text(encoding="utf-8") == (
-                    "def charge(amount):\n    return amount - 1\n"
-                )
+                assert source.read_text(encoding="utf-8") == ("def charge(amount):\n    return amount - 1\n")
                 page.screenshot(path=str(tmp_path / "agent-streamed.png"))
             finally:
                 browser.close()
@@ -681,9 +651,7 @@ def test_four_widths_and_both_themes_render_without_spilling(live_server, tmp_pa
         errors: list[str] = []
         page.on(
             "console",
-            lambda message: errors.append(message.text)
-            if message.type == "error"
-            else None,
+            lambda message: errors.append(message.text) if message.type == "error" else None,
         )
         page.on("pageerror", lambda error: errors.append(str(error)))
         try:
@@ -716,12 +684,8 @@ def test_four_widths_and_both_themes_render_without_spilling(live_server, tmp_pa
                     assert metrics["scrollWidth"] <= metrics["innerWidth"] + 1, (
                         f"{theme} theme scrolls sideways at {width}px: {metrics}"
                     )
-                    assert metrics["dockHeight"] > 150, (
-                        f"{theme} theme collapsed the dock at {width}px: {metrics}"
-                    )
-                    assert metrics["selectWidth"] > 60, (
-                        f"{theme} theme hid the repository selector at {width}px"
-                    )
+                    assert metrics["dockHeight"] > 150, f"{theme} theme collapsed the dock at {width}px: {metrics}"
+                    assert metrics["selectWidth"] > 60, f"{theme} theme hid the repository selector at {width}px"
                     page.screenshot(
                         path=str(artifacts / f"ui-{theme}-{width}.png"),
                         full_page=True,
@@ -748,9 +712,7 @@ def test_model_settings_save_and_report_where_the_key_lives(live_server):
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.on(
             "console",
-            lambda message: errors.append(message.text)
-            if message.type == "error"
-            else None,
+            lambda message: errors.append(message.text) if message.type == "error" else None,
         )
         page.on("pageerror", lambda error: errors.append(str(error)))
         try:
@@ -766,9 +728,7 @@ def test_model_settings_save_and_report_where_the_key_lives(live_server):
             state = page.locator("#providerKeyState")
             # The modal paints before its settings request returns; wait for the
             # hint to stop saying "Loading saved settings" before judging it.
-            expect(state).to_have_text(
-                re.compile(r"^(An API key is |No API key saved)"), timeout=15000
-            )
+            expect(state).to_have_text(re.compile(r"^(An API key is |No API key saved)"), timeout=15000)
             opening = state.inner_text()
             assert opening.startswith("An API key is ") or "No API key saved" in opening, opening
 
@@ -795,7 +755,7 @@ def test_model_settings_save_and_report_where_the_key_lives(live_server):
             assert expected in hint, f"{scheme} is stored, but the panel says {hint!r}"
 
             # Reopening must show the same scheme, not a generic message.
-            page.locator("#mProvider .modal-hd button[aria-label=\"Close\"]").click()
+            page.locator('#mProvider .modal-hd button[aria-label="Close"]').click()
             page.get_by_role("button", name="Model settings").click()
             expect(state).to_contain_text(expected, timeout=10000)
             expect(page.locator("#providerModel")).to_have_value("ui-test-model")
@@ -821,9 +781,7 @@ def test_switching_protocol_fills_the_right_endpoint(live_server):
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.on(
             "console",
-            lambda message: errors.append(message.text)
-            if message.type == "error"
-            else None,
+            lambda message: errors.append(message.text) if message.type == "error" else None,
         )
         page.on("pageerror", lambda error: errors.append(str(error)))
         try:
@@ -833,9 +791,7 @@ def test_switching_protocol_fills_the_right_endpoint(live_server):
             page.goto(base)
             expect(page.locator("#repoSelect")).to_be_visible(timeout=20000)
             page.get_by_role("button", name="Model settings").click()
-            expect(page.locator("#mProvider")).to_have_class(
-                re.compile(r"\bopen\b"), timeout=10000
-            )
+            expect(page.locator("#mProvider")).to_have_class(re.compile(r"\bopen\b"), timeout=10000)
             # Wait for the GET to land: the static defaults paint first, and a
             # fill before the response would be overwritten by the saved config.
             expect(page.locator("#providerMessage")).to_have_text(
@@ -848,25 +804,18 @@ def test_switching_protocol_fills_the_right_endpoint(live_server):
             page.fill("#providerModel", "gpt-4o-mini")
 
             page.select_option("#providerKind", "anthropic")
-            expect(page.locator("#providerBaseUrl")).to_have_value(
-                "https://api.anthropic.com/v1"
-            )
-            expect(page.locator("#providerModel")).to_have_value(
-                "claude-sonnet-4-20250514"
-            )
-            expect(page.locator("#providerApiKey")).to_have_attribute(
-                "placeholder", "Required for this protocol"
-            )
+            expect(page.locator("#providerBaseUrl")).to_have_value("https://api.anthropic.com/v1")
+            expect(page.locator("#providerModel")).to_have_value("claude-sonnet-4-20250514")
+            expect(page.locator("#providerApiKey")).to_have_attribute("placeholder", "Required for this protocol")
 
             page.select_option("#providerKind", "google")
-            expect(page.locator("#providerBaseUrl")).to_have_value(
-                "https://generativelanguage.googleapis.com/v1beta"
-            )
+            expect(page.locator("#providerBaseUrl")).to_have_value("https://generativelanguage.googleapis.com/v1beta")
             expect(page.locator("#providerModel")).to_have_value("gemini-2.5-flash")
         finally:
             browser.close()
 
     assert errors == [], f"the page logged errors: {errors}"
+
 
 AXE_JS = ROOT / "tests" / "vendor" / "axe.min.js"
 
@@ -913,20 +862,14 @@ def test_the_dashboard_passes_an_axe_audit(live_server):
                     })""",
                     timeout=5000,
                 )
-                result = page.evaluate(
-                    "async () => await axe.run(document, "
-                    "{resultTypes: ['violations']})"
-                )
+                result = page.evaluate("async () => await axe.run(document, {resultTypes: ['violations']})")
                 found = []
                 for v in result["violations"]:
                     detail = ""
                     for node in v["nodes"][:2]:
                         data = node["any"][0].get("data") if node.get("any") else None
                         if isinstance(data, dict) and "contrastRatio" in data:
-                            detail += (
-                                f" [{data.get('fgColor')} on {data.get('bgColor')}"
-                                f" = {data.get('contrastRatio')}]"
-                            )
+                            detail += f" [{data.get('fgColor')} on {data.get('bgColor')} = {data.get('contrastRatio')}]"
                     found.append(
                         f"{v['id']} ({v['impact']}): {v['help']} at "
                         + ", ".join(str(n.get("target")) for n in v["nodes"][:4])
@@ -949,8 +892,7 @@ def test_the_dashboard_passes_an_axe_audit(live_server):
             # Firefox, which CI caught once. Audit the disabled state on purpose
             # so it cannot come back in one engine and not another.
             page.evaluate(
-                "() => document.querySelectorAll('#mAdd .modal-actions .btn')"
-                ".forEach(b => { b.disabled = true; })"
+                "() => document.querySelectorAll('#mAdd .modal-actions .btn').forEach(b => { b.disabled = true; })"
             )
             audit("add-repository dialog with disabled actions")
             page.keyboard.press("Escape")
@@ -1006,9 +948,7 @@ def test_the_exported_snapshot_needs_no_backend(live_server, tmp_path):
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         try:
             page.goto(base + "/docs")
-            page.evaluate(
-                "token => sessionStorage.setItem('astra.token', token)", TOKEN
-            )
+            page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
             page.goto(base)
             repo = _register_and_wait(page, base, headers)
         finally:
@@ -1017,9 +957,7 @@ def test_the_exported_snapshot_needs_no_backend(live_server, tmp_path):
     from astra.snapshot import export_snapshot, http_transport
 
     out = tmp_path / "snapshot"
-    summary = export_snapshot(
-        http_transport(base, TOKEN), out, ROOT / "dashboard_real.html", ROOT / "static"
-    )
+    summary = export_snapshot(http_transport(base, TOKEN), out, ROOT / "dashboard_real.html", ROOT / "static")
     assert summary["repos"] >= 1, summary
     assert summary["responses"] > 40, summary
     assert (out / "index.html").is_file()
@@ -1032,17 +970,13 @@ def test_the_exported_snapshot_needs_no_backend(live_server, tmp_path):
             page = browser.new_page(viewport={"width": 1440, "height": 900})
             page.on(
                 "console",
-                lambda message: console_errors.append(message.text)
-                if message.type == "error"
-                else None,
+                lambda message: console_errors.append(message.text) if message.type == "error" else None,
             )
             page.on("pageerror", lambda error: console_errors.append(str(error)))
             expect = playwright_api.expect
             try:
                 page.goto(static_base, wait_until="load", timeout=60000)
-                expect(page.locator("#repoSelect")).to_contain_text(
-                    repo["name"], timeout=30000
-                )
+                expect(page.locator("#repoSelect")).to_contain_text(repo["name"], timeout=30000)
 
                 # A snapshot is honest about being one, and never asks for a
                 # token it could not use anyway.

@@ -16,7 +16,9 @@ def _strip_leading_dot_slash(path: str) -> str:
 
 
 class MetadataExtractor:
-    def __init__(self, root_path, language_detector, binary_detector, hash_engine, max_file_size_kb, hash_algorithm="sha256"):
+    def __init__(
+        self, root_path, language_detector, binary_detector, hash_engine, max_file_size_kb, hash_algorithm="sha256"
+    ):
         self._root = os.path.abspath(root_path)
         self._language_detector = language_detector
         self._binary_detector = binary_detector

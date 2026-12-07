@@ -42,16 +42,14 @@ def detect_design_patterns(files: Sequence[IRFileNode]) -> Sequence[PatternMatch
     patterns = []
     for (pattern_name, signal), count in counts.items():
         if count >= 2:
-            locations = tuple(
-                node.file_path
-                for node in files
-                if signal.lower() in node.file_path.lower()
+            locations = tuple(node.file_path for node in files if signal.lower() in node.file_path.lower())
+            patterns.append(
+                PatternMatch(
+                    name=pattern_name,
+                    confidence=min(count * 0.15, 0.9),
+                    locations=locations,
+                )
             )
-            patterns.append(PatternMatch(
-                name=pattern_name,
-                confidence=min(count * 0.15, 0.9),
-                locations=locations,
-            ))
 
     return sorted(patterns, key=lambda p: p.name)
 
@@ -69,10 +67,12 @@ def detect_naming_conventions(files: Sequence[IRFileNode]) -> Sequence[PatternMa
 
         ratio = len(matching) / len(files) if files else 0
         if ratio > 0.5:
-            matches.append(PatternMatch(
-                name=f"naming:{convention_name}",
-                confidence=round(ratio, 2),
-                locations=tuple(sorted(matching)),
-            ))
+            matches.append(
+                PatternMatch(
+                    name=f"naming:{convention_name}",
+                    confidence=round(ratio, 2),
+                    locations=tuple(sorted(matching)),
+                )
+            )
 
     return sorted(matches, key=lambda p: p.name)

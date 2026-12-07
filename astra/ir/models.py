@@ -18,6 +18,7 @@ TokenCount = int
 # Enums
 # ──────────────────────────────────────────────
 
+
 class NodeType(Enum):
     FILE = auto()
     FUNCTION = auto()
@@ -116,6 +117,7 @@ class TaskType(Enum):
 # ──────────────────────────────────────────────
 # IR Node models
 # ──────────────────────────────────────────────
+
 
 @dataclass(frozen=True)
 class IRNode:
@@ -228,6 +230,7 @@ class IRConfigNode(IRNode):
 # IR Edge models
 # ──────────────────────────────────────────────
 
+
 @dataclass(frozen=True)
 class IREdge:
     from_node: str
@@ -241,6 +244,7 @@ class IREdge:
 # ──────────────────────────────────────────────
 # Symbol / Dependency / Vault link
 # ──────────────────────────────────────────────
+
 
 @dataclass(frozen=True)
 class IRSymbol:
@@ -280,6 +284,7 @@ class IRVaultLink:
 # Aggregate models
 # ──────────────────────────────────────────────
 
+
 @dataclass(frozen=True)
 class IRProjectIndex:
     project_root: str = ""
@@ -311,6 +316,7 @@ class IRFileParseResult:
 # ──────────────────────────────────────────────
 # Context Pack (output of Context Engine)
 # ──────────────────────────────────────────────
+
 
 @dataclass(frozen=True)
 class ContextNodeRef:

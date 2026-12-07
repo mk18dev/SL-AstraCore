@@ -4,6 +4,7 @@
 Verifies DuckDB and SQLite backends implement the StorageBackend protocol
 with identical behavior: CRUD, cascade delete, search, stats, persistence.
 """
+
 from __future__ import annotations
 
 import os

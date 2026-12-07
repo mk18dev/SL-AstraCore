@@ -28,9 +28,7 @@ def test_metadata_extractor_returns_stable_metadata_and_hidden_flag(tmp_path):
     source.parent.mkdir()
     source.write_text("print('hello')\n", encoding="utf-8")
     extractor = _extractor(tmp_path)
-    metadata, error = extractor.extract(
-        str(source), ".config/main.py", FileCategory.SOURCE
-    )
+    metadata, error = extractor.extract(str(source), ".config/main.py", FileCategory.SOURCE)
 
     assert error is None
     assert metadata is not None
@@ -47,9 +45,7 @@ def test_metadata_extractor_returns_stable_metadata_and_hidden_flag(tmp_path):
 def test_metadata_extractor_skips_oversized_files(tmp_path):
     source = tmp_path / "large.py"
     source.write_text("x" * 2048, encoding="utf-8")
-    metadata, error = _extractor(tmp_path, max_kb=1).extract(
-        str(source), "large.py", FileCategory.SOURCE
-    )
+    metadata, error = _extractor(tmp_path, max_kb=1).extract(str(source), "large.py", FileCategory.SOURCE)
     assert metadata is None
     assert error == "file exceeds max_file_size_kb"
 
@@ -57,9 +53,7 @@ def test_metadata_extractor_skips_oversized_files(tmp_path):
 def test_metadata_extractor_handles_binary_and_latin1_profiles(tmp_path):
     binary = tmp_path / "image.bin"
     binary.write_bytes(b"\x00\x01\x02")
-    metadata, error = _extractor(tmp_path).extract(
-        str(binary), "image.bin", FileCategory.ASSET
-    )
+    metadata, error = _extractor(tmp_path).extract(str(binary), "image.bin", FileCategory.ASSET)
     assert error is None
     assert metadata is not None and metadata.is_binary
     assert metadata.encoding == ""
@@ -67,9 +61,7 @@ def test_metadata_extractor_handles_binary_and_latin1_profiles(tmp_path):
 
     legacy = tmp_path / "legacy.txt"
     legacy.write_bytes(b"caf\xe9\n")
-    metadata, error = _extractor(tmp_path).extract(
-        str(legacy), "legacy.txt", FileCategory.DOCUMENT
-    )
+    metadata, error = _extractor(tmp_path).extract(str(legacy), "legacy.txt", FileCategory.DOCUMENT)
     assert error is None
     assert metadata is not None
     assert metadata.encoding == "latin-1"
@@ -120,13 +112,10 @@ def test_parser_registry_normalizes_extensions_and_dispatches():
     assert registry.supported_extensions() == (".smp",)
 
 
-
 def test_parser_registry_global_instance_is_cached(monkeypatch):
     sentinel = ParserRegistry()
     monkeypatch.setattr(registry_module, "_global_registry", None)
-    monkeypatch.setattr(
-        registry_module, "build_default_parser_registry", lambda: sentinel
-    )
+    monkeypatch.setattr(registry_module, "build_default_parser_registry", lambda: sentinel)
     assert registry_module.get_parser_registry() is sentinel
     assert registry_module.get_parser_registry() is sentinel
 

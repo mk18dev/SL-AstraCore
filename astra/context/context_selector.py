@@ -82,16 +82,18 @@ class ContextSelector:
                 file_path = node.properties.get("file_path", "")
                 if not file_path and node.node_type == NodeType.FILE:
                     file_path = nid.removeprefix("file:")
-                relevant_nodes.append({
-                    "id": nid,
-                    "label": node.label,
-                    "type": node.node_type.value,
-                    "confidence": node.confidence,
-                    "layer": node.layer,
-                    "risk": node.properties.get("risk", "low"),
-                    "file_path": file_path,
-                    "relevance": scores.get(nid, 0.0),
-                })
+                relevant_nodes.append(
+                    {
+                        "id": nid,
+                        "label": node.label,
+                        "type": node.node_type.value,
+                        "confidence": node.confidence,
+                        "layer": node.layer,
+                        "risk": node.properties.get("risk", "low"),
+                        "file_path": file_path,
+                        "relevance": scores.get(nid, 0.0),
+                    }
+                )
 
         pack = ContextPack(
             task=task_analysis.task,
@@ -196,7 +198,11 @@ class ContextSelector:
                 risks.append(f"volatile node: {n.label}")
         if conflicts:
             risks.append(f"{len(conflicts)} related conflict(s) require attention")
-        high_risk = [nid for nid in node_ids if self._gq.get_node(nid) and self._gq.get_node(nid).properties.get("risk") == "high"]
+        high_risk = [
+            nid
+            for nid in node_ids
+            if self._gq.get_node(nid) and self._gq.get_node(nid).properties.get("risk") == "high"
+        ]
         if high_risk:
             risks.append(f"{len(high_risk)} high-risk node(s) in context")
         return risks
@@ -206,12 +212,18 @@ class ContextSelector:
         critical = []
         for edge in self._gq._kg.edges:
             if edge.from_node in node_set and edge.to_node in node_set:
-                critical.append({
-                    "from": edge.from_node,
-                    "to": edge.to_node,
-                    "type": (edge.edge_type.value if hasattr(edge, "edge_type") else (edge.type.value if hasattr(edge.type, "value") else str(edge.type))),
-                    "weight": getattr(edge, "weight", 1.0),
-                })
+                critical.append(
+                    {
+                        "from": edge.from_node,
+                        "to": edge.to_node,
+                        "type": (
+                            edge.edge_type.value
+                            if hasattr(edge, "edge_type")
+                            else (edge.type.value if hasattr(edge.type, "value") else str(edge.type))
+                        ),
+                        "weight": getattr(edge, "weight", 1.0),
+                    }
+                )
             if len(critical) >= 50:
                 break
         return critical

@@ -116,18 +116,8 @@ def test_operator_can_act_but_not_administer(roles):
         json={"from_sequence": "not-an-int"},
     )
     assert response.status_code == 400
-    assert (
-        client.post(
-            "/api/providers/config", headers=headers, json={}
-        ).status_code
-        == 403
-    )
-    assert (
-        client.post(
-            "/api/repos/add", headers=headers, json={"path": "Z:/nope"}
-        ).status_code
-        == 403
-    )
+    assert client.post("/api/providers/config", headers=headers, json={}).status_code == 403
+    assert client.post("/api/repos/add", headers=headers, json={"path": "Z:/nope"}).status_code == 403
 
 
 def test_admin_keeps_every_role(roles):

@@ -58,6 +58,7 @@ def _adapter(language="go"):
 
 # ── syntax_error ──────────────────────────────────────────────────────────
 
+
 def test_a_clean_tree_has_no_syntax_error():
     adapter = _adapter()
     adapter._parser = FakeParser(FakeTree(FakeNode(has_error=False)))
@@ -120,6 +121,7 @@ def test_a_missing_language_pack_returns_no_parser(monkeypatch):
 
 # ── import extraction ─────────────────────────────────────────────────────
 
+
 def test_a_javascript_string_fragment_is_the_module():
     source = 'import x from "pkg/helpers"'
     fragment = FakeNode(type="string_fragment", start_byte=15, end_byte=26)
@@ -165,7 +167,7 @@ def test_a_statement_takes_its_last_token():
 
 def test_strip_quotes_removes_one_layer_only():
     assert tsa._strip_quotes('"mod"') == "mod"
-    assert tsa._strip_quotes('<mod>') == "mod"
+    assert tsa._strip_quotes("<mod>") == "mod"
     assert tsa._strip_quotes("'mod'") == "mod"
     assert tsa._strip_quotes("mod") == "mod"
     assert tsa._strip_quotes('"') == '"'

@@ -102,6 +102,6 @@ def test_impact_and_path_endpoints_are_served(client, indexed_repo):
 
 def test_traversal_endpoints_refuse_unregistered_repos(client, tmp_path):
     assert client.get("/api/graph/impact", params={"path": str(tmp_path), "node_id": "x"}).status_code == 404
-    assert client.get(
-        "/api/graph/path", params={"path": str(tmp_path), "from_id": "a", "to_id": "b"}
-    ).status_code == 404
+    assert (
+        client.get("/api/graph/path", params={"path": str(tmp_path), "from_id": "a", "to_id": "b"}).status_code == 404
+    )

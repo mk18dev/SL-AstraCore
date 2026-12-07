@@ -36,11 +36,7 @@ class FakeStreamResponse:
 
 
 def _frame(text: str) -> bytes:
-    return (
-        b"data: "
-        + json.dumps({"choices": [{"delta": {"content": text}}]}).encode()
-        + b"\n\n"
-    )
+    return b"data: " + json.dumps({"choices": [{"delta": {"content": text}}]}).encode() + b"\n\n"
 
 
 def test_stream_yields_deltas_in_order(monkeypatch):
@@ -59,9 +55,7 @@ def test_stream_yields_deltas_in_order(monkeypatch):
         )
 
     monkeypatch.setattr("astra.providers.urlopen", fake_urlopen)
-    provider = OpenAICompatibleProvider(
-        ProviderConfig(api_key="secret-value"), timeout=9
-    )
+    provider = OpenAICompatibleProvider(ProviderConfig(api_key="secret-value"), timeout=9)
 
     assert "".join(provider.stream("hi")) == '{"edits"'
     assert seen["payload"]["stream"] is True

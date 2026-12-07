@@ -15,6 +15,7 @@ from astra.ir.models import (
 @dataclass(frozen=True)
 class QueryResult:
     """Result of a graph query."""
+
     nodes: tuple[IRNode, ...] = ()
     edges: tuple[IREdge, ...] = ()
     count: int = 0

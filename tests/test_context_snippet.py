@@ -7,7 +7,6 @@ read. These tests pin the fixed behaviour: symbols become graph nodes, snippets
 carry the actual source a node points at, and the token budget still holds.
 """
 
-
 import pytest
 
 from astra.runtime.orchestrator import RuntimeOrchestrator
@@ -98,9 +97,7 @@ def test_snippets_respect_the_token_budget(repo):
         pack = orch_pack(repo, budget)
         assert pack.total_tokens <= budget
         assert pack.total_tokens <= pack.token_budget
-        assert any(node.snippet for node in pack.nodes), (
-            f"the {budget}-token pack lost all source snippets"
-        )
+        assert any(node.snippet for node in pack.nodes), f"the {budget}-token pack lost all source snippets"
 
 
 def orch_pack(repo, budget):
@@ -117,14 +114,10 @@ def test_zero_and_negative_budgets_are_clamped(repo):
     orch.register_repo(str(repo))
     orch.index_repo(str(repo))
 
-    default_budget = orch.query_context(
-        str(repo), seed_node_ids=[], query_intent="login", max_tokens=None
-    ).token_budget
+    default_budget = orch.query_context(str(repo), seed_node_ids=[], query_intent="login", max_tokens=None).token_budget
 
     for bad in (0, -5):
-        pack = orch.query_context(
-            str(repo), seed_node_ids=[], query_intent="login", max_tokens=bad
-        )
+        pack = orch.query_context(str(repo), seed_node_ids=[], query_intent="login", max_tokens=bad)
         assert pack.token_budget == default_budget, f"max_tokens={bad} was not clamped"
         # The clamp means the default budget, so the pack is the default pack —
         # not a specific size. Assert the answer is still there rather than

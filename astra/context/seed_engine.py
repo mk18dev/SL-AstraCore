@@ -70,9 +70,7 @@ class SeededContextEngine:
             source_file = source_file.resolve()
             if self.repo_root is not None:
                 source_file.relative_to(self.repo_root)
-            lines = source_file.read_text(
-                encoding="utf-8", errors="replace"
-            ).splitlines()
+            lines = source_file.read_text(encoding="utf-8", errors="replace").splitlines()
         except (OSError, ValueError):
             return ""
         if not lines:
@@ -85,14 +83,11 @@ class SeededContextEngine:
                 int(metadata.get("line_end") or start_line),
                 start_line + self._MAX_SNIPPET_LINES - 1,
             )
-            body = lines[start_line - 1:end_line]
-            header = (
-                f"# {getattr(node, 'name', node_id)} — "
-                f"{source_file.name}:{start_line}-{end_line}"
-            )
+            body = lines[start_line - 1 : end_line]
+            header = f"# {getattr(node, 'name', node_id)} — {source_file.name}:{start_line}-{end_line}"
             excerpt = "\n".join([header, *body])
         else:
-            excerpt = "\n".join(lines[:self._MAX_SNIPPET_LINES])
+            excerpt = "\n".join(lines[: self._MAX_SNIPPET_LINES])
         return self._truncate_to_tokens(excerpt, token_limit)
 
     @staticmethod
@@ -107,9 +102,7 @@ class SeededContextEngine:
         max_tokens: int | None = None,
     ) -> IRContextPack:
         """Expand seeds by at most two graph hops and rank within a hard budget."""
-        effective_budget = (
-            max_tokens if max_tokens and max_tokens > 0 else MAX_BUDGET
-        )
+        effective_budget = max_tokens if max_tokens and max_tokens > 0 else MAX_BUDGET
         budget = TokenBudget(max_budget=effective_budget, model=self._model)
         seed_ids = list(dict.fromkeys(seed_nodes))
         queue = deque((node_id, 0) for node_id in seed_ids)
@@ -125,17 +118,12 @@ class SeededContextEngine:
                 continue
             discovered[node_id] = (node, depth)
 
-            adjacent = (
-                list(self.storage.get_edges(from_node=node_id))
-                + list(self.storage.get_edges(to_node=node_id))
-            )
+            adjacent = list(self.storage.get_edges(from_node=node_id)) + list(self.storage.get_edges(to_node=node_id))
             for edge in adjacent:
                 edges[self._edge_key(edge)] = edge
                 if depth >= self._MAX_DEPTH:
                     continue
-                neighbor = (
-                    edge.to_node if edge.from_node == node_id else edge.from_node
-                )
+                neighbor = edge.to_node if edge.from_node == node_id else edge.from_node
                 if neighbor not in discovered:
                     queue.append((neighbor, depth + 1))
 
@@ -146,14 +134,9 @@ class SeededContextEngine:
             name = str(getattr(node, "name", "") or node_id)
             file_path = self._node_file_path(node, node_id)
             metadata = getattr(node, "metadata", None) or {}
-            lexical_text = " ".join(
-                [name, file_path, str(metadata.get("kind", ""))]
-            ).casefold()
+            lexical_text = " ".join([name, file_path, str(metadata.get("kind", ""))]).casefold()
             node_terms = set(re.findall(r"\w+", lexical_text))
-            lexical_score = (
-                len(query_terms & node_terms) / len(query_terms)
-                if query_terms else 0.0
-            )
+            lexical_score = len(query_terms & node_terms) / len(query_terms) if query_terms else 0.0
             distance_score = 1.0 if depth == 0 else 0.72 / depth
             type_name = getattr(getattr(node, "type", None), "name", "")
             type_bonus = 0.06 if type_name in {"FUNCTION", "CLASS", "METHOD"} else 0.0
@@ -165,9 +148,7 @@ class SeededContextEngine:
                 score = max(score, 1.0)
             candidates.append((node_id, node, depth, file_path, score))
 
-        candidates.sort(
-            key=lambda item: (item[0] not in seed_set, -item[4], item[0])
-        )
+        candidates.sort(key=lambda item: (item[0] not in seed_set, -item[4], item[0]))
 
         node_refs: list[ContextNodeRef] = []
         selected_ids: set[str] = set()
@@ -182,9 +163,7 @@ class SeededContextEngine:
             budget.reserve(node_id, base_text)
 
             snippet_limit = min(budget.remaining, 600)
-            snippet = self._source_excerpt(
-                node, node_id, file_path, snippet_limit
-            )
+            snippet = self._source_excerpt(node, node_id, file_path, snippet_limit)
             if snippet and budget.can_fit(snippet):
                 budget.reserve(f"{node_id}:snippet", snippet)
             else:
@@ -222,9 +201,7 @@ class SeededContextEngine:
                     edge_type=edge_type,
                 )
             )
-            if getattr(edge_type, "name", str(edge_type)) in {
-                "IMPORTS", "CALLS", "DEPENDS_ON"
-            }:
+            if getattr(edge_type, "name", str(edge_type)) in {"IMPORTS", "CALLS", "DEPENDS_ON"}:
                 dependency_summary.append(
                     f"{edge.from_node} -> {edge.to_node} ({getattr(edge_type, 'name', edge_type)})"
                 )
@@ -232,15 +209,11 @@ class SeededContextEngine:
         included_seeds = len(seed_set & selected_ids)
         seed_coverage = included_seeds / max(1, len(seed_set))
         mean_score = sum(scores) / len(scores) if scores else 0.0
-        confidence = (
-            min(0.98, 0.35 + 0.4 * seed_coverage + 0.25 * mean_score)
-            if node_refs else 0.0
-        )
+        confidence = min(0.98, 0.35 + 0.4 * seed_coverage + 0.25 * mean_score) if node_refs else 0.0
 
         return IRContextPack(
             task_summary=(
-                f"Seeded repository context: {query_intent}"
-                if query_intent else "Seeded repository context"
+                f"Seeded repository context: {query_intent}" if query_intent else "Seeded repository context"
             ),
             task_type=TaskType.ANALYSIS,
             query_intent=query_intent,

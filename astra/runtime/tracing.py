@@ -15,6 +15,7 @@ _current_span: contextvars.ContextVar[Optional["Span"]] = contextvars.ContextVar
 @dataclass
 class Span:
     """A single span in a distributed trace."""
+
     span_id: str
     trace_id: str
     parent_span_id: Optional[str]
@@ -36,11 +37,7 @@ class Span:
         self.tags[key] = value
 
     def add_event(self, name: str, attrs: dict[str, str] | None = None) -> None:
-        self.events.append({
-            "timestamp": time.time(),
-            "name": name,
-            "attributes": attrs or {}
-        })
+        self.events.append({"timestamp": time.time(), "name": name, "attributes": attrs or {}})
 
 
 class Tracer:
@@ -57,7 +54,7 @@ class Tracer:
             trace_id=trace_id,
             parent_span_id=parent.span_id if parent else None,
             name=name,
-            tags={"service": self.service_name, **(tags or {})}
+            tags={"service": self.service_name, **(tags or {})},
         )
         self._spans.append(span)
         return span

@@ -66,9 +66,7 @@ def _atomic_replace(
         if expected_fingerprint is not None:
             current = _read_source(target)
             if _fingerprint(current) != expected_fingerprint:
-                raise ApplyError(
-                    f"{target.name}: the file changed before the write; review it again"
-                )
+                raise ApplyError(f"{target.name}: the file changed before the write; review it again")
         os.replace(staged, target)
     finally:
         with contextlib.suppress(OSError):
@@ -78,15 +76,10 @@ def _atomic_replace(
 def _checked_update(edit: ProposedEdit, source: str) -> str:
     """The edited source, or ApplyError for an anchor that is unsafe or stale."""
     if not edit.old_text.strip():
-        raise ApplyError(
-            f"{edit.path}: an empty old_text would replace the whole file; "
-            "quote the exact code to change"
-        )
+        raise ApplyError(f"{edit.path}: an empty old_text would replace the whole file; quote the exact code to change")
     occurrences = source.count(edit.old_text)
     if occurrences == 0:
-        raise ApplyError(
-            f"{edit.path}: the quoted code is not in the file, so the edit changes nothing"
-        )
+        raise ApplyError(f"{edit.path}: the quoted code is not in the file, so the edit changes nothing")
     if occurrences > 1:
         raise ApplyError(
             f"{edit.path}: the quoted code appears {occurrences} times; "
@@ -158,7 +151,6 @@ def _prune_backups(backup_root: Path) -> None:
         shutil.rmtree(stale, ignore_errors=True)
 
 
-
 def apply_edit(
     edit: ProposedEdit,
     root: str,
@@ -178,9 +170,7 @@ def apply_edit(
         raise ApplyError(f"{edit.path}: could not be read ({exc})") from exc
 
     if expected_fingerprint and _fingerprint(source) != expected_fingerprint:
-        raise ApplyError(
-            f"{edit.path}: the file changed since it was reviewed; review it again"
-        )
+        raise ApplyError(f"{edit.path}: the file changed since it was reviewed; review it again")
 
     updated = _checked_update(edit, source)
 
@@ -249,9 +239,7 @@ def apply_review(
             if edit.path not in fingerprints:
                 raise ApplyError(f"{edit.path}: proposal is missing its review fingerprint")
             if _fingerprint(item["original"]) != fingerprints[edit.path]:
-                raise ApplyError(
-                    f"{edit.path}: the file changed since it was reviewed; review it again"
-                )
+                raise ApplyError(f"{edit.path}: the file changed since it was reviewed; review it again")
 
         updated = _checked_update(edit, item["updated"])
         item["updated"] = updated
@@ -264,15 +252,9 @@ def apply_review(
     try:
         for item in prepared.values():
             target = item["target"]
-            item["stage"] = _write_temp_file(
-                target, item["updated"], item["mode"], "stage"
-            )
-            item["backup"] = _write_temp_file(
-                target, item["original"], item["mode"], "backup"
-            )
-            item["durable"] = _durable_backup(
-                root, target, item["original"], item["mode"]
-            )
+            item["stage"] = _write_temp_file(target, item["updated"], item["mode"], "stage")
+            item["backup"] = _write_temp_file(target, item["original"], item["mode"], "backup")
+            item["durable"] = _durable_backup(root, target, item["original"], item["mode"])
     except (OSError, ApplyError) as exc:
         for item in prepared.values():
             for key in ("stage", "backup"):
@@ -288,9 +270,7 @@ def apply_review(
         for item in prepared.values():
             target = item["target"]
             if _fingerprint(_read_source(target)) != _fingerprint(item["original"]):
-                raise ApplyError(
-                    f"{target.name}: the file changed during apply; no further edits were written"
-                )
+                raise ApplyError(f"{target.name}: the file changed during apply; no further edits were written")
             os.replace(item["stage"], target)
             item["stage"] = None
             committed.append(item)
@@ -303,14 +283,10 @@ def apply_review(
                 item["backup"] = None
             except OSError as rollback_exc:
                 preserved_backups.add(backup)
-                rollback_errors.append(
-                    f"{item['target'].name}: {rollback_exc} (backup preserved at {backup})"
-                )
+                rollback_errors.append(f"{item['target'].name}: {rollback_exc} (backup preserved at {backup})")
 
         if rollback_errors:
-            raise ApplyError(
-                f"apply failed ({exc}); rollback was incomplete: {'; '.join(rollback_errors)}"
-            ) from exc
+            raise ApplyError(f"apply failed ({exc}); rollback was incomplete: {'; '.join(rollback_errors)}") from exc
         if isinstance(exc, ApplyError):
             raise
         raise ApplyError(f"apply failed and earlier files were restored ({exc})") from exc
@@ -345,9 +321,7 @@ if __name__ == "__main__":
     directory = tempfile.mkdtemp()
     target = Path(directory, "billing.py")
     target.write_text("def charge(a):\n    return a - 1\n", encoding="utf-8")
-    edit = ProposedEdit(
-        path="billing.py", old_text="return a - 1", new_text="return a", reason="off by one"
-    )
+    edit = ProposedEdit(path="billing.py", old_text="return a - 1", new_text="return a", reason="off by one")
     reviewed = EditReview(edits=(edit,), diffs=())
     assert apply_review(reviewed, directory) == ["billing.py"]
     assert "return a" in target.read_text(encoding="utf-8")

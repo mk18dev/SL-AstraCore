@@ -80,10 +80,7 @@ def get_node_ids(self: Any) -> set[str]:
 
 
 def get_edge_keys(self: Any) -> set[tuple[str, str, str]]:
-    return {
-        (r[0], r[1], r[2])
-        for r in _rows(self, "SELECT from_node, to_node, type FROM graph_edges")
-    }
+    return {(r[0], r[1], r[2]) for r in _rows(self, "SELECT from_node, to_node, type FROM graph_edges")}
 
 
 def node_count(self: Any) -> int:

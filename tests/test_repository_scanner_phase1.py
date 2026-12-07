@@ -51,10 +51,12 @@ class RepositoryScannerPhase1Tests(unittest.TestCase):
             self._write(root, "a.py", "A = 1\n")
             checkpoint = os.path.join(root, ".astra", "scan.checkpoint.json")
             output = os.path.join(out_dir, "scan.json")
-            config = ScannerConfig({
-                "scanner.checkpoint_path": checkpoint,
-                "scanner.checkpoint_every": 1,
-            })
+            config = ScannerConfig(
+                {
+                    "scanner.checkpoint_path": checkpoint,
+                    "scanner.checkpoint_every": 1,
+                }
+            )
 
             scanner = RepositoryScanner(root, config)
             first = scanner.export_json(output)
@@ -76,10 +78,12 @@ class RepositoryScannerPhase1Tests(unittest.TestCase):
             self._write(root, "deleted.py", "DELETE_ME = True\n")
             self._write(root, "unchanged.py", "UNCHANGED = True\n")
             checkpoint = os.path.join(root, ".astra", "scan.checkpoint.json")
-            config = ScannerConfig({
-                "scanner.checkpoint_path": checkpoint,
-                "scanner.checkpoint_every": 1,
-            })
+            config = ScannerConfig(
+                {
+                    "scanner.checkpoint_path": checkpoint,
+                    "scanner.checkpoint_every": 1,
+                }
+            )
 
             RepositoryScanner(root, config).scan_repository()
             self._write(root, "changed.py", "VALUE = 2\n")
@@ -133,11 +137,7 @@ class RepositoryScannerPhase1Tests(unittest.TestCase):
                 self._write(root, f"pkg/module_{index:03d}.py", f"VALUE = {index}\n")
 
             scanner = RepositoryScanner(root, ScannerConfig({"scanner.worker_count": 4}))
-            paths = [
-                item.rel_path
-                for item in scanner.scan_iter()
-                if not isinstance(item, tuple)
-            ]
+            paths = [item.rel_path for item in scanner.scan_iter() if not isinstance(item, tuple)]
 
             self.assertEqual(len(paths), 300)
             self.assertEqual(paths[0], "pkg/module_000.py")

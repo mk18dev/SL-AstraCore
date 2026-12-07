@@ -43,9 +43,9 @@ class FakeStorage:
 
     def get_edges(self, from_node=None, to_node=None):
         return [
-            edge for edge in self.edges
-            if (from_node is None or edge.from_node == from_node)
-            and (to_node is None or edge.to_node == to_node)
+            edge
+            for edge in self.edges
+            if (from_node is None or edge.from_node == from_node) and (to_node is None or edge.to_node == to_node)
         ]
 
     def get_edge_keys(self):
@@ -59,8 +59,7 @@ class FakeStorage:
 
     def delete_edge(self, from_node, to_node, edge_type):
         self.edges = [
-            e for e in self.edges
-            if not (e.from_node == from_node and e.to_node == to_node and e.type == edge_type)
+            e for e in self.edges if not (e.from_node == from_node and e.to_node == to_node and e.type == edge_type)
         ]
 
     def delete_node(self, node_id):
@@ -73,9 +72,7 @@ class FakeStorage:
 
 
 def _node(name="a", node_type=NodeType.FILE, **metadata):
-    return IRNode(
-        id=f"file:{name}", type=node_type, name=name, source="test", metadata=metadata
-    )
+    return IRNode(id=f"file:{name}", type=node_type, name=name, source="test", metadata=metadata)
 
 
 def _edge(source="a", target="b", edge_type=EdgeType.IMPORTS):
@@ -83,6 +80,7 @@ def _edge(source="a", target="b", edge_type=EdgeType.IMPORTS):
 
 
 # ── node mutations ────────────────────────────────────────────────────────
+
 
 def test_a_new_node_is_added():
     storage = FakeStorage()
@@ -123,6 +121,7 @@ def test_deleting_a_node_counts_the_edges_that_went_with_it():
 
 # ── edge mutations ────────────────────────────────────────────────────────
 
+
 def test_a_new_edge_is_added():
     storage = FakeStorage()
     assert GraphMutator(storage).apply_edge_upsert(_edge()).added_edges == 1
@@ -146,12 +145,11 @@ def test_an_unchanged_edge_is_left_alone():
 
 
 def test_deleting_an_absent_edge_is_a_no_op():
-    assert GraphMutator(FakeStorage()).apply_edge_delete(
-        "file:a", "file:b", EdgeType.IMPORTS
-    ).removed_edges == 0
+    assert GraphMutator(FakeStorage()).apply_edge_delete("file:a", "file:b", EdgeType.IMPORTS).removed_edges == 0
 
 
 # ── batches ───────────────────────────────────────────────────────────────
+
 
 def test_a_batch_reports_every_kind_of_change():
     storage = FakeStorage()
@@ -187,14 +185,13 @@ def test_a_batch_without_bulk_support_falls_back_to_single_operations():
 
     storage = NoBulk()
     mutator = GraphMutator(storage)
-    result = mutator.apply_batch(
-        nodes_to_upsert=[_node("a"), _node("b")], edges_to_upsert=[_edge()]
-    )
+    result = mutator.apply_batch(nodes_to_upsert=[_node("a"), _node("b")], edges_to_upsert=[_edge()])
     assert result.added_nodes == 2
     assert result.added_edges == 1
 
 
 # ── diffs ─────────────────────────────────────────────────────────────────
+
 
 def test_compute_diff_finds_added_changed_and_deleted_nodes():
     old = {"file:a": _node("a"), "file:b": _node("b")}
@@ -216,6 +213,7 @@ def test_compute_edge_diff_finds_added_changed_and_deleted_edges():
 
 
 # ── path policy ───────────────────────────────────────────────────────────
+
 
 @pytest.mark.parametrize(
     "bad_path",

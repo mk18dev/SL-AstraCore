@@ -44,10 +44,7 @@ class HealthDiagnostics:
                 results[name] = health
             except Exception as e:
                 results[name] = ComponentHealth(
-                    name=name,
-                    status=HealthStatus.UNHEALTHY,
-                    message=f"Check failed: {e}",
-                    latency_ms=0.0
+                    name=name, status=HealthStatus.UNHEALTHY, message=f"Check failed: {e}", latency_ms=0.0
                 )
         return results
 
@@ -67,18 +64,21 @@ class HealthDiagnostics:
             "memory_vms_mb": mem.vms / 1024 / 1024,
             "cpu_percent": cpu,
             "threads": self._process.num_threads(),
-            "pid": os.getpid()
+            "pid": os.getpid(),
         }
 
     def export_health(self) -> dict[str, Any]:
         checks = self.run_checks()
         return {
             "status": self.overall_status().value,
-            "components": {name: {
-                "status": c.status.value,
-                "message": c.message,
-                "latency_ms": c.latency_ms,
-                "last_check": c.last_check
-            } for name, c in checks.items()},
-            "system": self.system_metrics()
+            "components": {
+                name: {
+                    "status": c.status.value,
+                    "message": c.message,
+                    "latency_ms": c.latency_ms,
+                    "last_check": c.last_check,
+                }
+                for name, c in checks.items()
+            },
+            "system": self.system_metrics(),
         }

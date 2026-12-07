@@ -12,8 +12,7 @@ tree_sitter_pack = pytest.importorskip("tree_sitter_language_pack")
 # by returning None.
 if tree_sitter_pack is not None and _parser("go") is None:
     pytest.skip(
-        "tree-sitter grammars are unavailable here "
-        "(no HOME/XDG_CACHE_HOME to cache the downloaded grammar in)",
+        "tree-sitter grammars are unavailable here (no HOME/XDG_CACHE_HOME to cache the downloaded grammar in)",
         allow_module_level=True,
     )
 
@@ -48,7 +47,7 @@ def test_tree_sitter_symbols(path, source, want_fns, want_classes):
 @pytest.mark.parametrize(
     "path,source,expected_dep",
     [
-        ('main.go', 'import "fmt"', "fmt"),
+        ("main.go", 'import "fmt"', "fmt"),
         ("lib.rs", "use std::io;", "std::io"),
         ("App.java", "import java.util.List;", "java.util.List"),
         ("m.c", "#include <stdio.h>", "stdio.h"),

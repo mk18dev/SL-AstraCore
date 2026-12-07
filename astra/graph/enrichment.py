@@ -25,6 +25,7 @@ def _pattern_id(match: PatternMatch) -> str:
 
 def _conflict_id(match: ConflictMatch) -> str:
     import hashlib
+
     digest = hashlib.sha256(f"{match.source_a}|{match.source_b}".encode("utf-8")).hexdigest()[:12]
     return f"conflict:{match.category}:{digest}"
 
@@ -58,25 +59,27 @@ def build_conflict_nodes(conflicts: Sequence[ConflictMatch]) -> list[IRConflictN
     severity = {"low": RiskLevel.LOW, "medium": RiskLevel.MEDIUM, "high": RiskLevel.HIGH}
     nodes = []
     for c in conflicts:
-        nodes.append(IRConflictNode(
-            id=_conflict_id(c),
-            type=NodeType.CONFLICT,
-            name=f"{c.category}: {c.source_a} <-> {c.source_b}",
-            source="conflict-enricher",
-            confidence=c.confidence,
-            source_a=c.source_a,
-            source_b=c.source_b,
-            conflict_type=c.category,
-            severity=severity.get(c.severity, RiskLevel.MEDIUM),
-            evidence=c.description,
-            metadata={
-                "source_a": c.source_a,
-                "source_b": c.source_b,
-                "conflict_type": c.category,
-                "severity": c.severity,
-                "evidence": c.description,
-            },
-        ))
+        nodes.append(
+            IRConflictNode(
+                id=_conflict_id(c),
+                type=NodeType.CONFLICT,
+                name=f"{c.category}: {c.source_a} <-> {c.source_b}",
+                source="conflict-enricher",
+                confidence=c.confidence,
+                source_a=c.source_a,
+                source_b=c.source_b,
+                conflict_type=c.category,
+                severity=severity.get(c.severity, RiskLevel.MEDIUM),
+                evidence=c.description,
+                metadata={
+                    "source_a": c.source_a,
+                    "source_b": c.source_b,
+                    "conflict_type": c.category,
+                    "severity": c.severity,
+                    "evidence": c.description,
+                },
+            )
+        )
     return nodes
 
 
@@ -94,36 +97,37 @@ def build_enrichment_edges(
         # A path stored with the other platform's separator. Both spellings are
         # tried regardless of which one this host uses, because the graph may
         # have been indexed elsewhere.
-        alternate = (
-            f"file:{path.replace(chr(92), '/')}" if chr(92) in path
-            else f"file:{path.replace('/', chr(92))}"
-        )
+        alternate = f"file:{path.replace(chr(92), '/')}" if chr(92) in path else f"file:{path.replace('/', chr(92))}"
         return alternate if alternate in file_ids else None
 
     for p in pattern_nodes:
         for loc in p.locations:
             target = file_node_id(loc)
             if target:
-                edges.append(IREdge(
-                    from_node=p.id,
-                    to_node=target,
-                    type=EdgeType.IMPLEMENTS,
-                    weight=p.confidence,
-                    confidence=p.confidence,
-                ))
+                edges.append(
+                    IREdge(
+                        from_node=p.id,
+                        to_node=target,
+                        type=EdgeType.IMPLEMENTS,
+                        weight=p.confidence,
+                        confidence=p.confidence,
+                    )
+                )
 
     for c in conflict_nodes:
         for endpoint in (c.source_a, c.source_b):
             target = file_node_id(endpoint)
             if target:
-                edges.append(IREdge(
-                    from_node=c.id,
-                    to_node=target,
-                    type=EdgeType.DEPENDS_ON,
-                    weight=c.confidence,
-                    confidence=c.confidence,
-                    metadata={"role": "conflict_endpoint", "side": "a" if endpoint == c.source_a else "b"},
-                ))
+                edges.append(
+                    IREdge(
+                        from_node=c.id,
+                        to_node=target,
+                        type=EdgeType.DEPENDS_ON,
+                        weight=c.confidence,
+                        confidence=c.confidence,
+                        metadata={"role": "conflict_endpoint", "side": "a" if endpoint == c.source_a else "b"},
+                    )
+                )
 
     # dedupe on (from, to, type)
     seen: set[tuple[str, str, EdgeType]] = set()
