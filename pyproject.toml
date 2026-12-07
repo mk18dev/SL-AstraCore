@@ -34,6 +34,26 @@ dependencies = [
 [project.scripts]
 astra = "astra.cli:console_main"
 
+[project.optional-dependencies]
+# Everything the test suite and the checks need. `pip install -e ".[dev]"`
+# reproduces the CI environment; without this extra the front-end suite and the
+# browser job are only reproducible by reading .github/workflows/ci.yml.
+dev = [
+    "coverage>=7.6",
+    "httpx2>=2.16",
+    "mypy>=1.11",
+    "playwright>=1.46",
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.11",
+    "types-PyYAML>=6.0",
+]
+ui = ["playwright>=1.46"]
+
+[project.urls]
+Homepage = "https://github.com/mk18dev/SL-AstraCore"
+Issues = "https://github.com/mk18dev/SL-AstraCore/issues"
+
 # dashboard_app.py, dashboard_real.html and static/ are loaded by path at
 # runtime (Path(__file__).parent), so they must ship alongside the package for
 # `astra serve` to work from an installed wheel.
@@ -46,7 +66,7 @@ py-modules = ["dashboard_app"]
 version = {attr = "astra.__version__"}
 
 [tool.setuptools.package-data]
-astra = ["../dashboard_real.html", "../static/icons/*.png", "../favicon.ico", "../manifest.webmanifest"]
+astra = ["py.typed", "../dashboard_real.html", "../static/icons/*.png", "../favicon.ico", "../manifest.webmanifest"]
 
 [tool.setuptools.packages.find]
 include = ["astra*"]

@@ -228,10 +228,14 @@ export function Palette() {
       aria-modal="true"
       aria-label="Search files and commands"
       hidden={!s.palette.open}
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) closePalette();
-      }}
     >
+      <button
+        type="button"
+        className="palette-backdrop"
+        aria-label="Close search palette"
+        tabIndex={-1}
+        onClick={closePalette}
+      />
       <div className="palette-box">
         <div className="palette-input">
           <Icon name="i-search" />
@@ -279,9 +283,16 @@ export function Palette() {
                 id={`palette-opt-${i}`}
                 aria-selected={i === s.palette.index}
                 data-index={i}
+                tabIndex={-1}
                 onMouseMove={() => {
                   if (i !== s.palette.index) {
                     setPaletteIndex(i);
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    runPaletteItem(i);
                   }
                 }}
                 onClick={() => runPaletteItem(i)}
@@ -318,7 +329,15 @@ export function Toasts() {
         <div
           className={`toast-item${t.err ? " error" : ""}`}
           key={t.id}
+          role="button"
+          tabIndex={0}
           onClick={() => dismissToast(t.id)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              dismissToast(t.id);
+            }
+          }}
         >
           {t.msg}
         </div>

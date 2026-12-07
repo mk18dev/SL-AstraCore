@@ -1,6 +1,7 @@
 // Flat config for the dashboard source. The build output (dist) and the
 // committed single-file bundle are generated artefacts, so they are ignored.
 import js from "@eslint/js";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
@@ -8,6 +9,13 @@ import globals from "globals";
 export default [
   {
     ignores: ["dist/**", "node_modules/**", "coverage/**"],
+  },
+  {
+    // Accessibility is a testable property, not a review opinion: roles must
+    // exist, controls must be labelled, and a click handler needs a keyboard
+    // path. The plugin's own flat preset carries the rules.
+    files: ["src/**/*.{js,jsx}"],
+    ...jsxA11y.flatConfigs.recommended,
   },
   {
     files: ["src/**/*.{js,jsx}"],

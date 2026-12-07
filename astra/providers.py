@@ -23,6 +23,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from astra.core.paths import astra_home
 from astra.secrets import (
     SCHEME_ENVIRONMENT,
     SCHEME_PLAIN,
@@ -143,7 +144,7 @@ class ProviderConfigStore:
     VERSION = 2
 
     def __init__(self, path: str | os.PathLike[str] | None = None):
-        home = Path(os.environ.get("ASTRA_HOME", Path.home() / ".astra"))
+        home = astra_home()
         self.path = Path(path) if path else home / "providers.json"
 
     def load(self) -> ProviderConfig:

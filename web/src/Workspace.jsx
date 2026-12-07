@@ -153,6 +153,14 @@ export function Inspector() {
   const { node, details, impact, pathTarget, pathResult, pipeline } = s.inspector;
   const graphNodes = s.graphNodes || [];
   const density = pipeline?.nodes ? (pipeline.edges || 0) / pipeline.nodes : 0;
+  // The dependency chips are buttons in all but element name: a click and a
+  // keyboard activation must do the same thing.
+  const chipKeyDown = (event, id) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      selectNodeById(id);
+    }
+  };
   return (
     <section className="panel inspector" aria-labelledby="inspTitle">
       <div className="panel-head">
@@ -179,7 +187,17 @@ export function Inspector() {
           </button>
         </span>
       </div>
-      <div className="panel-body" id="execBody" tabIndex={0} aria-label="Pipeline journal">
+      <div
+        className="panel-body"
+        id="execBody"
+        // The journal scrolls, and axe requires every scrollable region to
+        // have a focus target (`scrollable-region-focusable`); the tab index
+        // is what lets a keyboard user reach and scroll it.
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        role="region"
+        aria-label="Pipeline journal"
+      >
         {node ? (
           <>
             <div className="inspector-kpis">
@@ -231,9 +249,12 @@ export function Inspector() {
                       <span
                         key={x.id}
                         className="dep-chip clickable"
+                        role="button"
+                        tabIndex={0}
                         data-node={x.id}
                         title={x.id}
                         onClick={() => selectNodeById(x.id)}
+                        onKeyDown={(e) => chipKeyDown(e, x.id)}
                       >
                         {x.name}
                       </span>
@@ -250,9 +271,12 @@ export function Inspector() {
                       <span
                         key={x.id}
                         className="dep-chip clickable"
+                        role="button"
+                        tabIndex={0}
                         data-node={x.id}
                         title={x.id}
                         onClick={() => selectNodeById(x.id)}
+                        onKeyDown={(e) => chipKeyDown(e, x.id)}
                       >
                         {x.name}
                       </span>
@@ -273,8 +297,11 @@ export function Inspector() {
                   <span
                     key={a.id}
                     className="dep-chip clickable"
+                    role="button"
+                    tabIndex={0}
                     data-node={a.id}
                     title={a.id}
+                    onKeyDown={(e) => chipKeyDown(e, a.id)}
                     style={{
                       color: "var(--amber)",
                       borderColor: "color-mix(in srgb,var(--amber) 30%,transparent)",

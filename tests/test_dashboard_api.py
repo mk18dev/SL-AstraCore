@@ -13,12 +13,12 @@ from astra.runtime.event_bus import EventBus, RuntimeEvent
 
 @pytest.fixture(scope="module")
 def client():
-    dashboard_app._ACCESS_TOKEN = "test-token"
+    dashboard_app.state.token = "test-token"
 
     class _AuthedClient(TestClient):
         def request(self, method, url, **kwargs):
             headers = dict(kwargs.pop("headers", {}) or {})
-            headers.setdefault("Authorization", f"Bearer {dashboard_app._ACCESS_TOKEN}")
+            headers.setdefault("Authorization", f"Bearer {dashboard_app.state.token}")
             return super().request(method, url, headers=headers, **kwargs)
 
     return _AuthedClient(dashboard_app.app)
@@ -78,8 +78,8 @@ class TestReplayRoundTrip:
         # Confine journal + repo to a temp dir so we don't touch the real one.
         with tempfile.TemporaryDirectory() as tmp:
             monkeypatch.setattr(
-                dashboard_app,
-                "_journal",
+                dashboard_app.state,
+                "journal",
                 dashboard_app.ExecutionJournal(os.path.join(tmp, "journal.jsonl")),
             )
             src = os.path.join(tmp, "app.py")

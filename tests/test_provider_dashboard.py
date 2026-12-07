@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 
 import dashboard_app as da
+from astra.dashboard.routes import agent as agent_routes
+from astra.dashboard.routes import providers as provider_routes
 from astra.providers import ProviderConfigStore
 
 
@@ -65,7 +67,8 @@ def test_provider_test_endpoint_reports_connection_without_secret(auth_client, m
             assert "ASTRA_PROVIDER_OK" in prompt
             return "ASTRA_PROVIDER_OK"
 
-    monkeypatch.setattr(da, "build_provider", lambda config: FakeProvider(config))
+    monkeypatch.setattr(provider_routes, "build_provider", lambda config: FakeProvider(config))
+    monkeypatch.setattr(agent_routes, "build_provider", lambda config: FakeProvider(config))
     response = auth_client.post("/api/providers/test")
     assert response.status_code == 200, response.text
     assert response.json()["status"] == "connected"
@@ -101,7 +104,8 @@ def test_agent_run_reviews_provider_output_without_applying(auth_client, monkeyp
                 }
             )
 
-    monkeypatch.setattr(da, "build_provider", lambda config: FakeProvider(config))
+    monkeypatch.setattr(provider_routes, "build_provider", lambda config: FakeProvider(config))
+    monkeypatch.setattr(agent_routes, "build_provider", lambda config: FakeProvider(config))
     da._orchestrator.register_repo(str(repo))
     response = auth_client.post(
         "/api/agent/run",
@@ -149,7 +153,8 @@ def test_agent_stream_emits_deltas_then_the_same_review(auth_client, monkeypatch
             for start in range(0, len(reply), 25):
                 yield reply[start : start + 25]
 
-    monkeypatch.setattr(da, "build_provider", lambda config: FakeProvider(config))
+    monkeypatch.setattr(provider_routes, "build_provider", lambda config: FakeProvider(config))
+    monkeypatch.setattr(agent_routes, "build_provider", lambda config: FakeProvider(config))
     da._orchestrator.register_repo(str(repo))
 
     response = auth_client.post(

@@ -3,11 +3,39 @@
 from __future__ import annotations
 
 import os
+import tempfile
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 
 class UnsafeRepositoryPath(ValueError):
     """A requested file path escapes or is ambiguous outside its repository."""
+
+
+def astra_home() -> Path:
+    """The writable home directory for Astra's runtime state.
+
+    The old spelling was ``os.environ.get("ASTRA_HOME") or expanduser("~")``,
+    which stored the literal string ``"~"`` when neither ``HOME`` nor
+    ``USERPROFILE`` was set: state then landed in a relative directory named
+    ``~`` in whatever the process's working directory happened to be. This
+    always returns an absolute path:
+
+    * ``ASTRA_HOME`` when it is set and already absolute;
+    * ``Path.home()`` when it can be resolved to an absolute path;
+    * the platform temporary directory otherwise.
+    """
+    configured = os.environ.get("ASTRA_HOME", "").strip()
+    if configured:
+        candidate = Path(configured).expanduser()
+        if candidate.is_absolute():
+            return candidate
+    try:
+        home = Path.home()
+    except (RuntimeError, OSError):
+        home = None
+    if home is not None and home.is_absolute() and home.parts and "~" not in home.parts:
+        return home / ".astra"
+    return Path(tempfile.gettempdir()) / "astra"
 
 
 _WINDOWS_RESERVED = {

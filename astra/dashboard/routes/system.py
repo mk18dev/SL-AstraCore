@@ -1,0 +1,202 @@
+"""System, shell, telemetry and streaming endpoints."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+from pathlib import Path
+
+from fastapi import APIRouter, Request
+from fastapi.responses import FileResponse, HTMLResponse
+
+from astra.dashboard.services import health
+from astra.dashboard.state import PROJECT_ROOT, state
+
+router = APIRouter()
+
+
+@router.get("/api/status")
+def status():
+    repos = state.orchestrator.list_repos()
+    parser_registry = state.orchestrator.parser_registry
+    return {
+        "status": "healthy",
+        "repos": len(repos),
+        "nodes": sum(r.node_count for r in repos),
+        "edges": sum(r.edge_count for r in repos),
+        "runtime": "active",
+        "memory_mb": health.system_metrics().get("memory_rss_mb", 0),
+        # Read from the live registry, not a number in the template: the
+        # dashboard used to claim a fixed adapter count that drifted whenever
+        # a language was added.
+        "parsers": {
+            "languages": list(parser_registry.supported_languages()),
+            "extensions": list(parser_registry.supported_extensions()),
+        },
+        "repos_detail": [
+            {
+                "name": r.name,
+                "path": r.root_path,
+                "status": r.status.value,
+                "nodes": r.node_count,
+                "edges": r.edge_count,
+                "files": r.file_count,
+                "backend": r.storage_backend,
+                "last_indexed": r.last_indexed,
+                "error": r.error,
+                "warnings": list(r.warnings)[:20],
+            }
+            for r in repos
+        ],
+        "metrics": {
+            "counters": state.metrics.counters(),
+            "snapshots": [
+                {"name": s.name, "value": s.value, "tags": s.tags, "timestamp": s.timestamp}
+                for s in state.metrics.export_snapshots()[-50:]
+            ],
+        },
+        "events": [
+            {
+                "event_type": e.event_type,
+                "payload": e.payload,
+                "source": e.source,
+                "span_id": e.span_id,
+                "tags": e.tags,
+                "timestamp": e.timestamp.isoformat(),
+            }
+            for e in state.event_bus.log()[-20:]
+        ],
+    }
+
+
+@router.get("/api/health")
+def health_check():
+    return {"status": health.overall_status(), "checks": health.export_health(), "system": health.system_metrics()}
+
+
+@router.get("/api/metrics/snapshot")
+def metrics_snapshot():
+    return state.metrics.export_snapshots()
+
+
+@router.get("/api/logs")
+def recent_logs(limit: int = 30):
+    return [
+        {"timestamp": e.timestamp.isoformat(), "event": e.event_type, "data": e.payload}
+        for e in state.event_bus.log()[-limit:]
+    ]
+
+
+@router.get("/api/timeline")
+def cognitive_timeline(limit: int = 20):
+    """Cognitive Timeline — chronological event trace."""
+    events = state.event_bus.log()[-limit:]
+    return [
+        {
+            "timestamp": e.timestamp.isoformat(),
+            "event": e.event_type,
+            "detail": e.payload,
+            "source": e.source,
+        }
+        for e in events
+    ]
+
+
+@router.get("/api/stream")
+async def event_stream(request: Request):
+    """Server-Sent Events stream for live dashboard updates."""
+    from sse_starlette.sse import EventSourceResponse
+
+    async def event_generator():
+        # Start at the absolute cursor, not len(log): after more than max_log
+        # events the two differ, and the stream would replay the retained
+        # window on every new tab.
+        last_idx = state.event_bus.cursor
+        try:
+            while True:
+                if await request.is_disconnected():
+                    break
+                events, last_idx = state.event_bus.log_since(last_idx)
+                if events:
+                    for event in events:
+                        yield {
+                            "event": event.event_type,
+                            "data": json.dumps(
+                                {
+                                    "timestamp": event.timestamp.isoformat(),
+                                    "type": event.event_type,
+                                    "detail": event.payload,
+                                    "source": event.source,
+                                }
+                            ),
+                        }
+                await asyncio.sleep(0.5)
+        except asyncio.CancelledError:
+            pass
+
+    return EventSourceResponse(event_generator())
+
+
+# ── API index (no Swagger bundle, no external assets, no token needed) ──
+@router.get("/docs", response_class=HTMLResponse, include_in_schema=False)
+def api_docs(request: Request):
+    """A readable list of every route. Requests still need the bearer token."""
+    import html as html_module
+
+    rows: list[str] = []
+    for route in sorted(request.app.routes, key=lambda item: getattr(item, "path", "")):
+        path = getattr(route, "path", "")
+        methods = getattr(route, "methods", None)
+        if not path.startswith("/api/"):
+            continue
+        summary = getattr(route, "summary", "") or ""
+        verb = "/".join(sorted(methods - {"HEAD", "OPTIONS"})) if methods else ""
+        rows.append(
+            "<tr><td><code>{verb}</code></td><td><code>{path}</code></td><td>{summary}</td></tr>".format(
+                verb=html_module.escape(verb),
+                path=html_module.escape(path),
+                summary=html_module.escape(summary),
+            )
+        )
+    body = (
+        "<!doctype html><html lang='en'><meta charset='utf-8'>"
+        "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+        "<title>SL-AstraCore API</title>"
+        "<style>body{font:14px/1.6 ui-sans-serif,system-ui,sans-serif;margin:2rem;"
+        "color:#1b1b1b}h1{font-size:1.2rem}table{border-collapse:collapse;width:100%}"
+        "td,th{border-bottom:1px solid #ddd;padding:.35rem .6rem;text-align:left}"
+        "code{font-family:ui-monospace,monospace}"
+        "p{max-width:60ch;color:#444}</style>"
+        "<h1>SL-AstraCore API</h1>"
+        "<p>The OpenAPI document is at <code>/openapi.json</code>. Every "
+        "endpoint below requires <code>Authorization: Bearer &lt;token&gt;</code>; "
+        "the token is printed by <code>astra serve</code> or read from "
+        "<code>ASTRA_TOKEN</code>.</p>"
+        "<table><thead><tr><th>Method</th><th>Path</th><th>Summary</th></tr></thead>"
+        f"<tbody>{''.join(rows)}</tbody></table></html>"
+    )
+    return HTMLResponse(content=body)
+
+
+# ── SPA (read on every request so edits hot-reload) ───────────────────
+@router.get("/", response_class=HTMLResponse)
+def dashboard():
+    html = (Path(PROJECT_ROOT) / "dashboard_real.html").read_text(encoding="utf-8")
+    return HTMLResponse(
+        content=html,
+        headers={"Cache-Control": "no-store, no-cache, must-revalidate", "Pragma": "no-cache"},
+    )
+
+
+# ── Brand assets: favicon, PWA icons, manifest ─────────────────────────
+@router.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return FileResponse(Path(PROJECT_ROOT) / "favicon.ico", media_type="image/x-icon")
+
+
+@router.get("/manifest.webmanifest", include_in_schema=False)
+def web_manifest():
+    return FileResponse(
+        Path(PROJECT_ROOT) / "manifest.webmanifest",
+        media_type="application/manifest+json",
+    )
