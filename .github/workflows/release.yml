@@ -97,7 +97,7 @@ jobs:
     # on PyPI; see docs/PUBLISHING.md.
     environment:
       name: pypi
-      url: https://pypi.org/p/astra
+      url: https://pypi.org/p/sl-astracore
     permissions:
       id-token: write
     steps:

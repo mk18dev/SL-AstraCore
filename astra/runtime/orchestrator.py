@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Sequence, Optional
 
 from astra.core.logger import get_logger
+from astra.core.paths import astra_home
 from astra.graph.enrichment import enrich_graph
 from astra.graph.mutator import GraphMutator
 from astra.graph.vault_enricher import resolve_vault_edges
@@ -66,8 +67,8 @@ class RuntimeOrchestrator:
         # that preserve both timestamps and file size.
         self._file_stamps: dict[str, dict[str, tuple[int, int, str]]] = {}
         self._graph_cache: dict[str, tuple] = {}
-        astra_home = os.environ.get("ASTRA_HOME") or os.path.join(os.path.expanduser("~"), ".astra")
-        self._metadata_db_path = metadata_db_path or os.path.join(astra_home, "runtime.db")
+        astra_home_dir = str(astra_home())
+        self._metadata_db_path = metadata_db_path or os.path.join(astra_home_dir, "runtime.db")
 
         # Ensure runtime metadata directory exists
         os.makedirs(os.path.dirname(self._metadata_db_path), exist_ok=True)

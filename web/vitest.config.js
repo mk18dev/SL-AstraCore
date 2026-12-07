@@ -13,20 +13,29 @@ export default defineConfig({
     globals: true,
     include: ["src/**/*.test.{js,jsx}"],
     setupFiles: ["src/test-setup.js"],
-    // Reuse workers across the four files instead of one fresh environment per
-    // file; the modules share globals, so this is also the fairer model.
+    // One fresh module registry per file. Sharing workers (isolate: false) made
+    // suites depend on file order: a file that mocks controllers.js or chart.js
+    // poisoned the next file's real modules in the same worker.
     pool: "threads",
     maxWorkers: 2,
-    isolate: false,
+    isolate: true,
     coverage: {
       provider: "v8",
       reporter: ["text", "html", "json-summary"],
-      include: ["src/store.js", "src/format.js", "src/api.js"],
+      // Every shipped module is in the denominator. Docs-level files (the
+      // entry point and the test harness itself) are not product code.
+      include: ["src/**/*.{js,jsx}"],
+      exclude: ["**/*.test.*", "src/test-setup.js", "src/main.jsx"],
+      // Floors, not targets: CI fails if any number drops below the value it
+      // was at when the suite was last measured. Statements/functions/lines
+      // clear the original 90/85/90 goal; branches are the remaining work
+      // (measured 75.9% after the view, controller, stream and canvas suites),
+      // so the gate sits just under the real number and must only ratchet up.
       thresholds: {
-        statements: 80,
+        statements: 90,
         branches: 75,
-        functions: 80,
-        lines: 80,
+        functions: 85,
+        lines: 90,
       },
     },
   },

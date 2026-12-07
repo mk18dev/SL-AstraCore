@@ -72,7 +72,7 @@ def test_registry_from_environment_reads_the_optional_tokens(monkeypatch):
 def roles(monkeypatch):
     monkeypatch.setenv("ASTRA_OPERATOR_TOKEN", "operator-token")
     monkeypatch.setenv("ASTRA_READONLY_TOKEN", "viewer-token")
-    monkeypatch.setattr(dashboard_app, "_ACCESS_TOKEN", "admin-token")
+    monkeypatch.setattr(dashboard_app.state, "token", "admin-token")
     return {
         ADMIN: "admin-token",
         OPERATOR: "operator-token",

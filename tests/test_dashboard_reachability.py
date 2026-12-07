@@ -24,13 +24,39 @@ SRC = REPO / "web" / "src"
 HTML = (REPO / "dashboard_real.html").read_text(encoding="utf-8", errors="replace")
 
 
+def _route_sources() -> list[Path]:
+    """Every module that may declare a route: the assembly file and the routers."""
+    routes_dir = REPO / "astra" / "dashboard" / "routes"
+    return [REPO / "dashboard_app.py", *sorted(routes_dir.glob("*.py"))]
+
+
+def _router_prefix(source: str) -> str:
+    """``APIRouter(prefix="/api")`` if a module uses one, otherwise nothing."""
+    match = re.search(r"APIRouter\([^)]*prefix\s*=\s*[\"']([^\"']*)[\"']", source)
+    return match.group(1) if match else ""
+
+
 def served_routes() -> dict:
     routes = {}
-    source = (REPO / "dashboard_app.py").read_text(encoding="utf-8")
-    for match in re.finditer(r'@app\.(get|post|delete)\("([^"]+)"', source):
-        if match.group(2).startswith("/api/"):
-            routes[match.group(2)] = match.group(1).upper()
+    for source_path in _route_sources():
+        source = source_path.read_text(encoding="utf-8")
+        prefix = _router_prefix(source)
+        for match in re.finditer(r'@(?:app|router)\.(get|post|delete)\("([^"]+)"', source):
+            path = prefix + match.group(2)
+            if path.startswith("/api/"):
+                routes[path] = match.group(1).upper()
     return routes
+
+
+def test_the_scanner_sees_every_served_api_route():
+    """The scanner is the fixture for reachability; it must not miss a router."""
+    api_routes = [route for route in da.app.routes if getattr(route, "path", "").startswith("/api/")]
+    # One path can carry several methods (/api/providers/config is GET and
+    # POST), so the path set is compared with the scanner and the method
+    # pairs are what the count guards.
+    live = {(route.path, method) for route in api_routes for method in (route.methods or ())}
+    assert {route.path for route in api_routes} == set(served_routes())
+    assert len(live) >= 27
 
 
 def shape(path: str) -> str:

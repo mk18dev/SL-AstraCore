@@ -36,6 +36,7 @@ export function Dock() {
           className="dock-tabs"
           role="tablist"
           aria-label="Workspace panels"
+          tabIndex={-1}
           ref={containerRef}
           onKeyDown={(e) => {
             const buttons = [...(containerRef.current?.querySelectorAll(".dock-tab") || [])];

@@ -10,9 +10,8 @@
 
     python -m venv .venv
     # Activate the environment, then:
-    python -m pip install -r requirements.txt
-    python -m pip install -e .
-    python -m pip install pytest ruff mypy build
+    python -m pip install -e ".[dev]"
+    python -m pip install build
 
 ## Required local checks
 
@@ -20,6 +19,7 @@ Run these before opening a pull request:
 
     python -m pytest tests/ -q --ignore=tests/test_benchmarks_kpi.py
     python -m ruff check astra/ tests/ dashboard_app.py
+    python -m ruff format --check astra/ tests/ dashboard_app.py
     python -m mypy astra/ dashboard_app.py
     python coverage.py
     python -m build

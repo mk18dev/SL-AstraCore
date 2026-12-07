@@ -36,3 +36,8 @@ ui-artifacts/
 
 # coverage.py's data file; it is a local artefact, not source.
 .coverage
+
+# A process that ran with HOME/USERPROFILE unset created a literal `~` folder
+# here (os.path.expanduser returns "~" when it cannot resolve a home). The code
+# now falls back to an absolute temp path, and this keeps old checkouts clean.
+/~/
