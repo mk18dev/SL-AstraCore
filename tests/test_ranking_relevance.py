@@ -15,9 +15,7 @@ from astra.context.ranking import Ranking
 from astra.models.graph_node import GraphNode, NodeType
 
 
-def _node(
-    node_id: str, label: str, node_type=NodeType.FILE, confidence: float = 0.5, **properties
-) -> GraphNode:
+def _node(node_id: str, label: str, node_type=NodeType.FILE, confidence: float = 0.5, **properties) -> GraphNode:
     return GraphNode(
         id=node_id,
         label=label,

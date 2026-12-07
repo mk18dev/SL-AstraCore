@@ -9,17 +9,24 @@ import astra.cli as cli
 
 @pytest.fixture
 def repo(tmp_path, monkeypatch):
-    (tmp_path / "billing.py").write_text(
-        "def charge(amount):\n    return amount - 1\n", encoding="utf-8"
-    )
+    (tmp_path / "billing.py").write_text("def charge(amount):\n    return amount - 1\n", encoding="utf-8")
     monkeypatch.setenv("ASTRA_HOME", str(tmp_path / "home"))
     return tmp_path
 
 
 def _reply(old="return amount - 1", new="return amount"):
-    return json.dumps({"edits": [{
-        "path": "billing.py", "old_text": old, "new_text": new, "reason": "off by one",
-    }]})
+    return json.dumps(
+        {
+            "edits": [
+                {
+                    "path": "billing.py",
+                    "old_text": old,
+                    "new_text": new,
+                    "reason": "off by one",
+                }
+            ]
+        }
+    )
 
 
 def test_a_well_formed_reply_is_reviewed(repo, capsys):
@@ -43,9 +50,7 @@ def test_it_says_nothing_was_written(repo, capsys):
 def test_a_reply_from_a_file_is_accepted(repo, tmp_path, capsys):
     reply_file = tmp_path / "proposal.json"
     reply_file.write_text(_reply(), encoding="utf-8")
-    assert cli.main([
-        "propose", str(repo), "fix it", "--reply", str(reply_file)
-    ]) == 0
+    assert cli.main(["propose", str(repo), "fix it", "--reply", str(reply_file)]) == 0
     assert "risk:" in capsys.readouterr().out
 
 
@@ -58,17 +63,23 @@ def test_a_reply_from_stdin_is_accepted(repo, capsys, monkeypatch):
 
 
 def test_an_unusable_reply_fails(repo, capsys):
-    assert cli.main([
-        "propose", str(repo), "fix it", "--reply", "I cannot help"
-    ]) == 1
+    assert cli.main(["propose", str(repo), "fix it", "--reply", "I cannot help"]) == 1
     assert "could not be used" in capsys.readouterr().err
 
 
 def test_an_unanchored_edit_fails(repo, capsys):
-    assert cli.main([
-        "propose", str(repo), "fix it",
-        "--reply", _reply(old="def never_existed(): ..."),
-    ]) == 1
+    assert (
+        cli.main(
+            [
+                "propose",
+                str(repo),
+                "fix it",
+                "--reply",
+                _reply(old="def never_existed(): ..."),
+            ]
+        )
+        == 1
+    )
     assert "rejected" in capsys.readouterr().err
 
 
@@ -104,9 +115,7 @@ def test_refresh_forces_a_reindex(repo, capsys, monkeypatch):
         return original(self, *args, **kwargs)
 
     monkeypatch.setattr(RuntimeOrchestrator, "index_repo", _count)
-    assert cli.main(
-        ["propose", str(repo), "fix it", "--reply", _reply(), "--refresh"]
-    ) == 0
+    assert cli.main(["propose", str(repo), "fix it", "--reply", _reply(), "--refresh"]) == 0
     assert calls, "--refresh ignored the stored graph and did not re-index"
 
 

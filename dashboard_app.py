@@ -145,18 +145,11 @@ async def _guard_requests(request: Request, call_next):
         try:
             size = int(declared)
         except ValueError:
-            return JSONResponse(
-                status_code=400, content={"detail": "invalid Content-Length"}
-            )
+            return JSONResponse(status_code=400, content={"detail": "invalid Content-Length"})
         if size > _MAX_BODY_BYTES:
             return JSONResponse(
                 status_code=413,
-                content={
-                    "detail": (
-                        f"request body is {size} bytes; the limit is "
-                        f"{_MAX_BODY_BYTES} bytes"
-                    )
-                },
+                content={"detail": (f"request body is {size} bytes; the limit is {_MAX_BODY_BYTES} bytes")},
             )
 
     origin = request.headers.get("origin")
@@ -167,14 +160,10 @@ async def _guard_requests(request: Request, call_next):
         # hostname the browser sends Origin for every POST, and the request's own
         # Host is what defines this origin. A foreign origin still fails both.
         request_host = request.headers.get("host", "")
-        request_hostname = (
-            request_host.rsplit(":", 1)[0] if ":" in request_host else request_host
-        ).lower()
-        if (
-            hostname.lower() not in _ALLOWED_ORIGIN_HOSTS
-            and hostname.lower() != request_hostname
-        ):
+        request_hostname = (request_host.rsplit(":", 1)[0] if ":" in request_host else request_host).lower()
+        if hostname.lower() not in _ALLOWED_ORIGIN_HOSTS and hostname.lower() != request_hostname:
             from fastapi.responses import JSONResponse
+
             return JSONResponse(
                 status_code=403,
                 content={"detail": "cross-origin request refused"},
@@ -215,7 +204,6 @@ async def _add_security_headers(request: Request, call_next):
     if request.url.path.startswith("/api/"):
         response.headers.setdefault("Cache-Control", "no-store")
     return response
-
 
 
 def _registered_roots() -> list[str]:
@@ -301,8 +289,14 @@ def status():
             ],
         },
         "events": [
-            {"event_type": e.event_type, "payload": e.payload, "source": e.source,
-             "span_id": e.span_id, "tags": e.tags, "timestamp": e.timestamp.isoformat()}
+            {
+                "event_type": e.event_type,
+                "payload": e.payload,
+                "source": e.source,
+                "span_id": e.span_id,
+                "tags": e.tags,
+                "timestamp": e.timestamp.isoformat(),
+            }
             for e in _event_bus.log()[-20:]
         ],
     }
@@ -311,8 +305,14 @@ def status():
 @app.get("/api/repos")
 def list_repos():
     return [
-        {"name": r.name, "path": r.root_path, "status": r.status.value,
-         "nodes": r.node_count, "edges": r.edge_count, "files": r.file_count}
+        {
+            "name": r.name,
+            "path": r.root_path,
+            "status": r.status.value,
+            "nodes": r.node_count,
+            "edges": r.edge_count,
+            "files": r.file_count,
+        }
         for r in _orchestrator.list_repos()
     ]
 
@@ -360,10 +360,7 @@ def _is_generated(node: Any) -> bool:
     if name.endswith((".min.js", ".min.mjs", ".min.css")):
         return True
     label = str(getattr(node, "id", "") or "").replace("\\", "/").lower()
-    return any(
-        marker in label
-        for marker in ("/vendor/", "/vendored/", "/node_modules/", "/_vendor/", "/___vc/")
-    )
+    return any(marker in label for marker in ("/vendor/", "/vendored/", "/node_modules/", "/_vendor/", "/___vc/"))
 
 
 _ANNOTATION_TYPES = frozenset({"vault_concept", "decision", "pattern", "conflict", "config"})
@@ -380,9 +377,7 @@ def _is_annotation(node: Any) -> bool:
     return str(getattr(kind, "value", kind) or "").lower() in _ANNOTATION_TYPES
 
 
-def _connected_sample(
-    nodes: Sequence[Any], edges: Sequence[Any], limit: int
-) -> tuple[list[Any], list[Any]]:
+def _connected_sample(nodes: Sequence[Any], edges: Sequence[Any], limit: int) -> tuple[list[Any], list[Any]]:
     """Return up to ``limit`` nodes that are wired together, plus their edges.
 
     The chart used to take the first N nodes and the first M edges independently
@@ -407,15 +402,11 @@ def _connected_sample(
         chosen = list(by_id.values())
     else:
         seed_pool = [
-            node_id
-            for node_id in degree
-            if not _is_generated(by_id[node_id]) and not _is_annotation(by_id[node_id])
+            node_id for node_id in degree if not _is_generated(by_id[node_id]) and not _is_annotation(by_id[node_id])
         ]
         if not seed_pool:
             seed_pool = list(degree)
-        seeds = sorted(seed_pool, key=lambda node_id: (-degree[node_id], node_id))[
-            : max(1, limit // 5)
-        ]
+        seeds = sorted(seed_pool, key=lambda node_id: (-degree[node_id], node_id))[: max(1, limit // 5)]
         chosen_ids: set[str] = set()
         queue: deque[str] = deque()
         for node_id in seeds:
@@ -435,9 +426,7 @@ def _connected_sample(
 
     chosen.sort(key=lambda node: (-degree[node.id], str(node.name), str(node.id)))
     ids = {node.id for node in chosen}
-    kept = [
-        edge for edge in edges if edge.from_node in ids and edge.to_node in ids
-    ]
+    kept = [edge for edge in edges if edge.from_node in ids and edge.to_node in ids]
     return chosen, kept
 
 
@@ -445,23 +434,24 @@ def _connected_sample(
 def graph_sample(path: str, limit: int = 50):
     rec = _get_or_create(path)
     from astra.storage.backend import StorageProvider
+
     storage = StorageProvider(backend=rec.storage_backend, db_path=rec.db_path).create()
     storage.connect()
     try:
         capped = max(10, min(limit, 600))
-        nodes, edges = _connected_sample(
-            storage.get_all_nodes(), storage.get_all_edges(), capped
-        )
+        nodes, edges = _connected_sample(storage.get_all_nodes(), storage.get_all_edges(), capped)
         return {
             "repo": rec.name,
             "nodes": [
-                {"id": n.id, "name": n.name,
-                 "type": n.type.value if hasattr(n.type, "value") else str(n.type)}
+                {"id": n.id, "name": n.name, "type": n.type.value if hasattr(n.type, "value") else str(n.type)}
                 for n in nodes
             ],
             "edges": [
-                {"source": e.from_node, "target": e.to_node,
-                 "type": e.type.value if hasattr(e.type, "value") else str(e.type)}
+                {
+                    "source": e.from_node,
+                    "target": e.to_node,
+                    "type": e.type.value if hasattr(e.type, "value") else str(e.type),
+                }
                 for e in edges[:2000]
             ],
         }
@@ -505,11 +495,13 @@ def context_pack(path: str, query: str, max_tokens: int = 8000):
         "dependency_summary": list(pack.dependency_summary)[:20],
         "hidden_risks": list(pack.hidden_risks)[:10],
         "nodes": [
-            {"id": n.node_id if hasattr(n, "node_id") else getattr(n, "id", ""),
-             "name": getattr(n, "name", ""),
-             "type": n.node_type.name if hasattr(getattr(n, "node_type", None), "name") else "File",
-             "file_path": getattr(n, "file_path", ""),
-             "relevance": getattr(n, "relevance_score", 1.0)}
+            {
+                "id": n.node_id if hasattr(n, "node_id") else getattr(n, "id", ""),
+                "name": getattr(n, "name", ""),
+                "type": n.node_type.name if hasattr(getattr(n, "node_type", None), "name") else "File",
+                "file_path": getattr(n, "file_path", ""),
+                "relevance": getattr(n, "relevance_score", 1.0),
+            }
             for n in pack.nodes[:30]
         ],
     }
@@ -518,8 +510,14 @@ def context_pack(path: str, query: str, max_tokens: int = 8000):
 @app.get("/api/execution")
 def execution_status(path: str):
     rec = _get_or_create(path)
-    return {"repo": rec.name, "status": rec.status.value, "last_indexed": rec.last_indexed,
-            "files": rec.file_count, "nodes": rec.node_count, "edges": rec.edge_count}
+    return {
+        "repo": rec.name,
+        "status": rec.status.value,
+        "last_indexed": rec.last_indexed,
+        "files": rec.file_count,
+        "nodes": rec.node_count,
+        "edges": rec.edge_count,
+    }
 
 
 @app.get("/api/graph/node")
@@ -527,6 +525,7 @@ def graph_node(path: str, node_id: str):
     """Node detail with dependency/dependent names for the Execution Engine panel."""
     rec = _get_or_create(path)
     from astra.storage.backend import StorageProvider
+
     storage = StorageProvider(backend=rec.storage_backend, db_path=rec.db_path).create()
     storage.connect()
     try:
@@ -570,6 +569,7 @@ def graph_impact(path: str, node_id: str, depth: int = 3):
     rec = _get_or_create(path)
     from astra.graph.query_engine import GraphQueryEngine
     from astra.storage.backend import StorageProvider
+
     storage = StorageProvider(backend=rec.storage_backend, db_path=rec.db_path).create()
     storage.connect()
     try:
@@ -591,6 +591,7 @@ def graph_path(path: str, from_id: str, to_id: str):
     rec = _get_or_create(path)
     from astra.graph.query_engine import GraphQueryEngine
     from astra.storage.backend import StorageProvider
+
     storage = StorageProvider(backend=rec.storage_backend, db_path=rec.db_path).create()
     storage.connect()
     try:
@@ -603,8 +604,7 @@ def graph_path(path: str, from_id: str, to_id: str):
 @app.get("/api/logs")
 def recent_logs(limit: int = 30):
     return [
-        {"timestamp": e.timestamp.isoformat(),
-         "event": e.event_type, "data": e.payload}
+        {"timestamp": e.timestamp.isoformat(), "event": e.event_type, "data": e.payload}
         for e in _event_bus.log()[-limit:]
     ]
 
@@ -681,6 +681,7 @@ async def remove_repo(payload: Optional[dict] = None, path: str = ""):
 def patch_diff(path: str, file_path: str = ""):
     """Show file content as a diff-ready block (read confined to registered repos)."""
     import os
+
     root = str(Path(path).resolve())
     if file_path and os.path.isfile(file_path):
         fp = file_path
@@ -697,7 +698,7 @@ def patch_diff(path: str, file_path: str = ""):
     try:
         with open(fp, "r", encoding="utf-8", errors="replace") as f:
             content = f.read()
-        lines = [{"num": i+1, "text": line, "type": "context"} for i, line in enumerate(content.splitlines())]
+        lines = [{"num": i + 1, "text": line, "type": "context"} for i, line in enumerate(content.splitlines())]
         return {"file": fp, "lines": lines[:200], "total": len(lines)}
     except OSError as e:
         return {"file": fp, "lines": [], "error": str(e)}
@@ -731,10 +732,7 @@ async def patch_apply(payload: Optional[dict] = None):
         if len(value) > _MAX_PATCH_TEXT_CHARS:
             raise HTTPException(
                 status_code=413,
-                detail=(
-                    f"{label} is {len(value)} characters; the limit is "
-                    f"{_MAX_PATCH_TEXT_CHARS}"
-                ),
+                detail=(f"{label} is {len(value)} characters; the limit is {_MAX_PATCH_TEXT_CHARS}"),
             )
 
     try:
@@ -749,13 +747,16 @@ async def patch_apply(payload: Optional[dict] = None):
 
     _metrics.increment("patch.applied", tags={"repo": root})
     _emit("patch_applied", {"file": file_path, "repo": root})
-    _journal.log_event("patch_apply", {
-        "file": file_path,
-        "repo": root,
-        "old_text": old_text,
-        "new_text": new_text,
-        "fingerprint": fingerprint,
-    })
+    _journal.log_event(
+        "patch_apply",
+        {
+            "file": file_path,
+            "repo": root,
+            "old_text": old_text,
+            "new_text": new_text,
+            "fingerprint": fingerprint,
+        },
+    )
     return {"status": "applied", "file": file_path, "fingerprint": fingerprint}
 
 
@@ -816,21 +817,15 @@ async def patch_analyze(payload: Optional[dict] = None):
     dep_impact: dict = {"upstream": 0, "downstream": 0, "affected_files": []}
     record = _orchestrator.get_repo(root)
     if record is not None:
-        storage = StorageProvider(
-            backend=record.storage_backend, db_path=record.db_path
-        ).create()
+        storage = StorageProvider(backend=record.storage_backend, db_path=record.db_path).create()
         storage.connect()
         try:
             try:
-                analysis = GraphQueryEngine(storage).impact_analysis(
-                    f"file:{target}", depth=2
-                )
+                analysis = GraphQueryEngine(storage).impact_analysis(f"file:{target}", depth=2)
                 dep_impact = {
                     "upstream": 0,
                     "downstream": max(len(analysis.nodes) - 1, 0),
-                    "affected_files": [
-                        node.name for node in analysis.nodes[:20]
-                    ],
+                    "affected_files": [node.name for node in analysis.nodes[:20]],
                 }
             except Exception:  # noqa: BLE001 - the count is advisory
                 dep_impact = {"upstream": 0, "downstream": 0, "affected_files": []}
@@ -914,24 +909,22 @@ async def replay_executions(payload: Optional[dict] = None):
     replayed: list[dict] = []
 
     def _collect(event):
-        replayed.append({
-            "event_type": event.event_type,
-            "payload": event.payload,
-            "timestamp": event.timestamp,
-            "sequence": event.sequence,
-        })
+        replayed.append(
+            {
+                "event_type": event.event_type,
+                "payload": event.payload,
+                "timestamp": event.timestamp,
+                "sequence": event.sequence,
+            }
+        )
 
     if from_sequence is not None:
         try:
             sequence = int(from_sequence)
         except (TypeError, ValueError):
-            raise HTTPException(
-                status_code=400, detail="from_sequence must be an integer"
-            ) from None
+            raise HTTPException(status_code=400, detail="from_sequence must be an integer") from None
         if sequence < 0:
-            raise HTTPException(
-                status_code=400, detail="from_sequence cannot be negative"
-            )
+            raise HTTPException(status_code=400, detail="from_sequence cannot be negative")
         count = engine.replay_from_sequence(sequence, _collect)
     else:
         count = engine.replay(_collect)
@@ -964,14 +957,17 @@ async def event_stream(request: Request):
                 if events:
                     for e in events:
                         import json
+
                         yield {
                             "event": e.event_type,
-                            "data": json.dumps({
-                                "timestamp": e.timestamp.isoformat(),
-                                "type": e.event_type,
-                                "detail": e.payload,
-                                "source": e.source,
-                            })
+                            "data": json.dumps(
+                                {
+                                    "timestamp": e.timestamp.isoformat(),
+                                    "type": e.event_type,
+                                    "detail": e.payload,
+                                    "source": e.source,
+                                }
+                            ),
                         }
                 await asyncio.sleep(0.5)
         except asyncio.CancelledError:
@@ -995,8 +991,7 @@ def api_docs():
         summary = getattr(route, "summary", "") or ""
         verb = "/".join(sorted(methods - {"HEAD", "OPTIONS"})) if methods else ""
         rows.append(
-            "<tr><td><code>{verb}</code></td><td><code>{path}</code></td>"
-            "<td>{summary}</td></tr>".format(
+            "<tr><td><code>{verb}</code></td><td><code>{path}</code></td><td>{summary}</td></tr>".format(
                 verb=html_module.escape(verb),
                 path=html_module.escape(path),
                 summary=html_module.escape(summary),
@@ -1026,6 +1021,7 @@ def api_docs():
 @app.get("/", response_class=HTMLResponse)
 def dashboard():
     from fastapi.responses import HTMLResponse as _HR
+
     html = (Path(__file__).parent / "dashboard_real.html").read_text(encoding="utf-8")
     return _HR(content=html, headers={"Cache-Control": "no-store, no-cache, must-revalidate", "Pragma": "no-cache"})
 
@@ -1089,9 +1085,7 @@ async def test_provider_connection():
     try:
         config = await run_in_threadpool(_provider_store().load)
         provider = build_provider(config)
-        response = await run_in_threadpool(
-            provider, "Reply with exactly this text and nothing else: ASTRA_PROVIDER_OK"
-        )
+        response = await run_in_threadpool(provider, "Reply with exactly this text and nothing else: ASTRA_PROVIDER_OK")
         if "ASTRA_PROVIDER_OK" not in response:
             raise ProviderRequestError("provider responded, but the test phrase was missing")
         return {"status": "connected", "provider": config.provider, "model": config.model}
@@ -1274,9 +1268,7 @@ async def agent_stream(payload: Optional[dict] = None):
                         "removed": sorted(diff.removed),
                         "modified": sorted(diff.modified),
                     }
-                    for edit, (_path, diff) in zip(
-                        reviewed.edits, reviewed.diffs, strict=False
-                    )
+                    for edit, (_path, diff) in zip(reviewed.edits, reviewed.diffs, strict=False)
                 ],
             }
         result["context"] = {
@@ -1296,14 +1288,10 @@ def _dependent_count(root: str, relative: str) -> int:
         from astra.storage.backend import StorageProvider
 
         rec = _get_or_create(root)
-        storage = StorageProvider(
-            backend=rec.storage_backend, db_path=rec.db_path
-        ).create()
+        storage = StorageProvider(backend=rec.storage_backend, db_path=rec.db_path).create()
         storage.connect()
         try:
-            analysis = GraphQueryEngine(storage).impact_analysis(
-                f"file:{relative}", depth=2
-            )
+            analysis = GraphQueryEngine(storage).impact_analysis(f"file:{relative}", depth=2)
             return max(len(analysis.nodes) - 1, 0)
         finally:
             storage.close()
@@ -1331,10 +1319,7 @@ async def agent_propose(payload: Optional[dict] = None):
     if len(reply) > _MAX_REPLY_CHARS:
         raise HTTPException(
             status_code=413,
-            detail=(
-                f"reply is {len(reply)} characters; the limit is "
-                f"{_MAX_REPLY_CHARS}"
-            ),
+            detail=(f"reply is {len(reply)} characters; the limit is {_MAX_REPLY_CHARS}"),
         )
 
     edits, warnings = parse_edits(reply)

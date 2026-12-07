@@ -85,7 +85,7 @@ def _resolve_rust(target: str, parsed_files: dict[str, str]) -> str | None:
     module = target
     for prefix in ("crate::", "self::", "super::", "::"):
         while module.startswith(prefix):
-            module = module[len(prefix):]
+            module = module[len(prefix) :]
     module = module.split(" as ")[0].strip()
     if not module:
         return None

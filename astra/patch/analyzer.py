@@ -33,7 +33,6 @@ class AstDiff:
         return len(self.added) + len(self.removed) + len(self.modified)
 
 
-
 def top_level_names(tree: ast.AST) -> set[str]:
     """Function, class and async-function names anywhere in the tree.
 
@@ -82,18 +81,10 @@ def diff_source(path: str, before: str, after: str) -> AstDiff:
     for tag, start_a, end_a, start_b, end_b in matcher.get_opcodes():
         if tag in {"replace", "delete"}:
             removed_lines += end_a - start_a
-            removed.extend(
-                line.strip()
-                for line in before.splitlines()[start_a:end_a]
-                if line.strip()
-            )
+            removed.extend(line.strip() for line in before.splitlines()[start_a:end_a] if line.strip())
         if tag in {"replace", "insert"}:
             added_lines += end_b - start_b
-            added.extend(
-                line.strip()
-                for line in after.splitlines()[start_b:end_b]
-                if line.strip()
-            )
+            added.extend(line.strip() for line in after.splitlines()[start_b:end_b] if line.strip())
 
     return AstDiff(
         added=set(added[:_MAX_PREVIEW_LINES]),
@@ -111,15 +102,10 @@ def _line_counts(before: str, after: str) -> tuple[int, int]:
     matcher = difflib.SequenceMatcher(None, before.splitlines(), after.splitlines())
     for tag, start_a, end_a, start_b, end_b in matcher.get_opcodes():
         if tag in {"replace", "delete"}:
-            removed += sum(
-                1 for line in before.splitlines()[start_a:end_a] if line.strip()
-            )
+            removed += sum(1 for line in before.splitlines()[start_a:end_a] if line.strip())
         if tag in {"replace", "insert"}:
-            added += sum(
-                1 for line in after.splitlines()[start_b:end_b] if line.strip()
-            )
+            added += sum(1 for line in after.splitlines()[start_b:end_b] if line.strip())
     return added, removed
-
 
 
 @dataclass
@@ -142,19 +128,9 @@ def score_risk(diff: AstDiff, downstream: int = 0) -> RiskReport:
     so a removed line is treated as the weaker evidence it is.
     """
     if diff.mode == "lines":
-        score = (
-            diff.removed_lines * 4
-            + diff.added_lines
-            + downstream * 2
-            + (20 if diff.removed_lines > 20 else 0)
-        )
+        score = diff.removed_lines * 4 + diff.added_lines + downstream * 2 + (20 if diff.removed_lines > 20 else 0)
     else:
-        score = (
-            len(diff.removed) * 10
-            + len(diff.modified) * 3
-            + downstream * 2
-            + len(diff.added)
-        )
+        score = len(diff.removed) * 10 + len(diff.modified) * 3 + downstream * 2 + len(diff.added)
     score = min(100, score)
     level = "high" if score > 50 else "medium" if score > 20 else "low"
     return RiskReport(

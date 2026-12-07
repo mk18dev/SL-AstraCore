@@ -6,7 +6,6 @@ and astra/cli/__init__.py measured 0%. These call main() directly, which is
 where the branching actually lives.
 """
 
-
 import pytest
 
 import astra.cli as cli
@@ -63,9 +62,7 @@ def test_context_indexes_when_the_repo_was_never_indexed(repo, capsys, tmp_path,
 def test_context_reports_more_nodes_than_it_prints(repo, capsys, tmp_path, monkeypatch):
     """The '... N more' line, which only a pack over 20 nodes reaches."""
     for index in range(30):
-        (repo / f"module{index}.py").write_text(
-            f"def handler_{index}():\n    return {index}\n", encoding="utf-8"
-        )
+        (repo / f"module{index}.py").write_text(f"def handler_{index}():\n    return {index}\n", encoding="utf-8")
     monkeypatch.setenv("ASTRA_HOME", str(tmp_path / "home"))
     assert cli.main(["context", str(repo), "handler"]) == 0
     assert "more" in capsys.readouterr().out
@@ -100,9 +97,7 @@ def _cert_pair(tmp_path):
 def test_serve_with_a_certificate_pair_serves_https(tmp_path, monkeypatch, capsys):
     cert, key = _cert_pair(tmp_path)
     started = {}
-    monkeypatch.setattr(
-        cli.uvicorn, "run", lambda target, **kw: started.update(target=target, **kw)
-    )
+    monkeypatch.setattr(cli.uvicorn, "run", lambda target, **kw: started.update(target=target, **kw))
     assert cli.main(["serve", "--tls-cert", str(cert), "--tls-key", str(key)]) == 0
     assert started["ssl_certfile"] == str(cert)
     assert started["ssl_keyfile"] == str(key)

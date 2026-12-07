@@ -137,9 +137,15 @@ class ContextEngine:
                 len(pack.relevant_nodes) - len(kept),
             )
         pack.relevant_nodes = kept
-        pack.required_files = [f for f in pack.required_files if any(
-            n.get("file_path") == f or f in n.get("file_path", "") for n in kept
-        )] if kept else []
+        pack.required_files = (
+            [
+                f
+                for f in pack.required_files
+                if any(n.get("file_path") == f or f in n.get("file_path", "") for n in kept)
+            ]
+            if kept
+            else []
+        )
         pack.token_estimate = budget.used
 
     def _estimate_tokens(self, pack):

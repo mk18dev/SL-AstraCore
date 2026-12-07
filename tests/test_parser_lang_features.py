@@ -35,7 +35,7 @@ def config_file(tmp_path):
 
 def test_python_adapter_async_and_decorators():
     adapter = PythonParserAdapter()
-    content = '''
+    content = """
 import functools
 
 @functools.cache
@@ -50,7 +50,7 @@ class Repo:
     @staticmethod
     async def load():
         pass
-'''
+"""
     result = adapter.parse("mod.py", content)
 
     by_name = {s.name: s for s in result.symbols}
@@ -90,12 +90,12 @@ def test_universal_parser_invalid_json_falls_back(config_file):
 
 def test_jsts_adapter_import_forms():
     adapter = JSTSParserAdapter()
-    content = '''
+    content = """
 import def, { named } from "./combo"
 export { re } from "./re-export"
 export * from "./star"
 const m = import("./dynamic")
-'''
+"""
     result = adapter.parse("app.ts", content)
 
     targets = {d.target_module for d in result.dependencies}

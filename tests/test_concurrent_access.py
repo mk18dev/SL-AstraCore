@@ -20,9 +20,7 @@ def _repo(path: Path, files: int = 30) -> None:
     for i in range(files):
         directory = path / f"pkg{i // 10}"
         directory.mkdir(exist_ok=True)
-        (directory / f"mod{i}.py").write_text(
-            f"def handler_{i}():\n    return {i}\n", encoding="utf-8"
-        )
+        (directory / f"mod{i}.py").write_text(f"def handler_{i}():\n    return {i}\n", encoding="utf-8")
 
 
 def _race_two_indexes(orchestrator: RuntimeOrchestrator, root: str, timeout: int = 60) -> list:
@@ -58,9 +56,7 @@ def test_the_lock_is_actually_held_during_an_index(tmp_path):
     def watch(file_path, content):
         # Mid-index: a second thread asking for the same lock must block.
         if not observed:
-            acquired = threading.Thread(
-                target=lambda: observed.append(lock.acquire(blocking=False))
-            )
+            acquired = threading.Thread(target=lambda: observed.append(lock.acquire(blocking=False)))
             acquired.start()
             acquired.join(timeout=5)
             if observed and observed[-1]:
@@ -109,9 +105,7 @@ def test_a_query_during_an_index_waits_instead_of_failing(tmp_path):
 
     def query() -> None:
         try:
-            orchestrator.query_context(
-                str(tmp_path), seed_node_ids=[], query_intent="handler", max_tokens=4000
-            )
+            orchestrator.query_context(str(tmp_path), seed_node_ids=[], query_intent="handler", max_tokens=4000)
             outcomes.append("queried")
         except Exception as exc:  # noqa: BLE001 - the point is that it must not raise
             outcomes.append(f"failed: {exc}")

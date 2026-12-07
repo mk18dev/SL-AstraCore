@@ -25,6 +25,7 @@ from astra.runtime.repo_lock import (
 
 # ── the basics ────────────────────────────────────────────────────────────
 
+
 def test_the_lock_is_exclusive(tmp_path):
     target = tmp_path / "repo.db"
     with file_lock(str(target), timeout=1.0), pytest.raises(LockTimeout), file_lock(str(target), timeout=0.2):
@@ -73,6 +74,7 @@ def test_the_default_timeout_is_long_enough_to_cover_an_index(tmp_path):
 
 
 # ── the stale check ───────────────────────────────────────────────────────
+
 
 def test_a_lock_from_this_process_is_not_stale(tmp_path):
     lock = tmp_path / "repo.db.lock"
@@ -144,6 +146,7 @@ def test_tasklist_failing_is_not_read_as_a_live_process(monkeypatch):
     would never be reclaimed — which is what an out-of-range pid, or any pid
     tasklist cannot answer for, leaves behind.
     """
+
     class Refusal:
         returncode = 1
         stdout = ""
@@ -151,9 +154,7 @@ def test_tasklist_failing_is_not_read_as_a_live_process(monkeypatch):
 
     monkeypatch.setattr(repo_lock.subprocess, "run", lambda *a, **k: Refusal())
 
-    assert not repo_lock._process_exists_windows(4242), (
-        "tasklist refusing the filter means the pid cannot be running"
-    )
+    assert not repo_lock._process_exists_windows(4242), "tasklist refusing the filter means the pid cannot be running"
 
 
 def test_a_running_process_is_found_even_though_its_output_has_other_text(monkeypatch):
@@ -162,6 +163,7 @@ def test_a_running_process_is_found_even_though_its_output_has_other_text(monkey
     Without it a check that always answers "not running" would pass every
     other test while stealing the lock out from under a live index.
     """
+
     class Running:
         returncode = 0
         stdout = "python.exe                   4242 Console                  1     9,216 K"
@@ -170,22 +172,19 @@ def test_a_running_process_is_found_even_though_its_output_has_other_text(monkey
     monkeypatch.setattr(repo_lock.subprocess, "run", lambda *a, **k: Running())
 
     assert repo_lock._process_exists_windows(4242)
-    assert not repo_lock._process_exists_windows(1111), (
-        "a pid tasklist did not list was reported as running"
-    )
+    assert not repo_lock._process_exists_windows(1111), "a pid tasklist did not list was reported as running"
 
 
 def test_a_pid_beyond_the_range_tasklist_accepts_is_stale(tmp_path):
     """End to end: an unrepresentable pid, not just the helper."""
     lock = tmp_path / "repo.db.lock"
     lock.write_text(str(2**40))
-    assert _is_stale(lock), (
-        "an out-of-range pid was read as a live process, so the lock never clears"
-    )
+    assert _is_stale(lock), "an out-of-range pid was read as a live process, so the lock never clears"
 
 
 def test_tasklist_saying_nothing_is_read_as_live(monkeypatch):
     """Silence means "cannot tell", and cannot-tell waits rather than steals."""
+
     class Silent:
         returncode = 0
         stdout = ""
@@ -193,9 +192,7 @@ def test_tasklist_saying_nothing_is_read_as_live(monkeypatch):
 
     monkeypatch.setattr(repo_lock.subprocess, "run", lambda *a, **k: Silent())
 
-    assert repo_lock._process_exists_windows(4242), (
-        "no answer at all means wait, not steal"
-    )
+    assert repo_lock._process_exists_windows(4242), "no answer at all means wait, not steal"
 
 
 def test_breaking_a_stale_lock_removes_it(tmp_path):
@@ -210,6 +207,7 @@ def test_breaking_a_lock_that_is_already_gone_is_fine(tmp_path):
 
 
 # ── the whole point: a killed holder does not wedge the database ──────────
+
 
 def _library_root() -> str:
     import astra.runtime
@@ -231,9 +229,7 @@ def test_a_killed_holder_releases_the_lock(tmp_path):
         encoding="utf-8",
     )
 
-    process = subprocess.Popen(
-        [sys.executable, str(script)], stdout=subprocess.PIPE, text=True
-    )
+    process = subprocess.Popen([sys.executable, str(script)], stdout=subprocess.PIPE, text=True)
     try:
         assert process.stdout.readline().strip() == "held"
         # SIGKILL on POSIX, TerminateProcess on Windows: the finally block that

@@ -55,16 +55,12 @@ def _capture(monkeypatch, body: bytes):
 
 
 def _sse(*events: dict) -> bytes:
-    return b"".join(
-        b"data: " + json.dumps(event).encode() + b"\n\n" for event in events
-    )
+    return b"".join(b"data: " + json.dumps(event).encode() + b"\n\n" for event in events)
 
 
 def test_build_provider_selects_the_protocol():
     assert isinstance(build_provider(ProviderConfig()), OpenAICompatibleProvider)
-    assert isinstance(
-        build_provider(ProviderConfig(provider="anthropic")), AnthropicProvider
-    )
+    assert isinstance(build_provider(ProviderConfig(provider="anthropic")), AnthropicProvider)
     assert isinstance(build_provider(ProviderConfig(provider="google")), GoogleProvider)
     with pytest.raises(ProviderConfigurationError, match="must be one of"):
         build_provider(ProviderConfig(provider="mystery"))
@@ -94,9 +90,7 @@ def test_anthropic_sends_its_own_headers_and_body(monkeypatch):
 
 
 def test_anthropic_requires_a_key():
-    provider = AnthropicProvider(
-        ProviderConfig(provider="anthropic", api_key="", model="claude")
-    )
+    provider = AnthropicProvider(ProviderConfig(provider="anthropic", api_key="", model="claude"))
     with pytest.raises(ProviderConfigurationError, match="requires an API key"):
         provider("hi")
 
@@ -125,9 +119,7 @@ def test_anthropic_streams_text_deltas(monkeypatch):
 def test_anthropic_error_body_is_not_forwarded(monkeypatch):
     _capture(
         monkeypatch,
-        json.dumps(
-            {"type": "error", "error": {"message": "anthropic-key expired"}}
-        ).encode(),
+        json.dumps({"type": "error", "error": {"message": "anthropic-key expired"}}).encode(),
     )
     provider = AnthropicProvider(
         ProviderConfig(
@@ -169,10 +161,7 @@ def test_google_uses_a_header_for_the_key_and_skips_thoughts(monkeypatch):
         )
     )
     assert provider("prompt") == "answer"
-    assert (
-        seen["url"]
-        == "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash"
-    )
+    assert seen["url"] == "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash"
     assert "google-key" not in seen["url"]
     assert seen["headers"]["x-goog-api-key"] == "google-key"
     assert "systemInstruction" in seen["payload"]
@@ -199,9 +188,7 @@ def test_google_streams_from_the_stream_endpoint(monkeypatch):
 
 
 def test_google_requires_a_key():
-    provider = GoogleProvider(
-        ProviderConfig(provider="google", model="gemini-2.5-flash", api_key="")
-    )
+    provider = GoogleProvider(ProviderConfig(provider="google", model="gemini-2.5-flash", api_key=""))
     with pytest.raises(ProviderConfigurationError, match="requires an API key"):
         provider("hi")
 
@@ -214,7 +201,4 @@ def test_google_endpoint_tolerates_a_full_pasted_url():
             model="gemini-2.5-flash",
         )
     )
-    assert (
-        provider.endpoint
-        == "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash"
-    )
+    assert provider.endpoint == "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash"

@@ -19,9 +19,22 @@ class LanguageDetector:
     def is_code(self, file_path):
         lang = self.detect(file_path)
         code_languages = {
-            "python", "javascript", "typescript", "go", "rust",
-            "java", "kotlin", "swift", "c", "cpp", "csharp",
-            "ruby", "php", "lua", "r", "shell",
+            "python",
+            "javascript",
+            "typescript",
+            "go",
+            "rust",
+            "java",
+            "kotlin",
+            "swift",
+            "c",
+            "cpp",
+            "csharp",
+            "ruby",
+            "php",
+            "lua",
+            "r",
+            "shell",
         }
         return lang in code_languages
 

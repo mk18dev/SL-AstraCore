@@ -17,6 +17,7 @@ from astra.models.graph_node import GraphNode, NodeType
 
 class MockKnowledgeGraph:
     """Mock KG for ranking tests."""
+
     def __init__(self):
         self.edges = []
         self.nodes = []
@@ -60,9 +61,7 @@ def test_ranking_order():
     kg = MockKnowledgeGraph()
     for i, conf in enumerate([0.9, 0.5, 0.1]):
         node_id = f"n{i}"
-        kg.node_index[node_id] = GraphNode(
-            id=node_id, node_type=NodeType.FILE, confidence=conf
-        )
+        kg.node_index[node_id] = GraphNode(id=node_id, node_type=NodeType.FILE, confidence=conf)
     ranking = Ranking(kg)
     ranked = ranking.rank(list(kg.node_index.keys()))
     assert ranked[0][1] >= ranked[1][1] >= ranked[2][1]
@@ -71,12 +70,8 @@ def test_ranking_order():
 def test_ranking_task_type_weights():
     """Ranking applies task-type specific weights."""
     kg = MockKnowledgeGraph()
-    kg.node_index["func1"] = GraphNode(
-        id="func1", node_type=NodeType.FUNCTION, confidence=0.8
-    )
-    kg.node_index["class1"] = GraphNode(
-        id="class1", node_type=NodeType.CLASS, confidence=0.8
-    )
+    kg.node_index["func1"] = GraphNode(id="func1", node_type=NodeType.FUNCTION, confidence=0.8)
+    kg.node_index["class1"] = GraphNode(id="class1", node_type=NodeType.CLASS, confidence=0.8)
     ranking = Ranking(kg)
     scored = ranking.rank(["func1", "class1"])
     assert len(scored) == 2
@@ -96,11 +91,9 @@ def test_context_engine_runs():
     assert budget.used > 0
 
 
-
 def test_token_estimate_handles_non_ascii_text_conservatively():
     assert TokenBudget.estimate("سلام") == 4
     assert TokenBudget.estimate("a" * 100) == 34
-
 
 
 def test_hard_budget_drops_oversized_seed_and_keeps_later_fitting_nodes():
@@ -136,7 +129,6 @@ def test_hard_budget_drops_oversized_seed_and_keeps_later_fitting_nodes():
 
     assert pack.token_estimate <= 10
     assert [node["id"] for node in pack.relevant_nodes] == ["small", "small2"]
-
 
 
 def test_the_hard_budget_keeps_the_most_relevant_non_seed_nodes():

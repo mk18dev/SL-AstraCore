@@ -108,6 +108,7 @@ def test_generated_files_are_recognised():
     assert dashboard_app._is_generated(Node("file:C:/repo/tests/vendor/axe.js", "axe.js"))
     assert not dashboard_app._is_generated(Node("file:/a/astra/models.py", "models.py"))
 
+
 def test_a_convention_node_does_not_seed_the_sample():
     """`naming:snake_case` links to every function that follows it, so it
     out-degrees the files it describes."""

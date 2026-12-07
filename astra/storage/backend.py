@@ -18,9 +18,9 @@ class StorageBackend(Protocol):
 
     # Edge CRUD
     def add_edge(self, edge: IREdge) -> None: ...
-    def get_edges(self, from_node: Optional[str] = None,
-                  to_node: Optional[str] = None,
-                  edge_type: Optional[EdgeType] = None) -> Sequence[IREdge]: ...
+    def get_edges(
+        self, from_node: Optional[str] = None, to_node: Optional[str] = None, edge_type: Optional[EdgeType] = None
+    ) -> Sequence[IREdge]: ...
     def delete_edge(self, from_node: str, to_node: str, edge_type: object) -> None: ...
     def get_all_edges(self) -> Sequence[IREdge]: ...
 
@@ -45,10 +45,13 @@ class StorageBackend(Protocol):
 
 class _TransactionCtx:
     """Context manager for atomic storage transactions."""
+
     def __enter__(self) -> "_TransactionCtx":
         return self
+
     def __exit__(self, *args: Any) -> None:
         return None
+
     def rollback(self) -> None:
         return None
 
@@ -63,10 +66,12 @@ class StorageProvider:
     def create(self) -> StorageBackend:
         if self._backend_name == "duckdb":
             from astra.storage.duckdb_backend import DuckDBBackend
+
             backend_obj: StorageBackend = DuckDBBackend(self._db_path)
             return backend_obj
         if self._backend_name == "sqlite":
             from astra.storage.sqlite_backend import SQLiteBackend
+
             backend_obj = SQLiteBackend(self._db_path)
             return backend_obj
         raise ValueError(f"Unknown backend: {self._backend_name}")

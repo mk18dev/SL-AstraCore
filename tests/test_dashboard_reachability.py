@@ -58,14 +58,8 @@ INDIRECT = {"/api/status"}
 def test_every_api_endpoint_is_reachable_from_the_page():
     """No endpoint should be served, tested and unreachable from the UI."""
     reachable = referenced_paths() | INDIRECT
-    unreachable = [
-        path for path in sorted(served_routes())
-        if shape(path) not in reachable
-    ]
-    assert not unreachable, (
-        "served but no call site references them: "
-        + ", ".join(unreachable)
-    )
+    unreachable = [path for path in sorted(served_routes()) if shape(path) not in reachable]
+    assert not unreachable, "served but no call site references them: " + ", ".join(unreachable)
 
 
 def has_attr(name: str, value: str) -> bool:
@@ -75,25 +69,17 @@ def has_attr(name: str, value: str) -> bool:
     ``id="x"`` in plain markup or as ``id:`x``` in the jsx call. Both are the
     same shipped attribute; only the spelling differs.
     """
-    return bool(
-        re.search(rf"\b{name}\s*[=:]\s*[\"'`]{re.escape(value)}[\"'`]", HTML)
-    )
+    return bool(re.search(rf"\b{name}\s*[=:]\s*[\"'`]{re.escape(value)}[\"'`]", HTML))
 
 
 def test_the_patch_apply_button_is_wired():
     """It was disabled with a title that admitted nothing could enable it."""
     assert has_attr("id", "patchApplyBtn"), "the apply button is gone"
     frontend = (REPO / "web" / "src" / "controllers.js").read_text(encoding="utf-8")
-    assert "applyDisabled: false" in frontend, (
-        "analysis never enables the apply button, so the panel is read-only"
-    )
-    assert "if (!p.analysis || !p.analyzed)" in frontend, (
-        "apply no longer requires a fresh analysis"
-    )
+    assert "applyDisabled: false" in frontend, "analysis never enables the apply button, so the panel is read-only"
+    assert "if (!p.analysis || !p.analyzed)" in frontend, "apply no longer requires a fresh analysis"
     assert "/api/patch/apply" in frontend
-    assert 'disabled title="Compose old_text/new_text first"' not in HTML, (
-        "the dead placeholder is still there"
-    )
+    assert 'disabled title="Compose old_text/new_text first"' not in HTML, "the dead placeholder is still there"
 
 
 def test_the_patch_panel_offers_the_textareas_apply_needs():
@@ -104,9 +90,7 @@ def test_the_patch_panel_offers_the_textareas_apply_needs():
 def test_the_agent_proposal_panel_exists_and_calls_the_endpoint():
     assert has_attr("id", "agentReply")
     assert has_attr("id", "agentResult")
-    assert "/api/agent/propose" in HTML, (
-        "the endpoint is served but the page never calls it"
-    )
+    assert "/api/agent/propose" in HTML, "the endpoint is served but the page never calls it"
 
 
 def test_the_agent_panel_says_it_writes_nothing():
@@ -136,17 +120,14 @@ def test_every_element_exists_for_every_id_the_code_asks_for():
     for path in [*SRC.glob("*.js"), *SRC.glob("*.jsx")]:
         if path.name.endswith(".test.js") or path.name.endswith(".test.jsx"):
             continue
-        looked_up |= set(
-            re.findall(r'byId\(\s*"([A-Za-z][A-Za-z0-9]*)"', path.read_text(encoding="utf-8"))
-        )
+        looked_up |= set(re.findall(r'byId\(\s*"([A-Za-z][A-Za-z0-9]*)"', path.read_text(encoding="utf-8")))
     assert looked_up, "the React source no longer resolves anything by id"
     assert "getElementById" in HTML, "the DOM adapter is missing from the built page"
     for element in sorted(looked_up):
         assert has_attr("id", element), f"byId('{element}') has no element in the page"
 
 
-@pytest.mark.parametrize("endpoint", ["/api/patch/analyze", "/api/patch/apply",
-                                      "/api/agent/propose"])
+@pytest.mark.parametrize("endpoint", ["/api/patch/analyze", "/api/patch/apply", "/api/agent/propose"])
 def test_the_newly_reachable_endpoints_answer(endpoint):
     """Wiring a control to an endpoint that errors is worse than not wiring it."""
     logging.disable(logging.CRITICAL)
@@ -154,6 +135,6 @@ def test_the_newly_reachable_endpoints_answer(endpoint):
 
     TestClient(da.app)
     if endpoint in served_routes():
-        assert endpoint in da.app.routes or any(
-            getattr(r, "path", "") == endpoint for r in da.app.routes
-        ), f"{endpoint} is called by the page but not served"
+        assert endpoint in da.app.routes or any(getattr(r, "path", "") == endpoint for r in da.app.routes), (
+            f"{endpoint} is called by the page but not served"
+        )

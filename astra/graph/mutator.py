@@ -8,6 +8,7 @@ from astra.ir.models import IRNode, IREdge
 @dataclass(frozen=True)
 class GraphMutationResult:
     """Result of applying a mutation to the graph."""
+
     added_nodes: int = 0
     updated_nodes: int = 0
     removed_nodes: int = 0
@@ -47,25 +48,17 @@ class GraphMutator:
         edges_to = self._storage.get_edges(to_node=node_id)
         # A self-loop appears in both directions; count/delete it once.
         seen = {(e.from_node, e.to_node, e.type) for e in edges_from}
-        edges_to_remove = list(edges_from) + [
-            e for e in edges_to if (e.from_node, e.to_node, e.type) not in seen
-        ]
+        edges_to_remove = list(edges_from) + [e for e in edges_to if (e.from_node, e.to_node, e.type) not in seen]
 
         self._storage.delete_node(node_id)
 
-        return GraphMutationResult(
-            removed_nodes=1,
-            removed_edges=len(edges_to_remove)
-        )
+        return GraphMutationResult(removed_nodes=1, removed_edges=len(edges_to_remove))
 
     def apply_edge_upsert(self, edge: IREdge) -> GraphMutationResult:
         """Add or update an edge deterministically."""
         existing_edges = self._storage.get_edges(from_node=edge.from_node, to_node=edge.to_node)
 
-        matching = [
-            e for e in existing_edges
-            if e.type == edge.type
-        ]
+        matching = [e for e in existing_edges if e.type == edge.type]
 
         if not matching:
             self._storage.add_edge(edge)
@@ -165,6 +158,7 @@ def compute_edge_diff(
     new_edges: list[IREdge],
 ) -> tuple[list[IREdge], list[tuple[str, str, object]]]:
     """Compute edge diff: (edges_to_upsert, edges_to_delete)."""
+
     def edge_key(e: IREdge) -> tuple[str, str, object]:
         return (e.from_node, e.to_node, e.type)
 

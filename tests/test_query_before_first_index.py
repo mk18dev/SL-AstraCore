@@ -17,9 +17,7 @@ def _repo(path: Path, files: int = 30) -> None:
     for i in range(files):
         directory = path / f"pkg{i // 10}"
         directory.mkdir(exist_ok=True)
-        (directory / f"mod{i}.py").write_text(
-            f"def handler_{i}():\n    return {i}\n", encoding="utf-8"
-        )
+        (directory / f"mod{i}.py").write_text(f"def handler_{i}():\n    return {i}\n", encoding="utf-8")
 
 
 def test_querying_a_freshly_registered_repo_indexes_it(tmp_path):
@@ -30,9 +28,7 @@ def test_querying_a_freshly_registered_repo_indexes_it(tmp_path):
     orchestrator.register_repo(str(tmp_path))
     assert orchestrator.get_repo(str(tmp_path)).status.value == "registered"
 
-    pack = orchestrator.query_context(
-        str(tmp_path), seed_node_ids=[], query_intent="handler", max_tokens=4000
-    )
+    pack = orchestrator.query_context(str(tmp_path), seed_node_ids=[], query_intent="handler", max_tokens=4000)
 
     assert pack.nodes, "the query returned nothing"
     assert orchestrator.get_repo(str(tmp_path)).status.value == "active"
@@ -52,9 +48,7 @@ def test_a_query_racing_a_first_index_never_raises(tmp_path):
 
     def query() -> None:
         try:
-            orchestrator.query_context(
-                str(tmp_path), seed_node_ids=[], query_intent="handler", max_tokens=4000
-            )
+            orchestrator.query_context(str(tmp_path), seed_node_ids=[], query_intent="handler", max_tokens=4000)
             outcomes.append("queried")
         except Exception as exc:  # noqa: BLE001 - the point is that it must not raise
             outcomes.append(f"failed: {type(exc).__name__}: {exc}")
@@ -76,9 +70,7 @@ def test_a_query_on_an_unindexed_repo_is_not_silently_empty(tmp_path):
 
     orchestrator = RuntimeOrchestrator()
     orchestrator.register_repo(str(tmp_path))
-    pack = orchestrator.query_context(
-        str(tmp_path), seed_node_ids=[], query_intent="handler", max_tokens=8000
-    )
+    pack = orchestrator.query_context(str(tmp_path), seed_node_ids=[], query_intent="handler", max_tokens=8000)
 
     names = {node.name for node in pack.nodes}
     assert any(name.endswith(".py") for name in names), f"no files in the pack: {names}"

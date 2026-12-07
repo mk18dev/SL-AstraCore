@@ -17,8 +17,7 @@ from astra.resolver import import_resolver as ir
 
 
 def _dep(target, level=0, line=1, source="src/main.py"):
-    return IRDependency(source_file=source, target_module=target, kind="import",
-                        line=line, level=level)
+    return IRDependency(source_file=source, target_module=target, kind="import", line=line, level=level)
 
 
 def _result(path, deps=(), language="python"):
@@ -28,6 +27,7 @@ def _result(path, deps=(), language="python"):
 
 
 # ── results without a file node ───────────────────────────────────────────
+
 
 def test_a_result_without_a_file_node_is_skipped():
     empty = IRFileParseResult(language="unknown", dependencies=())
@@ -46,6 +46,7 @@ def test_a_result_without_a_file_node_contributes_no_imports():
 
 
 # ── common root ───────────────────────────────────────────────────────────
+
 
 def test_a_common_path_that_cannot_be_computed_is_not_a_root(monkeypatch):
     def boom(_paths):
@@ -87,6 +88,7 @@ def test_one_absolute_path_is_not_enough_for_a_root(tmp_path):
 
 # ── relativize ────────────────────────────────────────────────────────────
 
+
 def test_a_path_outside_the_prefix_is_returned_unchanged(tmp_path):
     prefix = tmp_path / "repo"
     elsewhere = (tmp_path / "other" / "m.py").as_posix()
@@ -99,6 +101,7 @@ def test_a_relative_path_passes_through(tmp_path):
 
 # ── resolved by exact path ────────────────────────────────────────────────
 
+
 def test_an_import_that_names_a_parsed_file_resolves_to_it():
     files = {"src/util.py": "src/util.py"}
     resolved = ir._resolve_one_import(_dep("src/util.py"), "src/main.py", {}, files)
@@ -106,6 +109,7 @@ def test_an_import_that_names_a_parsed_file_resolves_to_it():
 
 
 # ── python relative climbing above the repo ───────────────────────────────
+
 
 def test_a_relative_import_cannot_climb_above_the_repository():
     dep = _dep("....too", level=5, source="main.py")
@@ -132,27 +136,22 @@ def test_a_relative_module_with_no_unique_candidate_is_unresolved():
 
 # ── JS ────────────────────────────────────────────────────────────────────
 
+
 def test_an_unresolvable_js_import_has_no_edge():
-    resolved, edges = ir.resolve_imports_into_edges(
-        [_result("src/app.js", [_dep("./missing")], language="javascript")]
-    )
+    resolved, edges = ir.resolve_imports_into_edges([_result("src/app.js", [_dep("./missing")], language="javascript")])
     assert edges == ()
     assert resolved == {"./missing": ""}
 
 
 def test_a_js_index_file_is_found():
     files = {"src/components/index.ts": "src/components/index.ts"}
-    assert ir._resolve_js_relative("./components", "src", files) == (
-        "src/components/index.ts"
-    )
+    assert ir._resolve_js_relative("./components", "src", files) == ("src/components/index.ts")
 
 
 def test_an_ambiguous_bare_module_is_left_to_the_relative_check():
     modules = {"helpers": {"a/helpers.py", "b/helpers.py"}}
     files = {"a/helpers.py": "a/helpers.py"}
-    assert ir._resolve_one_import(_dep("helpers"), "a/main.py", modules, files) == (
-        "a/helpers.py"
-    )
+    assert ir._resolve_one_import(_dep("helpers"), "a/main.py", modules, files) == ("a/helpers.py")
 
 
 def test_a_package_import_resolves_through_the_init_file():

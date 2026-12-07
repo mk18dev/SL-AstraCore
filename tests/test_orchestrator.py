@@ -4,6 +4,7 @@
 Verifies repo registration, indexing lifecycle, context query orchestration,
 and idempotent re-indexing on a synthetic in-memory project.
 """
+
 from __future__ import annotations
 
 import os
@@ -18,24 +19,24 @@ from astra.runtime.models import RepoStatus
 from astra.runtime.orchestrator import RuntimeOrchestrator
 
 
-MAIN_PY = '''
+MAIN_PY = """
 from src.handlers import create_router
 from src.models import Item
 
 app = create_router()
-'''
+"""
 
-HANDLERS_PY = '''
+HANDLERS_PY = """
 from src.models import Item
 
 def create_router():
     return None
-'''
+"""
 
-MODELS_PY = '''
+MODELS_PY = """
 class Item:
     name: str
-'''
+"""
 
 
 def _make_temp_repo() -> str:
@@ -148,9 +149,7 @@ def test_query_without_indexing_indexes_first():
 def test_querying_an_unregistered_repo_still_raises():
     """Indexing on demand must not paper over a path that was never registered."""
     with pytest.raises(ValueError, match="not registered"):
-        RuntimeOrchestrator().query_context(
-            _make_temp_repo() + "-never-registered", seed_node_ids=[]
-        )
+        RuntimeOrchestrator().query_context(_make_temp_repo() + "-never-registered", seed_node_ids=[])
 
 
 def test_list_repos():
@@ -177,6 +176,7 @@ def test_index_nonexistent_path_fails_not_active():
     runtime = RuntimeOrchestrator(parser_registry=registry)
     record = runtime.register_repo(repo_path)
     import shutil
+
     shutil.rmtree(repo_path)
 
     record = runtime.index_repo(record.root_path)
@@ -233,7 +233,6 @@ def test_gitignore_rules_skip_files(tmp_path):
     assert not any("generated" in f or "vendor" in f for f in names)
 
 
-
 def test_astraignore_and_shared_wildcard_rules_skip_files(tmp_path):
     (tmp_path / "src").mkdir()
     (tmp_path / "src" / "keep.py").write_text(MODELS_PY)
@@ -254,7 +253,6 @@ def test_astraignore_and_shared_wildcard_rules_skip_files(tmp_path):
     assert not any(name.endswith("private.secret") for name in names)
 
 
-
 def test_context_graph_cache_invalidates_when_import_target_changes(tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
@@ -262,9 +260,7 @@ def test_context_graph_cache_invalidates_when_import_target_changes(tmp_path):
     (repo / "b.py").write_text("def target():\n    return 1\n", encoding="utf-8")
     (repo / "c.py").write_text("def target():\n    return 2\n", encoding="utf-8")
 
-    runtime = RuntimeOrchestrator(
-        metadata_db_path=str(tmp_path / "state" / "runtime.db")
-    )
+    runtime = RuntimeOrchestrator(metadata_db_path=str(tmp_path / "state" / "runtime.db"))
     runtime.register_repo(str(repo))
     first_record = runtime.index_repo(str(repo))
     first_last_indexed = first_record.last_indexed
@@ -307,20 +303,15 @@ def test_context_graph_cache_invalidates_when_import_target_changes(tmp_path):
     )
 
 
-
 def test_seeded_context_pack_includes_source_and_obeys_budget(tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
     source = repo / "main.py"
     source.write_text(
-        "def target():\n    return 42\n\n" + "\n".join(
-            f"VALUE_{index} = {index}" for index in range(100)
-        ),
+        "def target():\n    return 42\n\n" + "\n".join(f"VALUE_{index} = {index}" for index in range(100)),
         encoding="utf-8",
     )
-    runtime = RuntimeOrchestrator(
-        metadata_db_path=str(tmp_path / "state" / "runtime.db")
-    )
+    runtime = RuntimeOrchestrator(metadata_db_path=str(tmp_path / "state" / "runtime.db"))
     runtime.register_repo(str(repo))
     runtime.index_repo(str(repo))
 

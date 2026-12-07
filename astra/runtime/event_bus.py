@@ -67,7 +67,7 @@ class EventBus:
             return events, cursor
         if index == cursor:
             return [], cursor
-        return events[index - window_start:], cursor
+        return events[index - window_start :], cursor
 
     def flush(self) -> None:
         self._event_log.clear()

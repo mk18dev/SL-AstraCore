@@ -17,23 +17,31 @@ def _build_test_graph():
     storage.connect()
     mutator = GraphMutator(storage)
 
-    n1 = IRNode(id="file:src/main.py", type=NodeType.FILE, name="main.py", source="parser",
-                metadata={"language": "python"})
-    n2 = IRNode(id="file:src/utils.py", type=NodeType.FILE, name="utils.py", source="parser",
-                metadata={"language": "python"})
-    n3 = IRNode(id="file:src/handlers.py", type=NodeType.FILE, name="handlers.py", source="parser",
-                metadata={"language": "python"})
+    n1 = IRNode(
+        id="file:src/main.py", type=NodeType.FILE, name="main.py", source="parser", metadata={"language": "python"}
+    )
+    n2 = IRNode(
+        id="file:src/utils.py", type=NodeType.FILE, name="utils.py", source="parser", metadata={"language": "python"}
+    )
+    n3 = IRNode(
+        id="file:src/handlers.py",
+        type=NodeType.FILE,
+        name="handlers.py",
+        source="parser",
+        metadata={"language": "python"},
+    )
 
     mutator.apply_node_upsert(n1)
     mutator.apply_node_upsert(n2)
     mutator.apply_node_upsert(n3)
 
-    mutator.apply_edge_upsert(IREdge(from_node="file:src/main.py", to_node="file:src/utils.py",
-                                      type=EdgeType.IMPORTS))
-    mutator.apply_edge_upsert(IREdge(from_node="file:src/main.py", to_node="file:src/handlers.py",
-                                      type=EdgeType.IMPORTS))
-    mutator.apply_edge_upsert(IREdge(from_node="file:src/handlers.py", to_node="file:src/utils.py",
-                                      type=EdgeType.IMPORTS))
+    mutator.apply_edge_upsert(IREdge(from_node="file:src/main.py", to_node="file:src/utils.py", type=EdgeType.IMPORTS))
+    mutator.apply_edge_upsert(
+        IREdge(from_node="file:src/main.py", to_node="file:src/handlers.py", type=EdgeType.IMPORTS)
+    )
+    mutator.apply_edge_upsert(
+        IREdge(from_node="file:src/handlers.py", to_node="file:src/utils.py", type=EdgeType.IMPORTS)
+    )
 
     return storage, db_path
 

@@ -141,7 +141,10 @@ def indexed(tmp_path_factory):
 
 def _ranked_files(orchestrator, root, query: str) -> list[str]:
     pack = orchestrator.query_context(
-        str(root), seed_node_ids=[], query_intent=query, max_tokens=8000,
+        str(root),
+        seed_node_ids=[],
+        query_intent=query,
+        max_tokens=8000,
     )
     base = Path(root).resolve()
     files: list[str] = []
@@ -164,9 +167,7 @@ def test_each_question_finds_its_file(indexed, query):
     files = _ranked_files(orchestrator, root, query)
 
     assert files, f"no files returned for {query!r}"
-    assert GOLD[query] in files[:3], (
-        f"{query!r} should surface {GOLD[query]} in the top three, got {files[:5]}"
-    )
+    assert GOLD[query] in files[:3], f"{query!r} should surface {GOLD[query]} in the top three, got {files[:5]}"
 
 
 def test_aggregate_retrieval_quality(indexed):
@@ -182,10 +183,7 @@ def test_aggregate_retrieval_quality(indexed):
 
     mrr = sum(reciprocal_ranks) / len(reciprocal_ranks)
     top_one_rate = top_one / len(GOLD)
-    print(
-        f"\n[retrieval] MRR={mrr:.3f} top1={top_one_rate:.3f} "
-        f"n={len(GOLD)}"
-    )
+    print(f"\n[retrieval] MRR={mrr:.3f} top1={top_one_rate:.3f} n={len(GOLD)}")
 
     # Measured on this corpus: MRR 0.94, top-1 0.89. The gate sits below that
     # so a small ranking tweak does not fail for noise, while a real regression

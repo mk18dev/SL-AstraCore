@@ -69,11 +69,7 @@ class TokenBudget:
         # Resolve the counter once: the first tiktoken encoding load is slow
         # and reserve() runs for every node in the pack.
         self._exact = exact_counter(model)
-        self._counter_name = (
-            f"tiktoken:{self._exact.name}"
-            if self._exact is not None
-            else HEURISTIC_COUNTER_NAME
-        )
+        self._counter_name = f"tiktoken:{self._exact.name}" if self._exact is not None else HEURISTIC_COUNTER_NAME
 
     @property
     def budget(self):
@@ -104,12 +100,8 @@ class TokenBudget:
             return 1
         ascii_chars = sum(1 for char in text if ord(char) < 128)
         non_ascii_bytes = len(text.encode("utf-8")) - ascii_chars
-        ascii_tokens = (
-            ascii_chars + AVG_CHARS_PER_TOKEN - 1
-        ) // AVG_CHARS_PER_TOKEN
-        non_ascii_tokens = (
-            non_ascii_bytes + AVG_BYTES_PER_NON_ASCII_TOKEN - 1
-        ) // AVG_BYTES_PER_NON_ASCII_TOKEN
+        ascii_tokens = (ascii_chars + AVG_CHARS_PER_TOKEN - 1) // AVG_CHARS_PER_TOKEN
+        non_ascii_tokens = (non_ascii_bytes + AVG_BYTES_PER_NON_ASCII_TOKEN - 1) // AVG_BYTES_PER_NON_ASCII_TOKEN
         return max(1, ascii_tokens + non_ascii_tokens)
 
     def reserve(self, _node_id, text, force=False):

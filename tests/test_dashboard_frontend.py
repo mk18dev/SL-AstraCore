@@ -25,9 +25,7 @@ def _read(name: str) -> str:
 
 
 APP = "\n".join(
-    path.read_text(encoding="utf-8")
-    for path in sorted(SRC.glob("*.jsx"))
-    if not path.name.endswith(".test.jsx")
+    path.read_text(encoding="utf-8") for path in sorted(SRC.glob("*.jsx")) if not path.name.endswith(".test.jsx")
 )
 CONTROLLERS = _read("controllers.js")
 CHART = _read("chart.js")
@@ -143,7 +141,7 @@ def test_no_raw_html_injection():
 
 def test_canvas_is_keyboard_reachable():
     """The chart was a bare canvas: no focus, no role, no keyboard control."""
-    assert "id=\"gCanvas\"" in APP
+    assert 'id="gCanvas"' in APP
     assert "tabIndex={0}" in APP
     assert 'role="img"' in APP
     assert "aria-label" in APP
@@ -258,8 +256,11 @@ def test_every_icon_use_resolves_to_a_symbol_in_the_inline_sprite():
     assert 'aria-hidden="true"' in sprite
 
     used = set(re.findall(r'name="(i-[a-z-]+)"', APP))
-    used |= {f"i-{slug}" for slug in re.findall(r'Icon name=\{`i-\$\{slug\}`\}', APP) for slug in
-             ["context", "monitor", "patch", "proposal", "runtime", "telemetry", "signals"]}
+    used |= {
+        f"i-{slug}"
+        for slug in re.findall(r"Icon name=\{`i-\$\{slug\}`\}", APP)
+        for slug in ["context", "monitor", "patch", "proposal", "runtime", "telemetry", "signals"]
+    }
     used |= set(re.findall(r'Icon name="(i-[a-z-]+)"', APP))
     assert len(used) >= 20, used
     assert used <= symbols, sorted(used - symbols)

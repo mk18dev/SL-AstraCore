@@ -19,9 +19,11 @@ def _edges(db_path):
     storage.connect()
     try:
         return {
-            (e.from_node.replace("\\", "/").rsplit("/", 1)[-1],
-             e.to_node.replace("\\", "/").rsplit("/", 1)[-1],
-             e.type.name)
+            (
+                e.from_node.replace("\\", "/").rsplit("/", 1)[-1],
+                e.to_node.replace("\\", "/").rsplit("/", 1)[-1],
+                e.type.name,
+            )
             for e in storage.get_all_edges()
         }
     finally:
@@ -82,7 +84,6 @@ def test_deleting_a_file_cascades_to_its_edges(indexed):
     orch.index_repo(str(repo))
     edges = _edges(record.db_path)
     assert not any(to == "b.py" for _f, to, _t in edges), f"edges to a deleted file survived: {edges}"
-
 
 
 def test_incremental_manifest_survives_runtime_restart(tmp_path):

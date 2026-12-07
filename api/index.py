@@ -43,9 +43,7 @@ def _bootstrap_repository() -> None:
         existing = _orchestrator.list_repos()
         if existing and existing[0].status.value == "active":
             return
-        record = _orchestrator.register_repo(
-            _APP_ROOT, name=_DISPLAY_NAME, backend=_STORAGE_BACKEND
-        )
+        record = _orchestrator.register_repo(_APP_ROOT, name=_DISPLAY_NAME, backend=_STORAGE_BACKEND)
         if record.status.value != "active":
             _orchestrator.index_repo(_APP_ROOT)
     except Exception:  # noqa: BLE001 - a failed bootstrap must not 500 the page

@@ -25,9 +25,7 @@ def backend_name(request):
 
 @pytest.fixture
 def storage(backend_name, tmp_path):
-    provider = StorageProvider(
-        backend=backend_name, db_path=str(tmp_path / f"graph.{backend_name}")
-    )
+    provider = StorageProvider(backend=backend_name, db_path=str(tmp_path / f"graph.{backend_name}"))
     backend = provider.create()
     backend.connect()
     yield backend
@@ -35,9 +33,7 @@ def storage(backend_name, tmp_path):
 
 
 def test_an_unconnected_backend_refuses_to_hand_out_a_connection(backend_name, tmp_path):
-    provider = StorageProvider(
-        backend=backend_name, db_path=str(tmp_path / f"graph.{backend_name}")
-    )
+    provider = StorageProvider(backend=backend_name, db_path=str(tmp_path / f"graph.{backend_name}"))
     backend = provider.create()
     with pytest.raises(RuntimeError, match="not connected"):
         _ = backend.conn
@@ -45,11 +41,13 @@ def test_an_unconnected_backend_refuses_to_hand_out_a_connection(backend_name, t
 
 def test_edge_filters_narrow_by_each_column(storage):
     storage.add_nodes([_node("a"), _node("b"), _node("c")])
-    storage.add_edges([
-        IREdge(from_node="a", to_node="b", type=EdgeType.IMPORTS),
-        IREdge(from_node="a", to_node="c", type=EdgeType.REFERENCES),
-        IREdge(from_node="b", to_node="c", type=EdgeType.IMPORTS),
-    ])
+    storage.add_edges(
+        [
+            IREdge(from_node="a", to_node="b", type=EdgeType.IMPORTS),
+            IREdge(from_node="a", to_node="c", type=EdgeType.REFERENCES),
+            IREdge(from_node="b", to_node="c", type=EdgeType.IMPORTS),
+        ]
+    )
 
     assert len(storage.get_edges(from_node="a")) == 2
     assert len(storage.get_edges(to_node="c")) == 2

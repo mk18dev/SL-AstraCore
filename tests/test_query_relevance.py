@@ -18,9 +18,7 @@ def repo(tmp_path):
     (tmp_path / "indexer.py").write_text(
         "class Indexer:\n    def index_repository(self, root):\n        return 1\n", encoding="utf-8"
     )
-    (tmp_path / "context_builder.py").write_text(
-        "def build_context_pack(nodes):\n    return []\n", encoding="utf-8"
-    )
+    (tmp_path / "context_builder.py").write_text("def build_context_pack(nodes):\n    return []\n", encoding="utf-8")
     (tmp_path / "app.py").write_text(
         "from indexer import Indexer\n\ndef main():\n    return Indexer().index_repository('.')\n",
         encoding="utf-8",
@@ -69,7 +67,9 @@ def test_stemmed_query_finds_the_file(repo):
 
 def test_prose_query_is_not_empty(repo):
     orch = _orchestrator(repo)
-    pack = orch.query_context(str(repo), seed_node_ids=[], query_intent="how does context building work", max_tokens=4000)
+    pack = orch.query_context(
+        str(repo), seed_node_ids=[], query_intent="how does context building work", max_tokens=4000
+    )
     assert pack.nodes, "a prose question returned an empty pack"
     assert any("context_builder" in n.name.lower() for n in pack.nodes)
 

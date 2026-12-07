@@ -98,9 +98,7 @@ def test_a_file_outranks_a_symbol_that_shares_only_one_word():
     assert ranked[0][0] == module.id, "the file naming the query's words should lead"
 
     # Asked about the function itself, the function leads.
-    precise = _node(
-        "sym:resolve_imports_into_edges", "resolve_imports_into_edges", NodeType.FUNCTION
-    )
+    precise = _node("sym:resolve_imports_into_edges", "resolve_imports_into_edges", NodeType.FUNCTION)
     ranking2 = _ranking([precise, module])
     ranked2 = ranking2.rank([precise.id, module.id], terms=["resolve_imports_into_edges"])
     assert ranked2[0][0] == precise.id, "asking for the function by name should return it"

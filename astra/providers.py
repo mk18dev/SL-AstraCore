@@ -9,6 +9,7 @@ then owner-only file permissions) and the scheme actually used is reported, so
 Both a blocking completion and an incremental stream are supported; the
 dashboard uses the stream so a reader sees tokens as they arrive.
 """
+
 from __future__ import annotations
 
 import json
@@ -96,9 +97,7 @@ def validate_base_url(value: str) -> str:
         raise ProviderConfigurationError("base_url must be an absolute HTTP(S) URL")
     if parsed.username or parsed.password or parsed.query or parsed.fragment:
         raise ProviderConfigurationError("base_url cannot contain credentials, query, or fragment")
-    if parsed.scheme == "http" and parsed.hostname not in {
-        "localhost", "127.0.0.1", "::1"
-    }:
+    if parsed.scheme == "http" and parsed.hostname not in {"localhost", "127.0.0.1", "::1"}:
         raise ProviderConfigurationError("plain HTTP is allowed only for localhost providers")
     for suffix in (":generateContent", ":streamGenerateContent"):
         if value.endswith(suffix):
@@ -160,9 +159,7 @@ class ProviderConfigStore:
             api_key, scheme = _read_secret(raw.get("api_key"))
             config = ProviderConfig(
                 provider=str(raw.get("provider", "openai-compatible")),
-                base_url=validate_base_url(
-                    str(raw.get("base_url", "https://api.openai.com/v1"))
-                ),
+                base_url=validate_base_url(str(raw.get("base_url", "https://api.openai.com/v1"))),
                 model=str(raw.get("model", "gpt-4o-mini")).strip(),
                 api_key=api_key,
                 secret_scheme=scheme,
@@ -170,9 +167,7 @@ class ProviderConfigStore:
         except FileNotFoundError:
             config = ProviderConfig()
         except (OSError, json.JSONDecodeError, TypeError) as exc:
-            raise ProviderConfigurationError(
-                f"could not read provider settings: {exc}"
-            ) from exc
+            raise ProviderConfigurationError(f"could not read provider settings: {exc}") from exc
         except SecretError as exc:
             raise ProviderConfigurationError(str(exc)) from None
 
@@ -190,9 +185,7 @@ class ProviderConfigStore:
             scheme = SCHEME_ENVIRONMENT if api_key else SCHEME_PLAIN
         return ProviderConfig(
             provider=os.environ.get("ASTRA_PROVIDER", config.provider),
-            base_url=validate_base_url(
-                os.environ.get("ASTRA_BASE_URL", config.base_url)
-            ),
+            base_url=validate_base_url(os.environ.get("ASTRA_BASE_URL", config.base_url)),
             model=os.environ.get("ASTRA_MODEL", config.model).strip(),
             api_key=api_key,
             secret_scheme=scheme,
@@ -222,9 +215,7 @@ class ProviderConfigStore:
         clear_api_key: bool = False,
     ) -> ProviderConfig:
         if not isinstance(provider, str) or provider not in SUPPORTED_PROVIDERS:
-            raise ProviderConfigurationError(
-                "provider must be one of: " + ", ".join(SUPPORTED_PROVIDERS)
-            )
+            raise ProviderConfigurationError("provider must be one of: " + ", ".join(SUPPORTED_PROVIDERS))
         if not isinstance(model, str):
             raise ProviderConfigurationError("model must be a string")
         normalized_url = validate_base_url(base_url)
@@ -245,8 +236,10 @@ class ProviderConfigStore:
             current = ProviderConfig()
         if api_key is not None and not isinstance(api_key, str):
             raise ProviderConfigurationError("API key must be a string")
-        secret = "" if clear_api_key else (
-            current.api_key if api_key is None or api_key == "" else _normalize_api_key(api_key)
+        secret = (
+            ""
+            if clear_api_key
+            else (current.api_key if api_key is None or api_key == "" else _normalize_api_key(api_key))
         )
 
         if not secret:
@@ -266,9 +259,7 @@ class ProviderConfigStore:
         value: str,
     ) -> None:
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        fd, temporary = tempfile.mkstemp(
-            prefix=".providers-", suffix=".tmp", dir=str(self.path.parent)
-        )
+        fd, temporary = tempfile.mkstemp(prefix=".providers-", suffix=".tmp", dir=str(self.path.parent))
         try:
             with contextlib.suppress(OSError):
                 os.chmod(temporary, 0o600)
@@ -324,7 +315,6 @@ def _read_secret(raw: object) -> tuple[str, str]:
     return _normalize_api_key(unseal(scheme, value)), scheme
 
 
-
 _SYSTEM_PROMPT = (
     "You are a careful repository engineering assistant. "
     "Return only the requested JSON edit object. Never claim "
@@ -342,18 +332,14 @@ def _iter_sse(response: Iterable, ceiling: int) -> Iterator[dict]:
     """
     consumed = 0
     for raw_line in response:
-        line = (
-            raw_line.decode("utf-8", "replace")
-            if isinstance(raw_line, bytes)
-            else str(raw_line)
-        )
+        line = raw_line.decode("utf-8", "replace") if isinstance(raw_line, bytes) else str(raw_line)
         consumed += len(line)
         if consumed > ceiling:
             raise ProviderRequestError("provider stream exceeded 4 MiB")
         line = line.strip()
         if not line.startswith("data:"):
             continue
-        data = line[len("data:"):].strip()
+        data = line[len("data:") :].strip()
         if data == "[DONE]":
             break
         try:
@@ -364,7 +350,6 @@ def _iter_sse(response: Iterable, ceiling: int) -> Iterator[dict]:
             raise ProviderRequestError("provider reported an error mid-stream")
         if isinstance(event, dict):
             yield event
-
 
 
 class BaseProvider:
@@ -417,9 +402,7 @@ class BaseProvider:
         if not self.config.configured:
             raise ProviderConfigurationError("provider is not configured")
         if self.requires_key and not self.config.api_key:
-            raise ProviderConfigurationError(
-                f"{self.protocol} requires an API key"
-            )
+            raise ProviderConfigurationError(f"{self.protocol} requires an API key")
 
     def _request(self, prompt: str, *, stream: bool) -> Request:
         payload = self._payload(prompt, stream=stream)
@@ -443,14 +426,10 @@ class BaseProvider:
             # Do not forward provider response bodies: they can contain prompt
             # fragments or request metadata. Credentials are never logged.
             if 300 <= exc.code < 400:
-                raise ProviderRequestError(
-                    "provider attempted a redirect; refusing to forward the request"
-                ) from None
+                raise ProviderRequestError("provider attempted a redirect; refusing to forward the request") from None
             raise ProviderRequestError(f"provider returned HTTP {exc.code}") from None
         except (URLError, TimeoutError, OSError) as exc:
-            raise ProviderRequestError(
-                f"provider connection failed: {type(exc).__name__}"
-            ) from None
+            raise ProviderRequestError(f"provider connection failed: {type(exc).__name__}") from None
 
     def __call__(self, prompt: str) -> str:
         self._require_configured()
@@ -459,9 +438,7 @@ class BaseProvider:
             with self._open(request) as response:
                 raw = response.read(self.MAX_RESPONSE_BYTES + 1)
         except (URLError, TimeoutError, OSError) as exc:
-            raise ProviderRequestError(
-                f"provider connection failed: {type(exc).__name__}"
-            ) from None
+            raise ProviderRequestError(f"provider connection failed: {type(exc).__name__}") from None
         if len(raw) > self.MAX_RESPONSE_BYTES:
             raise ProviderRequestError("provider response exceeded 1 MiB")
         try:
@@ -520,9 +497,7 @@ class OpenAICompatibleProvider(BaseProvider):
         try:
             content = body["choices"][0]["message"]["content"]
         except (KeyError, IndexError, TypeError):
-            raise ProviderRequestError(
-                "provider response did not contain a chat completion"
-            ) from None
+            raise ProviderRequestError("provider response did not contain a chat completion") from None
         return content if isinstance(content, str) else ""
 
     def _stream_text(self, event: dict) -> str | None:
@@ -574,13 +549,9 @@ class AnthropicProvider(BaseProvider):
             raise ProviderRequestError("provider reported an error")
         blocks = body.get("content")
         if not isinstance(blocks, list):
-            raise ProviderRequestError(
-                "provider response did not contain a message"
-            )
+            raise ProviderRequestError("provider response did not contain a message")
         return "".join(
-            block.get("text", "")
-            for block in blocks
-            if isinstance(block, dict) and block.get("type") == "text"
+            block.get("text", "") for block in blocks if isinstance(block, dict) and block.get("type") == "text"
         )
 
     def _stream_text(self, event: dict) -> str | None:
@@ -631,16 +602,10 @@ class GoogleProvider(BaseProvider):
         try:
             parts = body["candidates"][0]["content"]["parts"]
         except (KeyError, IndexError, TypeError):
-            raise ProviderRequestError(
-                "provider response did not contain a candidate"
-            ) from None
+            raise ProviderRequestError("provider response did not contain a candidate") from None
         if not isinstance(parts, list):
             raise ProviderRequestError("provider response was malformed")
-        return "".join(
-            part.get("text", "")
-            for part in parts
-            if isinstance(part, dict) and not part.get("thought")
-        )
+        return "".join(part.get("text", "") for part in parts if isinstance(part, dict) and not part.get("thought"))
 
     def _stream_text(self, event: dict) -> str | None:
         try:
@@ -652,9 +617,7 @@ class GoogleProvider(BaseProvider):
         return "".join(
             part.get("text", "")
             for part in parts
-            if isinstance(part, dict)
-            and not part.get("thought")
-            and isinstance(part.get("text"), str)
+            if isinstance(part, dict) and not part.get("thought") and isinstance(part.get("text"), str)
         )
 
     def stream(self, prompt: str) -> Iterator[str]:
@@ -701,7 +664,5 @@ def build_provider(config: ProviderConfig, timeout: float = 90.0) -> BaseProvide
     """
     cls = _PROVIDER_CLASSES.get(config.provider)
     if cls is None:
-        raise ProviderConfigurationError(
-            "provider must be one of: " + ", ".join(SUPPORTED_PROVIDERS)
-        )
+        raise ProviderConfigurationError("provider must be one of: " + ", ".join(SUPPORTED_PROVIDERS))
     return cls(config, timeout)

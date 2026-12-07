@@ -18,8 +18,7 @@ import pytest
 from astra.runtime.orchestrator import RuntimeOrchestrator
 
 CASES = [
-    ("where are the scanner's ignore rules defined",
-     ["orchestrator.py", "ignore_engine.py", "repository_scanner.py"]),
+    ("where are the scanner's ignore rules defined", ["orchestrator.py", "ignore_engine.py", "repository_scanner.py"]),
     # The scanner's own file, when the question is about walking the repository.
     ("how does the scanner walk the repository", ["repository_scanner.py"]),
     ("which module creates the duckdb staging table", ["duckdb_backend.py"]),
@@ -28,8 +27,7 @@ CASES = [
     ("how is the event log trimmed", ["event_bus.py"]),
     ("where are the default config values", ["config.py"]),
     ("how does sqlite store graph nodes", ["sqlite_backend.py"]),
-    ("what resolves imports into edges",
-     ["resolve_imports_into_edges", "import_resolver.py"]),
+    ("what resolves imports into edges", ["resolve_imports_into_edges", "import_resolver.py"]),
     ("how is the token budget enforced", ["token_budget.py", "context_engine.py"]),
     ("what detects naming conflicts", ["conflict_enricher.py", "conflict.py"]),
     ("how does the scanner use gitignore", ["orchestrator.py", "repository_scanner.py"]),
@@ -66,21 +64,11 @@ def _build_probe_repo(root) -> None:
             "def create_staging_table(): ...\n"
         ),
         "storage/sqlite_backend.py": "SQLite storage backend.\ndef store_nodes(nodes): ...\n",
-        "context/ranking.py": (
-            "Relevance ranking for a context pack.\n"
-            "def score(node): return 0.0\n"
-        ),
-        "context/token_budget.py": (
-            "Token budgeting.\n"
-            "def enforce_token_budget(pack): return pack\n"
-        ),
+        "context/ranking.py": ("Relevance ranking for a context pack.\ndef score(node): return 0.0\n"),
+        "context/token_budget.py": ("Token budgeting.\ndef enforce_token_budget(pack): return pack\n"),
         "context/context_engine.py": "Builds a context pack.\ndef build_pack(): ...\n",
         "context/context_selector.py": "Selects relevant nodes.\ndef select(): ...\n",
-        "runtime/event_bus.py": (
-            "Event bus.\n"
-            "The log is trimmed to a maximum length.\n"
-            "class EventBus: ...\n"
-        ),
+        "runtime/event_bus.py": ("Event bus.\nThe log is trimmed to a maximum length.\nclass EventBus: ...\n"),
         "runtime/orchestrator.py": (
             "Runtime orchestrator.\n"
             "The scanner walks the repository and gitignore rules are applied.\n"
@@ -88,9 +76,7 @@ def _build_probe_repo(root) -> None:
         ),
         "runtime/models.py": "Runtime records.\nclass RepoRecord: ...\n",
         "scanner/repository_scanner.py": (
-            "Repository scanner.\n"
-            "Applies gitignore patterns when walking.\n"
-            "def scan(): ...\n"
+            "Repository scanner.\nApplies gitignore patterns when walking.\ndef scan(): ...\n"
         ),
         "scanner/ignore_engine.py": "Ignore rules, including gitignore.\ndef is_ignored(): ...\n",
         "graph/graph_engine.py": "Graph engine.\nclass DomainGraphEngine: ...\n",
@@ -100,12 +86,10 @@ def _build_probe_repo(root) -> None:
         "graph/query_engine.py": "Graph queries.\nclass GraphQueryEngine: ...\n",
         "models/repository.py": "Repository model.\nclass Repository: ...\n",
         "core/config.py": (
-            "Default configuration values.\n"
-            "DEFAULTS = {'worker_count': 1, 'hash_algorithm': 'sha256'}\n"
+            "Default configuration values.\nDEFAULTS = {'worker_count': 1, 'hash_algorithm': 'sha256'}\n"
         ),
         "resolver/import_resolver.py": (
-            "Resolves imports into graph edges.\n"
-            "def resolve_imports_into_edges(results): return []\n"
+            "Resolves imports into graph edges.\ndef resolve_imports_into_edges(results): return []\n"
         ),
     }
     for relative, body in files.items():
@@ -115,9 +99,7 @@ def _build_probe_repo(root) -> None:
 
     # The dashboard is a top-level module in the real tree, not under astra/.
     (root / "dashboard_app.py").write_text(
-        "FastAPI dashboard.\n"
-        "ASTRA_TOKEN guards every api call.\n"
-        "def require_token(request): ...\n",
+        "FastAPI dashboard.\nASTRA_TOKEN guards every api call.\ndef require_token(request): ...\n",
         encoding="utf-8",
     )
 
@@ -140,15 +122,11 @@ def _synthetic_repo(root) -> None:
         encoding="utf-8",
     )
     (root / "pkg" / "colours.py").write_text(
-        '"""Colour helpers."""\n\n'
-        "def rgb(hex_value):\n"
-        "    return tuple(bytes.fromhex(hex_value))\n",
+        '"""Colour helpers."""\n\ndef rgb(hex_value):\n    return tuple(bytes.fromhex(hex_value))\n',
         encoding="utf-8",
     )
     (root / "pkg" / "geometry.py").write_text(
-        '"""Geometry helpers."""\n\n'
-        "def area(width, height):\n"
-        "    return width * height\n",
+        '"""Geometry helpers."""\n\ndef area(width, height):\n    return width * height\n',
         encoding="utf-8",
     )
 
@@ -164,10 +142,7 @@ def test_the_right_file_leads_a_real_question(tmp_path):
     pack = orchestrator.query_context(
         str(tmp_path), seed_node_ids=[], query_intent="token budget enforcement", max_tokens=4000
     )
-    order = [
-        n.name
-        for n in sorted([n for n in pack.nodes if n.snippet], key=lambda n: -n.relevance_score)
-    ]
+    order = [n.name for n in sorted([n for n in pack.nodes if n.snippet], key=lambda n: -n.relevance_score)]
     assert "budgeting.py" in order, f"the file about budgets was not returned: {order[:5]}"
     assert order.index("budgeting.py") < 3, order[:5]
 
@@ -183,10 +158,7 @@ def test_a_second_question_lands_on_its_own_file(tmp_path):
     pack = orchestrator.query_context(
         str(tmp_path), seed_node_ids=[], query_intent="resolve imports into edges", max_tokens=4000
     )
-    order = [
-        n.name
-        for n in sorted([n for n in pack.nodes if n.snippet], key=lambda n: -n.relevance_score)
-    ]
+    order = [n.name for n in sorted([n for n in pack.nodes if n.snippet], key=lambda n: -n.relevance_score)]
     assert "resolving.py" in order, order[:5]
     assert order.index("resolving.py") < 3, order[:5]
 
@@ -199,13 +171,8 @@ def test_unrelated_files_do_not_lead_a_question(tmp_path):
     orchestrator.register_repo(str(tmp_path))
     orchestrator.index_repo(str(tmp_path))
 
-    pack = orchestrator.query_context(
-        str(tmp_path), seed_node_ids=[], query_intent="token budget", max_tokens=4000
-    )
-    order = [
-        n.name
-        for n in sorted([n for n in pack.nodes if n.snippet], key=lambda n: -n.relevance_score)
-    ]
+    pack = orchestrator.query_context(str(tmp_path), seed_node_ids=[], query_intent="token budget", max_tokens=4000)
+    order = [n.name for n in sorted([n for n in pack.nodes if n.snippet], key=lambda n: -n.relevance_score)]
     for decoy in ("colours.py", "geometry.py"):
         if decoy in order and "budgeting.py" in order:
             assert order.index(decoy) > order.index("budgeting.py"), (
@@ -223,22 +190,14 @@ def test_each_question_ranks_its_answer_near_the_top(question, acceptable, tmp_p
     result = orchestrator.index_repo(str(tmp_path))
     assert result.file_count > 0, "the probe repository indexed to nothing"
 
-    pack = orchestrator.query_context(
-        str(tmp_path), seed_node_ids=[], query_intent=question, max_tokens=4000
-    )
+    pack = orchestrator.query_context(str(tmp_path), seed_node_ids=[], query_intent=question, max_tokens=4000)
     # Ranked over nodes that carry source, because that is what an agent reads.
-    order = [
-        n.name
-        for n in sorted([n for n in pack.nodes if n.snippet], key=lambda n: -n.relevance_score)
-    ]
+    order = [n.name for n in sorted([n for n in pack.nodes if n.snippet], key=lambda n: -n.relevance_score)]
     rank = min(
         (order.index(name) + 1 for name in acceptable if name in order),
         default=999,
     )
-    assert rank <= 5, (
-        f"{question!r} ranked none of {acceptable} in the top five; "
-        f"it had {order[:5]}"
-    )
+    assert rank <= 5, f"{question!r} ranked none of {acceptable} in the top five; it had {order[:5]}"
 
 
 @pytest.fixture(scope="module")
@@ -276,9 +235,7 @@ def _indexed_file_names(orchestrator) -> set:
 
     record = orchestrator.get_repo(str(SELF))
     assert record is not None and record.db_path, "the repository has no index to read"
-    storage = StorageProvider(
-        backend=record.storage_backend, db_path=record.db_path
-    ).create()
+    storage = StorageProvider(backend=record.storage_backend, db_path=record.db_path).create()
     storage.connect()
     try:
         names = set()
@@ -302,9 +259,7 @@ def test_each_question_also_works_on_this_repository(question, acceptable, self_
     allowed to be the thing that fails. This variant records whether the
     answer is present at all, without pinning a rank.
     """
-    pack = self_index.query_context(
-        str(SELF), seed_node_ids=[], query_intent=question, max_tokens=4000
-    )
+    pack = self_index.query_context(str(SELF), seed_node_ids=[], query_intent=question, max_tokens=4000)
     names = {n.name for n in pack.nodes}
     assert names, f"{question!r} produced an empty pack on this repository"
     # At least one acceptable file, not all of them. A large module can be

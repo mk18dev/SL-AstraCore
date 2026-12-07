@@ -27,12 +27,17 @@ def a_repo(tmp_path, name="repo"):
 
 def record_for(root, status=RepoStatus.ACTIVE, db="graph.db"):
     return RepoRecord(
-        root_path=str(root), name=root.name, storage_backend="duckdb",
-        db_path=str(root / db), status=status, last_indexed="2026-01-01",
+        root_path=str(root),
+        name=root.name,
+        storage_backend="duckdb",
+        db_path=str(root / db),
+        status=status,
+        last_indexed="2026-01-01",
     )
 
 
 # ── a registry that cannot be opened ──────────────────────────────────────
+
 
 def test_a_broken_registry_does_not_stop_the_orchestrator(tmp_path, monkeypatch):
     def broken(_path):
@@ -59,6 +64,7 @@ def test_a_failing_upsert_is_only_a_warning(tmp_path, monkeypatch):
 
 
 # ── restore ───────────────────────────────────────────────────────────────
+
 
 def test_records_are_restored_in_a_new_process(tmp_path):
     root = a_repo(tmp_path)
@@ -99,6 +105,7 @@ def test_an_active_record_without_its_database_becomes_registered(tmp_path):
 
 # ── lookups ───────────────────────────────────────────────────────────────
 
+
 def test_an_unknown_repository_is_a_value_error(tmp_path):
     orch = RuntimeOrchestrator(metadata_db_path=db_path(tmp_path))
     with pytest.raises(ValueError, match="not registered"):
@@ -123,9 +130,7 @@ def test_a_failed_index_is_recorded_not_raised(tmp_path, monkeypatch):
     def explode(*_args, **_kwargs):
         raise RuntimeError("scan exploded")
 
-    monkeypatch.setattr(
-        "astra.scanner.filesystem_walker.FilesystemWalker.walk", explode
-    )
+    monkeypatch.setattr("astra.scanner.filesystem_walker.FilesystemWalker.walk", explode)
     record = orch.index_repo(str(root))
     assert record.status == RepoStatus.FAILED
     assert record.error == "RuntimeError: scan exploded"
