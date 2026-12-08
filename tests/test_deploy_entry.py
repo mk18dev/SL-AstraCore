@@ -50,13 +50,14 @@ def test_every_path_is_routed_to_the_function():
     rewrites = config.get("rewrites") or []
     assert any(r.get("source") == "/(.*)" and r.get("destination") == "/api/index" for r in rewrites)
     function = (config.get("functions") or {}).get("api/index.py") or {}
-    assert function.get("includeFiles") == "**", "the app tree must ship with the function"
-    # Bundling the virtualenv and web/node_modules made the build fail with
-    # "the source included is too large"; both are excluded explicitly because
-    # .vercelignore filters the upload, not the function bundle.
-    excluded = function.get("excludeFiles") or ""
-    for directory in (".venv", "web/node_modules", "__pycache__"):
-        assert directory in excluded
+    # Do not opt into includeFiles "**". The builder creates its own virtualenv
+    # under .vercel/ during the build, and that glob pulls the whole environment
+    # into the function: measured 303.86 MB against the 225 MB limit, even with
+    # an excludeFiles list that named .venv. Vercel's default bundling plus
+    # .vercelignore ships the tree and stays under the limit (deployment
+    # 2026-12-08 reached READY), so the globs must stay out of the config.
+    assert "includeFiles" not in function, "includeFiles '**' bundles the builder venv"
+    assert "excludeFiles" not in function, "excludeFiles did not keep the builder venv out"
 
 
 def test_the_bundle_does_not_upload_the_virtualenv():

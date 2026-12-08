@@ -2,8 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.py": {
-      "includeFiles": "**",
-      "excludeFiles": "{.venv,web/node_modules,web/dist,dist,build,.git,ui-artifacts,.pytest_cache,.mypy_cache,.ruff_cache,__pycache__,.vercel}/**",
       "maxDuration": 60
     }
   },
