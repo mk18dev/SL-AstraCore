@@ -191,6 +191,122 @@ def apply_edit(
     return _fingerprint(updated)
 
 
+def _resolve_target(edit, root: str) -> Path:
+    """Resolve one edit's path, translating the guard into an ApplyError."""
+    try:
+        return resolve_repo_file(root, edit.path)
+    except UnsafeRepositoryPath as exc:
+        raise ApplyError(f"{edit.path}: unsafe repository path ({exc})") from exc
+
+
+def _load_item(edit, target: Path) -> dict:
+    """Read the current source and mode for a target that is edited once."""
+    try:
+        original = _read_source(target)
+        mode = stat.S_IMODE(target.stat().st_mode)
+    except OSError as exc:
+        raise ApplyError(f"{edit.path}: could not be read ({exc})") from exc
+    return {
+        "target": target,
+        "original": original,
+        "updated": original,
+        "mode": mode,
+        "stage": None,
+        "backup": None,
+    }
+
+
+def _check_fingerprint(edit, item: dict, fingerprints: dict[str, str] | None) -> None:
+    """Refuse an edit whose file no longer matches the reviewed content."""
+    if fingerprints is None:
+        return
+    if edit.path not in fingerprints:
+        raise ApplyError(f"{edit.path}: proposal is missing its review fingerprint")
+    if _fingerprint(item["original"]) != fingerprints[edit.path]:
+        raise ApplyError(f"{edit.path}: the file changed since it was reviewed; review it again")
+
+
+def _preflight(
+    reviewed: EditReview,
+    root: str,
+    fingerprints: dict[str, str] | None,
+) -> tuple[dict[str, dict], list[str]]:
+    """Validate and stage edits in memory. Nothing on disk changes here."""
+    prepared: dict[str, dict] = {}
+    applied_paths: list[str] = []
+
+    for edit in reviewed.edits:
+        target = _resolve_target(edit, root)
+        key = os.path.normcase(os.path.abspath(target))
+        item = prepared.get(key)
+        if item is None:
+            item = _load_item(edit, target)
+            prepared[key] = item
+
+        _check_fingerprint(edit, item, fingerprints)
+        item["updated"] = _checked_update(edit, item["updated"])
+        applied_paths.append(edit.path)
+
+    return prepared, applied_paths
+
+
+def _discard_temporaries(prepared: dict[str, dict]) -> None:
+    for item in prepared.values():
+        for key in ("stage", "backup"):
+            temporary = item[key]
+            if temporary is not None:
+                with contextlib.suppress(OSError):
+                    temporary.unlink()
+
+
+def _stage_replacements(prepared: dict[str, dict], root: str) -> None:
+    """Write the stage and rollback copies before the first target is replaced."""
+    try:
+        for item in prepared.values():
+            target = item["target"]
+            item["stage"] = _write_temp_file(target, item["updated"], item["mode"], "stage")
+            item["backup"] = _write_temp_file(target, item["original"], item["mode"], "backup")
+            item["durable"] = _durable_backup(root, target, item["original"], item["mode"])
+    except (OSError, ApplyError) as exc:
+        _discard_temporaries(prepared)
+        raise ApplyError(f"could not stage the reviewed changes ({exc})") from exc
+
+
+def _commit(prepared: dict[str, dict], preserved_backups: set[Path]) -> list[dict]:
+    """Replace every target, restoring the ones already written on failure."""
+    committed: list[dict] = []
+    try:
+        for item in prepared.values():
+            target = item["target"]
+            if _fingerprint(_read_source(target)) != _fingerprint(item["original"]):
+                raise ApplyError(f"{target.name}: the file changed during apply; no further edits were written")
+            os.replace(item["stage"], target)
+            item["stage"] = None
+            committed.append(item)
+    except (OSError, ApplyError) as exc:
+        _restore(committed, preserved_backups, exc)
+    return committed
+
+
+def _restore(committed: list[dict], preserved_backups: set[Path], exc: Exception) -> None:
+    """Undo the replacements that already happened; raise describing the failure."""
+    rollback_errors: list[str] = []
+    for item in reversed(committed):
+        backup = item["backup"]
+        try:
+            os.replace(backup, item["target"])
+            item["backup"] = None
+        except OSError as rollback_exc:
+            preserved_backups.add(backup)
+            rollback_errors.append(f"{item['target'].name}: {rollback_exc} (backup preserved at {backup})")
+
+    if rollback_errors:
+        raise ApplyError(f"apply failed ({exc}); rollback was incomplete: {'; '.join(rollback_errors)}") from exc
+    if isinstance(exc, ApplyError):
+        raise exc
+    raise ApplyError(f"apply failed and earlier files were restored ({exc})") from exc
+
+
 def apply_review(
     reviewed: EditReview,
     root: str,
@@ -207,89 +323,15 @@ def apply_review(
     if not reviewed.applies_cleanly:
         raise ApplyError(f"the review was not clean: {reviewed.warnings}")
 
-    prepared: dict[str, dict] = {}
-    applied_paths: list[str] = []
-
-    # Preflight every edit before creating or replacing any target.
-    for edit in reviewed.edits:
-        try:
-            target = resolve_repo_file(root, edit.path)
-        except UnsafeRepositoryPath as exc:
-            raise ApplyError(f"{edit.path}: unsafe repository path ({exc})") from exc
-
-        key = os.path.normcase(os.path.abspath(target))
-        item = prepared.get(key)
-        if item is None:
-            try:
-                original = _read_source(target)
-                mode = stat.S_IMODE(target.stat().st_mode)
-            except OSError as exc:
-                raise ApplyError(f"{edit.path}: could not be read ({exc})") from exc
-            item = {
-                "target": target,
-                "original": original,
-                "updated": original,
-                "mode": mode,
-                "stage": None,
-                "backup": None,
-            }
-            prepared[key] = item
-
-        if fingerprints is not None:
-            if edit.path not in fingerprints:
-                raise ApplyError(f"{edit.path}: proposal is missing its review fingerprint")
-            if _fingerprint(item["original"]) != fingerprints[edit.path]:
-                raise ApplyError(f"{edit.path}: the file changed since it was reviewed; review it again")
-
-        updated = _checked_update(edit, item["updated"])
-        item["updated"] = updated
-        applied_paths.append(edit.path)
-
+    prepared, applied_paths = _preflight(reviewed, root, fingerprints)
     if not prepared:
         return []
 
-    # Prepare every replacement and rollback copy before the first write.
-    try:
-        for item in prepared.values():
-            target = item["target"]
-            item["stage"] = _write_temp_file(target, item["updated"], item["mode"], "stage")
-            item["backup"] = _write_temp_file(target, item["original"], item["mode"], "backup")
-            item["durable"] = _durable_backup(root, target, item["original"], item["mode"])
-    except (OSError, ApplyError) as exc:
-        for item in prepared.values():
-            for key in ("stage", "backup"):
-                temporary = item[key]
-                if temporary is not None:
-                    with contextlib.suppress(OSError):
-                        temporary.unlink()
-        raise ApplyError(f"could not stage the reviewed changes ({exc})") from exc
+    _stage_replacements(prepared, root)
 
-    committed: list[dict] = []
     preserved_backups: set[Path] = set()
     try:
-        for item in prepared.values():
-            target = item["target"]
-            if _fingerprint(_read_source(target)) != _fingerprint(item["original"]):
-                raise ApplyError(f"{target.name}: the file changed during apply; no further edits were written")
-            os.replace(item["stage"], target)
-            item["stage"] = None
-            committed.append(item)
-    except (OSError, ApplyError) as exc:
-        rollback_errors: list[str] = []
-        for item in reversed(committed):
-            backup = item["backup"]
-            try:
-                os.replace(backup, item["target"])
-                item["backup"] = None
-            except OSError as rollback_exc:
-                preserved_backups.add(backup)
-                rollback_errors.append(f"{item['target'].name}: {rollback_exc} (backup preserved at {backup})")
-
-        if rollback_errors:
-            raise ApplyError(f"apply failed ({exc}); rollback was incomplete: {'; '.join(rollback_errors)}") from exc
-        if isinstance(exc, ApplyError):
-            raise
-        raise ApplyError(f"apply failed and earlier files were restored ({exc})") from exc
+        _commit(prepared, preserved_backups)
     finally:
         for item in prepared.values():
             for key in ("stage", "backup"):

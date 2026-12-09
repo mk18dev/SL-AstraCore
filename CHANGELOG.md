@@ -6,6 +6,32 @@ All notable changes to this project are recorded here. The format follows
 
 ## [2.0.0] - 2026-12-04
 
+### Gates that measure the shipped tree - 2026-12-09
+
+The deployed function indexed the repository at import time, so every cold
+start spent its budget before it could answer a request, and the upload left
+`.astraignore` behind, so the hosted graph indexed `_vendor/` (duckdb, click,
+anyio) instead of the project. Registration is now O(1) and the index is built
+on the first data request behind a lock; `.astraignore` ships with the function.
+
+Three functions above the new complexity ceiling were split instead of
+exempted: `apply_review` 25 → 6, `build_task_context_pack` 31 → 8 (its
+closures became module-level helpers), `_index_locked` 27 → 17. Ruff now fails
+a pull request above a cyclomatic complexity of 20, a ratchet recorded in
+`ruff.toml`.
+
+The dashboard suite grew to 311 tests in 19 files, measured at **95.25%
+statements / 83.07% branches / 95.95% functions / 98.26% lines**, and the
+Vitest floors were raised to 94 / 82 / 95 / 97 so the numbers can only move up.
+An axe-core suite now renders the top bar, explorer, dock and panes and asserts
+zero violations; a deliberately broken control keeps it honest. The Python
+suite measured 1,014 passing tests (6 skipped) at 94.1% statements (7,439 /
+7,798) and 89.3% branches (1,868 / 2,092).
+
+`CODE_OF_CONDUCT.md`, `.github/CODEOWNERS` and `.editorconfig` join the
+repository hygiene files, and `CONTRIBUTING.md` now reports the coverage the
+gate actually enforces instead of an older baseline.
+
 The React dashboard and the hardening that made it verifiable.
 
 ### The console is rebuilt as an instrument - 2026-12-06

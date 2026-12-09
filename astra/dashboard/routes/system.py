@@ -9,7 +9,7 @@ from pathlib import Path
 from fastapi import APIRouter, Request
 from fastapi.responses import FileResponse, HTMLResponse
 
-from astra.dashboard.services import health
+from astra.dashboard.services import ensure_indexed, health
 from astra.dashboard.state import PROJECT_ROOT, state
 
 router = APIRouter()
@@ -17,6 +17,8 @@ router = APIRouter()
 
 @router.get("/api/status")
 def status():
+    # The shell is served before the scan starts; the first data call pays it.
+    ensure_indexed()
     repos = state.orchestrator.list_repos()
     parser_registry = state.orchestrator.parser_registry
     return {

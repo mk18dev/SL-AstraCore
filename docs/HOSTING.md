@@ -37,11 +37,12 @@ curl -s https://mk18dev.github.io/SL-AstraCore/ | grep -c ASTRA_SNAPSHOT
 
 ## Vercel
 
-The live dashboard runs here: <https://sl-astracore-eight.vercel.app/?token=RO85M7pqbogAza4hQrNKdXTWSlIt9eUZ>
-(the production alias of the `sl-astracore` project). It is the real FastAPI app,
-not a snapshot: `api/index.py` is the single function, `vercel.json` rewrites
-every path to it, and the cold start registers and indexes the deployed tree, so
-the page shows a real graph.
+The live dashboard runs here: <https://sl-astracore-eight.vercel.app/> (the
+production alias of the `sl-astracore` project; append `?token=<ASTRA_TOKEN>`).
+It is the real FastAPI app, not a snapshot: `api/index.py` is the single
+function, `vercel.json` rewrites every path to it, and the entry point registers
+the deployed tree at import. The first data request indexes it, so the page and
+`/docs` answer while the graph is still being built.
 
 `prepare_vercel.py` builds the directory that is deployed, because two things
 about a function host differ from a checkout:
@@ -78,9 +79,16 @@ function host the path does not exist and the route answers 400.
 Limits worth knowing: a function instance lives for at most 60 seconds
 (`maxDuration`), so the SSE connection drops and the footer switches from
 `stream: live` to `retrying` until the client reconnects; and the instance
-filesystem is per-invocation, so the first request after a recycle pays the
-~2 second index. Neither affects the page, which reads `/tmp/astra` on
-whichever instance answers.
+filesystem is per-invocation, so the first data request after a recycle pays the
+scan. Measured 2026-12-09: `/docs` took 8.9s on a cold instance when the scan ran
+at import (about 4s of imports plus 5s of scanning); the scan now starts with the
+first `/api/status` call instead, so the shell is served before it. The same scan
+takes 41s on the Windows dev box for 300 files, and the graph database is 3.2 MB.
+
+`.astraignore` has to be inside the bundle. It is the only thing that keeps the
+function from indexing its own dependency directory: with the file excluded from
+the upload, the live graph reported 18,096 nodes over 1,104 files — `_vendor/`
+holding duckdb, click and anyio — instead of ~2,960 over ~300.
 
 ## Railway, Render, Fly.io
 
