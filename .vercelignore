@@ -15,8 +15,11 @@ coverage-report.json
 coverage-report.txt
 coverage.py
 tests-output-dashboard.png
-.astraignore
-# Vercel installs from pyproject.toml with uv when it is present; the function
-# only imports the source tree, so requirements.txt is enough and keeps the
-# installed environment the same as CI's.
+# `.astraignore` must ship: the function indexes its own bundle, and without
+# the file the deployed graph swallowed `_vendor/` (duckdb, click, anyio) and
+# reported 18,096 nodes over 1,104 files instead of ~2,960 over ~300. Measured
+# on the live instance, 2026-12-09.
+# pyproject.toml is not uploaded: Vercel installs from it with uv when present,
+# while the function only imports the source tree, so requirements.txt keeps the
+# installed environment identical to CI's.
 pyproject.toml

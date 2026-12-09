@@ -13,6 +13,7 @@ select = [
     "SIM",  # simplify
     "RET",  # return consistency
     "ARG",  # unused arguments
+    "C90",  # mccabe complexity
 ]
 ignore = [
     "E501",    # line length is handled by the formatter
@@ -23,6 +24,13 @@ ignore = [
 
 [lint.per-file-ignores]
 "tests/*" = ["ARG", "B011"]
+
+[lint.mccabe]
+# Ceiling, not a target: the worst function in the tree is 17 today
+# (RuntimeOrchestrator._index_locked; ContextBuilder.build_task_context_pack
+# was 31 before its closures were hoisted). Nothing may get worse than 20;
+# lower this as the remaining long functions are split.
+max-complexity = 20
 
 [format]
 quote-style = "double"
