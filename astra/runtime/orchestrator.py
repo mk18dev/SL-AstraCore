@@ -178,48 +178,11 @@ class RuntimeOrchestrator:
         storage = None
         try:
             # 1. Scan the repository, then work out what actually changed.
-            #
-            # A file whose mtime and size are unchanged has the same content,
-            # so parsing it can only produce the nodes it already has. The
-            # previous attempt at skipping them left stale edges behind,
-            # because an import edge is only recomputed when both of its
-            # endpoints are parsed — the fix was to stop skipping the files
-            # entirely, which was correct and slow. Here the unchanged files
-            # are still skipped for parsing, and their dependency lists are
-            # read back from the graph so the resolver sees both endpoints.
             all_files = self._scan_repo_files(root_path, file_extensions)
-
             previous = self._file_stamps.get(record.root_path)
             if previous is None:
                 previous = self._load_file_manifest(record.db_path)
-
-            # Read every file once, but keep only the ones that changed. The
-            # previous version held every file's text at once, so a large
-            # repository's index was bounded by its total source size rather
-            # than by its changes. Content is still hashed for all files:
-            # that is what catches an edit which preserves mtime and size.
-            contents: dict[str, str] = {}
-            current: dict[str, tuple[int, int, str]] = {}
-            changed: list[str] = []
-            unreadable_files: list[str] = []
-            with ThreadPoolExecutor(max_workers=16) as pool:
-                futures = {pool.submit(_read_text, f): f for f in all_files}
-                for future in as_completed(futures):
-                    file_path = futures[future]
-                    try:
-                        content = future.result()
-                        info = os.stat(file_path)
-                    except OSError as exc:
-                        unreadable_files.append(file_path)
-                        record.warnings.append(f"unreadable: {file_path} ({exc})")
-                        continue
-                    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
-                    stamp = (info.st_mtime_ns, info.st_size, digest)
-                    current[file_path] = stamp
-                    if previous.get(file_path) != stamp:
-                        changed.append(file_path)
-                        contents[file_path] = content
-
+            contents, current, changed, unreadable_files = self._read_sources(all_files, previous, record)
             changed_set = set(changed)
             skipped_paths = [path for path in all_files if path in current and path not in changed_set]
             if previous:
@@ -228,20 +191,7 @@ class RuntimeOrchestrator:
 
             # 2. Parse changed files. Unchanged files retain their graph nodes
             # and are reconstructed from stored metadata for dependency resolve.
-            parse_results = []
-            for file_path in files:
-                text = contents.get(file_path)
-                if text is None:
-                    unreadable_files.append(file_path)
-                    continue
-                try:
-                    result = self._parser_registry.parse(file_path, text)
-                except Exception as exc:
-                    unreadable_files.append(file_path)
-                    record.warnings.append(f"parse failed: {file_path} ({exc})")
-                    continue
-                if result:
-                    parse_results.append(result)
+            parse_results = self._parse_sources(files, contents, record, unreadable_files)
 
             # 3. Build graph storage
             storage = StorageProvider(
@@ -251,65 +201,8 @@ class RuntimeOrchestrator:
             storage.connect()
             mutator = GraphMutator(storage)
 
-            # 4. Normalize file nodes and keep path->id map for edge endpoints
-            nodes_to_upsert = []
-            symbol_nodes: list[IRNode] = []
-            path_to_node_id = {}
-            for result in parse_results:
-                if result.file_node:
-                    file_node = result.file_node
-                    canonical_node = IRNode(
-                        id=file_node.id,
-                        type=file_node.type,
-                        name=file_node.name,
-                        source=file_node.source,
-                        confidence=file_node.confidence,
-                        metadata={
-                            "file_path": file_node.file_path,
-                            "language": file_node.language,
-                            "line_count": file_node.line_count,
-                            "byte_size": file_node.byte_size,
-                            "role": file_node.role.name if hasattr(file_node.role, "name") else str(file_node.role),
-                            # The import list travels with the file node, so an
-                            # incremental run can rebuild this file's edges
-                            # without parsing it. Without it a skipped file
-                            # contributes no dependencies and every edge
-                            # touching it silently disappears.
-                            "dependencies": [
-                                {
-                                    "target_module": dep.target_module,
-                                    "kind": dep.kind,
-                                    "line": dep.line,
-                                    "level": dep.level,
-                                }
-                                for dep in result.dependencies
-                            ],
-                        },
-                    )
-                    nodes_to_upsert.append(canonical_node)
-                    path_to_node_id[file_node.file_path] = file_node.id
-
-                    # 4b. Promote parsed symbols (functions/classes) to real graph
-                    # nodes. Without this the graph is files-only and every context
-                    # pack can only ever name files, never point at a function.
-                    for symbol in result.symbols:
-                        symbol_nodes.append(
-                            IRNode(
-                                id=_symbol_node_id(file_node.id, symbol),
-                                type=_symbol_node_type(symbol),
-                                name=symbol.name,
-                                source=f"symbol:{file_node.language or 'unknown'}",
-                                confidence=file_node.confidence,
-                                metadata={
-                                    "file_path": file_node.file_path,
-                                    "file_node_id": file_node.id,
-                                    "kind": symbol.kind.name,
-                                    "line_start": symbol.line_start,
-                                    "line_end": symbol.line_end,
-                                    "language": file_node.language,
-                                },
-                            )
-                        )
+            # 4. Normalize file nodes and keep path->id map for edge endpoints.
+            nodes_to_upsert, symbol_nodes, path_to_node_id = self._canonical_nodes(parse_results)
 
             # 5. Resolve imports; resolver works in root-relative space, map
             # back to canonical file: node IDs.
@@ -543,6 +436,137 @@ class RuntimeOrchestrator:
                 storage.close()
 
         return record
+
+    def _read_sources(
+        self,
+        all_files: list[str],
+        previous: dict[str, tuple[int, int, str]],
+        record: RepoRecord,
+    ) -> tuple[dict[str, str], dict[str, tuple[int, int, str]], list[str], list[str]]:
+        """Read every file once and keep only the ones whose content changed.
+
+        A file whose mtime, size and content hash are unchanged has the same
+        content, so parsing it can only produce the nodes it already has. The
+        contents are still read and hashed for all files: that is what catches
+        an edit which preserves mtime and size. Only the changed text is kept,
+        so a large repository's index is bounded by its changes rather than by
+        its total source size.
+        """
+        contents: dict[str, str] = {}
+        current: dict[str, tuple[int, int, str]] = {}
+        changed: list[str] = []
+        unreadable: list[str] = []
+        with ThreadPoolExecutor(max_workers=16) as pool:
+            futures = {pool.submit(_read_text, f): f for f in all_files}
+            for future in as_completed(futures):
+                file_path = futures[future]
+                try:
+                    content = future.result()
+                    info = os.stat(file_path)
+                except OSError as exc:
+                    unreadable.append(file_path)
+                    record.warnings.append(f"unreadable: {file_path} ({exc})")
+                    continue
+                digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+                stamp = (info.st_mtime_ns, info.st_size, digest)
+                current[file_path] = stamp
+                if previous.get(file_path) != stamp:
+                    changed.append(file_path)
+                    contents[file_path] = content
+        return contents, current, changed, unreadable
+
+    def _parse_sources(
+        self,
+        files: list[str],
+        contents: dict[str, str],
+        record: RepoRecord,
+        unreadable: list[str],
+    ) -> list:
+        """Parse the changed files, recording a per-file warning on failure."""
+        parse_results = []
+        for file_path in files:
+            text = contents.get(file_path)
+            if text is None:
+                unreadable.append(file_path)
+                continue
+            try:
+                result = self._parser_registry.parse(file_path, text)
+            except Exception as exc:
+                unreadable.append(file_path)
+                record.warnings.append(f"parse failed: {file_path} ({exc})")
+                continue
+            if result:
+                parse_results.append(result)
+        return parse_results
+
+    def _canonical_nodes(self, parse_results: list) -> tuple[list[IRNode], list[IRNode], dict[str, str]]:
+        """Turn parse results into canonical file and symbol nodes.
+
+        The import list travels with the file node so an incremental run can
+        rebuild this file's edges without parsing it again: without it a
+        skipped file contributes no dependencies and every edge touching it
+        silently disappears.
+        """
+        nodes_to_upsert = []
+        symbol_nodes: list[IRNode] = []
+        path_to_node_id = {}
+        for result in parse_results:
+            if result.file_node:
+                file_node = result.file_node
+                canonical_node = IRNode(
+                    id=file_node.id,
+                    type=file_node.type,
+                    name=file_node.name,
+                    source=file_node.source,
+                    confidence=file_node.confidence,
+                    metadata={
+                        "file_path": file_node.file_path,
+                        "language": file_node.language,
+                        "line_count": file_node.line_count,
+                        "byte_size": file_node.byte_size,
+                        "role": file_node.role.name if hasattr(file_node.role, "name") else str(file_node.role),
+                        # The import list travels with the file node, so an
+                        # incremental run can rebuild this file's edges
+                        # without parsing it. Without it a skipped file
+                        # contributes no dependencies and every edge
+                        # touching it silently disappears.
+                        "dependencies": [
+                            {
+                                "target_module": dep.target_module,
+                                "kind": dep.kind,
+                                "line": dep.line,
+                                "level": dep.level,
+                            }
+                            for dep in result.dependencies
+                        ],
+                    },
+                )
+                nodes_to_upsert.append(canonical_node)
+                path_to_node_id[file_node.file_path] = file_node.id
+
+                # 4b. Promote parsed symbols (functions/classes) to real graph
+                # nodes. Without this the graph is files-only and every context
+                # pack can only ever name files, never point at a function.
+                for symbol in result.symbols:
+                    symbol_nodes.append(
+                        IRNode(
+                            id=_symbol_node_id(file_node.id, symbol),
+                            type=_symbol_node_type(symbol),
+                            name=symbol.name,
+                            source=f"symbol:{file_node.language or 'unknown'}",
+                            confidence=file_node.confidence,
+                            metadata={
+                                "file_path": file_node.file_path,
+                                "file_node_id": file_node.id,
+                                "kind": symbol.kind.name,
+                                "line_start": symbol.line_start,
+                                "line_end": symbol.line_end,
+                                "language": file_node.language,
+                            },
+                        )
+                    )
+
+        return nodes_to_upsert, symbol_nodes, path_to_node_id
 
     def _lock_for(self, root_path: str) -> threading.Lock:
         lock = self._repo_locks.get(root_path)

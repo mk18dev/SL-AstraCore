@@ -8,16 +8,47 @@ the advisory dependency count.
 from __future__ import annotations
 
 import os
+import threading
 from pathlib import Path
 
 from fastapi import HTTPException
 
+from astra.core.logger import get_logger
 from astra.dashboard.state import state
 from astra.providers import ProviderConfigStore, ProviderConfigurationError
 from astra.runtime.health import HealthDiagnostics
 
+logger = get_logger("astra.dashboard.services")
+
 #: Health probes for /api/status and /api/health.
 health = HealthDiagnostics()
+
+#: Serialises the deferred index so two concurrent first requests do not walk
+#: the tree twice. The orchestrator locks per repository as well; this stops the
+#: second caller from queueing behind a scan it does not need to repeat.
+_index_lock = threading.Lock()
+
+
+def ensure_indexed() -> None:
+    """Index repositories that are registered but not yet indexed.
+
+    The hosted entry point registers the deployed tree at import time and leaves
+    the scan here, so a cold start answers the shell immediately. Measured
+    before this split: every cold start spent ~5s indexing before the first byte
+    of HTML (8.9s for /docs). Failures stay advisory — a dashboard that reports
+    a registered repo with zero nodes is better than a 500.
+    """
+    pending = [r for r in state.orchestrator.list_repos() if r.status.value == "registered"]
+    if not pending:
+        return
+    with _index_lock:
+        for record in pending:
+            if record.status.value != "registered":
+                continue
+            try:
+                state.orchestrator.index_repo(record.root_path)
+            except Exception as exc:  # noqa: BLE001 - one repo must not fail the page
+                logger.warning("deferred index failed for %s: %s", record.name, exc)
 
 
 def registered_roots() -> list[str]:

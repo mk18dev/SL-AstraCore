@@ -1,0 +1,9 @@
+# Review routing. The default owner is the maintainer; a pull request that
+# changes a subsystem is routed to whoever owns that subsystem.
+*       @mk18dev
+
+/astra/agent/            @mk18dev
+/astra/scanner/          @mk18dev
+/astra/dashboard/        @mk18dev
+/web/                    @mk18dev
+/.github/                @mk18dev

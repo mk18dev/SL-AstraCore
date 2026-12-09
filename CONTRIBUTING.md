@@ -26,8 +26,8 @@ Run these before opening a pull request:
 
 `coverage.py` measures branch coverage with the `coverage` package and fails
 below **94% statements / 88% branches** over `astra/`. The last full run
-reported 95.7% / 90.9%, so the gate has a little room for a refactor but still
-demands the level the suite actually reaches. Raise the constants in
+reported 94.1% / 89.3% (7,439 of 7,798 statements, 1,868 of 2,092 arcs), so
+the gate demands the level the suite actually reaches. Raise the constants in
 `coverage.py` when a new baseline is measured; do not lower them to make a
 branch green.
 
@@ -36,6 +36,9 @@ For the container smoke path:
     docker build -t sl-astracore .
 
 ## Engineering rules
+
+Participants are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Report unacceptable behavior to the maintainer listed there.
 
 1. Preserve the local-first analyzer path. Indexing, parsing, graph construction,
    and context retrieval must remain usable with no provider configured.

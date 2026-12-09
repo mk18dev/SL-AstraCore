@@ -64,3 +64,30 @@ def test_the_bundle_does_not_upload_the_virtualenv():
     ignore = (ROOT / ".vercelignore").read_text(encoding="utf-8").splitlines()
     assert ".venv/" in [line.strip() for line in ignore]
     assert "web/node_modules/" in [line.strip() for line in ignore]
+
+
+def test_entry_point_registers_without_indexing_at_import():
+    """Import-time indexing blocked every cold start.
+
+    Measured on 2026-12-09: `/docs` took 8.9s and the dashboard 10-29s, because
+    the scan ran before the first byte. Registration is O(1) and belongs here;
+    the scan belongs in the first data request.
+    """
+    source = (ROOT / "api" / "index.py").read_text(encoding="utf-8")
+    assert "_register_repository()" in source
+    assert "index_repo" not in source, "the entry point must not pay the scan at import"
+    assert 'os.environ.setdefault("ASTRA_HOME", "/tmp/astra")' in source
+
+
+def test_the_ignore_file_ships_with_the_function():
+    """`.vercelignore` used to drop `.astraignore` from the upload.
+
+    The function indexes its own bundle, so without that file the deployed graph
+    swallowed `_vendor/` — duckdb, click, anyio — and reported 18,096 nodes over
+    1,104 files instead of ~2,960 over ~300 (live API, 2026-12-09).
+    """
+    upload = [line.strip() for line in (ROOT / ".vercelignore").read_text(encoding="utf-8").splitlines()]
+    assert ".astraignore" not in upload, "the function needs its ignore rules at runtime"
+    rules = [line.strip() for line in (ROOT / ".astraignore").read_text(encoding="utf-8").splitlines()]
+    assert "_vendor/" in rules
+    assert "___vc/" in rules

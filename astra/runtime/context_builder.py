@@ -165,6 +165,159 @@ def _index_analytic_node(graph: KnowledgeGraph, node, properties: dict) -> None:
         )
 
 
+def _file_path_of(node: dict[str, Any]) -> str:
+    """Return the file a context node belongs to, from its field or its id."""
+    explicit = node.get("file_path") or ""
+    if explicit:
+        return explicit
+    node_id = node.get("id", "")
+    return node_id.removeprefix("file:") if node_id.startswith("file:") else ""
+
+
+def _snippet_for(
+    node: dict[str, Any],
+    token_limit: int,
+    *,
+    graph: KnowledgeGraph,
+    record: RepoRecord,
+    counter: Callable[[str], int],
+) -> str:
+    """Read a bounded source excerpt for one node, or "" when it has no file.
+
+    The path is resolved and then checked to be inside the repository: a graph
+    that carries an absolute path from another machine must not turn a context
+    pack into an arbitrary file reader.
+    """
+    if token_limit <= 0:
+        return ""
+    node_id = node.get("id", "")
+    graph_node = graph.node_index.get(node_id)
+    properties = graph_node.properties if graph_node is not None else {}
+    path = node.get("file_path") or properties.get("file_path") or ""
+    if not path and node_id.startswith("file:"):
+        path = node_id.removeprefix("file:")
+    if not path:
+        return ""
+    source_file = Path(path)
+    if not source_file.is_absolute():
+        source_file = Path(record.root_path) / path
+    try:
+        root = Path(record.root_path).resolve()
+        source_file = source_file.resolve()
+        source_file.relative_to(root)
+        lines = source_file.read_text(encoding="utf-8", errors="replace").splitlines()
+    except (OSError, ValueError):
+        return ""
+    if not lines:
+        return ""
+    start_line = int(properties.get("line_start") or 0)
+    if start_line > 0:
+        end_line = min(
+            int(properties.get("line_end") or start_line),
+            start_line + _SNIPPET_MAX_LINES - 1,
+        )
+        body = lines[start_line - 1 : end_line]
+        header = f"# {node.get('label', source_file.name)} — {source_file.name}:{start_line}-{end_line}"
+        excerpt = "\n".join([header, *body])
+    else:
+        excerpt = "\n".join(lines[:_SNIPPET_MAX_LINES])
+    return _truncate_to_tokens(excerpt, token_limit, counter)
+
+
+def _cached_node(graph: KnowledgeGraph, node_id: str) -> Any:
+    return graph.node_index.get(node_id)
+
+
+def _ir_pattern(graph: KnowledgeGraph, node_id: str) -> IRPatternNode | None:
+    """Rebuild the IR pattern node for an id, or None when it left the graph."""
+    node = _cached_node(graph, node_id)
+    if node is None:
+        return None
+    properties = node.properties
+    return IRPatternNode(
+        id=node.id,
+        type=NodeType.PATTERN,
+        name=node.label,
+        source="analysis",
+        confidence=node.confidence,
+        pattern_type=str(properties.get("pattern_type") or ""),
+        occurrences=int(properties.get("occurrences") or 0),
+        locations=tuple(properties.get("locations") or ()),
+    )
+
+
+def _ir_conflict(graph: KnowledgeGraph, node_id: str) -> IRConflictNode | None:
+    node = _cached_node(graph, node_id)
+    if node is None:
+        return None
+    properties = node.properties
+    return IRConflictNode(
+        id=node.id,
+        type=NodeType.CONFLICT,
+        name=node.label,
+        source="analysis",
+        confidence=node.confidence,
+        source_a=str(properties.get("source_a") or ""),
+        source_b=str(properties.get("source_b") or ""),
+        conflict_type=str(properties.get("conflict_type") or ""),
+        severity=_severity_of(properties.get("severity")),
+        evidence=str(properties.get("evidence") or ""),
+    )
+
+
+def _ir_decision(graph: KnowledgeGraph, node_id: str) -> IRDecisionNode | None:
+    node = _cached_node(graph, node_id)
+    if node is None:
+        return None
+    properties = node.properties
+    return IRDecisionNode(
+        id=node.id,
+        type=NodeType.DECISION,
+        name=node.label,
+        source="analysis",
+        confidence=node.confidence,
+        decision=str(properties.get("decision") or node.label),
+        reason=str(properties.get("reason") or ""),
+        impact=str(properties.get("impact") or ""),
+        file_path=str(properties.get("file_path") or ""),
+        related_files=tuple(properties.get("related_files") or ()),
+        related_concepts=tuple(properties.get("related_concepts") or ()),
+    )
+
+
+def _ir_concept(graph: KnowledgeGraph, node_id: str) -> IRVaultConceptNode | None:
+    node = _cached_node(graph, node_id)
+    if node is None:
+        return None
+    properties = node.properties
+    try:
+        concept_type = VaultConceptKind[str(properties.get("concept_type") or "NOTE")]
+    except KeyError:
+        concept_type = VaultConceptKind.NOTE
+    return IRVaultConceptNode(
+        id=node.id,
+        type=NodeType.VAULT_CONCEPT,
+        name=node.label,
+        source="vault",
+        confidence=node.confidence,
+        concept_type=concept_type,
+        file_path=str(properties.get("file_path") or ""),
+        linked_code_paths=tuple(properties.get("linked_code_paths") or ()),
+        related_concepts=tuple(properties.get("related_concepts") or ()),
+        strength=float(properties.get("strength") or node.confidence),
+    )
+
+
+def _collect(graph: KnowledgeGraph, builder: Callable[..., Any], node_ids) -> tuple:
+    """Rebuild every referenced analysis node that still exists in the graph."""
+    built = []
+    for node_id in node_ids:
+        item = builder(graph, node_id)
+        if item is not None:
+            built.append(item)
+    return tuple(built)
+
+
 def build_task_context_pack(
     record: RepoRecord,
     storage: StorageBackend,
@@ -215,64 +368,22 @@ def build_task_context_pack(
     )
     snippet_allowance = max(0, effective_budget - pack.token_estimate - summary_tokens)
 
-    def _file_path_of(node: dict) -> str:
-        explicit = node.get("file_path") or ""
-        if explicit:
-            return explicit
-        node_id = node.get("id", "")
-        return node_id.removeprefix("file:") if node_id.startswith("file:") else ""
-
-    def _snippet_for(node: dict, token_limit: int = 0) -> str:
-        if token_limit <= 0:
-            return ""
-        node_id = node.get("id", "")
-        graph_node = graph.node_index.get(node_id)
-        properties = graph_node.properties if graph_node is not None else {}
-        path = node.get("file_path") or properties.get("file_path") or ""
-        if not path and node_id.startswith("file:"):
-            path = node_id.removeprefix("file:")
-        if not path:
-            return ""
-        source_file = Path(path)
-        if not source_file.is_absolute():
-            source_file = Path(record.root_path) / path
-        try:
-            root = Path(record.root_path).resolve()
-            source_file = source_file.resolve()
-            source_file.relative_to(root)
-            lines = source_file.read_text(encoding="utf-8", errors="replace").splitlines()
-        except (OSError, ValueError):
-            return ""
-        if not lines:
-            return ""
-        start_line = int(properties.get("line_start") or 0)
-        if start_line > 0:
-            end_line = min(
-                int(properties.get("line_end") or start_line),
-                start_line + _SNIPPET_MAX_LINES - 1,
-            )
-            body = lines[start_line - 1 : end_line]
-            header = f"# {node.get('label', source_file.name)} — {source_file.name}:{start_line}-{end_line}"
-            excerpt = "\n".join([header, *body])
-        else:
-            excerpt = "\n".join(lines[:_SNIPPET_MAX_LINES])
-        return _truncate_to_tokens(excerpt, token_limit, counter)
+    spent_tokens = 0
 
     def _ir_node_type(node_id: str) -> NodeType:
         legacy = node_type_from_ir(graph.node_index[node_id].node_type)
         return NodeType[legacy.name]
 
-    spent_tokens = 0
-    nodes_with_snippets: list[ContextNodeRef] = []
     ordered = sorted(
         (entry for entry in pack.relevant_nodes if isinstance(entry, dict)),
         key=lambda entry: float(entry.get("relevance", 0.0)),
         reverse=True,
     )
+    nodes_with_snippets: list[ContextNodeRef] = []
     for entry in ordered:
         remaining = snippet_allowance - spent_tokens
         per_node = min(remaining, _SNIPPET_PER_NODE_TOKENS)
-        snippet = _snippet_for(entry, token_limit=per_node) if per_node > 4 else ""
+        snippet = _snippet_for(entry, per_node, graph=graph, record=record, counter=counter) if per_node > 4 else ""
         if snippet:
             spent_tokens += counter(snippet)
         nodes_with_snippets.append(
@@ -316,92 +427,6 @@ def build_task_context_pack(
         node_refs = tuple(clamped)
         total_tokens = min(total_tokens, effective_budget)
 
-    def _cached_node(node_id: str):
-        return graph.node_index.get(node_id)
-
-    def _ir_pattern(node_id: str) -> IRPatternNode | None:
-        node = _cached_node(node_id)
-        if node is None:
-            return None
-        properties = node.properties
-        return IRPatternNode(
-            id=node.id,
-            type=NodeType.PATTERN,
-            name=node.label,
-            source="analysis",
-            confidence=node.confidence,
-            pattern_type=str(properties.get("pattern_type") or ""),
-            occurrences=int(properties.get("occurrences") or 0),
-            locations=tuple(properties.get("locations") or ()),
-        )
-
-    def _ir_conflict(node_id: str) -> IRConflictNode | None:
-        node = _cached_node(node_id)
-        if node is None:
-            return None
-        properties = node.properties
-        return IRConflictNode(
-            id=node.id,
-            type=NodeType.CONFLICT,
-            name=node.label,
-            source="analysis",
-            confidence=node.confidence,
-            source_a=str(properties.get("source_a") or ""),
-            source_b=str(properties.get("source_b") or ""),
-            conflict_type=str(properties.get("conflict_type") or ""),
-            severity=_severity_of(properties.get("severity")),
-            evidence=str(properties.get("evidence") or ""),
-        )
-
-    def _ir_decision(node_id: str) -> IRDecisionNode | None:
-        node = _cached_node(node_id)
-        if node is None:
-            return None
-        properties = node.properties
-        return IRDecisionNode(
-            id=node.id,
-            type=NodeType.DECISION,
-            name=node.label,
-            source="analysis",
-            confidence=node.confidence,
-            decision=str(properties.get("decision") or node.label),
-            reason=str(properties.get("reason") or ""),
-            impact=str(properties.get("impact") or ""),
-            file_path=str(properties.get("file_path") or ""),
-            related_files=tuple(properties.get("related_files") or ()),
-            related_concepts=tuple(properties.get("related_concepts") or ()),
-        )
-
-    def _ir_concept(node_id: str) -> IRVaultConceptNode | None:
-        node = _cached_node(node_id)
-        if node is None:
-            return None
-        properties = node.properties
-        try:
-            concept_type = VaultConceptKind[str(properties.get("concept_type") or "NOTE")]
-        except KeyError:
-            concept_type = VaultConceptKind.NOTE
-        return IRVaultConceptNode(
-            id=node.id,
-            type=NodeType.VAULT_CONCEPT,
-            name=node.label,
-            source="vault",
-            confidence=node.confidence,
-            concept_type=concept_type,
-            file_path=str(properties.get("file_path") or ""),
-            linked_code_paths=tuple(properties.get("linked_code_paths") or ()),
-            related_concepts=tuple(properties.get("related_concepts") or ()),
-            strength=float(properties.get("strength") or node.confidence),
-        )
-
-    def _collect(builder, node_ids) -> tuple:
-        built = []
-        for node_id in node_ids:
-            item = builder(node_id)
-            if item is not None:
-                built.append(item)
-        return tuple(built)
-
     return IRContextPack(
         task_summary=task_summary,
         task_type=analysis.task_type,
@@ -411,10 +436,10 @@ def build_task_context_pack(
         # The selector already decides which analysis belongs to this task; it
         # was computed and then thrown away, so a caller asking for patterns or
         # conflicts always got empty tuples for a repository that has both.
-        patterns=_collect(_ir_pattern, pack.relevant_patterns),
-        conflicts=_collect(_ir_conflict, pack.conflicts_to_watch),
-        decisions=_collect(_ir_decision, pack.relevant_decisions),
-        vault_context=_collect(_ir_concept, pack.relevant_concepts),
+        patterns=_collect(graph, _ir_pattern, pack.relevant_patterns),
+        conflicts=_collect(graph, _ir_conflict, pack.conflicts_to_watch),
+        decisions=_collect(graph, _ir_decision, pack.relevant_decisions),
+        vault_context=_collect(graph, _ir_concept, pack.relevant_concepts),
         required_files=required_files,
         dependency_summary=dependency_summary,
         hidden_risks=hidden_risks,

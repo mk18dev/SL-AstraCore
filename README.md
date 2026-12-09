@@ -201,10 +201,12 @@ capped at 2,000 edges. Empty and failed panels name the state and the next step
 ### Live on Vercel
 
 The dashboard is also deployed as the real server: `api/index.py` is one Python
-function, `vercel.json` routes every path to it, and the cold start registers
-and indexes the deployed tree before the first request is answered.
+function, `vercel.json` routes every path to it, and the entry point registers
+the deployed tree at import while the first data request pays the index, so the
+static pages answer before the scan starts.
 
-- Live: <https://sl-astracore-eight.vercel.app/?token=RO85M7pqbogAza4hQrNKdXTWSlIt9eUZ>
+- Live: <https://sl-astracore-eight.vercel.app/> (append `?token=<ASTRA_TOKEN>`;
+  the token is a project environment variable, never a link in this file)
 - The page takes the token from the link, keeps it in `sessionStorage` and
   removes it from the address bar.
 
@@ -271,33 +273,35 @@ RepositoryScanner → ParserRegistry → ImportResolver → DuckDB/SQLite
 
 ```bash
 python -m pytest tests/ -q
-python -m mypy astra/ dashboard_app.py          # Success: no issues in 108 files
+python -m mypy astra/ dashboard_app.py          # Success: no issues in 120 files
 python -m ruff check astra/ tests/ dashboard_app.py   # All checks passed
 python coverage.py                              # branch coverage + gate
 ```
 
-The codebase is type-clean under mypy and lint-clean under the project Ruff
-ruleset. The dashboard has its own checks under `web/`: ESLint, Prettier,
-`tsc --checkJs` over the pure modules, and 54 Vitest tests at **96.7% statement
-/ 95.7% branch** coverage of `store.js`, `format.js` and `api.js`. The required
-workflow gate includes a job that re-runs all of it, rebuilds the page and fails
-on any diff against the committed `dashboard_real.html`.
+The codebase is type-clean under mypy (120 source files) and lint-clean under
+the project Ruff ruleset, which also fails a pull request when a function
+climbs above a cyclomatic complexity of 20 (the worst is 17 today). The
+dashboard has its own checks under `web/`: ESLint including `jsx-a11y`,
+Stylelint, Prettier, `tsc --checkJs` over the pure modules, 311 Vitest tests in
+19 files at **95.25% statements / 83.07% branches / 95.95% functions / 98.26%
+lines**, and an axe-core accessibility suite over the shipped surfaces with a
+negative control, so a clean run means something. The required workflow gate
+includes a job that re-runs all of it, rebuilds the page and fails on any diff
+against the committed `dashboard_real.html`.
 
 The 2.0.0 hardening run
 [47416600500](https://github.com/mk18dev/SL-AstraCore/actions/runs/47416600500)
 is green in all 18 jobs, including the new front-end job (lint, format, types,
-54 unit tests, a fresh build and the `git diff` drift check) and the
-three-engine browser suite. It also caught a dependency break that no local run
+unit tests, a fresh build and the `git diff` drift check) and the three-engine
+browser suite. It also caught a dependency break that no local run
 could: `opentelemetry-api` 1.46.0 deprecates the module FastAPI 0.165.0 calls,
 so a fresh install answered 500 on every route until the version was pinned in
 `requirements.txt`.
 
-The v2.0.0 run measured **953 passing non-browser tests (6 skipped on Windows,
-the 9 browser tests deselected; the benchmark file runs separately)** plus the
-same **9 real-browser tests on Chromium, Firefox and WebKit**, at **94.8%
-statement coverage** (6,719 / 6,999) and **90.4% branch coverage** (1,733 /
-1,918) over the `astra/` package. The hardening commit re-measured the same 94.8 / 90.4 on the
-hardened tree, with 966 non-browser tests.
+Measured on the current tree: **1,014 passing non-browser tests** (6 skipped on
+Windows; the 9 browser tests deselected; the benchmark file runs separately) at
+**94.1% statement coverage** (7,439 / 7,798) and **89.3% branch coverage**
+(1,868 / 2,092) over the `astra/` package.
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,

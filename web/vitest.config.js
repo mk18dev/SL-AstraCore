@@ -21,21 +21,20 @@ export default defineConfig({
     isolate: true,
     coverage: {
       provider: "v8",
-      reporter: ["text", "html", "json-summary"],
+      reporter: ["text", "html", "json-summary", "json"],
       // Every shipped module is in the denominator. Docs-level files (the
       // entry point and the test harness itself) are not product code.
       include: ["src/**/*.{js,jsx}"],
       exclude: ["**/*.test.*", "src/test-setup.js", "src/main.jsx"],
       // Floors, not targets: CI fails if any number drops below the value it
-      // was at when the suite was last measured. Statements/functions/lines
-      // clear the original 90/85/90 goal; branches are the remaining work
-      // (measured 75.9% after the view, controller, stream and canvas suites),
-      // so the gate sits just under the real number and must only ratchet up.
+      // was at when the suite was last measured. Measured on the current suite:
+      // statements 95.2, branches 82.6, functions 96.0, lines 98.3. Each gate
+      // sits just under its measured value and must only ratchet up.
       thresholds: {
-        statements: 90,
-        branches: 75,
-        functions: 85,
-        lines: 90,
+        statements: 94,
+        branches: 82,
+        functions: 95,
+        lines: 97,
       },
     },
   },
