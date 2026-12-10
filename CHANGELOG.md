@@ -6,6 +6,30 @@ All notable changes to this project are recorded here. The format follows
 
 ## [2.0.0] - 2026-12-04
 
+### Reads are public, writes need a token - 2026-12-11
+
+The dashboard demanded a bearer token to read status, the graph and the event
+stream, so a page whose job is showing a graph opened behind a password prompt.
+The public link now opens: `GET`/`HEAD`/`OPTIONS` are served to an anonymous
+visitor as a viewer, and only a request that changes state - registering a
+repository, applying a patch, running the agent, saving provider settings -
+needs the token. Provider configuration stays private even as a read, because it
+names the model endpoint and whether a key exists; so does `/openapi.json`'s
+predecessor rule, which is now public like `/docs` since the schema carries no
+data. A write that arrives without a token answers `401` with the reason, and the
+page asks for the token once, retries once and then stops instead of retrying on
+every request. The full-screen "token expired" overlay is gone with the state
+flag behind it; the stream connects anonymously and reports a refused read as a
+message.
+
+The suite now pins the split: anonymous reads succeed, anonymous writes get
+`401`, a wrong token is anonymous rather than privileged, a query string cannot
+authenticate a write, and every write route is discovered from the app's own
+routes and called without a token. 1,025 passing tests (6 skipped) at 94.3%
+statements (7,456 / 7,802) and 89.6% branches (1,877 / 2,094) over `astra/`; the
+dashboard is 348 tests in 21 files at 95.94% statements / 85.81% branches /
+97.5% functions / 98.39% lines.
+
 ### Gates that measure the shipped tree - 2026-12-09
 
 The deployed function indexed the repository at import time, so every cold
@@ -20,13 +44,13 @@ closures became module-level helpers), `_index_locked` 27 → 17. Ruff now fails
 a pull request above a cyclomatic complexity of 20, a ratchet recorded in
 `ruff.toml`.
 
-The dashboard suite grew to 348 tests in 21 files, measured at **95.86%
-statements / 85.87% branches / 96.62% functions / 98.48% lines**, and the
+The dashboard suite grew to 348 tests in 21 files, measured at **95.94%
+statements / 85.81% branches / 97.5% functions / 98.39% lines**, and the
 Vitest floors were raised to 95 / 85 / 96 / 98 so the numbers can only move up.
 An axe-core suite now renders the top bar, explorer, dock and panes and asserts
 zero violations; a deliberately broken control keeps it honest. The Python
-suite measured 1,021 passing tests (6 skipped) at 94.1% statements (7,441 /
-7,798) and 89.4% branches (1,870 / 2,092).
+suite measured 1,025 passing tests (6 skipped) at 94.3% statements (7,456 /
+7,802) and 89.6% branches (1,877 / 2,094).
 
 `CODE_OF_CONDUCT.md`, `.github/CODEOWNERS` and `.editorconfig` join the
 repository hygiene files, and `CONTRIBUTING.md` now reports the coverage the

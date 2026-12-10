@@ -6,7 +6,6 @@ import {
   getToken,
   promptForToken,
   SNAPSHOT,
-  setExpiredHandler,
   setToken,
   snapshotKey,
 } from "./api.js";
@@ -21,7 +20,6 @@ const jsonResponse = (body, status = 200) => ({
 describe("token storage", () => {
   beforeEach(() => {
     clearToken();
-    setExpiredHandler(() => {});
   });
 
   afterEach(() => {
@@ -66,7 +64,6 @@ describe("token storage", () => {
 describe("api", () => {
   beforeEach(() => {
     clearToken();
-    setExpiredHandler(() => {});
     vi.restoreAllMocks();
   });
 
@@ -75,7 +72,7 @@ describe("api", () => {
     vi.restoreAllMocks();
   });
 
-  it("sends a bearer token on a GET and parses JSON", async () => {
+  it("sends the held token when there is one and parses JSON", async () => {
     setToken("abc123");
     const fetchMock = vi.fn(async () => jsonResponse({ repos: 2 }));
     vi.stubGlobal("fetch", fetchMock);
@@ -106,19 +103,44 @@ describe("api", () => {
     expect(opts.headers["Content-Type"]).toBe("application/json");
   });
 
-  it("clears the token and notifies on 401", async () => {
-    const expired = vi.fn();
-    setExpiredHandler(expired);
-    setToken("stale");
+  it("reads without a token and never prompts", async () => {
+    const prompt = vi.spyOn(window, "prompt");
+    const fetchMock = vi.fn(async () => jsonResponse({ repos: 2 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(api("GET", "/api/context?path=x")).resolves.toEqual({ repos: 2 });
+
+    expect(prompt).not.toHaveBeenCalled();
+    const [, opts] = fetchMock.mock.calls[0];
+    expect(opts.headers.Authorization).toBeUndefined();
+  });
+
+  it("asks for the write token on a 401 and retries once", async () => {
+    const prompt = vi.spyOn(window, "prompt").mockReturnValue("fresh");
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ status: 401, ok: false, text: async () => "no token" })
+      .mockResolvedValueOnce(jsonResponse({ ok: true }, 201));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(api("POST", "/api/repos/add", { path: "x" })).resolves.toEqual({ ok: true });
+
+    expect(prompt).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[1][1].headers.Authorization).toBe("Bearer fresh");
+    expect(sessionStorage.getItem("astra.token")).toBe("fresh");
+  });
+
+  it("clears the token and rejects when the retry is refused too", async () => {
+    vi.spyOn(window, "prompt").mockReturnValue("wrong");
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => ({ status: 401, ok: false, text: async () => "nope" })),
     );
 
-    await expect(api("GET", "/api/repos")).rejects.toThrow("rejected");
+    await expect(api("POST", "/api/repos/add", {})).rejects.toThrow("rejected");
     expect(getToken()).toBe("");
     expect(sessionStorage.getItem("astra.token")).toBeNull();
-    expect(expired).toHaveBeenCalledTimes(1);
   });
 
   it("rejects with the body text on a non-2xx response", async () => {
@@ -145,16 +167,15 @@ describe("api", () => {
     await expect(api("GET", "/api/repos")).rejects.toBe(failure);
   });
 
-  it("requires a token and notifies when the prompt is dismissed", async () => {
-    const expired = vi.fn();
-    setExpiredHandler(expired);
+  it("does not retry when the write-token prompt is dismissed", async () => {
     vi.spyOn(window, "prompt").mockReturnValue(null);
-    const fetchMock = vi.fn();
+    const fetchMock = vi.fn(async () => ({ status: 401, ok: false, text: async () => "no" }));
     vi.stubGlobal("fetch", fetchMock);
 
-    await expect(api("GET", "/api/repos")).rejects.toThrow("access token is required");
-    expect(expired).toHaveBeenCalledTimes(1);
-    expect(fetchMock).not.toHaveBeenCalled();
+    await expect(api("POST", "/api/repos/add", {})).rejects.toThrow(
+      "needs the dashboard access token",
+    );
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("sorts query parameters into a stable snapshot key", () => {

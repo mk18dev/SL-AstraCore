@@ -18,7 +18,7 @@ vi.mock("./api.js", () => ({
   promptForToken: () => true,
 }));
 
-import { AddModal, Palette, ProviderModal, Toasts, TokenExpired } from "./Overlays.jsx";
+import { AddModal, Palette, ProviderModal, Toasts } from "./Overlays.jsx";
 import { Dock } from "./Dock.jsx";
 import { Explorer, buildRows, fileKind, highlight, treePathOf } from "./Explorer.jsx";
 import { Footer } from "./Footer.jsx";
@@ -737,15 +737,6 @@ describe("Overlays", () => {
     act(() => {
       items[1].dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     });
-  });
-
-  it("blocks the page when the token expired", async () => {
-    reset({ tokenExpired: true });
-    await mount(<TokenExpired />);
-    expect(host.textContent).toContain("Dashboard access token required");
-    reset({ tokenExpired: false });
-    await mount(<TokenExpired />);
-    expect(host.textContent).toBe("");
   });
 });
 

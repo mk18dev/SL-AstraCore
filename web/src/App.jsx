@@ -6,7 +6,7 @@ import { Explorer } from "./Explorer.jsx";
 import { ChartPanel, Inspector } from "./Workspace.jsx";
 import { Dock } from "./Dock.jsx";
 import { Footer } from "./Footer.jsx";
-import { AddModal, Palette, ProviderModal, Toasts, TokenExpired } from "./Overlays.jsx";
+import { AddModal, Palette, ProviderModal, Toasts } from "./Overlays.jsx";
 import { useStore } from "./store.js";
 import { activeElement, byId, offDocument, onDocument, setThemeAttribute } from "./dom.js";
 import {
@@ -92,7 +92,6 @@ export default function App() {
       <ProviderModal />
       <Palette />
       <Toasts />
-      <TokenExpired />
     </>
   );
 }

@@ -24,7 +24,6 @@ from astra.dashboard.routes import (
 from astra.dashboard.security import (
     _MAX_BODY_BYTES,
     _MAX_PATCH_TEXT_CHARS,
-    _PUBLIC_PATHS,
     _token_registry,
     install_middleware,
     resolve_token as _resolve_token,
@@ -45,7 +44,6 @@ __all__ = [
     "_AUTH_REQUIRED",
     "_MAX_BODY_BYTES",
     "_MAX_PATCH_TEXT_CHARS",
-    "_PUBLIC_PATHS",
     "_connected_sample",
     "_event_bus",
     "_is_annotation",
@@ -71,6 +69,8 @@ _journal = state.journal
 _metrics = state.metrics
 _event_bus = state.event_bus
 _ACCESS_TOKEN = state.token
+# Reads are public; every write still needs a token. The name is historical and
+# kept because the CLI and the deploy entry point import it.
 _AUTH_REQUIRED = True
 
 install_middleware(app)
@@ -108,10 +108,10 @@ if __name__ == "__main__":
     print("\n  SL-AstraCore Observatory")
     print(f"  Open  http://127.0.0.1:{port}/")
     if not os.environ.get("ASTRA_TOKEN"):
-        print(f"  Access token: {_ACCESS_TOKEN}")
+        print(f"  Write token: {_ACCESS_TOKEN}")
     else:
-        print("  Access token: loaded from ASTRA_TOKEN")
+        print("  Write token: loaded from ASTRA_TOKEN")
     roles = _token_registry().roles
     print("  Roles: " + ", ".join(sorted(roles)) + " (ASTRA_OPERATOR_TOKEN / ASTRA_READONLY_TOKEN optional)")
-    print("  (authentication is always enabled)\n")
+    print("  (reads are public; writes need the token)\n")
     uvicorn.run(app, host=_server_host(), port=port)

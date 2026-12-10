@@ -380,7 +380,7 @@ describe("runtime stream reconnect", () => {
     const { setupRuntimeStream } = await import("./controllers.js");
     await setupRuntimeStream();
     expect(h.clear).toHaveBeenCalled();
-    expect(getState().tokenExpired).toBe(true);
+    expect(getState().toasts.some((t) => t.err)).toBe(true);
     expect(getState().stream).toBe("idle");
   });
 

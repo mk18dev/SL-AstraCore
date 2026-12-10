@@ -15,20 +15,30 @@ owner privately through GitHub before disclosing details.
 
 ## Authentication and authorisation
 
-Authentication is always enabled; there is no switch that turns it off.
+Reads are public; writes are not. `GET`, `HEAD` and `OPTIONS` are served to an
+anonymous visitor as a **viewer** - status, graph, files, context, metrics and
+the event stream need no token. Everything that changes state needs one:
+registering or removing a repository, applying a patch, running the agent and
+saving provider settings.
 
 - `ASTRA_TOKEN` (or a random token generated and printed at startup) is the
   **admin** token.
 - `ASTRA_OPERATOR_TOKEN` is optional and may run the agent, apply patches and
   replay the journal, but may not change provider settings or add/remove
   repositories.
-- `ASTRA_READONLY_TOKEN` is optional and may read status, files, graph and
-  context.
+- `ASTRA_READONLY_TOKEN` is optional and grants nothing beyond what an anonymous
+  read already has; it exists for clients that always send a header.
+
+`/api/providers*` stays private even as a read, because it names the model
+endpoint and whether a key exists. `/openapi.json` is public, like `/docs`: the
+schema carries no data.
 
 Tokens are compared with `hmac.compare_digest`, and every candidate is compared
 after a match, so a wrong token does not leak which one was close. The required
 role is derived from the HTTP method and path in `astra/auth.py`, not from the
-client.
+client: `needs_token()` answers "does this request change state" and
+`required_role()` answers "how much may this identity do". There is no switch
+that turns authentication off.
 
 A shared link may carry the token as `?token=...`. The page immediately moves it
 into `sessionStorage` and removes it from the address bar, but the initial
@@ -37,9 +47,16 @@ the server) can contain it. Prefer the `Authorization` header for anything
 other than a deliberate share link, and rotate `ASTRA_TOKEN` to invalidate old
 links.
 
+Because reads are public, anyone who can reach the dashboard can read the graph
+it indexed: file paths, symbols, commit summaries and context packs. Bind to
+loopback, or put the instance behind your own access control, if the indexed
+tree is not meant to be seen by whoever can reach the port.
+
 Requests per token are rate limited in memory (default 600/minute, configurable
 with `ASTRA_RATE_LIMIT_PER_MINUTE`, disabled at `0`) and answer `429` with
-`Retry-After` when exceeded.
+`Retry-After` when exceeded. Anonymous reads are keyed by the first
+`X-Forwarded-For` hop when a proxy sets it, otherwise they share the direct
+address; a caller can only exhaust its own ceiling.
 
 ## Deployment model
 

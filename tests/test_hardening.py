@@ -251,14 +251,22 @@ def test_the_dashboard_does_not_fetch_fonts_from_a_third_party(auth_client):
     assert "fonts.gstatic.com" not in html
 
 
-def test_docs_is_public_and_openapi_is_not(auth_client):
+def test_the_api_docs_state_which_half_needs_a_token(auth_client):
+    from fastapi.testclient import TestClient
+
     docs = auth_client.get("/docs")
     assert docs.status_code == 200
     assert "/api/patch/apply" in docs.text
     assert "<html" in docs.text.lower()
+    # The page states the model: GET is public, writes carry the token.
+    assert "is public" in docs.text
+    assert "Bearer" in docs.text
 
-    denied = auth_client.get("/openapi.json", headers={"Authorization": "Bearer wrong"})
-    assert denied.status_code in (401, 403)
+    # The schema describes the API but carries no data, so it is public too.
+    plain = TestClient(da.app, raise_server_exceptions=False)
+    schema = plain.get("/openapi.json")
+    assert schema.status_code == 200
+    assert schema.json()["info"]["title"] == "SL-AstraCore"
 
 
 def test_status_reports_the_live_parser_registry(auth_client):
