@@ -20,13 +20,13 @@ closures became module-level helpers), `_index_locked` 27 → 17. Ruff now fails
 a pull request above a cyclomatic complexity of 20, a ratchet recorded in
 `ruff.toml`.
 
-The dashboard suite grew to 311 tests in 19 files, measured at **95.25%
-statements / 83.07% branches / 95.95% functions / 98.26% lines**, and the
-Vitest floors were raised to 94 / 82 / 95 / 97 so the numbers can only move up.
+The dashboard suite grew to 348 tests in 21 files, measured at **95.86%
+statements / 85.87% branches / 96.62% functions / 98.48% lines**, and the
+Vitest floors were raised to 95 / 85 / 96 / 98 so the numbers can only move up.
 An axe-core suite now renders the top bar, explorer, dock and panes and asserts
 zero violations; a deliberately broken control keeps it honest. The Python
-suite measured 1,014 passing tests (6 skipped) at 94.1% statements (7,439 /
-7,798) and 89.3% branches (1,868 / 2,092).
+suite measured 1,021 passing tests (6 skipped) at 94.1% statements (7,441 /
+7,798) and 89.4% branches (1,870 / 2,092).
 
 `CODE_OF_CONDUCT.md`, `.github/CODEOWNERS` and `.editorconfig` join the
 repository hygiene files, and `CONTRIBUTING.md` now reports the coverage the

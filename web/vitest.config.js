@@ -31,10 +31,10 @@ export default defineConfig({
       // statements 95.2, branches 82.6, functions 96.0, lines 98.3. Each gate
       // sits just under its measured value and must only ratchet up.
       thresholds: {
-        statements: 94,
-        branches: 82,
-        functions: 95,
-        lines: 97,
+        statements: 95,
+        branches: 85,
+        functions: 96,
+        lines: 98,
       },
     },
   },

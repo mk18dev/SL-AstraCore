@@ -282,8 +282,8 @@ The codebase is type-clean under mypy (120 source files) and lint-clean under
 the project Ruff ruleset, which also fails a pull request when a function
 climbs above a cyclomatic complexity of 20 (the worst is 17 today). The
 dashboard has its own checks under `web/`: ESLint including `jsx-a11y`,
-Stylelint, Prettier, `tsc --checkJs` over the pure modules, 311 Vitest tests in
-19 files at **95.25% statements / 83.07% branches / 95.95% functions / 98.26%
+Stylelint, Prettier, `tsc --checkJs` over the pure modules, 348 Vitest tests in
+21 files at **95.86% statements / 85.87% branches / 96.62% functions / 98.48%
 lines**, and an axe-core accessibility suite over the shipped surfaces with a
 negative control, so a clean run means something. The required workflow gate
 includes a job that re-runs all of it, rebuilds the page and fails on any diff
@@ -298,10 +298,10 @@ could: `opentelemetry-api` 1.46.0 deprecates the module FastAPI 0.165.0 calls,
 so a fresh install answered 500 on every route until the version was pinned in
 `requirements.txt`.
 
-Measured on the current tree: **1,014 passing non-browser tests** (6 skipped on
-Windows; the 9 browser tests deselected; the benchmark file runs separately) at
-**94.1% statement coverage** (7,439 / 7,798) and **89.3% branch coverage**
-(1,868 / 2,092) over the `astra/` package.
+Measured on the current tree: **1,021 passing non-browser tests** (6 skipped on
+Windows; the 10 browser tests deselected; the benchmark file runs separately) at
+**94.1% statement coverage** (7,441 / 7,798) and **89.4% branch coverage**
+(1,870 / 2,092) over the `astra/` package.
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,
