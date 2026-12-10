@@ -75,32 +75,48 @@ def test_explicit_registration_still_works(client, tmp_path):
     assert client.get("/api/context", params={"path": str(tmp_path), "query": "main"}).status_code == 200
 
 
-# ── Access token ────────────────────────────────────────────────────────
-#
-# "Local" is not a boundary: any page open in the browser can reach
-# localhost:8780, and the dashboard indexes arbitrary directories and writes
-# into registered ones. A per-process token, minted at startup and sent as a
-# bearer header, closes that.
+# The dashboard is public to read and private to write. A stranger on a
+# tunnel may see the graph; registering a repository, applying a patch,
+# running the agent or editing provider settings needs the token. These
+# tests pin both halves of that split.
 
 
-def test_every_api_route_requires_a_token():
+def test_every_write_route_requires_a_token():
     from fastapi.routing import APIRoute
 
     unguarded = []
+    plain = TestClient(da.app, raise_server_exceptions=False)
     for route in da.app.routes:
         if not isinstance(route, APIRoute):
             continue
-        if route.path in da._PUBLIC_PATHS or route.path.startswith("/static"):
-            continue
-        response = TestClient(da.app, raise_server_exceptions=False).get(route.path)
-        if response.status_code != 401:
-            unguarded.append(route.path)
-    assert not unguarded, f"routes reachable without a token: {unguarded}"
+        writes = sorted(set(getattr(route, "methods", set())) - {"GET", "HEAD", "OPTIONS"})
+        for method in writes:
+            response = plain.request(method, route.path)
+            if response.status_code != 401:
+                unguarded.append(f"{method} {route.path}")
+    assert not unguarded, f"write routes reachable without a token: {unguarded}"
 
 
-def test_wrong_token_is_refused(client):
-    response = client.get("/api/status", headers={"Authorization": "Bearer nope"})
-    assert response.status_code == 401
+def test_read_routes_are_public_except_provider_config():
+    """The observatory opens; the model endpoint and key presence do not."""
+    plain = TestClient(da.app, raise_server_exceptions=False)
+    for path in (
+        "/api/status",
+        "/api/health",
+        "/api/repos",
+        "/api/metrics/snapshot",
+        "/api/logs",
+        "/api/timeline",
+    ):
+        assert plain.get(path).status_code == 200, path
+    assert plain.get("/api/providers/config").status_code == 401
+
+
+def test_a_wrong_token_is_anonymous_not_privileged():
+    plain = TestClient(da.app, raise_server_exceptions=False)
+    headers = {"Authorization": "Bearer nope"}
+    assert plain.get("/api/status", headers=headers).status_code == 200
+    assert plain.post("/api/repos/add", headers=headers, json={"path": "."}).status_code == 401
 
 
 def test_valid_token_is_accepted(auth_client):
@@ -108,16 +124,16 @@ def test_valid_token_is_accepted(auth_client):
 
 
 def test_shell_is_public_without_disclosing_the_token():
-    """The SPA shell is public; every data/API route remains bearer-protected."""
+    """The SPA shell is public; the token is only for writes and never in the page."""
     plain = TestClient(da.app, raise_server_exceptions=False)
     response = plain.get("/")
     assert response.status_code == 200
     assert da._ACCESS_TOKEN not in response.text
 
 
-def test_query_parameter_cannot_authenticate_api_requests():
+def test_query_parameter_cannot_authenticate_a_write():
     plain = TestClient(da.app, raise_server_exceptions=False)
-    response = plain.get("/api/status", params={"token": da._ACCESS_TOKEN})
+    response = plain.post("/api/repos/add", params={"token": da.state.token}, json={"path": "."})
     assert response.status_code == 401
 
 

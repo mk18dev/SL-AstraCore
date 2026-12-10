@@ -26,16 +26,16 @@ _MAX_BODY_BYTES = 16 * 1024 * 1024
 _MAX_PATCH_TEXT_CHARS = 2_000_000
 _MAX_REPLY_CHARS = 1_000_000
 
-# "Local" is not a security boundary: any page open in the same browser can
-# reach localhost:8780, and this app indexes arbitrary directories and writes
-# into registered ones. A token minted at startup and passed in the URL closes
-# that; the SPA keeps it in sessionStorage so navigation inside the app is
-# seamless.
+# The dashboard is public to read and private to write. Anyone who can reach
+# the server may see the graph, status, context, explorer and event stream for
+# the repositories already registered; changing state - registering a
+# repository, applying a patch, running the agent, editing provider settings -
+# needs a bearer token. Reads never ask for one, so a shared link just opens.
 #
-# Set ASTRA_TOKEN to pin it; otherwise one is generated per process and printed
-# to the console. ASTRA_DISABLE_AUTH=1 opts out for a trusted single-user setup.
+# Set ASTRA_TOKEN to pin the write token; otherwise one is generated per
+# process and printed to the console. ASTRA_DISABLE_AUTH=1 is ignored: writes
+# stay gated, because that is the whole point of the token.
 _ALLOWED_ORIGIN_HOSTS = {"localhost", "127.0.0.1", "::1", "0.0.0.0"}
-_PUBLIC_PATHS = {"/", "/docs", "/manifest.webmanifest", "/favicon.ico"}
 
 # Requests per minute, per token (or per client IP when unauthenticated).
 # ASTRA_RATE_LIMIT_PER_MINUTE <= 0 disables the limiter.
@@ -46,7 +46,7 @@ _RATE_MAX_TRACKED_KEYS = 4096
 
 
 def resolve_token() -> tuple[str, bool]:
-    """Authentication is always enabled; ASTRA_DISABLE_AUTH is intentionally ignored."""
+    """A token always exists; it gates writes, never reads."""
     pinned = os.environ.get("ASTRA_TOKEN", "").strip()
     if pinned:
         return pinned, True
@@ -74,16 +74,15 @@ def _token_registry():
 
 
 async def guard_requests(request: Request, call_next: Callable[[Request], Any]):
-    """Bearer + role + body-size + Origin gate for every request."""
-    from astra.auth import required_role
+    """Token + role gate for writes, plus body-size and Origin bounds."""
+    from astra.auth import needs_token, required_role
 
     path = request.url.path
-    needs_token = path not in _PUBLIC_PATHS and not path.startswith("/static/")
     identity = _token_registry().identify(bearer_of(request))
-    if needs_token and identity is None:
+    if needs_token(request.method, path) and identity is None:
         return JSONResponse(
             status_code=401,
-            content={"detail": "invalid or missing bearer token"},
+            content={"detail": ("this request changes state and needs an operator token; reads are public")},
         )
     if identity is not None:
         needed = required_role(request.method, path)
@@ -148,13 +147,18 @@ def _rate_key(request: Request) -> str:
     """Identify the caller by token when present, otherwise by address.
 
     The token is hashed so a long-lived process never holds the secret itself
-    as a dictionary key.
+    as a dictionary key. Anonymous traffic is the public dashboard's traffic:
+    behind a proxy every visitor shares one socket address, and one ceiling for
+    the whole internet would 429 everybody, so the forwarded hop is what
+    separates them. It can be spoofed, which only lets a caller exceed its own
+    ceiling, never someone else's.
     """
     token = bearer_of(request)
     if token:
         return "token:" + hashlib.sha256(token.encode("utf-8")).hexdigest()[:32]
+    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
     client = request.client
-    host = client.host if client is not None else ""
+    host = forwarded or (client.host if client is not None else "")
     return "ip:" + (host or "unknown")
 
 

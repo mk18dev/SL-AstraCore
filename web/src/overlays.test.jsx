@@ -22,11 +22,6 @@ vi.mock("./controllers.js", () => ({
   testProviderConnection: vi.fn(async () => true),
 }));
 
-vi.mock("./api.js", () => ({
-  promptForToken: vi.fn(() => false),
-}));
-
-import { promptForToken } from "./api.js";
 import {
   addRepo,
   applyProviderDefaults,
@@ -43,7 +38,7 @@ import {
   setProviderField,
   testProviderConnection,
 } from "./controllers.js";
-import { AddModal, Palette, ProviderModal, Toasts, TokenExpired } from "./Overlays.jsx";
+import { AddModal, Palette, ProviderModal, Toasts } from "./Overlays.jsx";
 import { initial, set } from "./store.js";
 
 let host;
@@ -63,7 +58,6 @@ async function mount(overrides = {}) {
         <ProviderModal />
         <Palette />
         <Toasts />
-        <TokenExpired />
       </>,
     );
   });
@@ -250,7 +244,7 @@ describe("command palette", () => {
   });
 });
 
-describe("toasts and the token gate", () => {
+describe("toasts", () => {
   it("shows both tones and dismisses each one once", async () => {
     await mount({
       toasts: [
@@ -266,28 +260,6 @@ describe("toasts and the token gate", () => {
     key(rows[1], "Enter");
     key(rows[2], " ");
     expect(dismissToast.mock.calls.map((c) => c[0])).toEqual(["a", "b", "c"]);
-  });
-
-  it("asks for a token and only reloads when it was accepted", async () => {
-    const reload = vi.fn();
-    const original = window.location;
-    Object.defineProperty(window, "location", {
-      configurable: true,
-      value: { ...original, reload },
-    });
-    await mount({ tokenExpired: true });
-    click(host.querySelector("#tokenExpired .btn-primary"));
-    expect(promptForToken).toHaveBeenCalled();
-    expect(reload).not.toHaveBeenCalled();
-    promptForToken.mockReturnValue(true);
-    click(host.querySelector("#tokenExpired .btn-primary"));
-    expect(reload).toHaveBeenCalled();
-    Object.defineProperty(window, "location", { configurable: true, value: original });
-  });
-
-  it("renders nothing when the token is still valid", async () => {
-    await mount({ tokenExpired: false });
-    expect(host.querySelector("#tokenExpired")).toBeNull();
   });
 });
 

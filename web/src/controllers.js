@@ -1128,6 +1128,20 @@ export async function runAgent() {
     if (field) field.focus();
     return;
   }
+  // Running the agent is a write, so this is the one place that asks up front
+  // rather than waiting for a 401 in the middle of a stream.
+  if (!getToken() && !promptForToken()) {
+    set({
+      agent: {
+        phase: "",
+        live: "",
+        running: false,
+        review: null,
+        error: "Running the agent needs the write token.",
+      },
+    });
+    return;
+  }
   showTab("proposal");
   set({ agent: { phase: "Building context…", live: "", running: true, review: null, error: "" } });
   if (agentAbort) agentAbort.abort();
@@ -1297,17 +1311,20 @@ export async function setupRuntimeStream() {
   let retryDelay = 1000;
   try {
     while (!isPageHidden()) {
-      if (!getToken() && !promptForToken()) {
-        set({ tokenExpired: true });
-        break;
-      }
       try {
-        const response = await fetch("/api/stream", {
-          headers: { Accept: "text/event-stream", Authorization: "Bearer " + getToken() },
-        });
+        // The stream is a read, so it is public: an anonymous tab connects
+        // instead of being asked for a token. The header is only attached when
+        // a token is already held, for a deployment that gates reads.
+        const held = getToken();
+        /** @type {Record<string, string>} */
+        const headers = { Accept: "text/event-stream" };
+        if (held) headers.Authorization = "Bearer " + held;
+        const response = await fetch("/api/stream", { headers });
         if (response.status === 401) {
+          // A read should never need a token; if it does, this deployment
+          // gates reads, so say so once and stop retrying instead of looping.
           clearToken();
-          set({ tokenExpired: true });
+          toast("The server requires a token to read the live stream.", true);
           break;
         }
         if (!response.ok || !response.body) throw new Error("runtime stream unavailable");

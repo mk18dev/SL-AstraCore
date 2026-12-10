@@ -38,7 +38,8 @@ curl -s https://mk18dev.github.io/SL-AstraCore/ | grep -c ASTRA_SNAPSHOT
 ## Vercel
 
 The live dashboard runs here: <https://sl-astracore-eight.vercel.app/> (the
-production alias of the `sl-astracore` project; append `?token=<ASTRA_TOKEN>`).
+production alias of the `sl-astracore` project; reads are public, writes need
+the token).
 It is the real FastAPI app, not a snapshot: `api/index.py` is the single
 function, `vercel.json` rewrites every path to it, and the entry point registers
 the deployed tree at import. The first data request indexes it, so the page and
@@ -65,9 +66,10 @@ Three details are not optional on a function host:
   except `/tmp`, and the graph database, registry and journal are written there.
   An instance recycle rebuilds them; no state survives and none is meant to.
 - `ASTRA_TOKEN` as a project environment variable. A generated token only
-  reaches a terminal log, which a hosted instance does not have. Share the link
-  as `https://<host>/?token=<ASTRA_TOKEN>`; the page stores it in
-  `sessionStorage` and removes it from the address bar.
+  reaches a terminal log, which a hosted instance does not have, and writes
+  need it. Readers need nothing: open
+  `https://<host>/?token=<ASTRA_TOKEN>` once to change data, and the page keeps
+  the token for the tab and removes it from the address bar.
 - `_vendor/` and `___vc/` in `.astraignore`: the function installs its own
   dependencies next to the source, and without those lines the indexer counted
   989 files instead of 274.
@@ -106,7 +108,7 @@ snapshot. That needs:
 - one repository indexed at build time, because the container cannot see the
   reader's disk,
 - `ASTRA_TOKEN` set explicitly, since the generated token only reaches a
-  terminal log.
+  terminal log and the write routes need it.
 
 Without the volume and a pre-indexed repository the live dashboard starts empty:
 it is honest, but it shows nothing.

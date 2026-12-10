@@ -35,7 +35,9 @@ every import a constellation line, patterns and conflicts are marked in the log.
 - **Graph enrichment** — design-pattern detection (`repository`, `factory`, …), naming-convention analysis and cross-module naming-conflict detection, all wired into the index pipeline
 - **Context engine** — intent analysis, keyword/seed ranking, BFS dependency expansion, hard token budgets
 - **Model provider** — configure an OpenAI-compatible, Anthropic or Gemini endpoint from the dashboard (hosted APIs or a local Ollama/llama.cpp); replies stream token by token, the key is never returned by the settings API, and it is sealed at rest with the OS keyring or Windows DPAPI (a `0600` file only when neither backend exists)
-- **Role-scoped dashboard access** — an admin token, plus optional operator and read-only tokens; non-admin tokens get `403` on the actions they must not take
+- **Role-scoped dashboard access** — reads are public, so the page opens with no
+  prompt; an admin token for writes, plus optional operator and read-only tokens;
+  non-admin tokens get `403` on the actions they must not take
 - **Agent loop** — builds repository context, calls the configured model, reviews proposed edits against real files, and refuses unanchored or unparsable changes; applying is a separate, explicit step
 - **Live dashboard** - a React 19 app built into one self-contained HTML file: SSE event stream, interactive canvas star chart, file explorer, patch review, an AI review panel that paints the model reply as it streams, a custom inline icon set drawn for the console surface, execution monitor, telemetry sparklines, dark and light themes, keyboard navigation for the explorer, tab strip and chart, and an animation layer that honours `prefers-reduced-motion`
 
@@ -88,10 +90,10 @@ on any diff, so a source change cannot ship a stale page.
 ## Quick start
 
 ```bash
-# 1. launch the observatory — it prints a local URL and bearer token separately
+# 1. launch the observatory - the page opens with no token
 python dashboard_app.py
 #   Open  http://127.0.0.1:8780/
-#   Access token: <printed separately in the terminal>
+#   Write token: <printed separately in the terminal>
 
 # 2. add a repository from the UI, or use the CLI:
 astra index F:\path\to\repo
@@ -99,8 +101,9 @@ astra context F:\path\to\repo "how does authentication work"
 astra serve --port 8780
 ```
 
-Serving beyond loopback? A bearer token over plain HTTP is not a control, so
-TLS is one flag pair away (both halves are required):
+Serving beyond loopback? Reads are public and writes carry a bearer token, which
+over plain HTTP is not a control, so TLS is one flag pair away (both halves are
+required):
 
 ```bash
 astra serve --port 8780 --tls-cert cert.pem --tls-key key.pem
@@ -138,16 +141,17 @@ backend exists; `key_at_rest` in the settings response says which. It is never
 returned by the settings API. Remote endpoints require HTTPS; HTTP is allowed
 only for loopback providers such as Ollama.
 
-The dashboard mints an admin access token at startup and requires a bearer
-header on every API call. The HTML shell is public but never contains the token;
-paste the token printed separately in the terminal when the dashboard prompts.
-It is kept in the current tab's session storage and is never placed in a URL.
-Pin a stable token with `ASTRA_TOKEN=...`; authentication cannot be disabled.
-Two optional tokens downgrade specific clients: `ASTRA_OPERATOR_TOKEN` may run
-the agent, apply patches and replay the journal but cannot change provider
-settings or add/remove repositories, and `ASTRA_READONLY_TOKEN` may only read
-status, graph, files and context. A non-admin token gets `403`, not a silent
-success.
+Reads are public; writes need a token. The graph, status, context, explorer and
+event stream are served to anyone who can reach the dashboard, so a shared link
+opens with no prompt. Everything that changes state - registering a repository,
+applying a patch, running the agent, saving provider settings - requires
+`Authorization: Bearer <token>`. The token is minted at startup and printed in
+the terminal, or pinned with `ASTRA_TOKEN`; it is never placed in the page.
+Two optional tokens narrow what a client may write: `ASTRA_OPERATOR_TOKEN` may
+run the agent, apply patches and replay the journal but cannot change provider
+settings or add/remove repositories, and `ASTRA_READONLY_TOKEN` is a viewer
+token - the same powers an anonymous read already has. A token that is too weak
+gets `403`, not a silent success.
 
 Repository data lives in `~/.astra` (override with the `ASTRA_HOME` environment
 variable). Each repo gets its own deterministic graph database.
@@ -205,10 +209,11 @@ function, `vercel.json` routes every path to it, and the entry point registers
 the deployed tree at import while the first data request pays the index, so the
 static pages answer before the scan starts.
 
-- Live: <https://sl-astracore-eight.vercel.app/> (append `?token=<ASTRA_TOKEN>`;
-  the token is a project environment variable, never a link in this file)
-- The page takes the token from the link, keeps it in `sessionStorage` and
-  removes it from the address bar.
+- Live: <https://sl-astracore-eight.vercel.app/> - opens directly, because
+  reads need no token
+- Writes on that instance need the project's `ASTRA_TOKEN`. Open
+  `/?token=<ASTRA_TOKEN>` once: the page keeps it for the tab and removes it
+  from the address bar.
 
 ```bash
 python scripts/prepare_vercel.py --out ../vercel-stage   # source only, hosted deps
@@ -283,7 +288,7 @@ the project Ruff ruleset, which also fails a pull request when a function
 climbs above a cyclomatic complexity of 20 (the worst is 17 today). The
 dashboard has its own checks under `web/`: ESLint including `jsx-a11y`,
 Stylelint, Prettier, `tsc --checkJs` over the pure modules, 348 Vitest tests in
-21 files at **95.86% statements / 85.87% branches / 96.62% functions / 98.48%
+21 files at **95.94% statements / 85.81% branches / 97.5% functions / 98.39%
 lines**, and an axe-core accessibility suite over the shipped surfaces with a
 negative control, so a clean run means something. The required workflow gate
 includes a job that re-runs all of it, rebuilds the page and fails on any diff
@@ -298,10 +303,9 @@ could: `opentelemetry-api` 1.46.0 deprecates the module FastAPI 0.165.0 calls,
 so a fresh install answered 500 on every route until the version was pinned in
 `requirements.txt`.
 
-Measured on the current tree: **1,021 passing non-browser tests** (6 skipped on
-Windows; the 10 browser tests deselected; the benchmark file runs separately) at
-**94.1% statement coverage** (7,441 / 7,798) and **89.4% branch coverage**
-(1,870 / 2,092) over the `astra/` package.
+Measured on the current tree: **1,025 passing tests** (6 skipped on Windows;
+the browser suite is deselected) at **94.3% statement coverage** (7,456 / 7,802)
+and **89.6% branch coverage** (1,877 / 2,094) over the `astra/` package.
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,
@@ -356,8 +360,9 @@ with no edges still returns nodes.
 Deliberate, not accidental:
 
 - **Role tokens, not accounts.** The dashboard has three token roles (admin,
-  operator, read-only) but no user accounts, sessions or per-user audit trail;
-  the tokens are supplied by the environment. Direct launches bind to
+  operator, viewer) but no user accounts, sessions or per-user audit trail; the
+  tokens are supplied by the environment, and reads need no token at all, so an
+  anonymous reader is a viewer. Direct launches bind to
   `127.0.0.1` by default; setting `ASTRA_HOST` explicitly opts into a
   different bind address. Docker binds to `0.0.0.0` inside the container, so
   publish it only behind a trusted TLS-terminating proxy and firewall.

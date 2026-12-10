@@ -1,8 +1,10 @@
-"""Role-based access: a read-only token must not be able to write.
+"""Role-based access: reads are public, writes are not, and a read-only token
+must not be able to write.
 
-The dashboard used to have exactly one token, so every holder could apply
-patches and rewrite provider settings. These tests pin the three roles, the
-path-to-role map, and the middleware's 401 versus 403 split.
+The dashboard used to demand a token for everything, which put a password in
+front of a page whose whole job is showing a graph. These tests pin the split:
+anonymous visitors are viewers, every write needs a token, and a valid token
+still cannot do more than its role allows.
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ from astra.auth import (
     VIEWER,
     Identity,
     TokenRegistry,
+    needs_token,
     required_role,
 )
 
@@ -31,6 +34,18 @@ def test_required_role_maps_paths_to_the_least_privilege():
     assert required_role("POST", "/api/providers/config") == ADMIN
     # An unknown write must not silently fall to the weakest role.
     assert required_role("DELETE", "/api/something-new") == OPERATOR
+
+
+def test_only_writes_and_configuration_reads_need_a_token():
+    assert needs_token("GET", "/api/status") is False
+    assert needs_token("HEAD", "/api/graph") is False
+    assert needs_token("GET", "/api/stream") is False
+    assert needs_token("POST", "/api/repos/add") is True
+    assert needs_token("POST", "/api/patch/apply") is True
+    assert needs_token("DELETE", "/api/something-new") is True
+    # Provider configuration names the model endpoint and key presence, so it
+    # is private even as a read.
+    assert needs_token("GET", "/api/providers/config") is True
 
 
 def test_identity_rank_is_inclusive():
@@ -84,9 +99,20 @@ def _client():
     return TestClient(dashboard_app.app)
 
 
-def test_missing_token_is_401(roles):
+def test_anonymous_visitor_can_read_status(roles):
     response = _client().get("/api/status")
+    assert response.status_code == 200
+
+
+def test_anonymous_visitor_cannot_write(roles):
+    response = _client().post("/api/repos/add", json={"path": "."})
     assert response.status_code == 401
+    # A refused write says why, so the page can ask for the write token.
+    assert "operator token" in response.text
+
+
+def test_anonymous_visitor_cannot_read_provider_config(roles):
+    assert _client().get("/api/providers/config").status_code == 401
 
 
 def test_viewer_can_read_status_but_not_provider_config(roles):

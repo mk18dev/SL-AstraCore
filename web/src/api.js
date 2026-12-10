@@ -32,22 +32,11 @@ try {
   token = "";
 }
 
-/** @type {() => void} */
-let expiredHandler = () => {};
-
 /**
- * @param {() => void} fn
- * @returns {void}
- */
-export function setExpiredHandler(fn) {
-  expiredHandler = fn;
-}
-
-/**
- * A shared link can carry the access token as `?token=…`, which is the only way
- * to hand someone a working link to a server that mints its token at startup.
- * Adopt it once, then strip it from the address bar so it does not linger in
- * history, bookmarks or referrers.
+ * A link can carry the write token as `?token=...`, so an operator can open a
+ * dashboard and change things without retyping it. Reads do not need it. Adopt
+ * it once, then strip it from the address bar so it does not linger in history,
+ * bookmarks or referrers.
  *
  * @param {string} [href]
  * @returns {boolean} whether a token was adopted
@@ -108,7 +97,7 @@ import { askText } from "./dom.js";
  */
 export function promptForToken() {
   const supplied = askText(
-    "Paste the dashboard access token printed in the SL-AstraCore terminal:",
+    "Changing data needs the write token printed by SL-AstraCore (astra serve, or ASTRA_TOKEN):",
   );
   if (!supplied || !supplied.trim()) return false;
   setToken(supplied.trim());
@@ -116,6 +105,11 @@ export function promptForToken() {
 }
 
 /**
+ * The token is a write token. Reading the graph is public, so the page never
+ * asks for one to load; a 401 can only come from an action that changes state,
+ * and only then is the operator asked for the token, once, with the request
+ * retried.
+ *
  * @param {string} method
  * @param {string} path
  * @param {any} [body]
@@ -131,22 +125,26 @@ export async function api(method, path, body) {
     if (!cached.ok) throw new Error("Snapshot data is missing for this view.");
     return cached.json();
   }
-  if (!token && !promptForToken()) {
-    expiredHandler();
-    throw new Error("dashboard access token is required");
-  }
   /** @type {{ headers: Record<string, string>, method?: string, body?: string }} */
-  const opts = { headers: { Accept: "application/json", Authorization: "Bearer " + token } };
+  const opts = { headers: { Accept: "application/json" } };
+  if (token) opts.headers.Authorization = "Bearer " + token;
   if (body) {
     opts.method = "POST";
     opts.body = JSON.stringify(body);
     opts.headers["Content-Type"] = "application/json";
   }
-  const r = await fetch(path, opts);
+  let r = await fetch(path, opts);
   if (r.status === 401) {
     clearToken();
-    expiredHandler();
-    throw new Error("dashboard access token was rejected; enter the current token");
+    if (!promptForToken()) {
+      throw new Error("this action needs the dashboard access token");
+    }
+    opts.headers.Authorization = "Bearer " + token;
+    r = await fetch(path, opts);
+    if (r.status === 401) {
+      clearToken();
+      throw new Error("dashboard access token was rejected; enter the current token");
+    }
   }
   if (!r.ok) throw new Error((await r.text()).slice(0, 180));
   return r.json();

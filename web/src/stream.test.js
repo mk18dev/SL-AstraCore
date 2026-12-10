@@ -20,16 +20,16 @@ vi.mock("./api.js", () => ({
   api: vi.fn(async () => ({})),
   SNAPSHOT: "",
   snapshotKey: (path) => path,
-  getToken: () => "token",
+  getToken: vi.fn(() => "token"),
   clearToken: vi.fn(),
-  promptForToken: () => true,
+  promptForToken: vi.fn(() => true),
 }));
 
 vi.mock("./chart.js", () => ({
   createChart: () => ({}),
 }));
 
-import { clearToken } from "./api.js";
+import { clearToken, getToken } from "./api.js";
 import { isPageHidden } from "./dom.js";
 import { getState, initial, set } from "./store.js";
 import { setupRuntimeStream } from "./controllers.js";
@@ -50,6 +50,7 @@ function bodyOf(chunks) {
 beforeEach(() => {
   set(() => ({ ...initial }));
   vi.clearAllMocks();
+  getToken.mockReturnValue("token");
   isPageHidden.mockImplementation(() => false);
 });
 
@@ -77,11 +78,30 @@ describe("setupRuntimeStream", () => {
     expect(getState().monitor.status).toBe("Running");
   });
 
-  it("stops and asks for a token after a 401", async () => {
+  it("connects without a token, because the stream is a read", async () => {
+    getToken.mockReturnValue("");
+    let checks = 0;
+    isPageHidden.mockImplementation(() => checks++ >= 1);
+    globalThis.fetch = vi.fn(async () => ({
+      status: 200,
+      ok: true,
+      body: bodyOf([]),
+    }));
+
+    await setupRuntimeStream();
+
+    expect(globalThis.fetch).toHaveBeenCalledWith("/api/stream", {
+      headers: { Accept: "text/event-stream" },
+    });
+    expect(getState().stream).toBe("idle");
+  });
+
+  it("stops and reports when the server refuses the stream", async () => {
     globalThis.fetch = vi.fn(async () => ({ status: 401, ok: false }));
     await setupRuntimeStream();
     expect(clearToken).toHaveBeenCalled();
-    expect(getState().tokenExpired).toBe(true);
+    expect(getState().toasts.some((t) => t.err)).toBe(true);
+    expect(getState().stream).toBe("idle");
   });
 
   it("retries a failed connection and pauses when the page is hidden", async () => {

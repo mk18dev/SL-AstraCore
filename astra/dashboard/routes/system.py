@@ -142,7 +142,7 @@ async def event_stream(request: Request):
 # ── API index (no Swagger bundle, no external assets, no token needed) ──
 @router.get("/docs", response_class=HTMLResponse, include_in_schema=False)
 def api_docs(request: Request):
-    """A readable list of every route. Requests still need the bearer token."""
+    """A readable list of every route. Reads are public; writes need the token."""
     import html as html_module
 
     rows: list[str] = []
@@ -171,8 +171,9 @@ def api_docs(request: Request):
         "p{max-width:60ch;color:#444}</style>"
         "<h1>SL-AstraCore API</h1>"
         "<p>The OpenAPI document is at <code>/openapi.json</code>. Every "
-        "endpoint below requires <code>Authorization: Bearer &lt;token&gt;</code>; "
-        "the token is printed by <code>astra serve</code> or read from "
+        "endpoint listed as <code>GET</code> is public. Endpoints that change "
+        "state require <code>Authorization: Bearer &lt;token&gt;</code>; the "
+        "token is printed by <code>astra serve</code> or read from "
         "<code>ASTRA_TOKEN</code>.</p>"
         "<table><thead><tr><th>Method</th><th>Path</th><th>Summary</th></tr></thead>"
         f"<tbody>{''.join(rows)}</tbody></table></html>"

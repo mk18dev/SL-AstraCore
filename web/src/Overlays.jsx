@@ -17,7 +17,6 @@ import {
   setProviderField,
   testProviderConnection,
 } from "./controllers.js";
-import { promptForToken } from "./api.js";
 export function AddModal() {
   const s = useStore();
   const [path, setPath] = useState("");
@@ -345,46 +344,3 @@ export function Toasts() {
     </div>
   );
 }
-export function TokenExpired() {
-  const s = useStore();
-  if (!s.tokenExpired) return null;
-  return (
-    <div
-      id="tokenExpired"
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 9999,
-        display: "grid",
-        placeContent: "center",
-        background: "rgba(6,8,19,.94)",
-        backdropFilter: "blur(6px)",
-        textAlign: "center",
-        padding: "2rem",
-      }}
-    >
-      <div style={{ maxWidth: 460 }}>
-        <div style={{ fontSize: "2rem", color: "var(--gold)", marginBottom: ".75rem" }}>✦</div>
-        <h1 style={{ fontSize: "1.1rem", fontWeight: 600, marginBottom: ".6rem" }}>
-          Dashboard access token required
-        </h1>
-        <p style={{ color: "var(--dim)", fontSize: ".85rem", lineHeight: 1.6 }}>
-          Paste the token from the link you were given — a hosted dashboard is reached as{" "}
-          <code>…/?token=…</code> — or the one printed in the terminal where SL-AstraCore is
-          running. The token is kept only for this browser tab and is never placed in the address
-          bar.
-        </p>
-        <button
-          className="btn btn-primary"
-          style={{ marginTop: "1rem" }}
-          onClick={() => {
-            if (promptForToken()) location.reload();
-          }}
-        >
-          Enter token
-        </button>
-      </div>
-    </div>
-  );
-}
-// ── App ────────────────────────────────────────────────────────────────

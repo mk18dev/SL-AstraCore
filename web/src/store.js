@@ -42,7 +42,6 @@ import { useSyncExternalStore } from "react";
  * @property {any[]} toasts
  * @property {string} theme
  * @property {string} stream
- * @property {boolean} tokenExpired
  * @property {string} warningsKey
  */
 
@@ -152,7 +151,6 @@ export const initial = {
   toasts: [],
   theme: stored("astra.theme", "dark") === "light" ? "light" : "dark",
   stream: "idle",
-  tokenExpired: false,
   warningsKey: "",
 };
 
