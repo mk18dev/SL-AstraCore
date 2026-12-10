@@ -208,7 +208,7 @@ jobs:
     runs-on: ubuntu-latest
     # WebKit ships its own system libraries and its install step alone has
     # taken close to twenty minutes on a slow runner, so the job budget has
-    # to cover the install plus the nine-test drive.
+    # to cover the install plus the ten-test drive.
     timeout-minutes: 30
     strategy:
       fail-fast: false

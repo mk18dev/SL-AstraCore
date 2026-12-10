@@ -66,6 +66,11 @@ def live_server(tmp_path_factory):
         ASTRA_TOKEN=TOKEN,
         PYTHONPATH=os.pathsep.join(filter(None, [str(ROOT), env.get("PYTHONPATH")])),
     )
+    # The server logs one line per request. A pipe that nobody drains fills at
+    # 64 KiB and then blocks the process on write, which froze every test after
+    # the first one; a file keeps the diagnostics without the deadlock.
+    server_log = home / "server.log"
+    log_handle = server_log.open("wb")
     process = subprocess.Popen(
         [
             sys.executable,
@@ -81,7 +86,7 @@ def live_server(tmp_path_factory):
         ],
         cwd=str(ROOT),
         env=env,
-        stdout=subprocess.PIPE,
+        stdout=log_handle,
         stderr=subprocess.STDOUT,
     )
     base = f"http://127.0.0.1:{port}"
@@ -89,15 +94,18 @@ def live_server(tmp_path_factory):
     if not _wait_for_health(base, headers):
         process.terminate()
         with contextlib.suppress(Exception):
-            output = process.stdout.read().decode("utf-8", "replace")[-2000:]
-            pytest.fail(f"dashboard did not start:\n{output}")
-        pytest.fail("dashboard did not start")
+            process.wait(timeout=15)
+        log_handle.flush()
+        output = server_log.read_text(encoding="utf-8", errors="replace")[-2000:]
+        log_handle.close()
+        pytest.fail(f"dashboard did not start:\n{output}")
     try:
         yield base, headers
     finally:
         process.terminate()
         with contextlib.suppress(Exception):
             process.wait(timeout=15)
+        log_handle.close()
 
 
 def _engine(playwright):
@@ -722,7 +730,7 @@ def test_model_settings_save_and_report_where_the_key_lives(live_server):
             expect = playwright_api.expect
             expect(page.locator("#repoSelect")).to_be_visible(timeout=20000)
 
-            page.get_by_role("button", name="Model settings").click()
+            page.get_by_role("button", name="Model settings", exact=True).click()
             modal = page.locator("#mProvider")
             expect(modal).to_have_class(re.compile(r"\bopen\b"), timeout=10000)
             state = page.locator("#providerKeyState")
@@ -756,7 +764,7 @@ def test_model_settings_save_and_report_where_the_key_lives(live_server):
 
             # Reopening must show the same scheme, not a generic message.
             page.locator('#mProvider .modal-hd button[aria-label="Close"]').click()
-            page.get_by_role("button", name="Model settings").click()
+            page.get_by_role("button", name="Model settings", exact=True).click()
             expect(state).to_contain_text(expected, timeout=10000)
             expect(page.locator("#providerModel")).to_have_value("ui-test-model")
         finally:
@@ -790,7 +798,7 @@ def test_switching_protocol_fills_the_right_endpoint(live_server):
             page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
             page.goto(base)
             expect(page.locator("#repoSelect")).to_be_visible(timeout=20000)
-            page.get_by_role("button", name="Model settings").click()
+            page.get_by_role("button", name="Model settings", exact=True).click()
             expect(page.locator("#mProvider")).to_have_class(re.compile(r"\bopen\b"), timeout=10000)
             # Wait for the GET to land: the static defaults paint first, and a
             # fill before the response would be overwritten by the saved config.
@@ -898,7 +906,7 @@ def test_the_dashboard_passes_an_axe_audit(live_server):
             page.keyboard.press("Escape")
             page.wait_for_timeout(200)
 
-            page.get_by_role("button", name="Model settings").click()
+            page.get_by_role("button", name="Model settings", exact=True).click()
             page.wait_for_selector("#mProvider.open", timeout=5000)
             page.wait_for_timeout(800)
             audit("model-settings dialog")
@@ -1014,7 +1022,7 @@ def test_the_exported_snapshot_needs_no_backend(live_server, tmp_path):
                 assert 0 < filtered < rows, (rows, filtered)
 
                 # Anything that needs the server says so instead of hanging.
-                page.get_by_role("button", name="Model settings").click()
+                page.get_by_role("button", name="Model settings", exact=True).click()
                 page.wait_for_selector("#mProvider.open", timeout=5000)
                 page.wait_for_timeout(500)
                 message = page.locator("#providerMessage").inner_text().lower()
