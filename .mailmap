@@ -1,0 +1,8 @@
+# Canonical author identity. The repository accumulated three spellings of the
+# same contributor (plus one account name), which made `git shortlog` report
+# four people for one author's work. `.mailmap` does not rewrite history; it
+# only tells git how to display it.
+S. Mohammad Masoumi <mk18.dev@gmail.com> <kooroushmasoumi@gmail.com>
+S. Mohammad Masoumi <mk18.dev@gmail.com> M.K. XVIII <kooroushmasoumi@gmail.com>
+S. Mohammad Masoumi <mk18.dev@gmail.com> supremeloki <kooroushmasoumi@gmail.com>
+S. Mohammad Masoumi <mk18.dev@gmail.com> -𐎤𐎢𐎽𐎢𐏁° <mk18.dev@gmail.com>

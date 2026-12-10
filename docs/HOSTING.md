@@ -80,15 +80,21 @@ Limits worth knowing: a function instance lives for at most 60 seconds
 (`maxDuration`), so the SSE connection drops and the footer switches from
 `stream: live` to `retrying` until the client reconnects; and the instance
 filesystem is per-invocation, so the first data request after a recycle pays the
-scan. Measured 2026-12-09: `/docs` took 8.9s on a cold instance when the scan ran
-at import (about 4s of imports plus 5s of scanning); the scan now starts with the
-first `/api/status` call instead, so the shell is served before it. The same scan
-takes 41s on the Windows dev box for 300 files, and the graph database is 3.2 MB.
+scan, and the registry under `/tmp/astra` does not survive it. Measured on
+2026-12-09: when the scan ran at import, `/docs` took 8.9s on a cold instance
+(about 4s of imports plus 5s of scanning). The scan now starts with the first
+`/api/status` call instead, and the same deployment measured `/` at 1.9s and
+`/docs` at 2.8s while `/api/status` took 7.7s on the first request, because it
+built the index. A later instance that had to build it again took 12.0s, so a
+cold *data* request still pays the whole scan: deferring it moved the cost off
+the shell, not off the API. The same scan takes 41s on the Windows dev box for
+300 files, and the graph database is 3.2 MB.
 
 `.astraignore` has to be inside the bundle. It is the only thing that keeps the
 function from indexing its own dependency directory: with the file excluded from
 the upload, the live graph reported 18,096 nodes over 1,104 files — `_vendor/`
-holding duckdb, click and anyio — instead of ~2,960 over ~300.
+holding duckdb, click and anyio. With the file shipped, the same host reported
+3,451 nodes over 3,946 edges and 337 files, which is the deployed tree itself.
 
 ## Railway, Render, Fly.io
 
