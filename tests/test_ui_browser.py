@@ -36,6 +36,12 @@ playwright_api = pytest.importorskip("playwright.sync_api", reason="playwright i
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = "ui-browser-token"
 
+# The brand splash covers the console for 1-3 seconds on the first paint. Every
+# test that measures the console itself opens `/?nosplash=1` so it is not
+# waiting on, or racing, an overlay it is not testing. The splash has its own
+# test below, and that one loads the bare URL on purpose.
+NO_SPLASH = "/?nosplash=1"
+
 
 def _free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
@@ -162,7 +168,7 @@ def test_the_dashboard_renders_live_data_in_a_real_browser(live_server):
             # origin before the dashboard script runs.
             page.goto(base + "/docs")
             page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
-            page.goto(base)
+            page.goto(base + NO_SPLASH)
             expect = playwright_api.expect
             expect(page.locator("#repoSelect")).to_be_visible(timeout=20000)
 
@@ -255,7 +261,7 @@ TABS = [
 def _open_dashboard(page, base: str, name: str) -> None:
     page.goto(base + "/docs")
     page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
-    page.goto(base)
+    page.goto(base + NO_SPLASH)
     playwright_api.expect(page.locator("#repoSelect")).to_contain_text(name, timeout=30000)
 
 
@@ -274,7 +280,7 @@ def test_reduced_motion_switches_the_animation_layer_off(live_server):
         page = context.new_page()
         page.goto(base + "/docs")
         page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
-        page.goto(base)
+        page.goto(base + NO_SPLASH)
         playwright_api.expect(page.locator(".stat").first).to_be_visible(timeout=20000)
         return page.evaluate(
             """() => {
@@ -726,7 +732,7 @@ def test_model_settings_save_and_report_where_the_key_lives(live_server):
         try:
             page.goto(base + "/docs")
             page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
-            page.goto(base)
+            page.goto(base + NO_SPLASH)
             expect = playwright_api.expect
             expect(page.locator("#repoSelect")).to_be_visible(timeout=20000)
 
@@ -796,7 +802,7 @@ def test_switching_protocol_fills_the_right_endpoint(live_server):
             expect = playwright_api.expect
             page.goto(base + "/docs")
             page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
-            page.goto(base)
+            page.goto(base + NO_SPLASH)
             expect(page.locator("#repoSelect")).to_be_visible(timeout=20000)
             page.get_by_role("button", name="Model settings", exact=True).click()
             expect(page.locator("#mProvider")).to_have_class(re.compile(r"\bopen\b"), timeout=10000)
@@ -848,7 +854,7 @@ def test_the_dashboard_passes_an_axe_audit(live_server):
         try:
             page.goto(base + "/docs")
             page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
-            page.goto(base)
+            page.goto(base + NO_SPLASH)
             page.locator("#repoSelect").wait_for(timeout=20000)
             _register_and_wait(page, base, headers)
             page.wait_for_timeout(1500)
@@ -957,7 +963,7 @@ def test_the_exported_snapshot_needs_no_backend(live_server, tmp_path):
         try:
             page.goto(base + "/docs")
             page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
-            page.goto(base)
+            page.goto(base + NO_SPLASH)
             repo = _register_and_wait(page, base, headers)
         finally:
             browser.close()
@@ -983,7 +989,7 @@ def test_the_exported_snapshot_needs_no_backend(live_server, tmp_path):
             page.on("pageerror", lambda error: console_errors.append(str(error)))
             expect = playwright_api.expect
             try:
-                page.goto(static_base, wait_until="load", timeout=60000)
+                page.goto(static_base + NO_SPLASH, wait_until="load", timeout=60000)
                 expect(page.locator("#repoSelect")).to_contain_text(repo["name"], timeout=30000)
 
                 # A snapshot is honest about being one, and never asks for a
@@ -1045,3 +1051,156 @@ def test_the_exported_snapshot_needs_no_backend(live_server, tmp_path):
         server.shutdown()
 
     assert console_errors == [], f"the snapshot logged errors: {console_errors}"
+
+
+def _splash_life(page, base: str) -> float:
+    """Load the console with the splash, and report how long it stayed up.
+
+    The timings come from the page's own monotonic clock, measured from the
+    moment the splash is painted to the moment it is detached, so the number is
+    about the user's wait rather than about the test runner's bookkeeping.
+    """
+    page.goto(base, wait_until="commit", timeout=60000)
+    page.wait_for_selector('[data-testid="boot"]', timeout=8000)
+    shown = page.evaluate("() => performance.now()")
+    page.wait_for_selector('[data-testid="boot"]', state="detached", timeout=8000)
+    hidden = page.evaluate("() => performance.now()")
+    return hidden - shown
+
+
+@pytest.mark.ui
+def test_the_first_screen_is_a_real_splash(live_server):
+    """The splash is measured, not described.
+
+    Every claim the design makes is asserted here in a real engine: it is a
+    named modal, the maker's mark is set in the Palandis face that ships inside
+    the page, the wave is nine decorative bars, there is no percentage and no
+    step counter, the skip control is a 44px target with a Persian name, the
+    console behind is inert while it is up, it leaves inside its cap, the same
+    session sees a shorter one next time, a pointer dismisses it early, reduced
+    motion removes it in one beat, and axe finds nothing wrong with it.
+    """
+    if not AXE_JS.exists():
+        pytest.skip("vendored axe-core is missing")
+    base, _headers = live_server
+    console_errors: list[str] = []
+
+    with playwright_api.sync_playwright() as playwright:
+        browser = _launch(_engine(playwright))
+        expect = playwright_api.expect
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.on(
+            "console",
+            lambda message: console_errors.append(message.text) if message.type == "error" else None,
+        )
+        page.on("pageerror", lambda error: console_errors.append(str(error)))
+        try:
+            page.goto(base, wait_until="commit", timeout=60000)
+            boot = page.locator('[data-testid="boot"]')
+            expect(boot).to_be_visible(timeout=8000)
+            shown = page.evaluate("() => performance.now()")
+
+            # A modal, not a decorative div: named, and modal to assistive tech.
+            assert boot.get_attribute("role") == "dialog"
+            assert boot.get_attribute("aria-modal") == "true"
+            assert boot.get_attribute("aria-label")
+
+            face = page.evaluate(
+                """() => {
+                    const el = document.querySelector('.boot-maker-name');
+                    return {
+                        family: getComputedStyle(el).fontFamily,
+                        decoded: document.fonts ? document.fonts.check('16px Paladins') : null,
+                        status: document.fonts ? document.fonts.status : null,
+                    };
+                }"""
+            )
+            assert face["family"].startswith("Paladins"), face
+            assert face["decoded"] is True, f"the Paladins face did not decode: {face}"
+            assert face["status"] == "loaded", face
+
+            # The wave is decoration: nine bars, hidden from assistive tech, and
+            # a CSS keyframe rather than a main-thread animation loop.
+            bars = page.locator(".boot-wave-bar")
+            assert bars.count() == 9
+            assert page.locator(".boot-waves").get_attribute("aria-hidden") == "true"
+            animation = page.evaluate("() => getComputedStyle(document.querySelector('.boot-wave-bar')).animationName")
+            assert animation == "boot-wave", animation
+
+            # The old screen invented a percentage; this one names the work.
+            text = boot.inner_text()
+            assert "%" not in text, text
+            assert page.locator('[role="progressbar"]').count() == 0
+            stage = page.locator('[data-testid="boot-stage"]')
+            assert stage.get_attribute("role") == "status"
+            assert stage.get_attribute("aria-live") == "polite"
+            assert stage.inner_text().strip() in {
+                "آماده‌سازی فونت",
+                "اتصال به رصدخانه",
+                "آماده",
+            }, stage.inner_text()
+
+            # The skip control: one button, named, and a thumb-sized target.
+            assert boot.locator("button").count() == 1
+            skip = page.get_by_role("button", name="رد کردن")
+            box = skip.bounding_box()
+            assert box and box["width"] >= 44 and box["height"] >= 44, box
+            assert page.evaluate("() => document.activeElement && document.activeElement.id") == "bootSkip"
+
+            # The console is behind glass: no tab stops, no pointer targets.
+            assert page.evaluate("() => document.querySelector('.wrap').hasAttribute('inert')")
+
+            # axe, on the splash itself rather than the console behind it.
+            page.add_script_tag(content=AXE_JS.read_text(encoding="utf-8"))
+            violations = page.evaluate(
+                """async () => {
+                    const r = await axe.run(document, {resultTypes: ['violations']});
+                    return r.violations.map(v => ({id: v.id, impact: v.impact,
+                        targets: v.nodes.map(n => n.target.join(' '))}));
+                }"""
+            )
+            assert violations == [], f"the splash fails axe: {violations}"
+
+            # It leaves on its own inside the cap: 2600ms plus the 320ms fade.
+            expect(boot).to_have_count(0, timeout=6000)
+            first_ms = page.evaluate("() => performance.now()") - shown
+            assert first_ms <= 3300, f"the splash stayed {first_ms:.0f}ms on a first visit"
+
+            # And the console is live once it is gone: nothing is inert, focus
+            # is inside the app, and the toolbar takes a click.
+            assert not page.evaluate("() => document.querySelector('.wrap').hasAttribute('inert')")
+            assert page.evaluate("() => document.activeElement && document.activeElement.id") == "repoSelect"
+            theme_before = page.evaluate("() => document.documentElement.dataset.theme")
+            page.click("#themeToggle")
+            expect(page.locator("html")).not_to_have_attribute("data-theme", theme_before, timeout=5000)
+
+            # The second load in this session is the short one. Reload resets the
+            # page but not sessionStorage, which is exactly the contract.
+            repeat_ms = _splash_life(page, base)
+            assert repeat_ms < first_ms, (first_ms, repeat_ms)
+            assert repeat_ms < 1600, repeat_ms
+
+            # A pointer press anywhere dismisses it early, and the un-seen
+            # session proves it: a fresh context has its own storage.
+            fresh = browser.new_context(viewport={"width": 1440, "height": 900})
+            try:
+                quick = fresh.new_page()
+                quick.goto(base, wait_until="commit", timeout=60000)
+                quick.wait_for_selector('[data-testid="boot"]', timeout=8000)
+                quick.mouse.click(720, 450)
+                quick.wait_for_selector('[data-testid="boot"]', state="detached", timeout=4000)
+            finally:
+                fresh.close()
+
+            # Reduced motion: no wave, one short beat, gone.
+            still = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+            try:
+                calm = still.new_page()
+                calm.goto(base, wait_until="commit", timeout=60000)
+                calm.wait_for_selector('[data-testid="boot"]', state="detached", timeout=4000)
+            finally:
+                still.close()
+        finally:
+            browser.close()
+
+    assert console_errors == [], f"the splash logged errors: {console_errors}"

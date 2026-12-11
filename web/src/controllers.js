@@ -210,6 +210,10 @@ export async function loadOverview() {
     paintFooter();
   } catch (e) {
     console.error("overview", e);
+  } finally {
+    // The splash waits on this flag, not on a fixed timer: a failed first
+    // overview still means "stop covering the app and show it".
+    if (!getState().booted) set({ booted: true });
   }
 }
 
