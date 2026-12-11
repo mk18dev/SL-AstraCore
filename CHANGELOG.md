@@ -63,9 +63,12 @@ minutes (shell is static and fast, `/api/status` answers, anonymous writes still
 401) and fails the job, so GitHub mails the owner; `scripts/deploy_vercel.ps1`
 is the deploy path; `scripts/enable_branch_protection.ps1` applies the branch
 rule the repository expects and reads it back. `docs/BRANCH_PROTECTION.md` now
-records that the rule could not be verified with the automation credential
-(404 on the protection endpoint with a non-admin token), instead of claiming it
-was applied.
+records both halves of what is observable: GitHub printed the bypassed required
+check on a push to `main` (so the rule exists and names "CI required gate"), and
+the same push was accepted (so the account can bypass it, which means
+`enforce_admins` is still off); reading the rule over the API still returns 404
+for this non-admin automation credential, so the values themselves stay
+unverified until an admin runs the verify script.
 
 ## [2.0.0] - 2026-12-04
 
