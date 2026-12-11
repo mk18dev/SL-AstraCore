@@ -34,6 +34,7 @@ from astra.runtime.snapshot import (
     _shift,
     _shift_json,
     build_snapshot,
+    describe_mismatch,
     main,
     matches,
     restore,
@@ -132,6 +133,27 @@ def test_a_matching_fingerprint_is_adopted_despite_a_different_absolute_root(tmp
     stored = dict(current, root=str(tmp_path / "somewhere-else"))
 
     assert matches(stored, current) is True
+
+
+def test_a_refusal_names_the_file_that_changed(tmp_path):
+    """A silent fallback to the scan is invisible in production; the log is not."""
+    repo = make_repo(tmp_path)
+    current = tree_fingerprint(repo)
+    (repo / "app.py").write_text("def main():\n    return 9999999\n", encoding="utf-8")
+    after = tree_fingerprint(repo)
+
+    reason = describe_mismatch(current, after)
+
+    assert "app.py" in reason
+    assert "size changed" in reason
+
+
+def test_a_refusal_names_a_tool_or_count_change(tmp_path):
+    current = tree_fingerprint(make_repo(tmp_path))
+
+    assert "tool" in describe_mismatch(dict(current, tool="0.0.0-old"), current)
+    assert "count" in describe_mismatch(dict(current, count=1), current)
+    assert "object" in describe_mismatch(None, current)
 
 
 # ── path relocation ────────────────────────────────────────────────────────
