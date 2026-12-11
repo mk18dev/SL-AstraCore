@@ -4,6 +4,69 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-11
+
+### The shell stopped paying for Python, and the graph ships as data - 2026-12-11
+
+`/` was answered inside the FastAPI function, so every first paint waited for the
+runtime to import (measured 7.9 s TTFB through the same route on 2026-12-10) and
+the deferred index to finish. The page is now the committed
+`dashboard_real.html`, served as a static asset by Vercel's filesystem check
+before any rewrite; only `/api/*`, `/docs` and `/openapi.json` reach the
+function. The edge config carries the same seven security headers the middleware
+sets, and `tests/test_deploy_entry.py` fails if the two copies drift.
+
+Two more layers cut the cost that was left on the API:
+
+- **Import 1.42 s -> 0.98 s (median, same machine, cache state alternated).**
+  The parser grammars, `psutil`, the provider client and the replay engine are
+  imported where they are used, not at module import. `RuntimeOrchestrator`
+  builds the parser registry on first access, so a process that only answers a
+  count never loads tree-sitter.
+- **First data request 4.1-14.4 s -> 0.2-0.7 s.** `astra/runtime/snapshot.py`
+  builds the SQLite graph at deploy time and ships it under `deploy/`; on a cold
+  instance `ensure_indexed` adopts it when a size-only fingerprint of the tree
+  matches, and scans only when it does not. Measured on this machine with a fresh
+  `ASTRA_HOME`: a full scan of the same 313-336 files took 4.1 s with a warm file
+  cache and 14.4 s without, and adopting the shipped snapshot took 0.20-0.68 s
+  (3,400 nodes, 3,950 edges, 334 files, 4.4 MiB). The snapshot is keyed on the
+  tool version as well, so a tree that changed after the build is scanned, never
+  served from a graph that describes a different tree.
+  `scripts/deploy_vercel.ps1` stages, builds the snapshot from the staged tree
+  and deploys that directory. It stages `git archive HEAD`, not the working copy:
+  `.gitattributes` stores LF and the Windows checkout holds CRLF, and since the
+  fingerprint records sizes a CRLF copy could never match a clone or a CI runner.
+
+The staged requirements file was derived from `requirements.txt` instead of
+repeating the pins: the copy had drifted to fastapi 0.165.0, uvicorn 0.54.0,
+opentelemetry-api 1.45.2 and tree-sitter-language-pack 1.27.4 while the
+repository shipped 0.165.1, 0.55.0, 1.45.3 and 1.28.1. A test now compares the
+two lists.
+
+The console fixes from this round: the light-theme muted text (`CRAFTED BY`,
+subtitle, skip label) moved from 5.39:1 to 6.68:1 on `--bg` and 6.22-7.34:1 on
+the panel tokens, pinned by a luminance test; the splash live region now names
+the step in progress instead of the next one; Tab/Shift+Tab cycle inside the
+splash dialog; and axe-core reports zero violations at 390x844 and 1280x800 with
+`target-size` enabled. `chart.js` lost 439 lines to six modules under
+`web/src/chart/` (geometry, palette, scale, render, legend, tooltip) behind the
+same exported API.
+
+Coverage after the added tests: statements 96.4% (7,871/8,094) and branches
+93.0% (2,017/2,168) against 95.5% and 89.6% before; the project's own gate
+(`coverage.py`, minimum 94.0% and 88.0%) passes. The suite is 1,235 tests plus 6
+skips, the page is 383,870 bytes, and the front end is 389 tests at 96.29%
+statements / 86.46% branches.
+
+Operations: `.github/workflows/uptime.yml` probes the production alias every 15
+minutes (shell is static and fast, `/api/status` answers, anonymous writes still
+401) and fails the job, so GitHub mails the owner; `scripts/deploy_vercel.ps1`
+is the deploy path; `scripts/enable_branch_protection.ps1` applies the branch
+rule the repository expects and reads it back. `docs/BRANCH_PROTECTION.md` now
+records that the rule could not be verified with the automation credential
+(404 on the protection endpoint with a non-admin token), instead of claiming it
+was applied.
+
 ## [2.0.0] - 2026-12-04
 
 ### The first screen is the splash from article-finder, with its defects fixed - 2026-12-11
