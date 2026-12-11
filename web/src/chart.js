@@ -1,150 +1,56 @@
 // The star chart: a canvas renderer with its own physics, camera and keyboard
 // path. React owns the surrounding panel; this module owns the pixels.
 //
+// The engine stays here — graph in typed arrays, the solver, the camera, hit
+// testing and the event wiring. The parts it delegates live in chart/: geometry
+// (pure maths), scale (fit and zoom), palette (colour roles), render (canvas
+// painting), legend (type filters) and tooltip (the hover card). The public API
+// is unchanged: this file still exports the engine and the pure helpers.
+//
 // Everything expensive is precomputed once per graph: adjacency in CSR form,
 // degree, radii, edge paths and the backdrop. The frame loop only touches
 // typed arrays and cached sprites, so a 2-3k node chart stays interactive.
 
 import { typeColor, typeName, fmt } from "./format.js";
+import {
+  SETTLE_TICKS,
+  bendOf,
+  depthBucket,
+  hash01,
+  layoutParams,
+  phyllotaxisPoint,
+} from "./chart/geometry.js";
+import { createTypeLegend } from "./chart/legend.js";
+import { readPalette as readShellPalette, rgba, rgbTriple } from "./chart/palette.js";
+import {
+  LABEL_FONT,
+  paintBackdrop,
+  paintEdges,
+  paintIncident,
+  paintLabels,
+  paintNodes,
+} from "./chart/render.js";
+import { clampScale, fitTransform, zoomAbout } from "./chart/scale.js";
+import { createTooltip } from "./chart/tooltip.js";
 
-const TAU = Math.PI * 2;
-const LABEL_FONT = '500 11px ui-monospace, "Cascadia Mono", Consolas, monospace';
-const LABEL_HEIGHT = 17;
+// The pure helpers moved into chart/ but stay on this module's surface, so every
+// importer (and the suites) keeps a single entry point.
+export {
+  bendOf,
+  depthBucket,
+  fitsHard,
+  hash01,
+  layoutParams,
+  leaderSegment,
+  overlaps,
+  phyllotaxisPoint,
+} from "./chart/geometry.js";
+export { rgbTriple, rgba } from "./chart/palette.js";
+
 const LABEL_MAX_CHARS = 24;
-const SETTLE_TICKS = 44;
 const RADIUS_MIN = 1.9;
 const RADIUS_MAX = 7.6;
 const DPR_CAP = 2;
-// Edge alpha and width per depth bucket: leaf-to-leaf links read as haze,
-// hub links as a slightly brighter filament.
-const EDGE_ALPHA = [0.085, 0.135, 0.2, 0.3];
-const EDGE_WIDTH = [0.55, 0.75, 0.95, 1.25];
-const GOLD = "#e2b569";
-
-/**
- * Reads `#rgb`, `#rrggbb` or `rgb()/rgba()` into an [r, g, b] tuple. Anything
- * else falls back to a neutral ink so a broken custom property cannot blank the
- * chart.
- */
-export function rgbTriple(value) {
-  const text = String(value || "").trim();
-  if (text.charAt(0) === "#") {
-    const hex = text.slice(1);
-    const full =
-      hex.length === 3
-        ? hex
-            .split("")
-            .map((ch) => ch + ch)
-            .join("")
-        : hex;
-    if (full.length >= 6) {
-      const int = parseInt(full, 16);
-      if (Number.isFinite(int)) return [(int >> 16) & 255, (int >> 8) & 255, int & 255];
-    }
-  }
-  const match = text.match(/rgba?\(([^)]+)\)/i);
-  if (match) {
-    const parts = match[1]
-      .split(/[\s,/]+/)
-      .filter(Boolean)
-      .map(Number);
-    if (parts.length >= 3 && parts.slice(0, 3).every((x) => Number.isFinite(x))) {
-      return [parts[0], parts[1], parts[2]];
-    }
-  }
-  return [206, 214, 242];
-}
-
-export const rgba = (rgb, alpha) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`;
-
-/** Symmetric bend for an unordered node pair, so an edge looks the same from either end. */
-export function bendOf(a, b) {
-  const lo = a < b ? a : b;
-  const hi = a < b ? b : a;
-  return ((lo * 31 + hi * 17) & 1) === 1 ? 1 : -1;
-}
-
-/** Deterministic 0..1 noise; keeps the layout reproducible without storing seeds. */
-export function hash01(i, salt) {
-  let x = (i + 1) * 2654435761 + salt * 40503;
-  x ^= x >>> 13;
-  x = Math.imul(x, 1274126177);
-  x ^= x >>> 16;
-  return ((x >>> 0) % 1000) / 1000;
-}
-
-/**
- * Which of the four edge buckets a link belongs to. Hub links get the brighter,
- * thicker bucket; leaf-to-leaf links read as haze.
- */
-export function depthBucket(degreeA, degreeB, degreeMax) {
-  const span = 2 * Math.max(1, degreeMax);
-  const weight = Math.sqrt((degreeA + degreeB) / span);
-  return weight > 0.62 ? 3 : weight > 0.34 ? 2 : weight > 0.14 ? 1 : 0;
-}
-
-/**
- * The golden-angle (phyllotaxis) seed for rank `rank` of `total` stars: a disc
- * that is evenly filled rather than a ring, with a deterministic wobble so the
- * seeded layout never reads as a perfect circle.
- */
-export function phyllotaxisPoint(rank, total, cx, cy, maxR, wobble) {
-  const angle = rank * 2.399963229728653;
-  const radius = Math.sqrt((rank + 0.5) / Math.max(1, total)) * maxR * (0.86 + 0.28 * wobble);
-  return { x: cx + Math.cos(angle) * radius, y: cy + Math.sin(angle) * radius };
-}
-
-/**
- * The force-directed solver's knobs for one tick. Repulsion weakens as the
- * graph grows and stops at a fixed radius; the temperature cools to zero over
- * SETTLE_TICKS so the loop can park itself.
- */
-export function layoutParams(w, h, total, tickN) {
-  const k = Math.max(1, Math.sqrt((w * h) / Math.max(1, total)) * 1.06);
-  const k2 = k * k * 0.4;
-  const temp = Math.max(0.35, Math.min(w, h) * 0.055 * (1 - tickN / SETTLE_TICKS));
-  const cut = k * 2.8;
-  const big = total > 700;
-  const passes = total > 1400 ? 2 : big ? 3 : 6;
-  const springScale = big ? 0.02 : 1;
-  return { k, k2, temp, cut, big, passes, springScale };
-}
-
-/** Axis-aligned overlap test for label rectangles. */
-export function overlaps(a, b) {
-  return !(a.x + a.w < b.x || a.x > b.x + b.w || a.y + a.h < b.y || a.y > b.y + b.h);
-}
-
-/** A label rectangle must stay inside the canvas and clear every blocked rect. */
-export function fitsHard(rect, blocked, placed, w, h) {
-  if (rect.x < 3 || rect.y < 3 || rect.x + rect.w > w - 3 || rect.y + rect.h > h - 3) {
-    return false;
-  }
-  for (const b of blocked) if (overlaps(rect, b)) return false;
-  for (const p of placed) if (overlaps(rect, p)) return false;
-  return true;
-}
-
-/**
- * The leader line from a star's rim to the nearest edge of its label box.
- * Returns null when the label already touches the star.
- */
-export function leaderSegment(nx, ny, r, rect) {
-  const nearX = Math.max(rect.x, Math.min(nx, rect.x + rect.w));
-  const nearY = Math.max(rect.y, Math.min(ny, rect.y + rect.h));
-  const ddx = nearX - nx;
-  const ddy = nearY - ny;
-  const dist = Math.sqrt(ddx * ddx + ddy * ddy);
-  if (dist <= r + 3.5) return null;
-  const ux = ddx / dist;
-  const uy = ddy / dist;
-  return {
-    x1: nx + ux * (r + 2),
-    y1: ny + uy * (r + 2),
-    x2: nearX - ux * 1.5,
-    y2: nearY - uy * 1.5,
-  };
-}
 
 export function createChart({ canvas, tip, announce, onStats, onSelect }) {
   const c = canvas.getContext("2d");
@@ -207,7 +113,7 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
   let destroyed = false;
   let edgeDirty = true;
   let lastStatsKey = "";
-  const hidden = new Set();
+  const legend = createTypeLegend({ typeName });
 
   // ── Theme palette, sprites and cached pixels ────────────────────────────
   let pal = null;
@@ -219,6 +125,7 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
   /** @type {Path2D[]} */
   let edgeBuckets = [];
   const ctl = { cx: 0, cy: 0 };
+  const tooltip = createTooltip(tip);
 
   const width = () => canvas.parentElement?.clientWidth || 800;
   const height = () => canvas.parentElement?.clientHeight || 500;
@@ -227,20 +134,7 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
 
   // ── Palette ─────────────────────────────────────────────────────────────
   function readPalette() {
-    const cs = getComputedStyle(document.documentElement);
-    const pick = (name, fallback) => cs.getPropertyValue(name) || fallback;
-    pal = {
-      bg: rgbTriple(pick("--chart-bg", "#05070f")),
-      line: rgbTriple(pick("--chart-line", "#252d55")),
-      mute: rgbTriple(pick("--chart-mute", "#8b93ba")),
-      dim: rgbTriple(pick("--chart-dim", "#b6bddf")),
-      ink: rgbTriple(pick("--chart-ink", "#eef1fb")),
-      strong: rgbTriple(pick("--chart-strong", "#d8def5")),
-      edge: rgbTriple(pick("--chart-edge", "#4a445f")),
-      gold: rgbTriple(pick("--chart-gold", GOLD)),
-      cyan: rgbTriple(pick("--cyan", "#6ad6ee")),
-      violet: rgbTriple(pick("--violet", "#a68bff")),
-    };
+    pal = readShellPalette();
     themeStamp++;
     backdropKey = "";
   }
@@ -356,18 +250,11 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
   }
 
   function recomputeVisible() {
-    shownCount = 0;
-    for (let i = 0; i < n; i++) {
-      const on = !hidden.has(typeName(nodes[i].type)) ? 1 : 0;
-      vis[i] = on;
-      if (on) shownCount++;
-    }
+    shownCount = legend.visible(nodes, vis);
   }
 
   function recomputeTypes() {
-    const set = new Set();
-    for (let i = 0; i < n; i++) if (vis[i]) set.add(typeName(nodes[i].type));
-    typeList = [...set].sort();
+    typeList = legend.names(nodes, vis);
   }
 
   // ── Layout ──────────────────────────────────────────────────────────────
@@ -568,27 +455,11 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
   }
 
   function fitView() {
-    const w = width();
-    const h = height();
-    if (!w || !h || !n) return;
-    let minX = Infinity;
-    let minY = Infinity;
-    let maxX = -Infinity;
-    let maxY = -Infinity;
-    for (let i = 0; i < n; i++) {
-      if (!vis[i]) continue;
-      if (px[i] < minX) minX = px[i];
-      if (py[i] < minY) minY = py[i];
-      if (px[i] > maxX) maxX = px[i];
-      if (py[i] > maxY) maxY = py[i];
-    }
-    if (!isFinite(minX)) return;
-    const pad = Math.max(26, Math.min(64, Math.min(w, h) * 0.14));
-    const bw = Math.max(24, maxX - minX);
-    const bh = Math.max(24, maxY - minY);
-    sc = Math.max(0.28, Math.min(3, Math.min((w - pad * 2) / bw, (h - pad * 2) / bh))) * 0.94;
-    vx = w / 2 - sc * ((minX + maxX) / 2);
-    vy = h / 2 - sc * ((minY + maxY) / 2);
+    const next = fitTransform({ w: width(), h: height(), n, vis, px, py });
+    if (!next) return;
+    sc = next.sc;
+    vx = next.vx;
+    vy = next.vy;
     userMoved = false;
     cancelEase();
     stats();
@@ -755,76 +626,7 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
     if (!g) return backdrop;
     g.setTransform(ratio, 0, 0, ratio, 0, 0);
     g.clearRect(0, 0, w, h);
-
-    const cx = w / 2;
-    const cy = h * 0.5;
-    const R = Math.min(w, h) * 0.44 + Math.max(w, h) * 0.045;
-
-    // Vignette: edges fall away into the page background, centre stays clear.
-    const vign = g.createRadialGradient(
-      cx,
-      cy,
-      Math.min(w, h) * 0.14,
-      cx,
-      cy,
-      Math.hypot(w, h) * 0.6,
-    );
-    vign.addColorStop(0, rgba(pal.bg, 0));
-    vign.addColorStop(0.55, rgba(pal.bg, 0.14));
-    vign.addColorStop(1, rgba(pal.bg, 0.6));
-    g.fillStyle = vign;
-    g.fillRect(0, 0, w, h);
-
-    // A whisper of the page's own colour cast, so the chart belongs to the shell.
-    const wash = g.createRadialGradient(cx, h * 0.05, 0, cx, h * 0.05, Math.max(w, h) * 0.72);
-    wash.addColorStop(0, rgba(pal.violet, 0.055));
-    wash.addColorStop(0.5, rgba(pal.cyan, 0.02));
-    wash.addColorStop(1, rgba(pal.cyan, 0));
-    g.fillStyle = wash;
-    g.fillRect(0, 0, w, h);
-
-    // Concentric rings, the instrument's range marks.
-    for (const f of [0.34, 0.58, 0.82, 1]) {
-      g.strokeStyle = rgba(pal.line, f === 1 ? 0.5 : 0.34);
-      g.lineWidth = 1;
-      g.beginPath();
-      g.arc(cx, cy, R * f, 0, TAU);
-      g.stroke();
-    }
-
-    // Interior web: twelve spokes from the inner ring outward, barely there.
-    g.strokeStyle = rgba(pal.line, 0.26);
-    g.lineWidth = 0.8;
-    g.beginPath();
-    for (let i = 0; i < 12; i++) {
-      const a = (i * TAU) / 12 - Math.PI / 2;
-      g.moveTo(cx + Math.cos(a) * R * 0.34, cy + Math.sin(a) * R * 0.34);
-      g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
-    }
-    g.stroke();
-
-    // Bearing ticks on the outer ring; every sixth is a long mark.
-    g.strokeStyle = rgba(pal.gold, 0.24);
-    for (let i = 0; i < 72; i++) {
-      const a = (i * TAU) / 72 - Math.PI / 2;
-      const long = i % 6 === 0;
-      const r0 = R * (long ? 0.952 : 0.974);
-      g.lineWidth = long ? 1.05 : 0.55;
-      g.beginPath();
-      g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
-      g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
-      g.stroke();
-    }
-
-    // Faint crosshair through the middle, like a reticle.
-    g.strokeStyle = rgba(pal.line, 0.2);
-    g.lineWidth = 0.7;
-    g.beginPath();
-    g.moveTo(cx, cy - R * 0.34);
-    g.lineTo(cx, cy + R * 0.34);
-    g.moveTo(cx - R * 0.34, cy);
-    g.lineTo(cx + R * 0.34, cy);
-    g.stroke();
+    paintBackdrop(g, w, h, pal);
     return backdrop;
   }
 
@@ -861,134 +663,43 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
     edgeDirty = false;
   }
 
-  function drawIncident(i) {
-    const start = adjOff[i];
-    const end = adjOff[i + 1];
-    if (start === end) return;
-    const selected = i === selIdx;
-    c.strokeStyle = rgba(pal.gold, selected ? 0.12 : 0.08);
-    c.lineWidth = 4 / sc;
-    c.beginPath();
-    for (let k = start; k < end; k++) {
-      const b = adjList[k];
-      if (!vis[b]) continue;
-      const control = edgeControl(i, b);
-      c.moveTo(px[i], py[i]);
-      c.quadraticCurveTo(control.cx, control.cy, px[b], py[b]);
-    }
-    c.stroke();
-    c.strokeStyle = rgba(pal.gold, selected ? 0.65 : 0.4);
-    c.lineWidth = 1.25 / sc;
-    c.stroke();
-  }
-
-  function drawEdges() {
-    if (edgeDirty) rebuildEdgeBuckets();
-    const dim = selIdx >= 0 ? 0.55 : 1;
-    c.lineCap = "round";
-    for (let b = 0; b < 4; b++) {
-      const path = edgeBuckets[b];
-      if (!path) continue;
-      c.strokeStyle = rgba(pal.mute, EDGE_ALPHA[b] * dim);
-      c.lineWidth = EDGE_WIDTH[b] / sc;
-      c.stroke(path);
-    }
-  }
-
-  function drawHotEdges() {
-    const hot = selIdx >= 0 ? selIdx : hoverIdx;
-    if (hot < 0) return;
-    drawIncident(hot);
-  }
-
-  // ── Nodes ───────────────────────────────────────────────────────────────
-  function drawNodes(w, h) {
-    const focus = selIdx;
-    const hover = hoverIdx;
-    let nearMask = null;
-    if (focus >= 0) {
-      near.fill(0);
-      near[focus] = 1;
-      for (let k = adjOff[focus]; k < adjOff[focus + 1]; k++) near[adjList[k]] = 1;
-      nearMask = near;
-    }
-    for (let i = 0; i < n; i++) {
-      if (!vis[i]) continue;
-      const r = nodeRadius(i);
-      const x = sx[i];
-      const y = sy[i];
-      if (x < -24 || x > w + 24 || y < -24 || y > h + 24) continue;
-      const isSel = i === focus;
-      const isHover = i === hover;
-      const t = tdeg[i];
-      let alpha = 0.4 + 0.6 * Math.pow(t, 1.15);
-      if (nearMask && !nearMask[i]) alpha *= 0.2;
-      if (isSel || isHover) alpha = 1;
-      const hex = colHex[i];
-
-      if ((t > 0.48 && glowRank[i] < glowLimit) || isSel || isHover) {
-        const glow = r * (isSel || isHover ? 6.4 : 4.6 + t * 2.4);
-        c.globalAlpha = alpha * (0.32 + 0.4 * t);
-        c.drawImage(glowSprite(hex), x - glow / 2, y - glow / 2, glow, glow);
-      }
-
-      c.globalAlpha = alpha;
-      c.fillStyle = hex;
-      c.beginPath();
-      c.arc(x, y, r, 0, TAU);
-      c.fill();
-
-      if (r > 3.1) {
-        c.strokeStyle = rgba(rgbTriple(hex), 0.42);
-        c.lineWidth = 0.9;
-        c.beginPath();
-        c.arc(x, y, r + 0.6, 0, TAU);
-        c.stroke();
-      }
-      if (r > 4.4) {
-        c.fillStyle = "rgba(255,255,255,.7)";
-        c.beginPath();
-        c.arc(x - r * 0.28, y - r * 0.28, r * 0.26, 0, TAU);
-        c.fill();
-      }
-
-      if (isHover && !isSel) {
-        c.globalAlpha = 1;
-        c.strokeStyle = rgba(pal.ink, 0.5);
-        c.lineWidth = 1.2;
-        c.beginPath();
-        c.arc(x, y, r + 4.5, 0, TAU);
-        c.stroke();
-      }
-      if (isSel) {
-        c.globalAlpha = 1;
-        c.strokeStyle = rgba(pal.gold, 0.95);
-        c.lineWidth = 1.3;
-        c.beginPath();
-        c.arc(x, y, r + 3.4, 0, TAU);
-        c.stroke();
-        c.strokeStyle = rgba(pal.gold, 0.4);
-        c.lineWidth = 1;
-        c.beginPath();
-        c.arc(x, y, r + 7.2, 0, TAU);
-        c.stroke();
-        c.strokeStyle = rgba(pal.gold, 0.85);
-        c.beginPath();
-        for (const [ox, oy] of [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
-        ]) {
-          const inner = r + 9.2;
-          const outer = r + 13;
-          c.moveTo(x + ox * inner, y + oy * inner);
-          c.lineTo(x + ox * outer, y + oy * outer);
-        }
-        c.stroke();
-      }
-    }
-    c.globalAlpha = 1;
+  /**
+   * The frame the painters read: live typed arrays by reference plus the few
+   * scalars a repaint needs. Assembled per drawn frame, so nothing is copied and
+   * nothing leaks back.
+   */
+  function frameFor(w, h) {
+    return {
+      w,
+      h,
+      n,
+      vis,
+      px,
+      py,
+      sx,
+      sy,
+      tdeg,
+      colHex,
+      labelText,
+      labelW,
+      ranked,
+      adjOff,
+      adjList,
+      near,
+      glowRank,
+      glowLimit,
+      selIdx,
+      hoverIdx,
+      settled,
+      sc,
+      pal,
+      edgeBuckets,
+      nodeRadius,
+      rgbTriple,
+      glowSprite,
+      edgeControl,
+      blocked: reservedRects,
+    };
   }
 
   // ── Labels ──────────────────────────────────────────────────────────────
@@ -1010,150 +721,6 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
       });
     }
     return out;
-  }
-
-  function drawLabels(w, h) {
-    // While the layout is still moving, labels would swim; the settle ends with
-    // a quiet frame and the names appear there.
-    if (!settled || !n) return;
-    const focus = selIdx;
-    const hover = hoverIdx;
-    c.font = LABEL_FONT;
-    c.textAlign = "left";
-    c.textBaseline = "middle";
-
-    const blocked = reservedRects(w, h);
-    const placed = [];
-    const budget = Math.max(3, Math.min(14, Math.floor((w * h) / 26000)));
-    const candidates = [];
-    const addCandidate = (i) => {
-      if (i < 0 || !vis[i] || candidates.indexOf(i) >= 0) return;
-      candidates.push(i);
-    };
-    addCandidate(focus);
-    addCandidate(hover);
-    const wanted = Math.max(6, budget * 2);
-    for (let r = 0; r < n && candidates.length < wanted; r++) addCandidate(ranked[r]);
-
-    let count = 0;
-    for (const i of candidates) {
-      if (count >= budget) break;
-      const r = nodeRadius(i) + (i === focus ? 1.8 : 0);
-      const nx = sx[i];
-      const ny = sy[i];
-      if (nx < -60 || nx > w + 60 || ny < -40 || ny > h + 40) continue;
-      const textWidth = labelW[i];
-      const lw = textWidth + 24;
-      const rings = i === focus || i === hover ? [1, 1.55, 2.15] : [1];
-      let rect = null;
-      let bestScore = Infinity;
-      let done = false;
-      for (const ring of rings) {
-        const off = r * ring + 5;
-        const slots = [
-          [off, -LABEL_HEIGHT / 2],
-          [-off - lw, -LABEL_HEIGHT / 2],
-          [off * 0.7, -off * 0.7 - LABEL_HEIGHT],
-          [-off * 0.7 - lw, -off * 0.7 - LABEL_HEIGHT],
-          [off * 0.7, off * 0.7],
-          [-off * 0.7 - lw, off * 0.7],
-          [-lw / 2, -off - LABEL_HEIGHT],
-          [-lw / 2, off],
-        ];
-        for (const [ox, oy] of slots) {
-          const probe = {
-            x: Math.round(Math.min(w - 4 - lw, Math.max(4, nx + ox))),
-            y: Math.round(Math.min(h - 4 - LABEL_HEIGHT, Math.max(4, ny + oy))),
-            w: lw,
-            h: LABEL_HEIGHT,
-          };
-          if (!fitsHard(probe, blocked, placed, w, h)) continue;
-          const score = discHits(probe, i);
-          if (score === 0) {
-            rect = probe;
-            done = true;
-            break;
-          }
-          if (score < bestScore) {
-            bestScore = score;
-            rect = probe;
-          }
-        }
-        if (done) break;
-      }
-      if (!rect) continue;
-
-      placed.push(rect);
-      count++;
-      drawLabel(i, rect, nx, ny, r);
-    }
-  }
-
-  /** How many star discs the label would cover; labels prefer the empty slot. */
-  function discHits(rect, own) {
-    let hits = 0;
-    for (let j = 0; j < n; j++) {
-      if (!vis[j] || j === own) continue;
-      const r = nodeRadius(j) + 2;
-      const x = sx[j];
-      const y = sy[j];
-      if (x + r < rect.x || x - r > rect.x + rect.w) continue;
-      if (y + r < rect.y || y - r > rect.y + rect.h) continue;
-      const nearX = Math.max(rect.x, Math.min(x, rect.x + rect.w));
-      const nearY = Math.max(rect.y, Math.min(y, rect.y + rect.h));
-      const ddx = x - nearX;
-      const ddy = y - nearY;
-      if (ddx * ddx + ddy * ddy < r * r) {
-        hits++;
-        if (hits > 4) return hits;
-      }
-    }
-    return hits;
-  }
-
-  function drawLabel(i, rect, nx, ny, r) {
-    const selected = i === selIdx;
-    const hovered = i === hoverIdx;
-    const midY = rect.y + rect.h / 2;
-
-    c.globalAlpha = selected ? 0.82 : hovered ? 0.74 : 0.6;
-    c.fillStyle = rgba(pal.bg, 1);
-    c.beginPath();
-    if (c.roundRect) c.roundRect(rect.x, rect.y, rect.w, rect.h, 4);
-    else c.rect(rect.x, rect.y, rect.w, rect.h);
-    c.fill();
-    c.globalAlpha = 1;
-
-    if (selected) {
-      c.strokeStyle = rgba(pal.gold, 0.35);
-      c.lineWidth = 1;
-      c.stroke();
-    }
-
-    // Leader line from the star to the label's nearest edge.
-    const leader = leaderSegment(nx, ny, r, rect);
-    if (leader) {
-      c.strokeStyle = rgba(pal.gold, selected ? 0.55 : 0.28);
-      c.lineWidth = 1;
-      c.beginPath();
-      c.moveTo(leader.x1, leader.y1);
-      c.lineTo(leader.x2, leader.y2);
-      c.stroke();
-    }
-
-    // Colour key dot, then the star's name.
-    const dotX = rect.x + 8;
-    c.fillStyle = colHex[i];
-    c.beginPath();
-    c.arc(dotX, midY, 2.6, 0, TAU);
-    c.fill();
-
-    c.fillStyle = selected
-      ? rgba(pal.gold, 0.98)
-      : hovered
-        ? rgba(pal.strong, 0.96)
-        : rgba(pal.dim, 0.82);
-    c.fillText(labelText[i], rect.x + 14, midY);
   }
 
   // ── Frame ───────────────────────────────────────────────────────────────
@@ -1184,16 +751,21 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
     if (backdropImage) c.drawImage(backdropImage, 0, 0, w, h);
 
     screenCoords();
+    // The buckets are baked in world space, so rebuild them before the frame is
+    // handed over: the painters read the paths, they do not build them.
+    if (edgeDirty) rebuildEdgeBuckets();
+    const frame = frameFor(w, h);
 
     c.save();
     c.translate(vx, vy);
     c.scale(sc, sc);
-    drawEdges();
-    drawHotEdges();
+    paintEdges(c, frame);
+    const hot = selIdx >= 0 ? selIdx : hoverIdx;
+    if (hot >= 0) paintIncident(c, frame, hot);
     c.restore();
 
-    drawNodes(w, h);
-    drawLabels(w, h);
+    paintNodes(c, frame);
+    paintLabels(c, frame);
   }
 
   // ── Hit testing and tooltip ─────────────────────────────────────────────
@@ -1219,39 +791,26 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
     return best >= 0 ? nodes[best] : null;
   }
 
-  let tipTitle = null;
-  let tipMeta = null;
-
-  function ensureTipParts() {
-    if (!tip) return false;
-    if (tipTitle && tipMeta && tip.contains(tipTitle)) return true;
-    tip.textContent = "";
-    tipTitle = document.createElement("b");
-    tipMeta = document.createElement("span");
-    tip.append(tipTitle, tipMeta);
-    return true;
-  }
-
   function moveTip(node, clientX, clientY) {
     if (!tip) return;
-    if (node) {
-      if (!ensureTipParts()) return;
-      const i = indexOf.get(String(node.id));
-      tipTitle.textContent = node.name;
-      tipMeta.textContent = `${typeName(node.type)} \u00b7 ${fmt(i === undefined ? 0 : degree[i] || 0)} links`;
-      tip.style.display = "block";
-      const box = canvas.parentElement.getBoundingClientRect();
-      tip.style.left = Math.min(box.width - 70, Math.max(70, clientX - box.left)) + "px";
-      tip.style.top = Math.max(34, clientY - box.top) + "px";
-    } else {
-      tip.style.display = "none";
+    if (!node) {
+      tooltip.hide();
+      return;
     }
+    const i = indexOf.get(String(node.id));
+    tooltip.show({
+      name: node.name,
+      meta: `${typeName(node.type)} \u00b7 ${fmt(i === undefined ? 0 : degree[i] || 0)} links`,
+      clientX,
+      clientY,
+      box: canvas.parentElement.getBoundingClientRect(),
+    });
   }
 
   // ── Camera moves ────────────────────────────────────────────────────────
   function zoomG(factor) {
     cancelEase();
-    sc = Math.max(0.25, Math.min(5, sc * factor));
+    sc = clampScale(sc * factor);
     userMoved = true;
     stats();
     redraw();
@@ -1328,14 +887,12 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
     e.preventDefault();
     cancelEase();
     const rect = canvas.getBoundingClientRect();
-    const cx = e.clientX - rect.left;
-    const cy = e.clientY - rect.top;
     const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-    const next = Math.max(0.25, Math.min(5, sc * factor));
-    if (next === sc) return;
-    vx = cx - (cx - vx) * (next / sc);
-    vy = cy - (cy - vy) * (next / sc);
-    sc = next;
+    const next = zoomAbout({ sc, vx, vy }, factor, e.clientX - rect.left, e.clientY - rect.top);
+    if (!next) return;
+    sc = next.sc;
+    vx = next.vx;
+    vy = next.vy;
     userMoved = true;
     stats();
     redraw();
@@ -1349,15 +906,20 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
     const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
     if (pinchDist > 0) {
       const rect = canvas.getBoundingClientRect();
-      const cx = (a.clientX + b.clientX) / 2 - rect.left;
-      const cy = (a.clientY + b.clientY) / 2 - rect.top;
-      const next = Math.max(0.25, Math.min(5, sc * (d / pinchDist)));
-      vx = cx - (cx - vx) * (next / sc);
-      vy = cy - (cy - vy) * (next / sc);
-      sc = next;
-      userMoved = true;
-      stats();
-      redraw();
+      const next = zoomAbout(
+        { sc, vx, vy },
+        d / pinchDist,
+        (a.clientX + b.clientX) / 2 - rect.left,
+        (a.clientY + b.clientY) / 2 - rect.top,
+      );
+      if (next) {
+        sc = next.sc;
+        vx = next.vx;
+        vy = next.vy;
+        userMoved = true;
+        stats();
+        redraw();
+      }
     }
     pinchDist = d;
   }
@@ -1459,7 +1021,7 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
   }
 
   function onBlur() {
-    if (tip) tip.style.display = "none";
+    tooltip.hide();
     if (hoverIdx >= 0) {
       hoverIdx = -1;
       hoverId = null;
@@ -1510,7 +1072,7 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
     nodes = Array.isArray(d?.nodes) ? d.nodes : [];
     edges = Array.isArray(d?.edges) ? d.edges : [];
     prepareGraph();
-    hidden.clear();
+    legend.clear();
     selId = null;
     selIdx = -1;
     hoverId = null;
@@ -1531,8 +1093,7 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
   }
 
   function setHiddenTypes(types) {
-    hidden.clear();
-    (types || []).forEach((t) => hidden.add(String(t)));
+    legend.apply(types);
     recomputeVisible();
     recomputeTypes();
     edgeDirty = true;

@@ -74,10 +74,12 @@ export default function App() {
   return (
     <>
       <Sprite />
-      <a className="skip-link" href="#workspace">
-        Skip to workspace
-      </a>
       <div className="wrap">
+        {/* The skip link belongs to the shell: outside .wrap the splash's
+            `inert` would not cover it and Tab could leave the dialog. */}
+        <a className="skip-link" href="#workspace">
+          Skip to workspace
+        </a>
         <Topbar />
         <Stats />
         <main className="main" id="workspace">

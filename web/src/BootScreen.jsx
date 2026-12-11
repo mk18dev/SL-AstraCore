@@ -4,7 +4,9 @@ import {
   byId,
   documentBody,
   fontFaceSet,
+  offDocument,
   offWindow,
+  onDocument,
   onWindow,
   prefersReducedMotion,
   query,
@@ -27,7 +29,7 @@ import { useStore } from "./store.js";
 const SEEN_KEY = "astra.boot.seen";
 
 /** The two things the splash actually waits for, in order; then "آماده". */
-const STAGES = ["آماده‌سازی فونت", "اتصال به رصدخانه"];
+const STAGES = ["در حال آماده‌سازی فونت", "در حال اتصال به رصدخانه"];
 
 /** The height multiplier of each bar; the profile is a symmetric wave. */
 const SHAPE = [0, 1, 2, 3, 4, 3, 2, 1, 0];
@@ -148,6 +150,14 @@ export function BootScreen() {
   useEffect(() => {
     if (phase !== "loading") return undefined;
     const onKey = (event) => {
+      // Tab is a focus move, not a dismissal. The dialog holds one control, so
+      // Tab and Shift+Tab both wrap onto it instead of walking into the page
+      // behind (which is inert, but the skip link lives outside .wrap).
+      if (event.key === "Tab") {
+        event.preventDefault();
+        byId("bootSkip")?.focus?.();
+        return;
+      }
       if (event.key === "Escape" || event.key === "Enter" || event.key === " ") close();
     };
     const onPointer = () => close();
@@ -158,6 +168,20 @@ export function BootScreen() {
       offWindow("pointerdown", onPointer);
     };
   }, [close, phase]);
+
+  // Backstop for focus that arrives from anywhere but the keyboard walk: if it
+  // lands outside the dialog while the splash is up, it is pulled back to the
+  // only control the dialog owns.
+  useEffect(() => {
+    if (phase !== "loading") return undefined;
+    const onFocusIn = (event) => {
+      const target = event.target;
+      if (target?.closest?.(".boot")) return;
+      byId("bootSkip")?.focus?.();
+    };
+    onDocument("focusin", onFocusIn);
+    return () => offDocument("focusin", onFocusIn);
+  }, [phase]);
 
   // Focus and inertness: the console is not a tab stop while the splash is up.
   // The class is used rather than the element, because the shell mounts after
@@ -194,7 +218,6 @@ export function BootScreen() {
       data-testid="boot"
       data-phase={phase}
     >
-      <div className="boot-aura" aria-hidden="true" />
       <div className="boot-inner">
         <div className="boot-mark">
           <span className="boot-halo" aria-hidden="true" />
