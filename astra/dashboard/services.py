@@ -118,7 +118,12 @@ def get_or_create(path: str):
     if record is None:
         raise HTTPException(status_code=404, detail=f"repository not registered: {os.path.basename(root)}")
     if record.status.value == "registered":
-        record = state.orchestrator.index_repo(root)
+        # Through `ensure_indexed`, so a shipped snapshot is adopted here too.
+        # This path used to call `index_repo` directly: the dashboard loads seven
+        # endpoints in parallel, and whichever of them was not /api/status scanned
+        # the tree instead of adopting the graph the deployment shipped with it.
+        ensure_indexed()
+        record = state.orchestrator.get_repo(root) or record
     return record
 
 
