@@ -31,6 +31,9 @@ deploy/
 # the other a lock file - so both sides of the comparison skip them.
 pyproject.toml
 web/package-lock.json
+# The host rewrites the routing config on the way in (1357 bytes staged, 1105
+# served, measured 2026-12-11). It configures routing; it is not source.
+vercel.json
 *.egg-info/
 .coverage
 htmlcov/

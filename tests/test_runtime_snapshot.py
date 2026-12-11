@@ -168,6 +168,7 @@ def test_the_fingerprint_ignores_the_files_the_host_changes():
 
     assert "pyproject.toml" not in entries
     assert "web/package-lock.json" not in entries
+    assert "vercel.json" not in entries
 
 
 # ── path relocation ────────────────────────────────────────────────────────
