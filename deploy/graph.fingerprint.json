@@ -7,7 +7,7 @@
   ],
   [
    "CHANGELOG.md",
-   42963
+   45310
   ],
   [
    "CODE_OF_CONDUCT.md",
@@ -183,7 +183,7 @@
   ],
   [
    "astra/dashboard/routes/system.py",
-   7679
+   8692
   ],
   [
    "astra/dashboard/security.py",
@@ -803,7 +803,7 @@
   ],
   [
    "tests/test_dashboard_routes_system.py",
-   8488
+   10112
   ],
   [
    "tests/test_dashboard_security.py",
@@ -1336,6 +1336,6 @@
  ],
  "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\astra-vercel-stage",
  "schema": 1,
- "sha256": "3f3ed0cce77bea18dc8be3cda7179fcd46e06ad714b0c3b0f9e82f5ac865bb6f",
+ "sha256": "65710ece535a0bbcba8da4ecdd298ac42b14b31c0b65eb4d04fceb5a75e057e9",
  "tool": "2.1.1"
 }
