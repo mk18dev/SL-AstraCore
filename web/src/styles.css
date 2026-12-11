@@ -85,7 +85,12 @@
   --line-soft: #e4e9f5;
   --text: #141b30;
   --dim: #3f4d6b;
-  --mute: #58647f;
+
+  /* Muted ink has to stay AA on the light paper *and* on the splash's gold
+     wash that composites over it: #4b566f reads 6.7:1 on the paper and 5.9:1
+     on the wash's brightest pixel. The old #58647f only reached 4.7:1 there,
+     and axe could not verify it at all. */
+  --mute: #4b566f;
   --gold: #8a5f10;
   --gold-soft: rgb(138 95 16 / 10%);
   --ink-on-gold: #fff;
@@ -3404,9 +3409,16 @@ textarea:focus {
   pointer-events: none;
 }
 
-.boot-aura {
+/* The aura is a pseudo-element, not a child: as a child it was a second layer
+   over every word, so axe refused to resolve the splash's contrast (the credit
+   line was reported "incomplete", never verified). Behind the words the .boot
+   paper colour stays the computed backdrop, and the markup loses a decorative
+   div. */
+.boot::before {
+  content: "";
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background:
     radial-gradient(58% 44% at 50% 33%, var(--gold-soft), transparent 70%),
     radial-gradient(46% 34% at 50% 84%, rgb(106 214 238 / 7%), transparent 70%);

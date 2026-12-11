@@ -18,7 +18,7 @@ import { initial, set } from "./store.js";
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (name) => readFileSync(resolve(here, name), "utf8");
 
-const STAGES = ["آماده‌سازی فونت", "اتصال به رصدخانه"];
+const STAGES = ["در حال آماده‌سازی فونت", "در حال اتصال به رصدخانه"];
 
 let host;
 let root;
@@ -138,6 +138,60 @@ describe("boot screen", () => {
     await mount();
     key("Tab");
     expect(boot()?.getAttribute("data-phase")).toBe("loading");
+  });
+
+  it("names the step in progress, never the one it is waiting on next", async () => {
+    // A face that never resolves holds the splash on its first step; the live
+    // region must describe the font work that is actually running.
+    Object.defineProperty(document, "fonts", {
+      configurable: true,
+      value: { load: () => new Promise(() => {}) },
+    });
+    await mount({ booted: false });
+    expect(stage()?.textContent).toBe("در حال آماده‌سازی فونت");
+    expect(stage()?.getAttribute("data-step")).toBe("0");
+    await act(async () => {
+      vi.advanceTimersByTime(700);
+    });
+    // The face gave up; now the status payload is what is pending.
+    expect(stage()?.textContent).toBe("در حال اتصال به رصدخانه");
+    expect(stage()?.getAttribute("data-step")).toBe("1");
+    await act(async () => {
+      set({ booted: true });
+    });
+    expect(stage()?.textContent).toBe("آماده");
+    delete document.fonts;
+  });
+
+  it("keeps Tab and Shift+Tab inside the dialog", async () => {
+    // The skip link lives in the shell and the skip button is the only control
+    // in the dialog, so a Tab that escaped would land on the page behind.
+    await mount();
+    const skip = document.querySelector('[data-testid="boot-skip"]');
+    for (const shift of [false, true]) {
+      const event = new KeyboardEvent("keydown", {
+        key: "Tab",
+        shiftKey: shift,
+        bubbles: true,
+        cancelable: true,
+      });
+      act(() => {
+        document.activeElement.dispatchEvent(event);
+      });
+      // The move is cancelled, not followed: focus never leaves the dialog.
+      expect(event.defaultPrevented).toBe(true);
+      expect(document.activeElement).toBe(skip);
+      expect(boot()?.getAttribute("data-phase")).toBe("loading");
+    }
+  });
+
+  it("pulls focus back when something focuses the page behind", async () => {
+    await mount();
+    const behind = document.getElementById("repoSelect");
+    act(() => {
+      behind.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
+    });
+    expect(document.activeElement).toBe(document.querySelector('[data-testid="boot-skip"]'));
   });
 
   it("dismisses on a pointer press anywhere", async () => {
@@ -301,6 +355,16 @@ describe("splash source guards", () => {
     const block = css.slice(css.indexOf(".boot-skip {"), css.indexOf(".boot-skip svg"));
     expect(block).toContain("width: 44px");
     expect(block).toContain("height: 44px");
+  });
+
+  it("paints the aura behind the words, so a contrast audit can resolve them", () => {
+    // As a child div the aura overlapped the credit line and axe reported it
+    // "incomplete" for ever; as a ::before the .boot paper colour is the
+    // computed backdrop and the ratio is actually verified.
+    const css = read("styles.css");
+    expect(css).toContain(".boot::before");
+    expect(css).not.toContain(".boot-aura");
+    expect(read("BootScreen.jsx")).not.toContain("boot-aura");
   });
 
   it("animates the wave with keyframes, not an animation runtime", () => {
