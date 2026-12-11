@@ -1,5 +1,5 @@
 {
- "count": 333,
+ "count": 334,
  "files": [
   [
    "AGENTS.md",
@@ -542,6 +542,10 @@
    7962
   ],
   [
+   "coverage.py",
+   11802
+  ],
+  [
    "dashboard_app.py",
    3816
   ],
@@ -635,7 +639,7 @@
   ],
   [
    "scripts/prepare_vercel.py",
-   7423
+   7750
   ],
   [
    "scripts/release_version.py",
@@ -927,7 +931,7 @@
   ],
   [
    "tests/test_prepare_vercel.py",
-   3710
+   4687
   ],
   [
    "tests/test_provider_dashboard.py",
@@ -1336,6 +1340,6 @@
  ],
  "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\astra-vercel-stage",
  "schema": 1,
- "sha256": "15d2cf5eb68c70b1af6e9d94b92f4e6d983d10953418fe24cb662ddb7b9f26e2",
+ "sha256": "433e4d61567bc45d8192677b6b6fb8361607af4d5e8b7349f3064c05b16cadb4",
  "tool": "2.1.0"
 }
