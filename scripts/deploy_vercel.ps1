@@ -36,6 +36,11 @@ try {
         return
     }
     vercel deploy --prod $Stage
+    if ($LASTEXITCODE -ne 0) { throw "vercel deploy failed" }
+
+    # A READY build is not a working release: verify the alias the user opens.
+    & $Python scripts/smoke_production.py
+    if ($LASTEXITCODE -ne 0) { throw "production probe failed" }
 }
 finally {
     Pop-Location

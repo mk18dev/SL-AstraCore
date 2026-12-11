@@ -147,9 +147,7 @@ def _committed_tree() -> Optional[bytes]:
 def _wanted_relative(relative: Path) -> bool:
     if any(part in SKIP_DIRS for part in relative.parts):
         return False
-    if relative.name in SKIP_FILES or relative.suffix in SKIP_SUFFIXES:
-        return False
-    return True
+    return not (relative.name in SKIP_FILES or relative.suffix in SKIP_SUFFIXES)
 
 
 def _extract(archive_bytes: bytes, out: Path) -> dict[str, int]:

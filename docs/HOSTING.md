@@ -100,6 +100,23 @@ being static, an API that stopped answering, or a write gate that opened, not to
 track a few hundred milliseconds. The first two budgets are what the shell split
 buys: the page must never pay a Python import again.
 
+Two facts about that workflow, measured on 2026-12-11, are worth knowing before
+trusting it:
+
+- **It has not run on its own schedule yet.** The workflow landed at 22:38 UTC
+  (commit `b2d7752`'s parent chain) and the API reported `total_count=0` for the
+  schedule eleven hours later, while a manual `workflow_dispatch` of the same
+  commit finished green (`run 48898067064`). So the probes pass against
+  production; whether GitHub's scheduler has picked up this new cron is
+  unverified from outside, and a probe that never fires is not monitoring.
+  Check with `GET /repos/:owner/:repo/actions/workflows/uptime.yml/runs` rather
+  than assuming the YAML is enough.
+- **The deploy itself is now the gate that does not depend on the scheduler.**
+  `scripts/deploy_vercel.ps1` runs `scripts/smoke_production.py` after
+  `vercel deploy --prod` and fails the deploy when the shell is not the built
+  page, a security header is gone, `/api/status` lists no active graph, or an
+  anonymous write is accepted. A READY build is not a working release.
+
 Rollback is one command against the previous deployment, no rebuild:
 
 ```bash
