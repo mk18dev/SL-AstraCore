@@ -156,6 +156,20 @@ def test_a_refusal_names_a_tool_or_count_change(tmp_path):
     assert "object" in describe_mismatch(None, current)
 
 
+def test_the_fingerprint_ignores_the_files_the_host_changes():
+    """Vercel adds a pyproject.toml and drops the web lockfile on upload.
+
+    Both were real differences between the staged tree and `/var/task`, and the
+    size comparison refused the snapshot because of them. Neither file is worth
+    analysing, so both sides of the comparison skip them.
+    """
+    root = Path(__file__).resolve().parents[1]
+    entries = {path for path, _size in tree_fingerprint(root)["files"]}
+
+    assert "pyproject.toml" not in entries
+    assert "web/package-lock.json" not in entries
+
+
 # ── path relocation ────────────────────────────────────────────────────────
 
 

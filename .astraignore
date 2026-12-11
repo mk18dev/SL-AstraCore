@@ -21,6 +21,16 @@ vc__*.py
 # would also change the tree fingerprint it exists to match, which is why
 # `snapshot build` refuses to write an output directory this file does not prune.
 deploy/
+# The host changes these two on the uploaded tree: Vercel adds a pyproject.toml
+# (its Python builder installs with uv when one exists, which is why the staging
+# step drops ours) and the uploaded tree has no web/package-lock.json. The graph
+# fingerprint compares file sizes, so either difference refused the snapshot on
+# every cold instance: measured on 2026-12-11, `missing=['web/package-lock.json']
+# added=['pyproject.toml']`, and the first request paid 1.5 s for the scan the
+# snapshot exists to avoid. Neither file is analysed anyway - one is build input,
+# the other a lock file - so both sides of the comparison skip them.
+pyproject.toml
+web/package-lock.json
 *.egg-info/
 .coverage
 htmlcov/
