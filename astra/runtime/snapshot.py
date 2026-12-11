@@ -97,6 +97,36 @@ def tree_fingerprint(root: str | Path) -> dict[str, Any]:
     }
 
 
+def describe_mismatch(stored: Any, current: dict[str, Any]) -> str:
+    """One line naming why `matches` refused a stored fingerprint.
+
+    A hosted instance that silently falls back to the scan is invisible: the page
+    still works, only slower. The reason goes into the log so a deploy can be
+    checked with `vercel logs` instead of guessed at.
+    """
+    if not isinstance(stored, dict):
+        return "the fingerprint is not an object"
+    if stored.get("schema") != SCHEMA_VERSION:
+        return f"schema {stored.get('schema')!r} != {SCHEMA_VERSION}"
+    if stored.get("tool") != current["tool"]:
+        return f"tool {stored.get('tool')!r} != {current['tool']!r}"
+    if stored.get("count") != current["count"]:
+        return f"count {stored.get('count')!r} != {current['count']!r}"
+    stored_files = {
+        tuple(entry) for entry in stored.get("files") or [] if isinstance(entry, (list, tuple)) and len(entry) == 2
+    }
+    current_files = {tuple(entry) for entry in current["files"]}
+    stored_sizes = dict(stored_files)
+    current_sizes = dict(current_files)
+    gone = sorted(set(stored_sizes) - set(current_sizes))
+    added = sorted(set(current_sizes) - set(stored_sizes))
+    if gone or added:
+        return f"missing={gone[:3]} added={added[:3]}"
+    changed = [(path, size, current_sizes[path]) for path, size in stored_sizes.items() if current_sizes[path] != size]
+    listing = ", ".join(f"{path} {old}->{new}" for path, old, new in changed[:3])
+    return f"size changed: {listing}" if listing else "the digest differs"
+
+
 def matches(stored: Any, current: dict[str, Any]) -> bool:
     """True when a stored fingerprint describes the same tree as `current`.
 
@@ -399,7 +429,10 @@ def _restore(
     stored = json.loads(fingerprint_path.read_text(encoding="utf-8"))
     current = tree_fingerprint(root_path)
     if not matches(stored, current):
-        logger.info("graph snapshot was built for a different tree; indexing instead")
+        logger.info(
+            "graph snapshot was built for a different tree (%s); indexing instead",
+            describe_mismatch(stored, current),
+        )
         return None
 
     live_root = str(Path(root_path).resolve())
