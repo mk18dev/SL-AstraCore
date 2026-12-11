@@ -1,0 +1,74 @@
+name: Uptime
+
+# A hosted dashboard with no probe is a page nobody knows is down. This runs on
+# a schedule against the production alias and fails the job when the shell, the
+# API or the read/write gate stops behaving, so GitHub's own failure mail is the
+# alert. It is deliberately cheap: three requests every 15 minutes.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Probe the production alias
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BASE_URL: https://sl-astracore-eight.vercel.app
+      # A cold serverless instance pays Python import + first index; measured
+      # 6-9s before the static shell split. The shell must never need it.
+      SHELL_BUDGET_MS: 3000
+      API_BUDGET_MS: 15000
+    steps:
+      - name: The shell is a static asset and paints fast
+        run: |
+          set -euo pipefail
+          body="$(mktemp)"
+          meta="$(curl -sS -o "$body" -w '%{http_code} %{time_starttransfer}' \
+            --max-time 30 "$BASE_URL/")"
+          code="${meta%% *}"
+          ttfb="${meta##* }"
+          ms="$(awk -v s="$ttfb" 'BEGIN { printf "%d", s * 1000 }')"
+          echo "shell: http=$code ttfb=${ms}ms bytes=$(wc -c < "$body")"
+          test "$code" = "200"
+          grep -qi '<!DOCTYPE html' "$body"
+          grep -q 'id="root"' "$body"
+          # The page must not come from the function: a function response has no
+          # ETag/Last-Modified pair and no Content-Disposition for the file.
+          curl -sSI --max-time 30 "$BASE_URL/" | tee headers.txt
+          grep -qi '^etag:' headers.txt
+          grep -qi '^content-security-policy:.*frame-ancestors' headers.txt
+          echo "SHELL_BUDGET_MS check: ${ms} <= $SHELL_BUDGET_MS"
+          test "$ms" -le "$SHELL_BUDGET_MS"
+
+      - name: The read gate answers and the write gate still refuses anonymous callers
+        run: |
+          set -euo pipefail
+          meta="$(curl -sS -o status.json -w '%{http_code} %{time_starttransfer}' \
+            --max-time 60 "$BASE_URL/api/status")"
+          code="${meta%% *}"
+          ttfb="${meta##* }"
+          ms="$(awk -v s="$ttfb" 'BEGIN { printf "%d", s * 1000 }')"
+          echo "api/status: http=$code ttfb=${ms}ms"
+          test "$code" = "200"
+          python -c "import json;d=json.load(open('status.json'));print(json.dumps(d)[:200]);assert d"
+          test "$ms" -le "$API_BUDGET_MS"
+          write_code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 60 \
+            -X POST -H 'content-type: application/json' \
+            -d '{"path":"/tmp/uptime-probe","name":"uptime-probe"}' \
+            "$BASE_URL/api/repos/add")"
+          echo "POST /api/repos/add anonymous: http=$write_code"
+          test "$write_code" = "401"
+          providers_code="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 60 \
+            "$BASE_URL/api/providers/config")"
+          echo "GET /api/providers/config anonymous: http=$providers_code"
+          test "$providers_code" = "401"

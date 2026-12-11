@@ -45,10 +45,22 @@ def test_the_hosted_repo_keeps_the_project_name():
     assert "name=_DISPLAY_NAME" in source
 
 
-def test_every_path_is_routed_to_the_function():
+def test_the_shell_is_a_static_file_and_only_the_api_hits_the_function():
+    """The HTML used to be read inside the function, so every first paint paid
+    the Python import (measured 7.9s TTFB, 2026-12-10) and the deferred index.
+    Vercel checks the filesystem before `rewrites`, so `/` must rewrite to the
+    committed page and everything else fall through to the function."""
     config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
     rewrites = config.get("rewrites") or []
+    root = [r for r in rewrites if r.get("source") == "/"]
+    assert root, "a static shell needs an explicit `/` rewrite to the page"
+    assert root[0]["destination"] == "/dashboard_real.html", root[0]
+    # The page must exist in the build output, or the rewrite 404s.
+    assert (ROOT / "dashboard_real.html").is_file()
     assert any(r.get("source") == "/(.*)" and r.get("destination") == "/api/index" for r in rewrites)
+    # The static rewrite must come first; Vercel applies rewrites in order.
+    order = [r.get("source") for r in rewrites]
+    assert order.index("/") < order.index("/(.*)")
     function = (config.get("functions") or {}).get("api/index.py") or {}
     # Do not opt into includeFiles "**". The builder creates its own virtualenv
     # under .vercel/ during the build, and that glob pulls the whole environment
@@ -91,3 +103,19 @@ def test_the_ignore_file_ships_with_the_function():
     rules = [line.strip() for line in (ROOT / ".astraignore").read_text(encoding="utf-8").splitlines()]
     assert "_vendor/" in rules
     assert "___vc/" in rules
+
+
+def test_static_shell_headers_match_the_app_middleware():
+    """The page is no longer served by the middleware, so the edge config is the
+    only thing that sets its headers. If one copy drifts, the static page is
+    silently weaker than the API, which is exactly what a CSP is meant to stop."""
+    from astra.dashboard.security import _SECURITY_HEADERS
+
+    config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+    edge = {}
+    for block in config.get("headers") or []:
+        for header in block.get("headers") or []:
+            edge[header["key"]] = header["value"]
+    for name, value in _SECURITY_HEADERS.items():
+        assert name in edge, f"{name} is missing from the static page headers"
+        assert edge[name] == value, f"{name} drifted between vercel.json and the app"

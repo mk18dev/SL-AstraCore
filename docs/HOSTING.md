@@ -40,10 +40,15 @@ curl -s https://mk18dev.github.io/SL-AstraCore/ | grep -c ASTRA_SNAPSHOT
 The live dashboard runs here: <https://sl-astracore-eight.vercel.app/> (the
 production alias of the `sl-astracore` project; reads are public, writes need
 the token).
-It is the real FastAPI app, not a snapshot: `api/index.py` is the single
-function, `vercel.json` rewrites every path to it, and the entry point registers
-the deployed tree at import. The first data request indexes it, so the page and
-`/docs` answer while the graph is still being built.
+Two layers, split on purpose: `/` is the committed `dashboard_real.html` served
+as a static asset with its own edge headers, and everything else is the single
+FastAPI function `api/index.py`. Vercel checks the filesystem before `rewrites`,
+so `/` never enters Python: measured 2026-12-11, the shell answers without
+loading the runtime at all, and the same commit before the split paid the full
+import on every first paint (7.9s TTFB through the same route). The function
+still registers the deployed tree at import and indexes it on the first data
+request, which is why the shell is instant but `/api/status` can be slow on a
+cold instance.
 
 `prepare_vercel.py` builds the directory that is deployed, because two things
 about a function host differ from a checkout:
@@ -77,6 +82,33 @@ Three details are not optional on a function host:
 The hosted instance can only index what is inside its own bundle. "Add
 repository" with a path from your machine is a local-server feature; on a
 function host the path does not exist and the route answers 400.
+
+## Monitoring and rollback
+
+`.github/workflows/uptime.yml` probes the production alias every 15 minutes and
+fails the job (so GitHub mails the owner) when any of these breaks:
+
+| Probe | Passes when | Budget |
+|---|---|---|
+| `GET /` | 200, `<!DOCTYPE html`, `id="root"`, `ETag` present, CSP has `frame-ancestors` | 3 s TTFB |
+| `GET /api/status` | 200 and a JSON body | 15 s |
+| `POST /api/repos/add` anonymous | 401 | - |
+| `GET /api/providers/config` anonymous | 401 | - |
+
+The budgets are deliberately loose: the point is to catch a page that stopped
+being static, an API that stopped answering, or a write gate that opened, not to
+track a few hundred milliseconds. The first two budgets are what the shell split
+buys: the page must never pay a Python import again.
+
+Rollback is one command against the previous deployment, no rebuild:
+
+```bash
+vercel ls sl-astracore                    # find the last READY deployment
+vercel rollback <deployment-url>
+```
+
+`/api/health` is the cheap liveness probe for a process host; the scheduler above
+uses `/api/status` because it also proves that the deferred index can answer.
 
 Limits worth knowing: a function instance lives for at most 60 seconds
 (`maxDuration`), so the SSE connection drops and the footer switches from
