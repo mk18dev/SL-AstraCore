@@ -51,7 +51,7 @@ def test_the_lock_is_actually_held_during_an_index(tmp_path):
     observed: list[bool] = []
     lock = orchestrator._lock_for(str(tmp_path))
 
-    original = orchestrator._parser_registry.parse
+    original = orchestrator.parser_registry.parse
 
     def watch(file_path, content):
         # Mid-index: a second thread asking for the same lock must block.
@@ -63,7 +63,7 @@ def test_the_lock_is_actually_held_during_an_index(tmp_path):
                 lock.release()
         return original(file_path, content)
 
-    orchestrator._parser_registry.parse = watch
+    orchestrator.parser_registry.parse = watch
     orchestrator.index_repo(str(tmp_path))
 
     assert observed, "no file was parsed, so the lock was never observed"
@@ -126,17 +126,17 @@ def test_index_failure_keeps_the_exception_type(tmp_path):
     orchestrator = RuntimeOrchestrator()
     orchestrator.register_repo(str(tmp_path))
 
-    original = orchestrator._parser_registry.parse
+    original = orchestrator.parser_registry.parse
 
     def explode(*args, **kwargs):
         raise ValueError("parser went missing")
 
-    orchestrator._parser_registry.parse = explode
+    orchestrator.parser_registry.parse = explode
     try:
         (tmp_path / "a.py").write_text("x = 1\n", encoding="utf-8")
         record = orchestrator.index_repo(str(tmp_path))
     finally:
-        orchestrator._parser_registry.parse = original
+        orchestrator.parser_registry.parse = original
 
     # parse errors are collected as warnings, not fatal; the record must stay usable
     assert record.status in (RepoStatus.ACTIVE, RepoStatus.FAILED)

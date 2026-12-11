@@ -13,9 +13,6 @@ from typing import Sequence, Optional
 
 from astra.core.logger import get_logger
 from astra.core.paths import astra_home
-from astra.graph.enrichment import enrich_graph
-from astra.graph.mutator import GraphMutator
-from astra.graph.vault_enricher import resolve_vault_edges
 from astra.ir.models import (
     EdgeType,
     IRContextPack,
@@ -25,7 +22,6 @@ from astra.ir.models import (
 )
 from astra.storage.backend import StorageBackend
 from astra.parser.registry import build_default_parser_registry, ParserRegistry
-from astra.resolver.import_resolver import resolve_imports_into_edges
 from astra.runtime.models import RepoRecord, RepoStatus
 from astra.runtime.reconstruction import reconstruct_parse_results
 from astra.runtime.repo_lock import file_lock
@@ -38,7 +34,6 @@ from astra.runtime.support import (
     symbol_node_type as _symbol_node_type,
 )
 from astra.storage.backend import StorageProvider
-from astra.context.seed_engine import SeededContextEngine
 
 logger = get_logger("astra.runtime.orchestrator")
 
@@ -55,7 +50,12 @@ class RuntimeOrchestrator:
         parser_registry: Optional[ParserRegistry] = None,
         metadata_db_path: Optional[str] = None,
     ) -> None:
-        self._parser_registry = parser_registry or build_default_parser_registry()
+        # Built on first use, not here. Loading the tree-sitter grammars is
+        # ~0.4s of disk work, and a process that only serves the dashboard shell
+        # or an /api/status count never parses a file. The property below keeps
+        # the attribute every caller already reads.
+        self._parser_registry = parser_registry
+        self._registry_lock = threading.Lock()
         self._repos: dict[str, RepoRecord] = {}
         # DuckDB allows one writer per file. Indexing and querying both open the
         # same per-repo database, so a second writer would fail with an opaque
@@ -102,6 +102,10 @@ class RuntimeOrchestrator:
     @property
     def parser_registry(self) -> ParserRegistry:
         """The live registry, so a status response reports what is really available."""
+        if self._parser_registry is None:
+            with self._registry_lock:
+                if self._parser_registry is None:
+                    self._parser_registry = build_default_parser_registry()
         return self._parser_registry
 
     def register_repo(
@@ -162,6 +166,14 @@ class RuntimeOrchestrator:
         record: RepoRecord,
         file_extensions: Optional[Sequence[str]],
     ) -> RepoRecord:
+        # The graph pipeline is imported here, not at module import: it pulls in
+        # the structural model and both enrichers (~60 ms), and the dashboard
+        # shell is served without ever indexing anything.
+        from astra.graph.enrichment import enrich_graph
+        from astra.graph.mutator import GraphMutator
+        from astra.graph.vault_enricher import resolve_vault_edges
+        from astra.resolver.import_resolver import resolve_imports_into_edges
+
         root_path = record.root_path
         record.status = RepoStatus.INDEXING
         record.warnings = []
@@ -490,7 +502,7 @@ class RuntimeOrchestrator:
                 unreadable.append(file_path)
                 continue
             try:
-                result = self._parser_registry.parse(file_path, text)
+                result = self.parser_registry.parse(file_path, text)
             except Exception as exc:
                 unreadable.append(file_path)
                 record.warnings.append(f"parse failed: {file_path} ({exc})")
@@ -687,6 +699,8 @@ class RuntimeOrchestrator:
 
             try:
                 if seed_node_ids:
+                    from astra.context.seed_engine import SeededContextEngine
+
                     engine = SeededContextEngine(storage, repo_root=record.root_path, model=model)
                     return engine.generate_context_pack(
                         query_intent=query_intent,
@@ -717,6 +731,36 @@ class RuntimeOrchestrator:
             frequency_cache=self._document_frequency,
             model=model,
         )
+
+    def adopt_snapshot(
+        self,
+        root_path: str,
+        node_count: int,
+        edge_count: int,
+        file_count: int,
+    ) -> RepoRecord:
+        """Mark a repository active from a graph imported ahead of the request.
+
+        `astra.runtime.snapshot` has already put the database and its manifest
+        where this record expects them; all that is left is to describe them the
+        way `index_repo` would, so the first data request reads a graph instead
+        of building one. The manifest is loaded rather than scanned, which is
+        what keeps a later refresh incremental.
+        """
+        record = self._get_record(root_path)
+        with self._lock_for(record.root_path):
+            # Whatever a previous run cached describes a different file set.
+            self._document_frequency.pop(record.root_path, None)
+            self._graph_cache.pop(record.root_path, None)
+            self._file_stamps[record.root_path] = self._load_file_manifest(record.db_path)
+            record.file_count = file_count
+            record.node_count = node_count
+            record.edge_count = edge_count
+            record.last_indexed = datetime.now(timezone.utc).isoformat()
+            record.status = RepoStatus.ACTIVE
+            record.error = None
+            self._persist(record)
+        return record
 
     def get_repo(self, root_path: str) -> Optional[RepoRecord]:
         return self._repos.get(_key(root_path))

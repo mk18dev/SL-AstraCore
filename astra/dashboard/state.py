@@ -12,7 +12,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from astra.core.paths import astra_home
-from astra.parser.registry import build_default_parser_registry
 from astra.runtime.event_bus import EventBus, RuntimeEvent
 from astra.runtime.journal import ExecutionJournal
 from astra.runtime.metrics import MetricsCollector
@@ -40,13 +39,14 @@ def _build_state() -> DashboardState:
     from astra.dashboard.security import resolve_token
 
     token, _auth_required = resolve_token()
-    # The default registry wires the Python, JS/TS and Markdown adapters plus the
-    # tree-sitter grammars that are installed; hand-rolling one here silently
-    # dropped Go/Rust/Java/C/C++/C#/Ruby/PHP from every index the dashboard made.
-    registry = build_default_parser_registry()
+    # The orchestrator builds the default registry (Python, JS/TS, Markdown plus
+    # the tree-sitter grammars that are installed) on first use. Hand-rolling a
+    # registry here silently dropped Go/Rust/Java/C/C++/C#/Ruby/PHP from every
+    # index the dashboard made; building it at import time instead paid for
+    # loading those grammars on every cold start that only served the shell.
     home = astra_home()
     return DashboardState(
-        orchestrator=RuntimeOrchestrator(parser_registry=registry),
+        orchestrator=RuntimeOrchestrator(),
         token=token,
         journal=ExecutionJournal(str(home / "dashboard_journal.jsonl")),
         event_bus=EventBus(),

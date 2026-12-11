@@ -9,7 +9,9 @@ things about a socket host differ from a checkout:
   a different requirements file, not a different application.
 * Everything in the deployed tree is also the tree the cold start indexes, so the
   staging directory carries the source, docs and tests but none of the local
-  build output, virtualenv or node_modules.
+  build output, virtualenv or node_modules - and it is written from `git archive
+  HEAD`, not from the working copy, because the graph snapshot ships with the
+  tree it describes and a CRLF checkout would change every file's size.
 
 Usage::
 
@@ -19,9 +21,12 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import io
 import shutil
 import subprocess
+import tarfile
 from pathlib import Path
+from typing import Any, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -52,21 +57,25 @@ SKIP_FILES = {
 SKIP_SUFFIXES = {".pyc", ".pyo", ".bak", ".log", ".orig", ".rej"}
 SKIP_PREFIXES = ("coverage",)
 
-# The dependency set that actually fits in a function. Same pins as
-# requirements.txt minus duckdb, whose backend the hosted profile does not use.
-SERVERLESS_REQUIREMENTS = """\
-# Hosted profile: the SQLite storage backend, because DuckDB's Linux build alone
-# is larger than Vercel's 225 MB function limit. Pins match requirements.txt.
-tree-sitter==0.27.0
-tree-sitter-language-pack==1.27.4
-watchdog==7.1.1
-PyYAML==6.0.4
-psutil==7.2.2
-fastapi==0.165.0
-opentelemetry-api==1.45.2
-uvicorn==0.54.0
-sse-starlette==3.7.1
-"""
+# The dependency set that actually fits in a function. It is derived from
+# requirements.txt instead of being a second pin list: a duplicate list drifted
+# (fastapi 0.165.0 vs 0.165.1, opentelemetry 1.45.2 vs 1.45.3, uvicorn 0.54.0 vs
+# 0.55.0, tree-sitter-language-pack 1.27.4 vs 1.28.1) while this file claimed the
+# pins matched. Only DuckDB is dropped, because its Linux build alone is larger
+# than Vercel's 225 MB function limit and the hosted profile runs SQLite.
+HOSTED_OMISSIONS = ("duckdb==",)
+
+
+def serverless_requirements() -> str:
+    """requirements.txt minus the storage backend that does not fit."""
+    pinned = (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
+    kept = [line for line in pinned if not line.strip().startswith(HOSTED_OMISSIONS)]
+    header = (
+        "# Hosted profile: the SQLite storage backend, because DuckDB's Linux build\n"
+        "# alone is larger than Vercel's 225 MB function limit. Every other pin is\n"
+        "# copied verbatim from requirements.txt by scripts/prepare_vercel.py.\n"
+    )
+    return header + "\n".join(kept).lstrip("\n") + "\n"
 
 
 def _wanted(path: Path) -> bool:
@@ -105,6 +114,66 @@ def prepare(out: Path) -> dict[str, int]:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
+    committed = _committed_tree()
+    stats = _extract(committed, out) if committed is not None else _copy_from_disk(out)
+    (out / "requirements.txt").write_text(serverless_requirements(), encoding="utf-8")
+    return stats
+
+
+def _committed_tree() -> Optional[bytes]:
+    """`git archive HEAD` as a tar, or None outside a checkout.
+
+    The deployed tree must be the commit, byte for byte, and the working copy is
+    not: `.gitattributes` says `* text=auto eol=lf`, so a Windows checkout holds
+    CRLF while the repository holds LF. The graph snapshot records file sizes,
+    so a 37,993-byte CRLF `orchestrator.py` can never match the 35,056-byte file
+    a clone or a CI runner checks out - the snapshot would be refused on every
+    cold instance and quietly fall back to the scan it exists to avoid.
+    """
+    try:
+        return subprocess.run(
+            ["git", "archive", "--format=tar", "HEAD"],
+            cwd=ROOT,
+            capture_output=True,
+            check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def _wanted_relative(relative: Path) -> bool:
+    if any(part in SKIP_DIRS for part in relative.parts):
+        return False
+    if relative.name in SKIP_FILES or relative.suffix in SKIP_SUFFIXES:
+        return False
+    return not relative.name.startswith(SKIP_PREFIXES)
+
+
+def _extract(archive_bytes: bytes, out: Path) -> dict[str, int]:
+    """Write the archive's blobs exactly as stored, then drop what must not ship."""
+    copied = 0
+    total = 0
+    with tarfile.open(fileobj=io.BytesIO(archive_bytes)) as archive:
+        for member in archive.getmembers():
+            if not member.isfile():
+                continue
+            relative = Path(member.name)
+            if not _wanted_relative(relative):
+                continue
+            source = archive.extractfile(member)
+            if source is None:  # pragma: no cover - a file member always has data
+                continue
+            data = source.read()
+            target = out / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            copied += 1
+            total += len(data)
+    return {"files": copied, "bytes": total}
+
+
+def _copy_from_disk(out: Path) -> dict[str, Any]:
+    """Fallback for a directory that is not a checkout: copy tracked files."""
     copied = 0
     total = 0
     tracked = _tracked()
@@ -117,7 +186,6 @@ def prepare(out: Path) -> dict[str, int]:
         shutil.copy2(path, target)
         copied += 1
         total += path.stat().st_size
-    (out / "requirements.txt").write_text(SERVERLESS_REQUIREMENTS, encoding="utf-8")
     return {"files": copied, "bytes": total}
 
 
