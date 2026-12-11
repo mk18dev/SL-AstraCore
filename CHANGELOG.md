@@ -45,6 +45,24 @@ and the splash mounting from the shell rather than from `App`), and one
 real-browser test that measures the first and repeat visits, audits the splash
 with axe, and proves the console is clickable once it leaves.
 
+Verified on the production deployment
+(`sl-astracore-eight.vercel.app`, deployment `sl-astracore-e221pknva`) with no
+token in the browser: the splash paints, `document.fonts.check('16px Paladins')`
+is true, the skip control measures 44×44 px, the console is `inert` behind it,
+axe reports **0** violations, the console takes focus back on `repoSelect` when
+it leaves, and the page logs no error. Anonymous reads answer `200`
+(`/api/status`: 1 repository, 3,438 nodes, 3,945 edges), `/api/providers/config`
+answers `401`, and `POST /api/repos/add` answers `401`. `/?nosplash=1` renders
+no splash at all.
+
+The honest gap on that deployment is the function, not the splash: navigation to
+first paint measured **6.3 s** cold and **9.1 s** on a later cold instance (the
+page is served by the same function that imports the indexer), and the splash's
+own beat is capped at 2.6 s regardless. A warm load left the splash painted for
+**2.3 s** (cap plus fade) and a second page load in a new context for **2.3 s**
+in page time. That cold start is the largest remaining number in this report and
+is not something a splash can hide.
+
 ### Reads are public, writes need a token - 2026-12-11
 
 The dashboard demanded a bearer token to read status, the graph and the event
