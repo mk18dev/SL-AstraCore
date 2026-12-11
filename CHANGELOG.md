@@ -6,6 +6,45 @@ All notable changes to this project are recorded here. The format follows
 
 ## [2.0.0] - 2026-12-04
 
+### The first screen is the splash from article-finder, with its defects fixed - 2026-12-11
+
+The console used to open straight onto half-loaded panels. It now opens on the
+same brand moment as `mk18-article-finder`: a ringed emblem, `MK18.DEV` set in
+the self-hosted Palandis face, the `ASTRACORE` wordmark, a nine-bar symmetric
+wave and one line naming the work in progress.
+
+The three defects of that screen were fixed rather than carried over. The
+progress bar counted unrelated events and reached 100% on its own; this one has
+no percentage, no counter and no progressbar role - it names the two waits it
+actually performs (`آماده‌سازی فونت`, `اتصال به رصدخانه`) and then `آماده`. The
+skip control was a small glyph; it is a 44×44 px button named `رد کردن`, focused
+on arrival, and the console behind it is `inert` until it leaves. The wave was
+driven by an animation runtime on the main thread; it is now one CSS keyframe on
+`transform`, and the package has no animation dependency at all.
+
+The clock follows real work instead of a fixed six seconds: the first visit gets
+a 1.4 s beat, a repeat visit in the same session 0.4 s, a hard cap of 2.6 s even
+if the server never answers, one 200 ms beat under `prefers-reduced-motion`, and
+a dismiss on click, pointer, `Escape`, `Enter` or `Space`. Palandis ships inside
+the page as a base64 `@font-face` (2.9 kB, no network request, `font-display:
+swap`), and `?nosplash=1` is a documented off switch for screenshots and for
+people who do not want a splash.
+
+Measured in Chromium against the built page on this machine, one run: splash
+painted and gone in **1,518 ms** on a first visit and **1,029 ms** on the second
+load of the same session, pointer dismiss **446 ms** (of which 320 ms is the
+fade), reduced motion gone **614 ms** after navigation with **0** running
+animations, CLS **0.0002**, **5** requests for the whole page, no font request,
+no console error, and axe-core reports **0** violations on the splash itself.
+
+The suite pins the contract: 24 jsdom tests for the splash (dismissal paths,
+storage that throws, a media query that throws, the font step settling or timing
+out, the 44 px target, inertness, focus handoff, the cap and the repeat) plus
+source guards (no animation runtime, the face is self-hosted, the skip target,
+and the splash mounting from the shell rather than from `App`), and one
+real-browser test that measures the first and repeat visits, audits the splash
+with axe, and proves the console is clickable once it leaves.
+
 ### Reads are public, writes need a token - 2026-12-11
 
 The dashboard demanded a bearer token to read status, the graph and the event

@@ -103,3 +103,78 @@ export const askText = (question) => window.prompt(question);
  * @returns {boolean}
  */
 export const askConfirm = (question) => window.confirm(question);
+
+/**
+ * One element by CSS selector, for the few places that need a container rather
+ * than an id (the splash inerts `.wrap`).
+ *
+ * @param {string} selector
+ * @returns {Element | null}
+ */
+export const query = (selector) => document.querySelector(selector);
+
+/**
+ * Whether the URL carries a flag. `?nosplash=1` is the splash's off switch and
+ * `?token=` is how a minted token is handed over, so the page reads both here.
+ *
+ * @param {string} name
+ * @returns {boolean}
+ */
+export const hasQueryParam = (name) => new URLSearchParams(window.location.search).has(name);
+
+/**
+ * The engine's font-face set, or null where it exposes none (jsdom, old WebKit).
+ *
+ * @returns {FontFaceSet | null}
+ */
+export const fontFaceSet = () => document.fonts ?? null;
+
+/**
+ * @param {string} key
+ * @returns {string | null}
+ */
+export function sessionGet(key) {
+  try {
+    return sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * @param {string} key
+ * @param {string} value
+ * @returns {void}
+ */
+export function sessionSet(key, value) {
+  try {
+    sessionStorage.setItem(key, value);
+  } catch {
+    /* private mode with storage blocked: the caller carries on without it */
+  }
+}
+
+/**
+ * @returns {boolean}
+ */
+export function prefersReducedMotion() {
+  try {
+    return Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * @param {string} type
+ * @param {EventListenerOrEventListenerObject} handler
+ * @returns {void}
+ */
+export const onWindow = (type, handler) => window.addEventListener(type, handler);
+
+/**
+ * @param {string} type
+ * @param {EventListenerOrEventListenerObject} handler
+ * @returns {void}
+ */
+export const offWindow = (type, handler) => window.removeEventListener(type, handler);
