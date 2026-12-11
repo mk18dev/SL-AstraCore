@@ -4,6 +4,47 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-12-11
+
+### Two defects the 2.1.0 deploy exposed, fixed against the hosted instance
+
+**The graph was shipped but refused.** 2.1.0 built `deploy/graph.db` at deploy
+time and adopted it on a cold instance, and production still scanned on the first
+request. The log said why - once the refusal carried a reason at all:
+
+```
+graph snapshot was built for a different tree (missing=['web/package-lock.json'] added=['pyproject.toml'])
+graph snapshot was built for a different tree (size changed: vercel.json 1357->1105)
+graph snapshot was built for a different tree (count 333 != 334)
+```
+
+Each line was a real difference between the staged tree and `/var/task`: Vercel
+adds a `pyproject.toml` (its Python builder installs with uv when one exists),
+drops `web/package-lock.json`, and rewrites `vercel.json` on the way in, and the
+staging script dropped `coverage.py` because `SKIP_PREFIXES = ("coverage",)` also
+matched the project's own gate script. `.astraignore` now names the three
+host-managed files on both sides of the comparison, the skip list names only the
+generated report files, and `tests/test_prepare_vercel.py` compares the staged
+file set with `git ls-tree -r HEAD` so a tracked file can no longer disappear
+from the deploy. Verified in production after the last deploy: the shell is
+383,870 bytes with its ETag, `/api/status` reports the snapshot's 3,418 nodes /
+3,969 edges / 333 files, and the function logs
+`adopted the committed graph snapshot`.
+
+**Adoption depended on which request arrived first.** The page loads seven
+endpoints at once. Only `/api/status` ran `ensure_indexed`, so `/api/explorer`
+called `get_or_create`, which indexed a registered repository directly: measured
+in production, the snapshot was adopted at 22:22:27 and a full scan of the same
+tree finished at 22:22:29. `get_or_create` now goes through `ensure_indexed` and
+a test drives it with a registered record and a shipped snapshot.
+
+**Every open tab produced a runtime error.** `/api/stream` is an unbounded SSE
+loop, which a serverless function cannot hold: production logged
+`Vercel Runtime Timeout Error: Task timed out after 60 seconds` once per tab. The
+stream now ends itself after `ASTRA_STREAM_MAX_SECONDS` (50 s when `VERCEL` is
+set, no limit locally), which the page's reader loop already treats as a normal
+EOF and reconnects.
+
 ## [2.1.0] - 2026-12-11
 
 ### The shell stopped paying for Python, and the graph ships as data - 2026-12-11

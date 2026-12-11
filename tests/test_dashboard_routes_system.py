@@ -174,6 +174,45 @@ def test_the_stream_stops_when_the_client_disconnects(monkeypatch):
     assert request.checks == 1, "one disconnect check is enough to end a silent stream"
 
 
+class _ConnectedRequest:
+    """A request that stays open until the stream decides to stop."""
+
+    async def is_disconnected(self) -> bool:
+        return False
+
+
+def test_the_hosted_stream_ends_before_the_function_timeout(monkeypatch):
+    """Vercel kills a function at 60s and logs that kill as a runtime error.
+
+    Production showed one such error per open tab. The stream now ends itself a
+    little before the limit, which the page's reader loop treats as a normal EOF
+    and reconnects.
+    """
+    monkeypatch.setenv("ASTRA_STREAM_MAX_SECONDS", "0.05")
+    monkeypatch.setattr(da.state, "event_bus", EventBus())
+
+    async def drain():
+        response = await system_routes.event_stream(_ConnectedRequest())  # type: ignore[arg-type]
+        return [frame async for frame in response.body_iterator]
+
+    assert asyncio.run(drain()) == [], "an idle stream ends instead of holding the function"
+
+
+def test_the_local_stream_has_no_deadline_and_the_hosted_one_has(monkeypatch):
+    monkeypatch.delenv("ASTRA_STREAM_MAX_SECONDS", raising=False)
+    monkeypatch.delenv("VERCEL", raising=False)
+    assert system_routes._stream_lifetime() == 0.0
+
+    monkeypatch.setenv("VERCEL", "1")
+    assert system_routes._stream_lifetime() == system_routes.STREAM_LIFETIME_SECONDS
+    assert system_routes.STREAM_LIFETIME_SECONDS < 60, "the kill happens at 60s"
+
+    # An unparseable override must not turn into an accidental infinite stream on
+    # the host, and must not raise on the way to serving the request.
+    monkeypatch.setenv("ASTRA_STREAM_MAX_SECONDS", "forever")
+    assert system_routes._stream_lifetime() == 0.0
+
+
 def test_the_stream_frames_each_event_with_its_type_and_detail(monkeypatch):
     """The frame is `event: <type>` plus a JSON data line the page can parse."""
     bus = EventBus()

@@ -7,7 +7,7 @@
   ],
   [
    "CHANGELOG.md",
-   42698
+   42963
   ],
   [
    "CODE_OF_CONDUCT.md",
@@ -559,7 +559,7 @@
   ],
   [
    "docs/BRANCH_PROTECTION.md",
-   2605
+   3230
   ],
   [
    "docs/HOSTING.md",
@@ -1336,6 +1336,6 @@
  ],
  "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\astra-vercel-stage",
  "schema": 1,
- "sha256": "401f9458309d81fa29bd8c1d04a3031df7caf787be1a1117791ca20b1c0f19d3",
- "tool": "2.1.0"
+ "sha256": "3f3ed0cce77bea18dc8be3cda7179fcd46e06ad714b0c3b0f9e82f5ac865bb6f",
+ "tool": "2.1.1"
 }
