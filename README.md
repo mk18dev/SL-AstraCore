@@ -82,10 +82,18 @@ npm run build      # writes ../dashboard_real.html
 ```
 
 `web/build.mjs` moves the inlined bundle to the end of `<body>` and fails the
-build if the `<!--ASTRA_SNAPSHOT-->` marker is missing — that marker is where
+build if the `<!--ASTRA_SNAPSHOT-->` marker is missing - that marker is where
 snapshot export injects its data. Serving, snapshot export and the wheel all
 consume the built file, not the source tree. CI reproduces the build and fails
 on any diff, so a source change cannot ship a stale page.
+
+The first screen is a splash (`BootScreen`), mounted from `main.jsx` rather than
+`App` so the console stays mountable on its own: a ringed emblem, `MK18.DEV` in
+the bundled Palandis face, the wordmark, a CSS-only wave, and one line naming
+the wait that is actually in progress. It leaves when the first status payload
+has arrived, at 2.6 s at the latest, in 200 ms under `prefers-reduced-motion`,
+and on any deliberate gesture; the skip control is a 44 px button named
+`رد کردن`. `?nosplash=1` opens the console without it.
 
 ## Quick start
 
@@ -287,7 +295,7 @@ The codebase is type-clean under mypy (120 source files) and lint-clean under
 the project Ruff ruleset, which also fails a pull request when a function
 climbs above a cyclomatic complexity of 20 (the worst is 17 today). The
 dashboard has its own checks under `web/`: ESLint including `jsx-a11y`,
-Stylelint, Prettier, `tsc --checkJs` over the pure modules, 368 Vitest tests in
+Stylelint, Prettier, `tsc --checkJs` over the pure modules, 372 Vitest tests in
 22 files at **96.06% statements / 85.95% branches / 97.47% functions / 98.42%
 lines**, and an axe-core accessibility suite over the shipped surfaces with a
 negative control, so a clean run means something. The required workflow gate
@@ -340,9 +348,9 @@ fabricated edge fails as loudly as a missing one, and a test asserts that no
 The dashboard is exercised in a real browser, not only through `TestClient`:
 `tests/test_ui_browser.py` starts uvicorn and drives a real engine — Chromium,
 Firefox and WebKit, one CI `ui` matrix leg each.
-Against this repository it indexed 247 files into 2,697 nodes and drew the star
-chart, read the parser registry from `/api/status` (11 languages,
-22 extensions) and returned a context pack against an 8,000-token budget with
+Against this repository it indexed 313 files into 3,077 nodes (3,585 edges)
+and drew the star chart, read the parser registry from `/api/status` (11
+languages, 22 extensions) and returned a context pack against an 8,000-token budget with
 no console errors. Its assertions also cover every dock panel:
 exactly one is visible and unclipped, the page does not scroll sideways at
 1440, 1280 or 390px, no rendered text is below 11px, and the theme choice
