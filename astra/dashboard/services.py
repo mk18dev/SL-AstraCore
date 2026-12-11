@@ -10,13 +10,16 @@ from __future__ import annotations
 import os
 import threading
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from fastapi import HTTPException
 
 from astra.core.logger import get_logger
-from astra.dashboard.state import state
-from astra.providers import ProviderConfigStore, ProviderConfigurationError
+from astra.dashboard.state import PROJECT_ROOT, state
 from astra.runtime.health import HealthDiagnostics
+
+if TYPE_CHECKING:  # pragma: no cover - imported for type checkers only
+    from astra.providers import ProviderConfigStore
 
 logger = get_logger("astra.dashboard.services")
 
@@ -37,6 +40,11 @@ def ensure_indexed() -> None:
     before this split: every cold start spent ~5s indexing before the first byte
     of HTML (8.9s for /docs). Failures stay advisory — a dashboard that reports
     a registered repo with zero nodes is better than a 500.
+
+    A repository whose committed snapshot was built for this exact tree is
+    adopted instead of indexed: the database is copied into ASTRA_HOME and the
+    record is marked active, so the first data request reads a graph rather than
+    rebuilding one. See `astra.runtime.snapshot`.
     """
     pending = [r for r in state.orchestrator.list_repos() if r.status.value == "registered"]
     if not pending:
@@ -45,10 +53,32 @@ def ensure_indexed() -> None:
         for record in pending:
             if record.status.value != "registered":
                 continue
+            if _adopt_snapshot(record):
+                continue
             try:
                 state.orchestrator.index_repo(record.root_path)
             except Exception as exc:  # noqa: BLE001 - one repo must not fail the page
                 logger.warning("deferred index failed for %s: %s", record.name, exc)
+
+
+def _adopt_snapshot(record) -> bool:
+    """Use the shipped graph for this tree, if there is one. Never raises."""
+    try:
+        from astra.runtime.snapshot import restore
+
+        counts = restore(PROJECT_ROOT, record.root_path, record.db_path, record.storage_backend)
+        if counts is None:
+            return False
+        state.orchestrator.adopt_snapshot(record.root_path, **counts)
+        logger.info(
+            "adopted the committed graph snapshot for %s: %s nodes",
+            record.name,
+            counts["node_count"],
+        )
+        return True
+    except Exception as exc:  # noqa: BLE001 - the scan below is the fallback
+        logger.warning("graph snapshot unavailable for %s: %s", getattr(record, "name", record), exc)
+        return False
 
 
 def registered_roots() -> list[str]:
@@ -93,11 +123,19 @@ def get_or_create(path: str):
 
 
 def provider_store() -> ProviderConfigStore:
+    # Imported here: `astra.providers` reads the secrets file and urllib at
+    # import, and every dashboard request that is not a model call does not
+    # need it. It used to be a module-level import in this service module,
+    # which is on the import path of the shell.
+    from astra.providers import ProviderConfigStore
+
     return ProviderConfigStore()
 
 
 def configured_model() -> str | None:
     """The configured model id, or None. Token counting must not fail a query."""
+    from astra.providers import ProviderConfigurationError
+
     try:
         return provider_store().load().model or None
     except ProviderConfigurationError:

@@ -8,6 +8,20 @@ from astra.dashboard.routes import providers as provider_routes
 from astra.providers import ProviderConfigStore
 
 
+def _patch_provider(monkeypatch, factory):
+    """Swap the provider factory wherever the routes resolve it from.
+
+    The route modules import ``build_provider`` inside the handler (so that a
+    test can replace it), but that has moved between module scope and handler
+    scope before. Patching the definition and both module attributes keeps this
+    test honest under either shape.
+    """
+    patched = lambda config: factory(config)  # noqa: E731 - the route calls it as a function
+    monkeypatch.setattr("astra.providers.build_provider", patched)
+    monkeypatch.setattr(provider_routes, "build_provider", patched, raising=False)
+    monkeypatch.setattr(agent_routes, "build_provider", patched, raising=False)
+
+
 def _save_test_provider(monkeypatch, tmp_path):
     monkeypatch.setenv("ASTRA_HOME", str(tmp_path / ".astra"))
     ProviderConfigStore().save(
@@ -67,8 +81,7 @@ def test_provider_test_endpoint_reports_connection_without_secret(auth_client, m
             assert "ASTRA_PROVIDER_OK" in prompt
             return "ASTRA_PROVIDER_OK"
 
-    monkeypatch.setattr(provider_routes, "build_provider", lambda config: FakeProvider(config))
-    monkeypatch.setattr(agent_routes, "build_provider", lambda config: FakeProvider(config))
+    _patch_provider(monkeypatch, FakeProvider)
     response = auth_client.post("/api/providers/test")
     assert response.status_code == 200, response.text
     assert response.json()["status"] == "connected"
@@ -104,8 +117,7 @@ def test_agent_run_reviews_provider_output_without_applying(auth_client, monkeyp
                 }
             )
 
-    monkeypatch.setattr(provider_routes, "build_provider", lambda config: FakeProvider(config))
-    monkeypatch.setattr(agent_routes, "build_provider", lambda config: FakeProvider(config))
+    _patch_provider(monkeypatch, FakeProvider)
     da._orchestrator.register_repo(str(repo))
     response = auth_client.post(
         "/api/agent/run",
@@ -153,8 +165,7 @@ def test_agent_stream_emits_deltas_then_the_same_review(auth_client, monkeypatch
             for start in range(0, len(reply), 25):
                 yield reply[start : start + 25]
 
-    monkeypatch.setattr(provider_routes, "build_provider", lambda config: FakeProvider(config))
-    monkeypatch.setattr(agent_routes, "build_provider", lambda config: FakeProvider(config))
+    _patch_provider(monkeypatch, FakeProvider)
     da._orchestrator.register_repo(str(repo))
 
     response = auth_client.post(

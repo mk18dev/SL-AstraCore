@@ -36,7 +36,13 @@ class _FakeOrchestrator:
 
 
 def _record(root, status):
-    return SimpleNamespace(root_path=root, name=root, status=SimpleNamespace(value=status))
+    return SimpleNamespace(
+        root_path=root,
+        name=root,
+        status=SimpleNamespace(value=status),
+        db_path=f"{root}/graph.db",
+        storage_backend="sqlite",
+    )
 
 
 @pytest.fixture()
@@ -80,3 +86,76 @@ def test_a_failing_repository_does_not_raise(orchestrator):
     services.ensure_indexed()
 
     assert fake.calls == ["/bad"]
+
+
+class _AdoptingOrchestrator(_FakeOrchestrator):
+    def __init__(self, records, fail_on=None):
+        super().__init__(records, fail_on=fail_on)
+        self.adopted = []
+
+    def adopt_snapshot(self, root, **counts):
+        self.adopted.append((root, counts))
+        for record in self.records:
+            if record.root_path == root:
+                record.status = SimpleNamespace(value="active")
+                record.node_count = counts.get("node_count", 0)
+
+
+def _install_adopting(monkeypatch, records):
+    fake = _AdoptingOrchestrator(records)
+    monkeypatch.setattr(state, "orchestrator", fake)
+    return fake
+
+
+def test_the_shipped_snapshot_replaces_the_scan(monkeypatch):
+    fake = _install_adopting(monkeypatch, [_record("/repo", "registered")])
+    monkeypatch.setattr(
+        "astra.runtime.snapshot.restore",
+        lambda *a, **k: {"node_count": 41, "edge_count": 7, "file_count": 3},
+    )
+
+    services.ensure_indexed()
+
+    assert fake.adopted == [("/repo", {"node_count": 41, "edge_count": 7, "file_count": 3})]
+    assert fake.calls == [], "adopting a snapshot must not walk the tree"
+
+
+def test_a_missing_snapshot_falls_back_to_the_scan(monkeypatch):
+    fake = _install_adopting(monkeypatch, [_record("/repo", "registered")])
+    monkeypatch.setattr("astra.runtime.snapshot.restore", lambda *a, **k: None)
+
+    services.ensure_indexed()
+
+    assert fake.adopted == []
+    assert fake.calls == ["/repo"]
+
+
+def test_a_snapshot_that_raises_falls_back_to_the_scan(monkeypatch):
+    fake = _install_adopting(monkeypatch, [_record("/repo", "registered")])
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("snapshot unreadable")
+
+    monkeypatch.setattr("astra.runtime.snapshot.restore", boom)
+
+    services.ensure_indexed()
+
+    assert fake.adopted == []
+    assert fake.calls == ["/repo"]
+
+
+def test_the_snapshot_is_looked_for_next_to_the_deployed_page(monkeypatch):
+    """`restore` gets the directory that also holds dashboard_real.html."""
+    seen = {}
+
+    def record(project_root, root_path, db_path, backend):
+        seen.update(project_root=project_root, root_path=root_path, db_path=db_path, backend=backend)
+        return
+
+    monkeypatch.setattr("astra.runtime.snapshot.restore", record)
+    _install_adopting(monkeypatch, [_record("/repo", "registered")])
+
+    services.ensure_indexed()
+
+    assert str(seen["project_root"]) == str(services.PROJECT_ROOT)
+    assert seen["root_path"] == "/repo"

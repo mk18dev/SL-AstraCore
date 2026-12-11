@@ -8,12 +8,6 @@ from fastapi import APIRouter, HTTPException
 from fastapi.concurrency import run_in_threadpool
 
 from astra.dashboard.services import provider_store
-from astra.providers import (
-    ProviderConfigStore,
-    ProviderConfigurationError,
-    ProviderRequestError,
-    build_provider,
-)
 
 router = APIRouter()
 
@@ -21,6 +15,8 @@ router = APIRouter()
 @router.get("/api/providers/config")
 def get_provider_config():
     """Return non-secret provider settings. The API key is never serialized."""
+    from astra.providers import ProviderConfigStore
+
     config = provider_store().load()
     return ProviderConfigStore.public_view(config)
 
@@ -28,6 +24,8 @@ def get_provider_config():
 @router.post("/api/providers/config")
 def save_provider_config(payload: Optional[dict] = None):
     """Save provider settings locally; a blank key preserves the stored key."""
+    from astra.providers import ProviderConfigStore, ProviderConfigurationError
+
     payload = payload or {}
     try:
         config = provider_store().save(
@@ -45,6 +43,12 @@ def save_provider_config(payload: Optional[dict] = None):
 @router.post("/api/providers/test")
 async def test_provider_connection():
     """Perform a minimal live request without returning or logging credentials."""
+    from astra.providers import (
+        ProviderConfigurationError,
+        ProviderRequestError,
+        build_provider,
+    )
+
     try:
         config = await run_in_threadpool(provider_store().load)
         provider = build_provider(config)

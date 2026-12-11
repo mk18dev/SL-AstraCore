@@ -4,7 +4,6 @@ from dataclasses import dataclass, field
 from typing import Callable, Any
 from enum import Enum
 import time
-import psutil
 import os
 
 
@@ -28,7 +27,17 @@ class HealthDiagnostics:
 
     def __init__(self) -> None:
         self._checks: dict[str, Callable[[], ComponentHealth]] = {}
-        self._process = psutil.Process(os.getpid())
+        # `psutil` is imported on the first metrics read, not here. It costs
+        # ~90 ms of import time and the dashboard constructs one of these at
+        # module import, before it knows whether the request needs a metric.
+        self._process: Any = None
+
+    def _handle(self) -> Any:
+        if self._process is None:
+            import psutil
+
+            self._process = psutil.Process(os.getpid())
+        return self._process
 
     def register_check(self, name: str, check: Callable[[], ComponentHealth]) -> None:
         self._checks[name] = check
@@ -57,13 +66,14 @@ class HealthDiagnostics:
         return HealthStatus.HEALTHY
 
     def system_metrics(self) -> dict[str, Any]:
-        mem = self._process.memory_info()
-        cpu = self._process.cpu_percent()
+        process = self._handle()
+        mem = process.memory_info()
+        cpu = process.cpu_percent()
         return {
             "memory_rss_mb": mem.rss / 1024 / 1024,
             "memory_vms_mb": mem.vms / 1024 / 1024,
             "cpu_percent": cpu,
-            "threads": self._process.num_threads(),
+            "threads": process.num_threads(),
             "pid": os.getpid(),
         }
 

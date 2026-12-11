@@ -18,11 +18,6 @@ from astra.dashboard.services import (
     provider_store,
 )
 from astra.dashboard.state import state
-from astra.providers import (
-    ProviderConfigurationError,
-    ProviderRequestError,
-    build_provider,
-)
 
 router = APIRouter()
 
@@ -35,6 +30,11 @@ async def agent_run(payload: Optional[dict] = None):
     a separate explicit operation through the existing patch/apply route.
     """
     from astra.agent.loop import run as run_agent
+    from astra.providers import (
+        ProviderConfigurationError,
+        ProviderRequestError,
+        build_provider,
+    )
 
     payload = payload or {}
     query = str(payload.get("query", "")).strip()
@@ -111,6 +111,11 @@ async def agent_stream(payload: Optional[dict] = None):
     from starlette.concurrency import iterate_in_threadpool
 
     from astra.agent.loop import build_prompt, parse_edits, review
+    from astra.providers import (
+        ProviderConfigurationError,
+        ProviderRequestError,
+        build_provider,
+    )
 
     payload = payload or {}
     query = str(payload.get("query", "")).strip()

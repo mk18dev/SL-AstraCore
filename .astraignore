@@ -16,6 +16,11 @@ _vendor/
 ___vc/
 # The Python runtime writes its own handler next to the source at build time.
 vc__*.py
+# The committed graph snapshot (astra/runtime/snapshot.py). It holds the graph
+# of this very tree, so indexing it would describe the index with the index; it
+# would also change the tree fingerprint it exists to match, which is why
+# `snapshot build` refuses to write an output directory this file does not prune.
+deploy/
 *.egg-info/
 .coverage
 htmlcov/

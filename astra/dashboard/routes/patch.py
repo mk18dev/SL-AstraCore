@@ -12,7 +12,6 @@ from fastapi.concurrency import run_in_threadpool
 from astra.dashboard.security import _MAX_PATCH_TEXT_CHARS
 from astra.dashboard.services import confine_to_registered_repo
 from astra.dashboard.state import emit, state
-from astra.runtime.replay_engine import ReplayEngine
 
 router = APIRouter()
 
@@ -219,6 +218,8 @@ async def replay_executions(payload: Optional[dict] = None):
     payload = payload or {}
     journal_path = payload.get("journal_path") or state.journal.journal_path
     from_sequence = payload.get("from_sequence")
+
+    from astra.runtime.replay_engine import ReplayEngine
 
     try:
         if os.path.abspath(journal_path) != os.path.abspath(state.journal.journal_path):
