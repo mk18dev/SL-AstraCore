@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
+import time
 from pathlib import Path
 
 from fastapi import APIRouter, Request
@@ -104,12 +106,34 @@ def cognitive_timeline(limit: int = 20):
     ]
 
 
+# A serverless function is killed at its maximum duration (60s on Vercel), and
+# the kill is logged as a runtime error: every open dashboard tab produced
+# "Vercel Runtime Timeout Error: Task timed out after 60 seconds" in production.
+# Ending the stream below that limit turns the kill into a normal reconnect - the
+# page's reader loop already reopens /api/stream after a clean EOF.
+STREAM_LIFETIME_SECONDS = 50.0
+
+
+def _stream_lifetime() -> float:
+    """How long one connection may stay open. 0 means no limit (local server)."""
+    raw = os.environ.get("ASTRA_STREAM_MAX_SECONDS")
+    if raw is not None:
+        try:
+            return max(0.0, float(raw))
+        except ValueError:
+            return 0.0
+    return STREAM_LIFETIME_SECONDS if os.environ.get("VERCEL") else 0.0
+
+
 @router.get("/api/stream")
 async def event_stream(request: Request):
     """Server-Sent Events stream for live dashboard updates."""
     from sse_starlette.sse import EventSourceResponse
 
+    lifetime = _stream_lifetime()
+
     async def event_generator():
+        deadline = time.monotonic() + lifetime if lifetime else None
         # Start at the absolute cursor, not len(log): after more than max_log
         # events the two differ, and the stream would replay the retained
         # window on every new tab.
@@ -117,6 +141,8 @@ async def event_stream(request: Request):
         try:
             while True:
                 if await request.is_disconnected():
+                    break
+                if deadline is not None and time.monotonic() >= deadline:
                     break
                 events, last_idx = state.event_bus.log_since(last_idx)
                 if events:
