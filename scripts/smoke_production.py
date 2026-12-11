@@ -1,0 +1,119 @@
+"""Fail the deploy when production does not answer the way the release expects.
+
+`vercel deploy` exits 0 once the build is READY, which says nothing about the
+running function: the graph can be refused (and the first request pays a scan),
+the shell can lose its security headers, or the API can answer 500 on a cold
+start. This probe is run by `scripts/deploy_vercel.ps1` after a production
+deploy, so a bad release fails the person who shipped it instead of the user who
+opened the page.
+
+    python scripts/smoke_production.py                       # the production alias
+    python scripts/smoke_production.py --base http://127.0.0.1:8000
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.error
+import urllib.request
+
+DEFAULT_BASE = "https://sl-astracore-eight.vercel.app"
+PROXY = "http://127.0.0.1:10808"
+
+# The edge config sets all of these on every response (vercel.json). If one
+# disappears the page is still served, which is exactly why nobody notices.
+REQUIRED_HEADERS = (
+    "content-security-policy",
+    "x-frame-options",
+    "x-content-type-options",
+    "strict-transport-security",
+    "referrer-policy",
+)
+
+
+def _opener(proxy: str | None) -> urllib.request.OpenerDirector:
+    if proxy:
+        handler = urllib.request.ProxyHandler({"http": proxy, "https": proxy})
+        return urllib.request.build_opener(handler)
+    return urllib.request.build_opener()
+
+
+def check_shell(status: int, size: int, headers: dict[str, str]) -> list[str]:
+    """Problems with the static shell response. Empty means good."""
+    problems = []
+    if status != 200:
+        problems.append(f"shell answered {status}")
+    if size < 100_000:
+        problems.append(f"shell is {size} bytes, which is not the built page")
+    for name in REQUIRED_HEADERS:
+        if not headers.get(name):
+            problems.append(f"shell is missing {name}")
+    if not headers.get("etag"):
+        problems.append("shell has no ETag, so every tab downloads it again")
+    return problems
+
+
+def check_status(payload: dict) -> list[str]:
+    """Problems with `/api/status`. A scan instead of the snapshot shows up here."""
+    problems = []
+    if payload.get("status") != "healthy":
+        problems.append(f"status is {payload.get('status')!r}")
+    details = payload.get("repos_detail") or []
+    if not details:
+        problems.append("status lists no repositories")
+        return problems
+    detail = details[0]
+    for key in ("nodes", "edges", "files"):
+        value = detail.get(key) or 0
+        if value <= 0:
+            problems.append(f"graph has no {key}")
+    if detail.get("status") != "active":
+        problems.append(f"repository is {detail.get('status')!r}, not active")
+    return problems
+
+
+def probe(base: str, proxy: str | None, timeout: float) -> list[str]:
+    opener = _opener(proxy)
+    problems: list[str] = []
+
+    with opener.open(base + "/", timeout=timeout) as response:
+        headers = {key.lower(): value for key, value in response.headers.items()}
+        problems += check_shell(response.status, len(response.read()), headers)
+
+    with opener.open(base + "/api/status", timeout=timeout) as response:
+        problems += check_status(json.loads(response.read().decode("utf-8")))
+
+    # Reads are public; writes must refuse an anonymous caller.
+    request = urllib.request.Request(
+        base + "/api/repos/add", data=b'{"path":"/etc"}', method="POST", headers={"content-type": "application/json"}
+    )
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            problems.append(f"an anonymous write was accepted ({response.status})")
+    except urllib.error.HTTPError as error:
+        if error.code not in (401, 403):
+            problems.append(f"an anonymous write answered {error.code}, expected 401")
+
+    return problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", default=DEFAULT_BASE)
+    parser.add_argument("--proxy", default=PROXY, help="'' to connect directly")
+    parser.add_argument("--timeout", type=float, default=120.0)
+    args = parser.parse_args(argv)
+
+    problems = probe(args.base, args.proxy or None, args.timeout)
+    for problem in problems:
+        print(f"FAIL {problem}")
+    if problems:
+        return 1
+    print(f"production looks good: {args.base}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

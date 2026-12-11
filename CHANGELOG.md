@@ -4,6 +4,24 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.2] - 2026-12-11
+
+### The deploy now fails when production is broken, and the unused probe is honest
+
+`vercel deploy --prod` exits 0 as soon as the build is `READY`, which says
+nothing about the function behind the alias: during 2.1.0 the deploy was green
+while every cold instance scanned because it refused the shipped graph. The
+deploy script now runs `scripts/smoke_production.py` afterwards and fails when
+the shell is not the built page (size, `ETag`, five security headers),
+`/api/status` lists no active graph, or an anonymous write is accepted. Five
+tests pin the checks, including the 200-with-an-empty-document case.
+
+`docs/HOSTING.md` also records what the uptime workflow has actually done:
+`total_count=0` for its `*/15` schedule eleven hours after it landed, while a
+manual dispatch of the same commit finished green. A probe that never fires is
+not monitoring, so the document no longer implies it is; the deploy-time probe is
+the part that runs today.
+
 ## [2.1.1] - 2026-12-11
 
 ### Two defects the 2.1.0 deploy exposed, fixed against the hosted instance
