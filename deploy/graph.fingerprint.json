@@ -1,5 +1,5 @@
 {
- "count": 333,
+ "count": 335,
  "files": [
   [
    "AGENTS.md",
@@ -7,7 +7,7 @@
   ],
   [
    "CHANGELOG.md",
-   45310
+   46287
   ],
   [
    "CODE_OF_CONDUCT.md",
@@ -563,7 +563,7 @@
   ],
   [
    "docs/HOSTING.md",
-   6708
+   7753
   ],
   [
    "docs/PUBLISHING.md",
@@ -631,7 +631,7 @@
   ],
   [
    "scripts/deploy_vercel.ps1",
-   1515
+   1764
   ],
   [
    "scripts/enable_branch_protection.ps1",
@@ -639,11 +639,15 @@
   ],
   [
    "scripts/prepare_vercel.py",
-   7750
+   7722
   ],
   [
    "scripts/release_version.py",
    2312
+  ],
+  [
+   "scripts/smoke_production.py",
+   4448
   ],
   [
    "static/icons/icon-128.png",
@@ -1034,6 +1038,10 @@
    9452
   ],
   [
+   "tests/test_smoke_production.py",
+   1798
+  ],
+  [
    "tests/test_snapshot_export.py",
    8112
   ],
@@ -1336,6 +1344,6 @@
  ],
  "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\astra-vercel-stage",
  "schema": 1,
- "sha256": "65710ece535a0bbcba8da4ecdd298ac42b14b31c0b65eb4d04fceb5a75e057e9",
- "tool": "2.1.1"
+ "sha256": "b0745f1d79bbc972a777166a91cf532f2eaf1f61b752d53f4c2794bbc4440a5e",
+ "tool": "2.1.2"
 }
