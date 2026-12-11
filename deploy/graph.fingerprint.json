@@ -1,5 +1,5 @@
 {
- "count": 334,
+ "count": 333,
  "files": [
   [
    "AGENTS.md",
@@ -1019,7 +1019,7 @@
   ],
   [
    "tests/test_runtime_snapshot.py",
-   19029
+   19069
   ],
   [
    "tests/test_scanner_parser_contracts.py",
@@ -1088,10 +1088,6 @@
   [
    "tests/vendor/axe.min.js",
    553290
-  ],
-  [
-   "vercel.json",
-   1357
   ],
   [
    "web/README.md",
@@ -1340,6 +1336,6 @@
  ],
  "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\astra-vercel-stage",
  "schema": 1,
- "sha256": "433e4d61567bc45d8192677b6b6fb8361607af4d5e8b7349f3064c05b16cadb4",
+ "sha256": "5e5257b1bad9764d2e2cb233bc9f8d1b6eb37f5c5570c0f5587d5df0825ad831",
  "tool": "2.1.0"
 }
