@@ -191,7 +191,7 @@
   ],
   [
    "astra/dashboard/services.py",
-   6188
+   6546
   ],
   [
    "astra/dashboard/state.py",
@@ -779,7 +779,7 @@
   ],
   [
    "tests/test_dashboard_deferred_index.py",
-   4852
+   5987
   ],
   [
    "tests/test_dashboard_frontend.py",
@@ -1336,6 +1336,6 @@
  ],
  "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\astra-vercel-stage",
  "schema": 1,
- "sha256": "5e5257b1bad9764d2e2cb233bc9f8d1b6eb37f5c5570c0f5587d5df0825ad831",
+ "sha256": "401f9458309d81fa29bd8c1d04a3031df7caf787be1a1117791ca20b1c0f19d3",
  "tool": "2.1.0"
 }
