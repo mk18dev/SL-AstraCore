@@ -212,10 +212,11 @@ capped at 2,000 edges. Empty and failed panels name the state and the next step
 
 ### Live on Vercel
 
-The dashboard is also deployed as the real server: `api/index.py` is one Python
-function, `vercel.json` routes every path to it, and the entry point registers
-the deployed tree at import while the first data request pays the index, so the
-static pages answer before the scan starts.
+The dashboard is also deployed as the real server: `/` is the committed
+`dashboard_real.html` served as a static asset, and `api/index.py` is the one
+Python function behind every other path. Vercel checks the filesystem before
+`rewrites`, so the shell never enters the runtime; the function registers the
+deployed tree at import and pays the index on the first data request.
 
 - Live: <https://sl-astracore-eight.vercel.app/> - opens directly, because
   reads need no token

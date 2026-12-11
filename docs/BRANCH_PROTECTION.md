@@ -1,42 +1,53 @@
 # Main branch protection
 
-The workflow itself is implemented in .github/workflows/ci.yml. GitHub branch
+The workflow itself is implemented in `.github/workflows/ci.yml`. GitHub branch
 protection is a separate repository setting; this document records what is
-actually applied to `main` and what to tighten when the repository grows.
+actually applied to `main`, how it is verified, and how to apply it.
 
-## Applied settings (verified 2026-12-03)
+## Current state (2026-12-11)
 
-Classic branch protection on `main` is active. The rule is deliberately minimal,
-because this repository currently has one maintainer whose normal flow is a
-direct push to `main`:
+**Not applied as far as this repository's automation can see.** Reading
+`GET /repos/mk18dev/SL-AstraCore/branches/main/protection` with the credential
+available to the agent returns **404**, which in GitHub's API means either "no
+protection" or "you cannot see it". That credential is a `supremeloki` token
+with `push` (not `admin`) on `mk18dev/SL-AstraCore`, so both readings are
+possible and neither proves the rule is on. The last confirmed read-back is from
+2026-12-03 (below); treat it as historical until an admin re-runs the check.
 
-- Block force pushes: **on**
-- Block branch deletion: **on**
-- Require a pull request before merging: **off** for now
-- Require status checks to pass before merging: **on**, for the aggregate
-  **CI required gate** only
-- Require branches to be up to date: **off** for now
-- Require conversation resolution: **off** for now
-- Apply the rules to administrators (`enforce_admins`): **off**
+Consequence, measured: pushes to `main` are accepted regardless of CI state. A
+green workflow is not a gate; only a stored rule is.
 
-Because `enforce_admins` is off, the maintainer's direct pushes still work even
-while a run is in flight; the required check gates pull requests and any future
-non-admin contributor. `strict` is off so a merge does not need a rebase for
-every unrelated push.
+## The rule to apply
 
-## Tightening it later
+- Require status checks: **CI required gate** (the aggregate job - it fails when
+  any of test/security/docker/codeql/performance/ui/web fails)
+- Require branches to be up to date (`strict`): **on**
+- Apply to administrators (`enforce_admins`): **on**
+- Require a pull request: off while the repository has one maintainer; turning
+  it on with `enforce_admins` and no reviewer would deadlock every merge.
+- Required approving reviews: 0 for the same reason, and because a solo
+  maintainer cannot approve their own pull request.
+- Block force pushes, block branch deletion, require conversation resolution.
 
-When a second maintainer is available, turn on:
+`enforce_admins` is the setting that matters: with it off, the maintainer's
+direct push bypasses the required check, which is exactly what happened on
+2026-12-10 (GitHub printed "Bypassed rule violations - Required status check is
+expected") while the job itself was green.
 
-- Require a pull request before merging.
-- Required approving reviews: 0 initially, then 1.
-- Require branches to be up to date (`strict`).
-- Require conversation resolution.
-- `enforce_admins` on, with no broad bypass list.
+## Applying and verifying it
 
-## Verification
+The account that owns the repository runs:
 
-The setting was confirmed by reading it back, not by assuming the write worked:
+```powershell
+$env:GITHUB_ADMIN_TOKEN = "<repo admin token>"
+pwsh -File scripts/enable_branch_protection.ps1
+pwsh -File scripts/enable_branch_protection.ps1 -VerifyOnly
+```
+
+`-VerifyOnly` reads the rule back; the write path prints the same read-back.
+Nothing here is inferred from a green Actions run.
+
+Historical read-back (2026-12-03, admin credential):
 
 ```
 GET /repos/mk18dev/SL-AstraCore/branches/main/protection   -> 200
@@ -47,8 +58,3 @@ required_pull_request_reviews = null
 required_status_checks.strict   = false
 required_status_checks.contexts = ["CI required gate"]
 ```
-
-A green Actions run is not proof that `main` is protected; only this read-back
-is. The 2026-11-23 note that the integration was read-only is obsolete: the
-repository credential now has administration access, which is what enabled the
-rule.
