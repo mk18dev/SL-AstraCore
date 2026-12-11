@@ -88,6 +88,30 @@ def test_the_staged_tree_has_no_working_copy_litter(tmp_path):
     assert not any((stage / name).exists() for name in (".venv", "web/node_modules", "web/dist"))
 
 
+def test_the_staged_file_set_is_the_commit_minus_the_two_documented_drops(tmp_path):
+    """The graph snapshot is built from this stage, so a file may not go missing.
+
+    `SKIP_PREFIXES = ("coverage",)` dropped `coverage.py` from the deployed tree
+    while the commit still contained it, and the snapshot was refused on every
+    cold instance because 333 staged files can never fingerprint like 334.
+    """
+    stage = tmp_path / "stage"
+    prepare_vercel.prepare(stage)
+    tracked = subprocess.run(
+        ["git", "ls-tree", "-r", "--name-only", "HEAD"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.split()
+    staged = {path.relative_to(stage).as_posix() for path in stage.rglob("*") if path.is_file()}
+    expected = set(tracked) - {"pyproject.toml", ".vercelignore"}
+    assert staged == expected, {
+        "missing": sorted(expected - staged)[:8],
+        "unexpected": sorted(staged - expected)[:8],
+    }
+
+
 def test_the_script_is_importable_without_running_anything():
     result = subprocess.run(
         [sys.executable, "-c", "import prepare_vercel; print(prepare_vercel.ROOT.name)"],

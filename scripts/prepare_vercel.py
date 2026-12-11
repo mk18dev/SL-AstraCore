@@ -55,7 +55,12 @@ SKIP_FILES = {
     ".vercelignore",
 }
 SKIP_SUFFIXES = {".pyc", ".pyo", ".bak", ".log", ".orig", ".rej"}
-SKIP_PREFIXES = ("coverage",)
+# Coverage reports are local artefacts. This used to be a prefix ("coverage"),
+# which also dropped `coverage.py` - the project's own gate script - from the
+# staged tree while the commit still had it. The decoded graph is then built from
+# 333 files and a checkout fingerprints 334, so the snapshot was refused on every
+# cold instance. Name only the generated files.
+SKIP_FILES |= {"coverage.json", "coverage-report.json", "coverage-report.txt", ".coverage"}
 
 # The dependency set that actually fits in a function. It is derived from
 # requirements.txt instead of being a second pin list: a duplicate list drifted
@@ -83,8 +88,6 @@ def _wanted(path: Path) -> bool:
     if any(part in SKIP_DIRS for part in relative.parts):
         return False
     if path.name in SKIP_FILES or path.suffix in SKIP_SUFFIXES:
-        return False
-    if path.name.startswith(SKIP_PREFIXES):
         return False
     return path.is_file()
 
@@ -146,7 +149,7 @@ def _wanted_relative(relative: Path) -> bool:
         return False
     if relative.name in SKIP_FILES or relative.suffix in SKIP_SUFFIXES:
         return False
-    return not relative.name.startswith(SKIP_PREFIXES)
+    return True
 
 
 def _extract(archive_bytes: bytes, out: Path) -> dict[str, int]:
