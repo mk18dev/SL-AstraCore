@@ -6,16 +6,31 @@ actually applied to `main`, how it is verified, and how to apply it.
 
 ## Current state (2026-12-11)
 
-**Not applied as far as this repository's automation can see.** Reading
-`GET /repos/mk18dev/SL-AstraCore/branches/main/protection` with the credential
-available to the agent returns **404**, which in GitHub's API means either "no
-protection" or "you cannot see it". That credential is a `supremeloki` token
-with `push` (not `admin`) on `mk18dev/SL-AstraCore`, so both readings are
-possible and neither proves the rule is on. The last confirmed read-back is from
-2026-12-03 (below); treat it as historical until an admin re-runs the check.
+**Applied, and bypassed by this account's direct push.** On 2026-12-11 22:19 UTC a
+push to `main` answered:
 
-Consequence, measured: pushes to `main` are accepted regardless of CI state. A
-green workflow is not a gate; only a stored rule is.
+```
+remote: Bypassed rule violations for refs/heads/main:
+remote: - Required status check "CI required gate" is expected.
+```
+
+GitHub only prints that when a stored rule requires the check, so the rule exists
+and requires **CI required gate** on `main`. The same push landed, which means
+the pusher may bypass it: `enforce_admins` is off, or the account has a bypass.
+The push itself ran CI, and that commit's run finished green, so nothing was
+merged red - but the ordering was not enforced by the server.
+
+Reading the rule with this repository's automation credential still returns
+**404**. That credential is a `supremeloki` token with `push` (not `admin`) on
+`mk18dev/SL-AstraCore`, and GitHub answers 404 to non-admins instead of listing
+the rule, so the exact `enforce_admins` / `strict` values remain unverified from
+here. The last admin read-back is from 2026-12-03 (below); re-run
+`scripts/enable_branch_protection.ps1 -VerifyOnly` from an admin account to
+confirm the current values.
+
+Consequence, measured: a green workflow is only a gate when the rule says so. A
+direct push from a bypassing account is accepted regardless of CI state; a pull
+request from anyone else is not.
 
 ## The rule to apply
 
