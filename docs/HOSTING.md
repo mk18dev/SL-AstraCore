@@ -85,8 +85,9 @@ function host the path does not exist and the route answers 400.
 
 ## Monitoring and rollback
 
-`.github/workflows/uptime.yml` probes the production alias every 15 minutes and
-fails the job (so GitHub mails the owner) when any of these breaks:
+`.github/workflows/uptime.yml` probes the production alias after every green CI on
+`main`, and on a `*/15` schedule that GitHub actually fires far less often, and
+fails the job - so GitHub mails the owner - when any of these breaks:
 
 | Probe | Passes when | Budget |
 |---|---|---|
@@ -100,22 +101,27 @@ being static, an API that stopped answering, or a write gate that opened, not to
 track a few hundred milliseconds. The first two budgets are what the shell split
 buys: the page must never pay a Python import again.
 
-Two facts about that workflow, measured on 2026-12-11, are worth knowing before
-trusting it:
+Three facts about that workflow, measured on 2026-12-11 and 2026-12-12, are worth
+knowing before trusting it:
 
-- **It has not run on its own schedule yet.** The workflow landed at 22:38 UTC
-  (commit `b2d7752`'s parent chain) and the API reported `total_count=0` for the
-  schedule eleven hours later, while a manual `workflow_dispatch` of the same
-  commit finished green (`run 48898067064`). So the probes pass against
-  production; whether GitHub's scheduler has picked up this new cron is
-  unverified from outside, and a probe that never fires is not monitoring.
-  Check with `GET /repos/:owner/:repo/actions/workflows/uptime.yml/runs` rather
-  than assuming the YAML is enough.
-- **The deploy itself is now the gate that does not depend on the scheduler.**
+- **The `*/15` schedule fires, but not every 15 minutes.** The workflow landed at
+  20:59 UTC on 2026-12-11; its first scheduled run is `event: schedule` at
+  11:30:19 UTC on 2026-12-12, green on `2395d22`. That is one tick in 14.5 hours,
+  so GitHub is dropping most of the `*/15` slots on a quiet repository: treat the
+  cron as a bonus, not as the guarantee. Check
+  `GET /repos/:owner/:repo/actions/workflows/uptime.yml/runs` and read the
+  `event` field rather than assuming the YAML is enough.
+- **It runs after every green CI on `main`, which is the guarantee.**
+  `on.workflow_run` fires the same probe when the `CI` workflow completes
+  successfully, so each push tests the alias whether or not the scheduler wakes
+  up. Verified on 2026-12-12: four runs, all green - one `workflow_dispatch`, two
+  `workflow_run` (09:22:51 after `2395d22`) and the one scheduled tick above.
+- **The deploy itself is a gate too.**
   `scripts/deploy_vercel.ps1` runs `scripts/smoke_production.py` after
   `vercel deploy --prod` and fails the deploy when the shell is not the built
-  page, a security header is gone, `/api/status` lists no active graph, or an
-  anonymous write is accepted. A READY build is not a working release.
+  page, a security header is gone, `/docs` has no ETag (i.e. it is being served
+  by the function again), `/api/status` lists no active graph, or an anonymous
+  write is accepted. A READY build is not a working release.
 
 Rollback is one command against the previous deployment, no rebuild:
 
