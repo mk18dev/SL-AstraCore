@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.smoke_production import check_shell, check_status  # noqa: E402
+from scripts.smoke_production import check_docs, check_shell, check_status  # noqa: E402
 
 GOOD_HEADERS = {
     "content-security-policy": "default-src 'self'",
@@ -53,3 +53,19 @@ def test_a_graph_that_never_became_active_fails():
 
 def test_status_without_repositories_fails():
     assert check_status({"status": "healthy", "repos_detail": []}) == ["status lists no repositories"]
+
+
+def test_docs_must_be_the_staged_file_not_the_function():
+    """The function serves the same HTML but without an ETag.
+
+    That difference is the only thing standing between "static page" and "every
+    cold visitor waits for a Python import", so the probe checks it.
+    """
+    html = "<table><tbody><tr><td><code>GET</code></td><td><code>/api/status</code></td></tr></tbody></table>"
+
+    assert check_docs(200, html, {"etag": '"abc"'}) == []
+    assert check_docs(200, html, {}) == ["docs has no ETag, so it is still served by the function"]
+    assert check_docs(500, html, {"etag": '"abc"'}) == ["docs answered 500"]
+    assert check_docs(200, "<html>nothing here</html>", {"etag": '"abc"'}) == [
+        "docs does not list /api/status, so it is not the exported page"
+    ]

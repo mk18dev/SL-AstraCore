@@ -57,10 +57,17 @@ def test_the_shell_is_a_static_file_and_only_the_api_hits_the_function():
     assert root[0]["destination"] == "/dashboard_real.html", root[0]
     # The page must exist in the build output, or the rewrite 404s.
     assert (ROOT / "dashboard_real.html").is_file()
+    # `/docs` is generated at staging time (scripts/export_api_docs.py): it lists
+    # routes, so serving it from the function cost a cold Python import
+    # (measured 6.8s, 2026-12-11) for a page that needs no data.
+    docs = [r for r in rewrites if r.get("source") == "/docs"]
+    assert docs, "the API index must be a static asset, not a cold function call"
+    assert docs[0]["destination"] == "/api_docs.html", docs[0]
     assert any(r.get("source") == "/(.*)" and r.get("destination") == "/api/index" for r in rewrites)
-    # The static rewrite must come first; Vercel applies rewrites in order.
+    # The static rewrites must come first; Vercel applies rewrites in order.
     order = [r.get("source") for r in rewrites]
     assert order.index("/") < order.index("/(.*)")
+    assert order.index("/docs") < order.index("/(.*)")
     function = (config.get("functions") or {}).get("api/index.py") or {}
     # Do not opt into includeFiles "**". The builder creates its own virtualenv
     # under .vercel/ during the build, and that glob pulls the whole environment

@@ -166,13 +166,18 @@ async def event_stream(request: Request):
 
 
 # ── API index (no Swagger bundle, no external assets, no token needed) ──
-@router.get("/docs", response_class=HTMLResponse, include_in_schema=False)
-def api_docs(request: Request):
-    """A readable list of every route. Reads are public; writes need the token."""
+def render_api_index(routes) -> str:
+    """The `/docs` page for a list of routes.
+
+    Shared with `scripts/export_api_docs.py`, which writes the same HTML as a
+    static asset: the page lists routes, it does not read data, so serving it
+    from the function made every first visitor of a cold instance pay the Python
+    import (measured 6.8 s for `/docs` on 2026-12-11).
+    """
     import html as html_module
 
     rows: list[str] = []
-    for route in sorted(request.app.routes, key=lambda item: getattr(item, "path", "")):
+    for route in sorted(routes, key=lambda item: getattr(item, "path", "")):
         path = getattr(route, "path", "")
         methods = getattr(route, "methods", None)
         if not path.startswith("/api/"):
@@ -186,7 +191,7 @@ def api_docs(request: Request):
                 summary=html_module.escape(summary),
             )
         )
-    body = (
+    return (
         "<!doctype html><html lang='en'><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width,initial-scale=1'>"
         "<title>SL-AstraCore API</title>"
@@ -204,7 +209,12 @@ def api_docs(request: Request):
         "<table><thead><tr><th>Method</th><th>Path</th><th>Summary</th></tr></thead>"
         f"<tbody>{''.join(rows)}</tbody></table></html>"
     )
-    return HTMLResponse(content=body)
+
+
+@router.get("/docs", response_class=HTMLResponse, include_in_schema=False)
+def api_docs(request: Request):
+    """A readable list of every route. Reads are public; writes need the token."""
+    return HTMLResponse(content=render_api_index(request.app.routes))
 
 
 # ── SPA (read on every request so edits hot-reload) ───────────────────

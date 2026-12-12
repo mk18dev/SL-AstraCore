@@ -105,7 +105,10 @@ def test_the_staged_file_set_is_the_commit_minus_the_two_documented_drops(tmp_pa
         check=True,
     ).stdout.split()
     staged = {path.relative_to(stage).as_posix() for path in stage.rglob("*") if path.is_file()}
-    expected = set(tracked) - {"pyproject.toml", ".vercelignore"}
+    # Generated for the host, not tracked: `/docs` and `/openapi.json` are written
+    # by the staging step so the first cold visitor does not pay the import.
+    generated = {"api_docs.html", "openapi.json"}
+    expected = (set(tracked) - {"pyproject.toml", ".vercelignore"}) | generated
     assert staged == expected, {
         "missing": sorted(expected - staged)[:8],
         "unexpected": sorted(staged - expected)[:8],

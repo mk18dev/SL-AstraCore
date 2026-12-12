@@ -28,12 +28,12 @@ export default defineConfig({
       exclude: ["**/*.test.*", "src/test-setup.js", "src/main.jsx"],
       // Floors, not targets: CI fails if any number drops below the value it
       // was at when the suite was last measured. Measured on the current suite:
-      // statements 95.2, branches 82.6, functions 96.0, lines 98.3. Each gate
-      // sits just under its measured value and must only ratchet up.
+      // statements 96.29, branches 86.46, functions 97.55, lines 98.44. Each
+      // gate sits just under its measured value and must only ratchet up.
       thresholds: {
-        statements: 95,
-        branches: 85,
-        functions: 96,
+        statements: 96,
+        branches: 86,
+        functions: 97,
         lines: 98,
       },
     },
