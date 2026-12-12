@@ -9,7 +9,7 @@ __all__ = ["RuntimeOrchestrator", "__version__"]
 
 # The single source of truth for the package version; pyproject.toml reads it
 # from here rather than repeating it.
-__version__ = "2.1.3"
+__version__ = "2.1.4"
 
 
 def __getattr__(name):

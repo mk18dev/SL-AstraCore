@@ -383,6 +383,26 @@ describe("tooltip and accessibility overlays", () => {
     chart.destroy();
   });
 
+  it("tells loading apart from an empty chart", () => {
+    const { chart, canvas, announce } = mountWith();
+    // A real <canvas> carries a dataset; the double here is a bare object.
+    canvas.dataset = {};
+    // Before the sample lands the canvas is blank, but the user is not looking
+    // at an empty repository.
+    chart.step(1);
+    expect(announce.textContent).toContain("still loading");
+    expect(canvas.dataset.stars).toBeUndefined();
+
+    chart.setGraph({ nodes: [], edges: [] });
+    chart.step(1);
+    expect(announce.textContent).toContain("No stars");
+    expect(canvas.dataset.stars).toBe("0");
+
+    chart.setGraph(makeGraph(8));
+    expect(canvas.dataset.stars).toBe("8");
+    chart.destroy();
+  });
+
   it("reserves the HUD boxes as hit regions", () => {
     const box = () => ({ left: 10, top: 10, width: 60, height: 24 });
     const { chart, canvas } = mountWith({
