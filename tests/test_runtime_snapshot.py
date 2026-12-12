@@ -156,6 +156,23 @@ def test_a_refusal_names_a_tool_or_count_change(tmp_path):
     assert "object" in describe_mismatch(None, current)
 
 
+def test_a_matching_pair_is_not_described_as_a_digest_mismatch(tmp_path):
+    """This used to print "the digest differs" for two identical fingerprints.
+
+    `matches()` returned True while the diagnostic claimed a mismatch, which sent
+    a deploy-looking-for-a-bug in the wrong direction.
+    """
+    current = tree_fingerprint(make_repo(tmp_path))
+
+    reason = describe_mismatch(current, current)
+
+    assert "digest differs" not in reason
+    assert reason == "no mismatch: this fingerprint describes the tree"
+
+    tampered = dict(current, sha256="0" * 64)
+    assert "digest differs" in describe_mismatch(tampered, current)
+
+
 def test_the_fingerprint_ignores_the_files_the_host_changes():
     """Vercel adds a pyproject.toml and drops the web lockfile on upload.
 
