@@ -60,6 +60,9 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
   let nodes = [];
   let edges = [];
   let n = 0;
+  // An empty chart and a chart whose sample has not arrived yet paint the same
+  // pixels, but they mean different things to a screen reader.
+  let hydrated = false;
   /** @type {Map<string, number>} */
   let indexOf = new Map();
   let eSrc = new Int32Array(0);
@@ -487,7 +490,9 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
   function announceStar(node) {
     if (!announce) return;
     if (!node) {
-      announce.textContent = "No stars shown.";
+      announce.textContent = hydrated
+        ? "No stars shown."
+        : "The star chart is still loading. Try again when the stars appear.";
       return;
     }
     announce.textContent = starLabel(node);
@@ -1071,6 +1076,10 @@ export function createChart({ canvas, tip, announce, onStats, onSelect }) {
     cancelEase();
     nodes = Array.isArray(d?.nodes) ? d.nodes : [];
     edges = Array.isArray(d?.edges) ? d.edges : [];
+    hydrated = true;
+    // A test or an operator can wait for the sample without polling the API.
+    // (The chart also runs against bare canvas doubles that have no dataset.)
+    if (canvas.dataset) canvas.dataset.stars = String(nodes.length);
     prepareGraph();
     legend.clear();
     selId = null;

@@ -4,6 +4,32 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.4] - 2026-12-12
+
+### The star chart no longer calls a slow sample "No stars shown"
+
+A full-suite run failed once in `test_the_shortcuts_palette_and_tree_filters_work`:
+the live region answered "No stars shown." to `N`. The chart was not empty - the
+graph sample is one network round trip and had not landed yet, so the keyboard
+path stepped through an empty array. The two states now have two sentences:
+"The star chart is still loading." before the first sample, and "No stars shown."
+only when a delivered chart truly has nothing visible. The canvas also carries
+`data-stars`, so a test waits for the data instead of sleeping 1.5 s - the wait
+that made the suite fail only when the machine was busy.
+
+- `web/src/chart.js`: a `hydrated` flag and the honest announcement;
+  `canvas.dataset.stars` is set on every `setGraph` (and skipped for the bare
+  canvas doubles the unit tests use).
+- `web/src/chart.edge.test.js`: a test that separates the two announcements and
+  the readiness attribute.
+- `tests/test_ui_browser.py`: the keyboard section waits for `data-stars > 0`
+  (30 s cap) rather than a fixed delay.
+- `dashboard_real.html`: rebuilt bundle.
+
+Measured after the fix: `tests/test_ui_browser.py` 11 passed (184 s); the two
+`web` chart suites 28 passed; `tests/test_bundle_budget.py` 3 passed
+(384,017 bytes raw).
+
 ## [2.1.3] - 2026-12-12
 
 ### The last cold-start cost: a static page served by a function

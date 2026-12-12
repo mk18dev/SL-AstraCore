@@ -476,6 +476,13 @@ def test_the_shortcuts_palette_and_tree_filters_work(live_server):
             # Enter to inspect the best-connected star. N/P step through the
             # stars and the live region reads out each one.
             page.fill("#ctxQuery", "")
+            # The sample is a network round trip: on a busy machine it can land
+            # after the page settles, and then the chart really has no stars to
+            # step through yet. Wait for the data, not for a fixed delay.
+            page.wait_for_function(
+                "() => Number(document.getElementById('gCanvas')?.dataset.stars || 0) > 0",
+                timeout=30000,
+            )
             page.focus("#gCanvas")
             page.wait_for_timeout(150)
             page.keyboard.press("n")
