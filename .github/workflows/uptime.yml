@@ -6,12 +6,12 @@ name: Uptime
 # alert. It is deliberately cheap: three requests every 15 minutes.
 #
 # The schedule is not the only trigger, because it is not guaranteed: this
-# workflow was registered at 2026-12-11T23:02Z and had produced zero scheduled
-# runs by 00:23Z (five missed `*/15` ticks), while a manual dispatch of the same
-# commit was green. `workflow_run` gives the probe a second, verifiable path:
-# every push to main that passes CI runs it too. The deploy checks the release it
-# just shipped (`scripts/smoke_production.py`); this checks that whatever is on
-# the alias is still answering.
+# workflow was registered at 2026-12-11T23:02Z and its first scheduled run is
+# 11:30Z the next day - one `*/15` tick in 14.5 hours - while a manual dispatch
+# of the same commit was green. `workflow_run` gives the probe a second,
+# verifiable path: every push to main that passes CI runs it too. The deploy
+# checks the release it just shipped (`scripts/smoke_production.py`); this checks
+# that whatever is on the alias is still answering.
 
 on:
   schedule:
