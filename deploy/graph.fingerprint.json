@@ -455,7 +455,7 @@
   ],
   [
    "astra/runtime/snapshot.py",
-   20652
+   21299
   ],
   [
    "astra/runtime/support.py",
@@ -1047,7 +1047,7 @@
   ],
   [
    "tests/test_runtime_snapshot.py",
-   19069
+   19702
   ],
   [
    "tests/test_scanner_parser_contracts.py",
@@ -1368,6 +1368,6 @@
  ],
  "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\astra-vercel-stage",
  "schema": 1,
- "sha256": "522cbb7517147564a64b8ebb42c97f10729736125446b77c13f3de271ee47e03",
+ "sha256": "3e3687400fc6e92b0499469ff0cfcff775b5b2a5199c09d301fdf7ddff8652da",
  "tool": "2.1.4"
 }
