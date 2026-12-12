@@ -1,5 +1,5 @@
 {
- "count": 335,
+ "count": 341,
  "files": [
   [
    "AGENTS.md",
@@ -7,7 +7,7 @@
   ],
   [
    "CHANGELOG.md",
-   46287
+   48265
   ],
   [
    "CODE_OF_CONDUCT.md",
@@ -52,6 +52,10 @@
   [
    "api/index.py",
    2754
+  ],
+  [
+   "api_docs.html",
+   3055
   ],
   [
    "astra.yaml",
@@ -183,7 +187,7 @@
   ],
   [
    "astra/dashboard/routes/system.py",
-   8692
+   9098
   ],
   [
    "astra/dashboard/security.py",
@@ -618,6 +622,10 @@
    493
   ],
   [
+   "openapi.json",
+   15684
+  ],
+  [
    "requirements-dev.txt",
    306
   ],
@@ -638,8 +646,16 @@
    2284
   ],
   [
+   "scripts/export_api_docs.py",
+   2755
+  ],
+  [
+   "scripts/load_test.py",
+   5411
+  ],
+  [
    "scripts/prepare_vercel.py",
-   7722
+   8156
   ],
   [
    "scripts/release_version.py",
@@ -647,7 +663,7 @@
   ],
   [
    "scripts/smoke_production.py",
-   4448
+   5378
   ],
   [
    "static/icons/icon-128.png",
@@ -704,6 +720,10 @@
   [
    "tests/test_agent_roundtrip.py",
    4172
+  ],
+  [
+   "tests/test_api_docs_export.py",
+   2808
   ],
   [
    "tests/test_audit_regressions.py",
@@ -819,7 +839,7 @@
   ],
   [
    "tests/test_deploy_entry.py",
-   6096
+   6579
   ],
   [
    "tests/test_enrichment.py",
@@ -886,6 +906,10 @@
    7216
   ],
   [
+   "tests/test_load_test.py",
+   1371
+  ],
+  [
    "tests/test_markdown_links.py",
    2664
   ],
@@ -935,7 +959,7 @@
   ],
   [
    "tests/test_prepare_vercel.py",
-   4687
+   4911
   ],
   [
    "tests/test_provider_dashboard.py",
@@ -1039,7 +1063,7 @@
   ],
   [
    "tests/test_smoke_production.py",
-   1798
+   2596
   ],
   [
    "tests/test_snapshot_export.py",
@@ -1339,11 +1363,11 @@
   ],
   [
    "web/vitest.config.js",
-   1717
+   1721
   ]
  ],
  "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\astra-vercel-stage",
  "schema": 1,
- "sha256": "b0745f1d79bbc972a777166a91cf532f2eaf1f61b752d53f4c2794bbc4440a5e",
- "tool": "2.1.2"
+ "sha256": "a2e41ee07504c5acf74dcaf5201b452982a9d0cc7f6763ff38e7d413b4791ccb",
+ "tool": "2.1.3"
 }
