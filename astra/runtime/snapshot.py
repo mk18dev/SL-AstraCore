@@ -124,7 +124,17 @@ def describe_mismatch(stored: Any, current: dict[str, Any]) -> str:
         return f"missing={gone[:3]} added={added[:3]}"
     changed = [(path, size, current_sizes[path]) for path, size in stored_sizes.items() if current_sizes[path] != size]
     listing = ", ".join(f"{path} {old}->{new}" for path, old, new in changed[:3])
-    return f"size changed: {listing}" if listing else "the digest differs"
+    if listing:
+        return f"size changed: {listing}"
+    # Nothing in the file list differs. The refusal can only come from the
+    # recorded digest or the entry order, so say which - a constant "the digest
+    # differs" was printed even for a matching pair, which is a lie a deploy will
+    # chase.
+    if stored.get("sha256") == current["sha256"]:
+        if [tuple(entry) for entry in stored.get("files") or []] == [tuple(entry) for entry in current["files"]]:
+            return "no mismatch: this fingerprint describes the tree"
+        return "the entries match the digest but are recorded in a different order"
+    return f"the digest differs ({str(stored.get('sha256'))[:12]} != {current['sha256'][:12]})"
 
 
 def matches(stored: Any, current: dict[str, Any]) -> bool:
