@@ -24,6 +24,7 @@ import argparse
 import io
 import shutil
 import subprocess
+import sys
 import tarfile
 from pathlib import Path
 from typing import Any, Optional
@@ -120,6 +121,15 @@ def prepare(out: Path) -> dict[str, int]:
     committed = _committed_tree()
     stats = _extract(committed, out) if committed is not None else _copy_from_disk(out)
     (out / "requirements.txt").write_text(serverless_requirements(), encoding="utf-8")
+    # `/docs` and `/openapi.json` describe routes, not data. Writing them here
+    # keeps the first cold visitor from paying the Python import for a static
+    # page (measured 6.8 s for `/docs`, 2026-12-11).
+    sys.path.insert(0, str(ROOT / "scripts"))
+    try:
+        from export_api_docs import build as build_api_docs
+    finally:
+        sys.path.remove(str(ROOT / "scripts"))
+    stats.update(build_api_docs(out))
     return stats
 
 

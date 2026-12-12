@@ -55,6 +55,22 @@ def check_shell(status: int, size: int, headers: dict[str, str]) -> list[str]:
     return problems
 
 
+def check_docs(status: int, text: str, headers: dict[str, str]) -> list[str]:
+    """Problems with `/docs`, which must be the staged file, not the function.
+
+    A function answer has no ETag; a static asset does. Without that check the
+    page can silently go back to paying a cold Python import and still look fine.
+    """
+    problems = []
+    if status != 200:
+        problems.append(f"docs answered {status}")
+    if "/api/status" not in text:
+        problems.append("docs does not list /api/status, so it is not the exported page")
+    if not headers.get("etag"):
+        problems.append("docs has no ETag, so it is still served by the function")
+    return problems
+
+
 def check_status(payload: dict) -> list[str]:
     """Problems with `/api/status`. A scan instead of the snapshot shows up here."""
     problems = []
@@ -84,6 +100,10 @@ def probe(base: str, proxy: str | None, timeout: float) -> list[str]:
 
     with opener.open(base + "/api/status", timeout=timeout) as response:
         problems += check_status(json.loads(response.read().decode("utf-8")))
+
+    with opener.open(base + "/docs", timeout=timeout) as response:
+        headers = {key.lower(): value for key, value in response.headers.items()}
+        problems += check_docs(response.status, response.read().decode("utf-8", "replace"), headers)
 
     # Reads are public; writes must refuse an anonymous caller.
     request = urllib.request.Request(

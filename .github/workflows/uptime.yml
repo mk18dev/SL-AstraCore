@@ -4,11 +4,23 @@ name: Uptime
 # a schedule against the production alias and fails the job when the shell, the
 # API or the read/write gate stops behaving, so GitHub's own failure mail is the
 # alert. It is deliberately cheap: three requests every 15 minutes.
+#
+# The schedule is not the only trigger, because it is not guaranteed: this
+# workflow was registered at 2026-12-11T23:02Z and had produced zero scheduled
+# runs by 00:23Z (five missed `*/15` ticks), while a manual dispatch of the same
+# commit was green. `workflow_run` gives the probe a second, verifiable path:
+# every push to main that passes CI runs it too. The deploy checks the release it
+# just shipped (`scripts/smoke_production.py`); this checks that whatever is on
+# the alias is still answering.
 
 on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -19,6 +31,8 @@ concurrency:
 
 jobs:
   probe:
+    # A `workflow_run` trigger fires for failed CI too; only probe after success.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     name: Probe the production alias
     runs-on: ubuntu-latest
     timeout-minutes: 5

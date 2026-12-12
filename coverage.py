@@ -40,11 +40,11 @@ IGNORED_TESTS = (
 )
 
 # Set from a measured run, not aspirational: the last full run reported
-# 95.7% statements and 90.9% of branches. The gate sits a little below that so
-# a minor refactor does not fail CI for noise, but it still demands the level
-# the suite actually reaches. See CONTRIBUTING.md for how to raise it.
-MIN_TOTAL_PERCENT = 94.0
-MIN_BRANCH_PERCENT = 88.0
+# 96.3% statements and 93.0% of branches. The gate sits a little below that so a
+# minor refactor does not fail CI for noise, but it still demands the level the
+# suite actually reaches. See CONTRIBUTING.md for how to raise it.
+MIN_TOTAL_PERCENT = 96.0
+MIN_BRANCH_PERCENT = 92.0
 
 
 # ──────────────────────────────────────────────

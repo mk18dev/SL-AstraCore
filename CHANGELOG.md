@@ -4,6 +4,39 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3] - 2026-12-12
+
+### The last cold-start cost: a static page served by a function
+
+`/docs` and `/openapi.json` describe routes, not data. They were still answered
+inside the function, so the first visitor of a fresh instance paid the Python
+import: measured **6.8 s** for `/docs`, while `/api/status` on that same instance
+answered in **0.93 s** once warm. `scripts/export_api_docs.py` now writes both
+files while staging, `vercel.json` rewrites `/docs` to the generated page, and
+`/openapi.json` is found by Vercel's filesystem check before any rewrite. A test
+compares the exported bytes with the app's own answer, so the static copy cannot
+document a route that no longer exists.
+
+The rest is measurement and ratchet, not new architecture:
+
+- **The function is fast; the network was the number.** A 20-client burst against
+  `/api/status` produced 20 server-side samples: min 1.4 ms, average 38.1 ms,
+  max 367.4 ms (`vercel logs`, 2026-12-12). The 0.8 s client-side TTFB in earlier
+  reports is the route through the local proxy, not the origin.
+  `scripts/load_test.py` records the client-side distribution (p50/p95/p99,
+  throughput, error rate) so a tail regression has a number; on this machine it
+  is tunnel-bound (0.6-0.7 rps at 20-50 workers), which is stated in the output.
+- **Coverage floors ratcheted to what the suite actually reaches:**
+  `coverage.py` 94.0/88.0 -> **96.0 statements / 92.0 branches** (measured 96.3 /
+  93.0), and the front end 95/85/96/98 -> **96/86/97/98** (measured 96.29 / 86.46
+  / 97.55 / 98.44).
+- **The uptime probe has a trigger that does not depend on GitHub's scheduler.**
+  The workflow was registered at 2026-12-11T23:02Z and had produced **zero**
+  scheduled runs by 00:23Z - five missed `*/15` ticks - while a manual dispatch
+  of the same commit was green. It now also runs on `workflow_run` after a
+  successful CI on `main`, so every push probes the alias and a silent scheduler
+  cannot take the alerting with it.
+
 ## [2.1.2] - 2026-12-11
 
 ### The deploy now fails when production is broken, and the unused probe is honest
