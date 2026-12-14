@@ -125,6 +125,12 @@ knowing before trusting it:
   lists no active graph, or an anonymous write is accepted. A READY build is not
   a working release.
 
+There is a second path that does not depend on GitHub's scheduler: the
+operator's OpenBot runs the same three requests every 30 minutes and stays silent
+while they pass. It reports only when a check fails three times in a row, and it
+stops when that machine is off, so it is a fallback for the cron, not a
+replacement for it.
+
 Rollback is one command against the previous deployment, no rebuild:
 
 ```bash
