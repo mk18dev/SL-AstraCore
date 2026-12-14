@@ -126,3 +126,25 @@ def test_static_shell_headers_match_the_app_middleware():
     for name, value in _SECURITY_HEADERS.items():
         assert name in edge, f"{name} is missing from the static page headers"
         assert edge[name] == value, f"{name} drifted between vercel.json and the app"
+
+
+def test_status_page_is_static_and_reachable():
+    """A status page behind the function would be down whenever it matters.
+
+    It is a committed file with its own rewrite, so the page that reports an
+    outage is not the page that is out. It must call the API endpoints a reader
+    is told about, or it is decoration.
+    """
+    page = ROOT / "status.html"
+    assert page.is_file(), "the status page must ship with the deployment"
+    html = page.read_text(encoding="utf-8")
+    for probe in ("/api/status", "/api/providers/config", "/"):
+        assert probe in html, f"the status page does not check {probe}"
+
+    config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+    rewrites = config.get("rewrites") or []
+    status = [r for r in rewrites if r.get("source") == "/status"]
+    assert status, "a static status page needs its own rewrite"
+    assert status[0]["destination"] == "/status.html", status[0]
+    order = [r.get("source") for r in rewrites]
+    assert order.index("/status") < order.index("/(.*)")

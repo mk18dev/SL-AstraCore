@@ -216,7 +216,7 @@ export function Explorer() {
         id="explorerBody"
         aria-label="Repository files"
         aria-busy={busy ? "true" : "false"}
-        role={rows.length ? "tree" : undefined}
+        role={rows.length ? "tree" : "region"}
         ref={bodyRef}
       >
         {busy && !tree ? (

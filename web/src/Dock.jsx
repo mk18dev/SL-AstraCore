@@ -30,7 +30,7 @@ export function Dock() {
   // collapsed so the chart and the tree get the height instead.
   const [open, setOpen] = useState(() => viewportHeight() >= 860);
   return (
-    <section className={"dock" + (open ? "" : " is-collapsed")} aria-label="Workspace panels">
+    <nav className={"dock" + (open ? "" : " is-collapsed")} aria-label="Workspace panels">
       <div className="dock-bar">
         <div
           className="dock-tabs"
@@ -108,7 +108,7 @@ export function Dock() {
         <TelemetryPane />
         <SignalsPane />
       </div>
-    </section>
+    </nav>
   );
 }
 export const TAB_LABEL_TEXT = {

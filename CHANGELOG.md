@@ -6,6 +6,22 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### A keyboard user could not see where they were, and there was no navigation landmark
+
+The repo selector removed the outline and drew its ring on the wrapper with
+`:focus-within`; only a keyboard walk shows that WebKit reports no ring on the
+control itself. The panel switcher was a bare `section` with no `nav` landmark,
+and `#explorerBody` carried `aria-label` while its role was undefined during the
+first load, which axe reports as a prohibited attribute. The drawer is now a
+`nav`, an empty explorer is a `region`, and a browser test tabs through the
+console, requires a visible ring (on the control or its focus-within container),
+one `h1` with no skipped levels, `header`/`nav`/`main`/`footer` landmarks, and no
+horizontal overflow at 320px and at 200% text.
+
+- `web/src/Dock.jsx`: `section` becomes `nav aria-label="Workspace panels"`.
+- `web/src/Explorer.jsx`: `role="region"` while the tree is empty.
+- `tests/test_ui_browser.py`: the keyboard, heading, landmark and reflow test.
+
 ### The Prometheus export could not be parsed
 
 `export_prometheus` wrote the collector key straight after a prefix, and the

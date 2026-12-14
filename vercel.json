@@ -8,6 +8,7 @@
   "rewrites": [
     { "source": "/", "destination": "/dashboard_real.html" },
     { "source": "/docs", "destination": "/api_docs.html" },
+    { "source": "/status", "destination": "/status.html" },
     { "source": "/(.*)", "destination": "/api/index" }
   ],
   "headers": [

@@ -1217,3 +1217,125 @@ def test_the_first_screen_is_a_real_splash(live_server):
             browser.close()
 
     assert console_errors == [], f"the splash logged errors: {console_errors}"
+
+
+@pytest.mark.ui
+def test_keyboard_focus_headings_and_reflow(live_server):
+    """The accessibility checks axe cannot make.
+
+    axe sees names, roles and contrast in the rendered tree; it cannot tell
+    whether a keyboard user can see where they are, whether the heading
+    outline makes sense when a screen reader jumps by heading, or whether the
+    console still fits a 320px viewport at 200% text. Those are the failures
+    people actually report, so they are measured here instead of claimed.
+    """
+    base, headers = live_server
+
+    with playwright_api.sync_playwright() as playwright:
+        browser = _launch(_engine(playwright))
+        page = browser.new_page(viewport={"width": 1280, "height": 800})
+        try:
+            page.goto(base + "/docs")
+            page.evaluate("token => sessionStorage.setItem('astra.token', token)", TOKEN)
+            page.goto(base + NO_SPLASH)
+            page.locator("#repoSelect").wait_for(timeout=20000)
+            _register_and_wait(page, base, headers)
+            page.wait_for_timeout(800)
+
+            levels = page.evaluate(
+                """() => [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')]
+                    .filter(elm => elm.getClientRects().length)
+                    .map(elm => Number(elm.tagName[1]))"""
+            )
+            assert levels.count(1) == 1, f"expected one h1, got {levels}"
+            for previous, current in zip(levels, levels[1:], strict=False):
+                assert current <= previous + 1, f"heading jumps {previous} to {current}: {levels}"
+
+            landmarks = page.evaluate(
+                """() => ['header', 'nav', 'main', 'footer']
+                    .map(tag => [tag, document.querySelectorAll(tag).length])"""
+            )
+            for tag, count in landmarks:
+                assert count >= 1, f"no <{tag}> landmark for a screen reader to jump to"
+
+            focusable = page.evaluate(
+                """() => {
+                    const selector = 'a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select, textarea, [tabindex]:not([tabindex="-1"])';
+                    return [...document.querySelectorAll(selector)]
+                        .filter(elm => elm.getClientRects().length).length;
+                }"""
+            )
+            assert focusable >= 5, focusable
+
+            visited: list[dict] = []
+            unmarked: list[dict] = []
+            for _ in range(min(focusable, 40)):
+                page.keyboard.press("Tab")
+                # The ring fades in over ~120ms, and WebKit reports the
+                # interpolated value on the first frame, so judge the settled
+                # state instead of a transition that has not started yet.
+                page.wait_for_timeout(160)
+                state = page.evaluate(
+                    """() => {
+                        const elm = document.activeElement;
+                        if (!elm || elm === document.body) return null;
+                        const box = elm.getBoundingClientRect();
+                        const hasRing = (node) => {
+                            const style = getComputedStyle(node);
+                            return (style.outlineStyle !== 'none' && parseFloat(style.outlineWidth) > 0)
+                                || (style.boxShadow && style.boxShadow !== 'none');
+                        };
+                        let ring = hasRing(elm);
+                        let via = ring ? 'self' : '';
+                        if (!ring) {
+                            // A control can be wrapped in a focus-within container
+                            // that draws the ring around it (the repo select does);
+                            // that is the indicator a person sees, so accept it.
+                            let ancestor = elm.parentElement;
+                            let depth = 0;
+                            while (ancestor && depth < 4 && ancestor !== document.body) {
+                                if (ancestor.matches(':focus-within')) {
+                                    ring = hasRing(ancestor);
+                                    via = ring ? String(ancestor.className) : '';
+                                    break;
+                                }
+                                ancestor = ancestor.parentElement;
+                                depth += 1;
+                            }
+                        }
+                        const style = getComputedStyle(elm);
+                        return {
+                            tag: elm.tagName,
+                            id: elm.id || '',
+                            text: (elm.getAttribute('aria-label') || elm.textContent || '').trim().slice(0, 40),
+                            painted: box.width > 0 && box.height > 0,
+                            ring: Boolean(ring),
+                            via,
+                            shadow: style.boxShadow,
+                            outline: style.outlineStyle + ' ' + style.outlineWidth,
+                        };
+                    }"""
+                )
+                if state is None:
+                    continue
+                visited.append(state)
+                if not state["painted"] or not state["ring"]:
+                    unmarked.append(state)
+
+            assert visited, "Tab never reached a control"
+            assert not unmarked, f"keyboard stops with no visible focus ring: {unmarked[:5]}"
+            unique = {(item["tag"], item["id"], item["text"]) for item in visited}
+            assert len(unique) >= 5, f"Tab visited only {unique}"
+
+            for width, label in ((320, "320px viewport"), (640, "200% text at 640px")):
+                page.set_viewport_size({"width": width, "height": 800})
+                page.wait_for_timeout(300)
+                overflow = page.evaluate(
+                    """() => {
+                        const root = document.scrollingElement;
+                        return root.scrollWidth - root.clientWidth;
+                    }"""
+                )
+                assert overflow <= 1, f"{label}: {overflow}px of horizontal overflow"
+        finally:
+            browser.close()

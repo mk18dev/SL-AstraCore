@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SL-AstraCore — status</title>
+<meta name="description" content="Live reachability check for the SL-AstraCore dashboard, API and anonymous write gate.">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0d0f14;
+    --panel: #151922;
+    --line: #262c3a;
+    --ink: #e8ecf4;
+    --dim: #9aa4b8;
+    --gold: #e2b569;
+    --ok: #4fd18b;
+    --bad: #ef6b6b;
+    --wait: #d8b45a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 50% -10%, #1b2130, var(--bg));
+    color: var(--ink);
+    font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+  header, main, footer { padding-inline: 24px; }
+  header { padding-top: 48px; }
+  .wrap { width: min(680px, 100%); margin-inline: auto; }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand h1 { font-size: 20px; letter-spacing: .14em; margin: 0; }
+  .brand h1 em { color: var(--gold); font-style: normal; }
+  .brand span { color: var(--dim); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+  main { padding-block: 28px 12px; flex: 1; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .headline { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--wait); flex: none; }
+  .dot[data-state="ok"] { background: var(--ok); box-shadow: 0 0 0 4px rgb(79 209 139 / 15%); }
+  .dot[data-state="bad"] { background: var(--bad); box-shadow: 0 0 0 4px rgb(239 107 107 / 15%); }
+  .headline h2 { font-size: 17px; margin: 0; font-weight: 600; }
+  p.lede { color: var(--dim); margin: 6px 0 18px; font-size: 13.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  caption { text-align: left; color: var(--dim); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding-bottom: 8px; }
+  th, td { text-align: left; padding: 10px 8px; border-top: 1px solid var(--line); }
+  th { color: var(--dim); font-weight: 500; }
+  td.verdict { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  .wait { color: var(--wait); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-top: 18px; color: var(--dim); font-size: 12.5px; }
+  button {
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink);
+    background: #1d2331;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 14px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--gold); }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  footer { padding-block: 24px 40px; color: var(--dim); font-size: 12.5px; }
+  footer a { color: var(--gold); }
+  @media (prefers-reduced-motion: no-preference) {
+    .dot { transition: background-color .2s ease; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand">
+    <h1>ASTRA<em>CORE</em></h1>
+    <span>status</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card" aria-labelledby="status-title">
+    <div class="headline">
+      <span class="dot" id="dot" data-state="wait" aria-hidden="true"></span>
+      <h2 id="status-title">Checking production…</h2>
+    </div>
+    <p class="lede">
+      These checks run in your browser against the production alias, so the
+      result is what this network sees right now. A background probe alerts the
+      owner when they fail three times in a row.
+    </p>
+    <table>
+      <caption>Checks</caption>
+      <thead>
+        <tr><th scope="col">Surface</th><th scope="col">Expectation</th><th scope="col">Now</th></tr>
+      </thead>
+      <tbody id="rows">
+        <tr data-check="shell"><th scope="row">Shell</th><td>HTTP 200</td><td class="verdict wait">—</td></tr>
+        <tr data-check="api"><th scope="row">API status</th><td>200, healthy, a graph</td><td class="verdict wait">—</td></tr>
+        <tr data-check="gate"><th scope="row">Provider config, anonymous</th><td>401</td><td class="verdict wait">—</td></tr>
+      </tbody>
+    </table>
+    <div class="meta">
+      <span id="stamp" role="status" aria-live="polite">Not checked yet.</span>
+      <button type="button" id="again">Check again</button>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>
+    <a href="https://sl-astracore-eight.vercel.app/">Dashboard</a> ·
+    <a href="https://github.com/mk18dev/SL-AstraCore">Source</a> ·
+    checks every 60 seconds while this tab is open.
+  </p>
+</footer>
+<script>
+  const BASE = location.protocol === "file:" ? "https://sl-astracore-eight.vercel.app" : "";
+  const rows = document.getElementById("rows");
+  const dot = document.getElementById("dot");
+  const title = document.getElementById("status-title");
+  const stamp = document.getElementById("stamp");
+
+  function setRow(name, verdict, text) {
+    const cell = rows.querySelector(`[data-check="${name}"] .verdict`);
+    if (!cell) return;
+    cell.className = `verdict ${verdict}`;
+    cell.textContent = text;
+  }
+
+  async function timed(fn) {
+    const started = performance.now();
+    try {
+      const value = await fn();
+      return { ok: true, value, ms: Math.round(performance.now() - started) };
+    } catch (error) {
+      return { ok: false, error, ms: Math.round(performance.now() - started) };
+    }
+  }
+
+  async function check() {
+    const results = await Promise.all([
+      timed(async () => {
+        const response = await fetch(`${BASE}/`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        await response.arrayBuffer();
+        return response.status;
+      }),
+      timed(async () => {
+        const response = await fetch(`${BASE}/api/status`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const body = await response.json();
+        if (body.status !== "healthy") throw new Error(`status ${body.status}`);
+        if (!Number.isFinite(body.nodes) || body.nodes <= 0) throw new Error("no graph");
+        return body;
+      }),
+      timed(async () => {
+        const response = await fetch(`${BASE}/api/providers/config`, { cache: "no-store" });
+        if (response.status !== 401) throw new Error(`HTTP ${response.status}`);
+        return 401;
+      }),
+    ]);
+
+    const [shell, api, gate] = results;
+
+    if (shell.ok) setRow("shell", "ok", `200 · ${shell.ms} ms`);
+    else setRow("shell", "bad", shell.error.message || "unreachable");
+
+    if (api.ok) setRow("api", "ok", `healthy · ${api.value.nodes} nodes · ${api.ms} ms`);
+    else setRow("api", "bad", api.error.message || "unreachable");
+
+    if (gate.ok) setRow("gate", "ok", `401 · ${gate.ms} ms`);
+    else setRow("gate", "bad", gate.error.message || "unreachable");
+
+    const healthy = results.every((result) => result.ok);
+    dot.dataset.state = healthy ? "ok" : "bad";
+    title.textContent = healthy ? "All surfaces answering" : "A surface is failing";
+    const at = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    stamp.textContent = `Checked at ${at} in this browser.`;
+  }
+
+  document.getElementById("again").addEventListener("click", check);
+  check();
+  setInterval(check, 60000);
+</script>
+</body>
+</html>
