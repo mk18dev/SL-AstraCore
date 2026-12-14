@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import asyncio
+import gzip
+import hashlib
 import json
 import os
 import time
 from pathlib import Path
 
 from fastapi import APIRouter, Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response
 
 from astra.dashboard.services import ensure_indexed, health
 from astra.dashboard.state import PROJECT_ROOT, state
@@ -218,13 +220,66 @@ def api_docs(request: Request):
 
 
 # ── SPA (read on every request so edits hot-reload) ───────────────────
+# The page is one ~380 KB file that CI already budgets by its gzip size (see
+# tests/test_bundle_budget.py), but the server used to send it raw and
+# `no-store`, so every navigation re-downloaded all of it: 384,017 bytes at
+# 2.1.4 instead of 115,267. Both halves are fixed here, without giving up the
+# hot-reload the `no-store` header was there for: the body is cached in memory
+# keyed by the file's stat, the response carries a content-hash ETag, and
+# `no-cache` lets a browser keep the copy while still asking every time.
+_SHELL_CACHE: tuple[tuple[int, int], bytes, bytes, str] | None = None
+
+
+def _shell_payload(path: Path) -> tuple[bytes, bytes, str]:
+    """The shell as (raw, gzipped, etag), recompressed only when the file changes."""
+    global _SHELL_CACHE
+    stat = path.stat()
+    key = (stat.st_mtime_ns, stat.st_size)
+    if _SHELL_CACHE is not None and _SHELL_CACHE[0] == key:
+        return _SHELL_CACHE[1], _SHELL_CACHE[2], _SHELL_CACHE[3]
+    raw = path.read_bytes()
+    packed = gzip.compress(raw, compresslevel=9)
+    etag = '"' + hashlib.sha256(raw).hexdigest()[:32] + '"'
+    _SHELL_CACHE = (key, raw, packed, etag)
+    return raw, packed, etag
+
+
+def _accepts_gzip(header: str) -> bool:
+    """True when the client lists gzip (or `*`) with a non-zero q-value."""
+    for part in header.split(","):
+        name, _, params = part.strip().partition(";")
+        name = name.strip().lower()
+        if name not in {"gzip", "*"}:
+            continue
+        q = 1.0
+        for param in params.split(";"):
+            key, _, value = param.partition("=")
+            if key.strip().lower() == "q":
+                try:
+                    q = float(value)
+                except ValueError:
+                    q = 0.0
+        if q > 0:
+            return True
+    return False
+
+
 @router.get("/", response_class=HTMLResponse)
-def dashboard():
-    html = (Path(PROJECT_ROOT) / "dashboard_real.html").read_text(encoding="utf-8")
-    return HTMLResponse(
-        content=html,
-        headers={"Cache-Control": "no-store, no-cache, must-revalidate", "Pragma": "no-cache"},
-    )
+def dashboard(request: Request):
+    raw, packed, etag = _shell_payload(Path(PROJECT_ROOT) / "dashboard_real.html")
+    headers = {
+        # Revalidate, do not reuse blindly: a rebuilt page has a new ETag.
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+        "ETag": etag,
+        "Vary": "Accept-Encoding",
+    }
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    if _accepts_gzip(request.headers.get("accept-encoding", "")):
+        headers["Content-Encoding"] = "gzip"
+        return Response(content=packed, media_type="text/html; charset=utf-8", headers=headers)
+    return Response(content=raw, media_type="text/html; charset=utf-8", headers=headers)
 
 
 # ── Brand assets: favicon, PWA icons, manifest ─────────────────────────

@@ -154,3 +154,21 @@ def test_query_requires_both_arguments(repo):
 
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-q"]))
+
+
+def test_serve_prints_the_generated_token_when_none_is_configured(repo, monkeypatch, capsys):
+    """A fresh install has no ASTRA_TOKEN, so the CLI must print the token it
+    generated; otherwise the user cannot log in to the page it just started."""
+    import dashboard_app
+
+    monkeypatch.delenv("ASTRA_TOKEN", raising=False)
+    monkeypatch.setattr(dashboard_app, "_ACCESS_TOKEN", "token-for-this-test")
+    monkeypatch.setattr(cli.uvicorn, "run", lambda *args, **kwargs: None)
+
+    assert cli.main(["serve"]) == 0
+    assert "Access token: token-for-this-test" in capsys.readouterr().out
+
+
+def test_a_command_on_a_missing_path_fails_with_a_message(repo, capsys):
+    assert cli.main(["context", str(repo / "nope"), "charge"]) == 1
+    assert "error:" in capsys.readouterr().err

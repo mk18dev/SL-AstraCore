@@ -14,13 +14,20 @@ opened the page.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 DEFAULT_BASE = "https://sl-astracore-eight.vercel.app"
 PROXY = "http://127.0.0.1:10808"
+
+# The page this checkout commits. A deploy can answer 200 with the *previous*
+# release's page, and the size floor below cannot tell the two apart: both are
+# the same ~380 KB document.
+SHELL_PATH = Path(__file__).resolve().parents[1] / "dashboard_real.html"
 
 # The edge config sets all of these on every response (vercel.json). If one
 # disappears the page is still served, which is exactly why nobody notices.
@@ -40,11 +47,20 @@ def _opener(proxy: str | None) -> urllib.request.OpenerDirector:
     return urllib.request.build_opener()
 
 
-def check_shell(status: int, size: int, headers: dict[str, str]) -> list[str]:
+def shell_digest(path: Path = SHELL_PATH) -> str | None:
+    """sha256 of the page this checkout commits, or None outside a checkout."""
+    try:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    except OSError:
+        return None
+
+
+def check_shell(status: int, body: bytes, headers: dict[str, str], expected_digest: str | None = None) -> list[str]:
     """Problems with the static shell response. Empty means good."""
     problems = []
     if status != 200:
         problems.append(f"shell answered {status}")
+    size = len(body)
     if size < 100_000:
         problems.append(f"shell is {size} bytes, which is not the built page")
     for name in REQUIRED_HEADERS:
@@ -52,6 +68,13 @@ def check_shell(status: int, size: int, headers: dict[str, str]) -> list[str]:
             problems.append(f"shell is missing {name}")
     if not headers.get("etag"):
         problems.append("shell has no ETag, so every tab downloads it again")
+    if expected_digest:
+        served = hashlib.sha256(body).hexdigest()
+        if served != expected_digest:
+            problems.append(
+                f"the alias serves page {served[:12]}, this build commits {expected_digest[:12]}: "
+                "the deploy did not replace the old release"
+            )
     return problems
 
 
@@ -90,13 +113,34 @@ def check_status(payload: dict) -> list[str]:
     return problems
 
 
-def probe(base: str, proxy: str | None, timeout: float) -> list[str]:
+def _shell_path_note(headers: dict[str, str]) -> str:
+    """Which of the two delivery paths answered.
+
+    `/` is the committed file on the edge; the FastAPI route is the same file
+    with `Cache-Control: no-cache` for hosts that run a process. The probe says
+    which one it reached instead of assuming, because a release that silently
+    changed paths would still pass every other check.
+    """
+    edge = headers.get("x-vercel-cache") or headers.get("age")
+    if edge:
+        return "the shell came from the edge (static asset), not from the function"
+    if "no-cache" in (headers.get("cache-control") or ""):
+        return "the shell came from the function, which is the self-hosted path"
+    return "the shell came from an unidentified path"
+
+
+def probe(
+    base: str, proxy: str | None, timeout: float, expected_digest: str | None = None
+) -> tuple[list[str], list[str]]:
     opener = _opener(proxy)
     problems: list[str] = []
+    notes: list[str] = []
 
     with opener.open(base + "/", timeout=timeout) as response:
         headers = {key.lower(): value for key, value in response.headers.items()}
-        problems += check_shell(response.status, len(response.read()), headers)
+        body = response.read()
+        problems += check_shell(response.status, body, headers, expected_digest)
+        notes.append(_shell_path_note(headers))
 
     with opener.open(base + "/api/status", timeout=timeout) as response:
         problems += check_status(json.loads(response.read().decode("utf-8")))
@@ -116,7 +160,7 @@ def probe(base: str, proxy: str | None, timeout: float) -> list[str]:
         if error.code not in (401, 403):
             problems.append(f"an anonymous write answered {error.code}, expected 401")
 
-    return problems
+    return problems, notes
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -126,7 +170,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=120.0)
     args = parser.parse_args(argv)
 
-    problems = probe(args.base, args.proxy or None, args.timeout)
+    expected = shell_digest()
+    if expected is None:
+        print(f"info: no local {SHELL_PATH.name}; the page digest was not compared")
+
+    problems, notes = probe(args.base, args.proxy or None, args.timeout, expected)
+    for note in notes:
+        print(f"info: {note}")
     for problem in problems:
         print(f"FAIL {problem}")
     if problems:

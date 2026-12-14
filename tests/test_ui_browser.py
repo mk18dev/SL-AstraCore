@@ -136,7 +136,13 @@ def _launch(browser_type):
 
 
 def _register_and_wait(page, base: str, headers: dict[str, str], path: str = str(ROOT)) -> dict:
-    response = page.request.post(base + "/api/repos/add", headers=headers, data={"path": path})
+    # Registering indexes the whole tree in the request (see repos.add_repo),
+    # so it is the slowest call the suite makes and it is the one that failed
+    # when a full run gave the machine no idle cores: the default 30 s request
+    # timeout expired while the index was still being written. The poll below
+    # already allows 120 s; the POST must allow the same, or a busy machine
+    # fails a test that would pass alone.
+    response = page.request.post(base + "/api/repos/add", headers=headers, data={"path": path}, timeout=120_000)
     assert response.ok, response.text()
     wanted = os.path.normcase(str(Path(path).resolve()))
     deadline = time.monotonic() + 120

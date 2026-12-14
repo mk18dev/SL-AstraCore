@@ -4,6 +4,106 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### The Prometheus export could not be parsed
+
+`export_prometheus` wrote the collector key straight after a prefix, and the
+collector keys are dotted - `emit_event` records `events.scan`, for one. A dot
+is not legal in a Prometheus metric name, so the whole scrape was rejected, not
+just that series: the export advertised Prometheus compatibility while
+producing text no Prometheus could read. Names are now sanitised to
+`[a-zA-Z0-9_]`, and two keys that sanitise alike are summed into one series
+because a duplicate series is also an error for the scraper.
+
+- `astra/runtime/telemetry.py`: `_metric_name`, `export_prometheus`.
+- `tests/test_telemetry.py`: 3 tests - dotted counters, gauges and errors come
+  out legal; colliding keys merge; no metrics means no text.
+
+### A transaction stub advertised a rollback it did not have
+
+`astra/storage/backend.py` declared `transaction() -> _TransactionCtx` and
+carried a private `_TransactionCtx` whose `commit` does not exist, `rollback`
+returns `None` and `__exit__` does nothing. No backend used it - both real
+backends define their own transaction class with a `commit` - so it was dead
+code that gave the protocol the wrong shape for anyone reading it. Removed; the
+protocol now says `Any`, which is the truth for the two concrete classes.
+
+- `astra/storage/backend.py`: `StorageBackend.transaction`, dropped the stub.
+
+### `symbol_kind` accepted the same value in two shapes
+
+The helper reads a symbol kind out of stored metadata, where it is a name, and
+out of a live graph, where it is already an enum member. Both paths were
+covered only by accident of which tests built a graph, so the passthrough for a
+real `SymbolKind` never ran. Pinned in its own module, together with the
+unknown-name fallback, the node-type map, the symbol id and `repo_key`.
+
+- `tests/test_runtime_support.py`: 10 tests.
+
+### The registry held its database file open
+
+`RepoRegistry` opened a SQLite connection per call and wrote
+`with self._connect() as connection:`. In `sqlite3` that context manager only
+commits the transaction; it does not close the connection. Every `load()`,
+`upsert()`, `delete()` and `counts()` therefore leaked a handle until garbage
+collection, and on Windows the file stayed locked after the call returned - a
+registry rebuilt while a process was still alive could not replace its own
+database. Connections are now closed as well as committed, so a broken registry
+file also degrades to "no repositories known" instead of raising on the next
+`astra context`.
+
+- `astra/runtime/repo_registry.py`: `closing(...)` around every connection.
+- `tests/test_hardening.py`: 2 tests - an `indexing` row left by an older build
+  comes back as `registered`, and an unreadable registry reports nothing.
+
+### A rebuilt file came back with no role
+
+`reconstruction.py` read the stored `role` with `FileRole(value)`, but the
+orchestrator writes `role.name`, so every rebuilt file fell through to the
+`ValueError` branch and came back `UNKNOWN`. No consumer reads the role of a
+rebuilt node yet, so no answer was wrong; the rebuild simply described every
+skipped file as unclassifiable, and the next consumer would have trusted that.
+The lookup is now by name, with the integer form still accepted for a graph
+written before this change.
+
+- `astra/runtime/reconstruction.py`: `_stored_role`.
+- `tests/test_incremental_reconstruction.py`: 7 tests, including the
+  counterfactual that says why the rebuild exists - with it stubbed out, the
+  import edge of a skipped file is pruned and nothing reports it.
+- `tests/test_profiling_hooks.py`: 4 tests - a block that raises still turns
+  profiling back off.
+
+### The shell is now sent the way the budget measures it
+
+`tests/test_bundle_budget.py` has capped `dashboard_real.html` at 130,000 bytes
+gzipped since 2.1.0, but the server never sent the compressed form: `/` answered
+`no-store` with the raw file, so a local or containerised deployment
+(`astra serve`, the Dockerfile, the Railway/Render recipe) paid 384,017 bytes on
+every navigation. The route now caches the file in memory by its stat, answers
+`/` with gzip when the client allows it (115,267 bytes at level 9, measured on
+2.1.4), and carries a content-hash `ETag` with `Cache-Control: no-cache`, so a
+returning browser revalidates and gets `304` with no body. The `no-store` header
+was there for hot reload; `no-cache` keeps that property, because the file is
+still read per request and the ETag changes with it. Vercel was already
+compressing and caching the static rewrite, so this changes the other
+deployment paths, not the public URL.
+
+- `astra/dashboard/routes/system.py`: `_shell_payload` (stat-keyed cache),
+  `_accepts_gzip` (q-values, `*`), and the `/` handler with ETag/304.
+- `tests/test_dashboard_shell_delivery.py`: 15 tests - gzip vs identity, `q=0`,
+  304 on a repeated visit, a rebuilt file answering 200 with a new ETag, and
+  the header-shape table.
+
+### A browser test failed only when the machine was busy
+
+A full run failed once in
+`test_the_dashboard_renders_live_data_in_a_real_browser`: the `POST
+/api/repos/add` hit Playwright's default 30 s request timeout while the request
+was still indexing the tree. The poll that follows already allowed 120 s, so the
+test disagreed with itself. The POST now allows the same 120 s, and the comment
+says why the registry call is the slow one.
+
 ## [2.1.4] - 2026-12-12
 
 ### The star chart no longer calls a slow sample "No stars shown"

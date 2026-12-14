@@ -2,8 +2,8 @@ import logging
 from pathlib import Path
 
 from astra.graph import enrichment
-from astra.graph.enrichment import enrich_graph
-from astra.ir.models import IRFileNode, NodeType
+from astra.graph.enrichment import build_enrichment_edges, enrich_graph
+from astra.ir.models import IRFileNode, IRPatternNode, NodeType
 
 
 def _file(path: str) -> IRFileNode:
@@ -110,3 +110,41 @@ def test_enrichment_crash_surfaces_on_repo_record(tmp_path, monkeypatch):
     assert any("enrichment failed" in w for w in result.warnings), (
         "the dashboard would show an empty graph with no explanation"
     )
+
+
+def _pattern(locations: tuple[str, ...]) -> IRPatternNode:
+    return IRPatternNode(
+        id="pattern:repository",
+        type=NodeType.PATTERN,
+        name="repository",
+        source="test",
+        locations=locations,
+    )
+
+
+def test_a_windows_location_reaches_a_posix_file_node():
+    """A shipped snapshot may have been indexed on the other platform, so the
+    same file is spelled with the other separator there. If the edge is dropped
+    the pattern survives with no locations, and every query reports "no
+    patterns" for a repository that has hundreds of them."""
+    edges = build_enrichment_edges(
+        [_pattern((r"src\app\user_repository.py",))], [], {"file:src/app/user_repository.py"}
+    )
+
+    assert [e.to_node for e in edges] == ["file:src/app/user_repository.py"]
+    assert edges[0].type.name == "IMPLEMENTS"
+
+
+def test_a_posix_location_reaches_a_windows_file_node():
+    edges = build_enrichment_edges(
+        [_pattern(("src/app/user_repository.py",))], [], {r"file:src\app\user_repository.py"}
+    )
+
+    assert [e.to_node for e in edges] == [r"file:src\app\user_repository.py"]
+
+
+def test_a_location_in_neither_spelling_still_produces_no_edge():
+    """The fallback must not invent an edge to a file the graph does not hold."""
+    edges = build_enrichment_edges([_pattern(("src/other.py",))], [], {"file:src/app/user_repository.py"})
+
+    assert edges == []

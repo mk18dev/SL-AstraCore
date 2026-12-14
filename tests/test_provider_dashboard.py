@@ -5,7 +5,7 @@ import json
 import dashboard_app as da
 from astra.dashboard.routes import agent as agent_routes
 from astra.dashboard.routes import providers as provider_routes
-from astra.providers import ProviderConfigStore
+from astra.providers import ProviderConfigStore, ProviderConfigurationError
 
 
 def _patch_provider(monkeypatch, factory):
@@ -85,6 +85,38 @@ def test_provider_test_endpoint_reports_connection_without_secret(auth_client, m
     response = auth_client.post("/api/providers/test")
     assert response.status_code == 200, response.text
     assert response.json()["status"] == "connected"
+    assert "secret-test-key" not in response.text
+
+
+def test_provider_test_endpoint_rejects_a_reply_without_the_probe_phrase(auth_client, monkeypatch, tmp_path):
+    """A provider that answers something else must not be reported as connected."""
+    _save_test_provider(monkeypatch, tmp_path)
+
+    class ChattyProvider:
+        def __init__(self, config):
+            pass
+
+        def __call__(self, prompt):
+            return "Sure! Here is a friendly answer instead of the probe phrase."
+
+    _patch_provider(monkeypatch, ChattyProvider)
+    response = auth_client.post("/api/providers/test")
+    assert response.status_code == 502, response.text
+    assert "test phrase was missing" in response.json()["detail"]
+    assert "secret-test-key" not in response.text
+
+
+def test_provider_test_endpoint_maps_a_config_error_to_502(auth_client, monkeypatch, tmp_path):
+    """A stored config that build_provider refuses is a 502, not an unhandled 500."""
+    _save_test_provider(monkeypatch, tmp_path)
+
+    def refuse(config):
+        raise ProviderConfigurationError("provider is not configured")
+
+    _patch_provider(monkeypatch, refuse)
+    response = auth_client.post("/api/providers/test")
+    assert response.status_code == 502, response.text
+    assert "not configured" in response.json()["detail"]
     assert "secret-test-key" not in response.text
 
 

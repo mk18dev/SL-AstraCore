@@ -458,14 +458,17 @@ def _restore(
         _relocate(destination, stored.get("root"), live_root)
         _relocate_manifest(sidecar, stored.get("root"), live_root)
         nodes, edges = _graph_counts(destination)
+        # An empty graph is a failed adoption like any other. Leaving it beside a
+        # manifest whose stamps match the tree is worse than no snapshot: the
+        # fallback index would see every file as unchanged and serve zero nodes.
+        if nodes <= 0:
+            raise RuntimeError("snapshot database has no nodes")
     except Exception:
         # A copy this process cannot read is worse than no copy: remove it so the
         # fallback index starts from a clean database path.
         for leftover in (destination, sidecar):
             _remove(leftover)
         raise
-    if nodes <= 0:
-        raise RuntimeError("snapshot database has no nodes")
 
     entries = _manifest_entries(destination)
     return {

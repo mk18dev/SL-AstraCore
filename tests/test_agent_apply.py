@@ -385,6 +385,81 @@ def test_staged_files_never_gain_group_or_world_permissions(repo):
         staged.unlink()
 
 
+def test_a_backup_name_collision_is_retried_under_a_per_process_directory(repo, monkeypatch):
+    from astra.agent import apply as apply_module
+
+    real_open = os.open
+    attempts = {"count": 0}
+
+    def collide_once(path, flags, mode=0o777):
+        if flags & os.O_EXCL and attempts["count"] == 0:
+            attempts["count"] += 1
+            raise FileExistsError(17, "exists", str(path))
+        return real_open(path, flags, mode)
+
+    content = "def charge(amount):\n    return amount - 1\n"
+    monkeypatch.setattr(apply_module.os, "open", collide_once)
+    try:
+        backup = apply_module._durable_backup(str(repo), repo / "billing.py", content, 0o644)
+    finally:
+        monkeypatch.undo()
+
+    assert attempts["count"] == 1, "the collision path was never exercised"
+    assert backup.read_text(encoding="utf-8") == content
+    assert f"-{os.getpid()}" in backup.parent.name, "a retry must not overwrite another process's backup"
+
+
+def test_an_unwritable_backup_location_raises_apply_error(repo, monkeypatch):
+    from astra.agent import apply as apply_module
+
+    def refuse_open(*_args, **_kwargs):
+        raise PermissionError(13, "Permission denied")
+
+    monkeypatch.setattr(apply_module.os, "open", refuse_open)
+    with pytest.raises(ApplyError, match="could not write a backup"):
+        apply_module._durable_backup(str(repo), repo / "billing.py", "x = 1\n", 0o644)
+
+
+def test_a_backup_that_cannot_be_flushed_raises_apply_error(repo, monkeypatch):
+    from astra.agent import apply as apply_module
+
+    def fail_fsync(_fd):
+        raise OSError("simulated backup fsync failure")
+
+    monkeypatch.setattr(apply_module.os, "fsync", fail_fsync)
+    with pytest.raises(ApplyError, match="could not write a backup"):
+        apply_module._durable_backup(str(repo), repo / "billing.py", "x = 1\n", 0o644)
+
+
+def test_pruning_backups_is_quiet_when_the_directory_cannot_be_listed(repo):
+    """A missing or unreadable backup root must not fail the edit that just landed."""
+    from astra.agent.apply import _prune_backups
+
+    not_a_directory = repo / "notes.txt"
+    not_a_directory.write_text("x\n", encoding="utf-8")
+
+    assert _prune_backups(not_a_directory) is None
+
+
+def test_a_file_changed_between_staging_and_commit_is_refused(repo, monkeypatch):
+    """The staged copy must lose to a change made after the review, not overwrite it."""
+    from astra.agent import apply as apply_module
+
+    real_stage = apply_module._stage_replacements
+    external = "def charge(amount):\n    return amount\n"
+
+    def stage_then_edit(prepared, root):
+        real_stage(prepared, root)
+        (repo / "billing.py").write_text(external, encoding="utf-8")
+
+    monkeypatch.setattr(apply_module, "_stage_replacements", stage_then_edit)
+    with pytest.raises(ApplyError, match="changed during apply"):
+        apply_review(EditReview(edits=(an_edit(),)), str(repo))
+
+    assert (repo / "billing.py").read_text(encoding="utf-8") == external
+    assert not list(repo.glob(".astra-*.tmp"))
+
+
 def test_resolved_paths_do_not_accept_sibling_prefixes(tmp_path):
     from astra.core.paths import UnsafeRepositoryPath, resolve_repo_file
 

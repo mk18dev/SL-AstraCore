@@ -6,6 +6,7 @@ Export formats: structured JSON, Prometheus-compatible text.
 
 from __future__ import annotations
 
+import re
 import time
 from typing import Any
 
@@ -14,6 +15,19 @@ from astra.runtime.event_bus import EventBus, RuntimeEvent
 from astra.runtime.tracing import Tracer
 from astra.runtime.health import HealthDiagnostics
 from astra.runtime.profiling import get_profiler
+
+
+_UNSAFE_METRIC_CHARS = re.compile(r"[^a-zA-Z0-9_]")
+
+
+def _metric_name(kind: str, name: str) -> str:
+    """A Prometheus-legal metric name for a collector entry.
+
+    Prometheus only accepts ``[a-zA-Z_:][a-zA-Z0-9_:]*``, but the collectors
+    here take dotted names such as ``events.scan``, so the dotted name used to
+    make the whole scrape unparseable rather than just that one series.
+    """
+    return f"astra_{kind}_{_UNSAFE_METRIC_CHARS.sub('_', name)}"
 
 
 class TelemetryEngine:
@@ -41,14 +55,26 @@ class TelemetryEngine:
         }
 
     def export_prometheus(self) -> str:
-        """Export metrics in Prometheus exposition format."""
-        lines: list[str] = []
+        """Export metrics in Prometheus exposition format.
+
+        Names are sanitised first and summed per resulting name: two collector
+        entries can sanitise to the same metric (``a.b`` and ``a_b``), and a
+        duplicate series in one scrape is an error for the scraper.
+        """
+        counters: dict[str, float] = {}
+        gauges: dict[str, float] = {}
+        errors: dict[str, float] = {}
         for counter_name, counter_value in self.metrics._counters.items():
-            lines.append(f"astra_counter_{counter_name} {counter_value}")
+            key = _metric_name("counter", counter_name)
+            counters[key] = counters.get(key, 0) + counter_value
         for gauge_name, gauge_value in self.metrics._gauges.items():
-            lines.append(f"astra_gauge_{gauge_name} {gauge_value}")
+            gauges[_metric_name("gauge", gauge_name)] = gauge_value
         for error_name, error_count in self.metrics._errors.items():
-            lines.append(f"astra_error_{error_name} {error_count}")
+            key = _metric_name("error", error_name)
+            errors[key] = errors.get(key, 0) + error_count
+        lines = [f"{name} {value}" for name, value in counters.items()]
+        lines.extend(f"{name} {value}" for name, value in gauges.items())
+        lines.extend(f"{name} {value}" for name, value in errors.items())
         return "\n".join(lines)
 
     def emit_event(self, event_type: str, payload: Any, source: str = "") -> None:

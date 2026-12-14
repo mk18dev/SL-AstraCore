@@ -106,6 +106,35 @@ def test_keyring_secret_is_readable_only_with_keyring_installed(monkeypatch):
         secrets.unseal("keyring", "")
 
 
+def test_a_keyring_backend_failure_is_reported_as_an_unreadable_store(monkeypatch):
+    """A backend that errors must not look like a missing password."""
+    _use_keyring(monkeypatch, FakeKeyring(broken=True))
+    with pytest.raises(secrets.SecretError, match="credential store could not be read"):
+        secrets.unseal("keyring", "")
+
+
+def test_sealing_falls_back_to_plain_when_dpapi_refuses(monkeypatch):
+    monkeypatch.setattr(secrets, "_keyring_module", lambda: None)
+    monkeypatch.setattr(secrets, "dpapi_available", lambda: True)
+
+    def refuse(_secret):
+        raise OSError("simulated DPAPI refusal")
+
+    monkeypatch.setattr(secrets, "_dpapi_protect", refuse)
+    assert secrets.seal("plain-secret") == ("plain", "plain-secret")
+
+
+def test_a_ciphertext_this_account_cannot_decrypt_asks_for_the_key_again(monkeypatch):
+    monkeypatch.setattr(secrets, "dpapi_available", lambda: True)
+
+    def fail(_value):
+        raise ValueError("simulated decrypt failure")
+
+    monkeypatch.setattr(secrets, "_dpapi_unprotect", fail)
+    with pytest.raises(secrets.SecretError, match="enter the key again"):
+        secrets.unseal("dpapi", "AAAA")
+
+
 def test_unknown_scheme_is_reported_not_ignored():
     with pytest.raises(secrets.SecretError, match="unknown"):
         secrets.unseal("rot13", "encoded")

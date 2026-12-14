@@ -21,6 +21,26 @@ from astra.runtime.support import symbol_kind
 from astra.storage.backend import StorageBackend
 
 
+def _stored_role(raw) -> FileRole:
+    """The stored role, which is a member *name* on the node metadata.
+
+    `orchestrator` writes `role.name`, so a lookup by value would answer
+    UNKNOWN for every file and quietly strip the role off every skipped file.
+    An integer is still accepted because a graph written by an older build
+    stored the value.
+    """
+    if isinstance(raw, FileRole):
+        return raw
+    try:
+        return FileRole[str(raw)]
+    except KeyError:
+        pass
+    try:
+        return FileRole(int(raw))
+    except (TypeError, ValueError):
+        return FileRole.UNKNOWN
+
+
 def _as_file_node(node) -> IRFileNode:
     """Rebuild an IRFileNode from a flattened graph row.
 
@@ -35,10 +55,7 @@ def _as_file_node(node) -> IRFileNode:
     language = getattr(node, "language", "") or metadata.get("language", "")
     role = getattr(node, "role", None)
     if role is None:
-        try:
-            role = FileRole(metadata.get("role", FileRole.UNKNOWN.value))
-        except ValueError:
-            role = FileRole.UNKNOWN
+        role = _stored_role(metadata.get("role", FileRole.UNKNOWN.name))
     return IRFileNode(
         id=node.id,
         type=node.type,

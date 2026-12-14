@@ -184,3 +184,24 @@ def test_js_ts_adapter_handles_grammar_probe_failure(monkeypatch):
         SimpleNamespace(SupportedLanguage=str, get_parser=fail_get_parser),
     )
     assert not _JSTSTreeSitterAdapter._has_parser("javascript")
+
+
+def test_binary_detector_treats_an_unreadable_file_as_text(tmp_path, monkeypatch):
+    """A file that vanishes or denies a read must not abort the scan."""
+    target = tmp_path / "locked.bin"
+    target.write_bytes(b"\x00")
+    original_open = builtins.open
+
+    def fail_open(path, *args, **kwargs):
+        if str(path) == str(target):
+            raise OSError("permission denied")
+        return original_open(path, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "open", fail_open)
+    assert BinaryDetector().is_binary(str(target)) is False
+
+
+def test_binary_detector_treats_an_empty_file_as_text(tmp_path):
+    empty = tmp_path / "empty.txt"
+    empty.write_bytes(b"")
+    assert BinaryDetector().is_binary(str(empty)) is False

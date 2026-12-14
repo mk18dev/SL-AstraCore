@@ -341,6 +341,26 @@ def test_repair_removes_corrupt_lines_and_keeps_the_rest(tmp_path):
     assert journal.repair() == 0
 
 
+def test_a_repair_that_cannot_swap_the_file_keeps_the_original_and_no_temp(tmp_path, monkeypatch):
+    """A failed repair must leave the journal exactly as it was, corrupt line and all."""
+    from astra.runtime import journal as journal_module
+
+    journal_path = tmp_path / "journal.jsonl"
+    original = json.dumps({"type": "A", "data": {}, "sequence": 1}) + "\nbroken\n"
+    journal_path.write_text(original, encoding="utf-8")
+    journal = ExecutionJournal(str(journal_path))
+
+    def fail_replace(_source, _destination):
+        raise OSError("simulated journal swap failure")
+
+    monkeypatch.setattr(journal_module.os, "replace", fail_replace)
+    with pytest.raises(OSError, match="journal swap failure"):
+        journal.repair()
+
+    assert journal_path.read_text(encoding="utf-8") == original
+    assert not list(tmp_path.glob(".astra-journal-*.tmp")), "a failed repair leaked its temporary file"
+
+
 def test_a_journal_path_that_is_a_directory_is_empty_not_fatal(tmp_path):
     journal = ExecutionJournal(str(tmp_path))
     assert journal.read_events() == []
@@ -413,6 +433,32 @@ def test_an_unknown_status_falls_back_to_registered(tmp_path):
     loaded = RepoRegistry(str(tmp_path / "runtime.db")).load()
     assert loaded[0].status == RepoStatus.REGISTERED
     assert loaded[0].warnings == []
+
+
+def test_a_stored_indexing_status_comes_back_as_registered(tmp_path):
+    """An older build could leave an INDEXING row behind; a fresh process must
+    not report work in progress that no process is doing."""
+    root = tmp_path / "repo"
+    root.mkdir()
+    registry = RepoRegistry(str(tmp_path / "runtime.db"))
+    registry.upsert(_record(root))
+    with registry._connect() as connection:
+        connection.execute("UPDATE repos SET status = 'indexing'")
+
+    loaded = RepoRegistry(str(tmp_path / "runtime.db")).load()
+    assert loaded[0].status == RepoStatus.REGISTERED
+
+
+def test_an_unreadable_registry_reports_nothing_instead_of_raising(tmp_path):
+    """The registry is a convenience, not a requirement: a broken file must
+    degrade to "no repositories known" so that indexing still starts."""
+    db_path = tmp_path / "runtime.db"
+    registry = RepoRegistry(str(db_path))
+    for suffix in ("", "-wal", "-shm"):
+        Path(f"{db_path}{suffix}").unlink(missing_ok=True)
+    db_path.mkdir()
+
+    assert registry.load() == []
 
 
 def test_a_removed_record_is_deleted(tmp_path):

@@ -173,6 +173,28 @@ def test_a_matching_pair_is_not_described_as_a_digest_mismatch(tmp_path):
     assert "digest differs" in describe_mismatch(tampered, current)
 
 
+def test_a_refusal_names_a_schema_change_and_a_different_file_set(tmp_path):
+    current = tree_fingerprint(make_repo(tmp_path))
+
+    assert "schema" in describe_mismatch(dict(current, schema=SCHEMA_VERSION + 1), current)
+
+    # Same count, so the count check cannot be what refuses it: one file became
+    # another, which is exactly the case a deploy sees after a rename.
+    swapped = [[f"other-{index}.py", size] for index, (_, size) in enumerate(current["files"])]
+    reason = describe_mismatch(dict(current, files=swapped), current)
+
+    assert reason.startswith("missing="), reason
+    assert "app.py" in reason
+
+
+def test_a_reordered_fingerprint_is_named_as_an_order_problem(tmp_path):
+    current = tree_fingerprint(make_repo(tmp_path))
+
+    reason = describe_mismatch(dict(current, files=list(reversed(current["files"]))), current)
+
+    assert reason == "the entries match the digest but are recorded in a different order"
+
+
 def test_the_fingerprint_ignores_the_files_the_host_changes():
     """Vercel adds a pyproject.toml and drops the web lockfile on upload.
 
@@ -422,6 +444,36 @@ def test_a_cleanup_that_cannot_unlink_still_reports_the_original_failure(tmp_pat
     assert list((tmp_path / "out").iterdir()), "the undelatable temporary file is all that is left"
 
 
+def test_removing_a_file_that_is_already_gone_does_not_sleep(tmp_path, monkeypatch):
+    sleeps: list[float] = []
+    monkeypatch.setattr(snap.time, "sleep", sleeps.append)
+
+    snap._remove(tmp_path / "absent.db")
+
+    assert sleeps == []
+
+
+def test_removing_a_file_windows_still_holds_retries_then_gives_up(tmp_path, monkeypatch):
+    """Windows releases the handle a moment after the writer closes it."""
+    leftover = tmp_path / "locked.db"
+    leftover.write_bytes(b"payload")
+    attempts: list[float] = []
+    sleeps: list[float] = []
+
+    def locked(_path):
+        attempts.append(1)
+        raise PermissionError("still open")
+
+    monkeypatch.setattr(Path, "unlink", locked)
+    monkeypatch.setattr(snap.time, "sleep", sleeps.append)
+
+    snap._remove(leftover)
+
+    assert len(attempts) == 5, "it keeps trying, at 50 ms apart"
+    assert len(sleeps) == 5
+    assert leftover.exists()
+
+
 # ── end to end ─────────────────────────────────────────────────────────────
 
 
@@ -510,6 +562,149 @@ def test_a_corrupt_snapshot_is_reported_as_no_snapshot(tmp_path):
     assert restore(repo, str(live), str(destination)) is None
     assert not destination.exists()
     assert not Path(f"{destination}.manifest.json").exists()
+
+
+def test_a_restore_whose_relocation_fails_leaves_no_copy_behind(tmp_path, monkeypatch):
+    repo = make_repo(tmp_path)
+    build_snapshot(repo, repo / "deploy")
+    live = clone_tree(repo, tmp_path / "live")
+    destination = tmp_path / "home" / "graph.db"
+
+    def locked(*_args, **_kwargs):
+        raise sqlite3.OperationalError("database is locked")
+
+    monkeypatch.setattr(snap, "_relocate", locked)
+
+    assert restore(repo, str(live), str(destination)) is None
+    assert not destination.exists(), "a copy the fallback index cannot use must not stay"
+    assert not Path(f"{destination}.manifest.json").exists()
+
+
+def test_a_snapshot_with_no_nodes_is_refused_and_leaves_no_copy(tmp_path):
+    """An empty copy beside a valid manifest would make the fallback skip every file."""
+    repo = make_repo(tmp_path)
+    build_snapshot(repo, repo / "deploy")
+    connection = sqlite3.connect(str(repo / "deploy" / DB_NAME))
+    try:
+        with connection:
+            connection.execute("DELETE FROM graph_nodes")
+            connection.execute("DELETE FROM graph_edges")
+    finally:
+        connection.close()
+    live = clone_tree(repo, tmp_path / "live")
+    destination = tmp_path / "home" / "graph.db"
+
+    assert restore(repo, str(live), str(destination)) is None
+    assert not destination.exists()
+    assert not Path(f"{destination}.manifest.json").exists()
+
+
+def test_a_snapshot_shipped_without_its_manifest_is_still_adopted(tmp_path):
+    repo = make_repo(tmp_path)
+    summary = build_snapshot(repo, repo / "deploy")
+    (repo / "deploy" / MANIFEST_NAME).unlink()
+    live = clone_tree(repo, tmp_path / "live")
+    destination = tmp_path / "home" / "graph.db"
+
+    restored = restore(repo, str(live), str(destination))
+
+    assert restored == {
+        "node_count": summary["nodes"],
+        "edge_count": summary["edges"],
+        "file_count": 2,
+    }
+    assert not Path(f"{destination}.manifest.json").exists(), "no sidecar is invented"
+
+
+# ── build failures ─────────────────────────────────────────────────────────
+
+
+def fake_orchestrator(record):
+    """A stand-in whose index result is chosen by the test."""
+
+    class FakeOrchestrator:
+        def __init__(self, metadata_db_path):
+            self.metadata_db_path = metadata_db_path
+
+        def register_repo(self, *args, **kwargs):
+            return record
+
+        def index_repo(self, *args, **kwargs):
+            return record
+
+        @staticmethod
+        def _manifest_path(db_path):
+            return f"{db_path}.manifest.json"
+
+    return FakeOrchestrator
+
+
+def test_a_build_that_did_not_finish_indexing_reports_the_reason(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    import astra.runtime.models as models
+    import astra.runtime.orchestrator as orchestrator_module
+
+    record = SimpleNamespace(
+        status=models.RepoStatus.FAILED,
+        error="parser exploded",
+        db_path="",
+        node_count=0,
+        edge_count=0,
+        file_count=0,
+    )
+    monkeypatch.setattr(orchestrator_module, "RuntimeOrchestrator", fake_orchestrator(record))
+    repo = make_repo(tmp_path)
+
+    with pytest.raises(RuntimeError, match="snapshot index failed: parser exploded"):
+        build_snapshot(repo, repo / "deploy")
+
+
+def test_a_build_that_wrote_no_database_reports_it(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    import astra.runtime.models as models
+    import astra.runtime.orchestrator as orchestrator_module
+
+    record = SimpleNamespace(
+        status=models.RepoStatus.ACTIVE,
+        error=None,
+        db_path=str(tmp_path / "absent.db"),
+        node_count=1,
+        edge_count=0,
+        file_count=1,
+    )
+    monkeypatch.setattr(orchestrator_module, "RuntimeOrchestrator", fake_orchestrator(record))
+    repo = make_repo(tmp_path)
+
+    with pytest.raises(RuntimeError, match="produced no database"):
+        build_snapshot(repo, repo / "deploy")
+
+
+def test_a_build_without_a_manifest_ships_no_sidecar(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    import astra.runtime.models as models
+    import astra.runtime.orchestrator as orchestrator_module
+
+    database = tmp_path / "built.db"
+    database.write_bytes(b"")
+    record = SimpleNamespace(
+        status=models.RepoStatus.ACTIVE,
+        error=None,
+        db_path=str(database),
+        node_count=1,
+        edge_count=0,
+        file_count=1,
+    )
+    monkeypatch.setattr(orchestrator_module, "RuntimeOrchestrator", fake_orchestrator(record))
+    repo = make_repo(tmp_path)
+
+    summary = build_snapshot(repo, repo / "deploy")
+
+    assert (repo / "deploy" / DB_NAME).is_file()
+    assert not (repo / "deploy" / MANIFEST_NAME).exists()
+    assert summary["manifest_bytes"] == 0
 
 
 # ── CLI ────────────────────────────────────────────────────────────────────

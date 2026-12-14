@@ -12,6 +12,7 @@ import json
 import os
 import sqlite3
 import threading
+from contextlib import closing
 from datetime import datetime, timezone
 from typing import Sequence
 
@@ -47,7 +48,7 @@ class RepoRegistry:
         if directory:
             os.makedirs(directory, exist_ok=True)
         self._lock = threading.Lock()
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(_SCHEMA)
 
     def _connect(self) -> sqlite3.Connection:
@@ -58,7 +59,7 @@ class RepoRegistry:
 
     def load(self) -> list[RepoRecord]:
         try:
-            with self._lock, self._connect() as connection:
+            with self._lock, closing(self._connect()) as connection, connection:
                 rows = connection.execute(
                     "SELECT root_path, name, storage_backend, db_path, status, "
                     "file_count, node_count, edge_count, last_indexed, error, warnings "
@@ -101,7 +102,7 @@ class RepoRegistry:
         if record.status == RepoStatus.INDEXING:
             return
         now = datetime.now(timezone.utc).isoformat()
-        with self._lock, self._connect() as connection:
+        with self._lock, closing(self._connect()) as connection, connection:
             connection.execute(
                 "INSERT INTO repos (root_path, name, storage_backend, db_path, status, "
                 "file_count, node_count, edge_count, last_indexed, error, warnings, updated_at) "
@@ -129,9 +130,9 @@ class RepoRegistry:
             )
 
     def delete(self, root_path: str) -> None:
-        with self._lock, self._connect() as connection:
+        with self._lock, closing(self._connect()) as connection, connection:
             connection.execute("DELETE FROM repos WHERE root_path = ?", (root_path,))
 
     def counts(self) -> Sequence[tuple[str, int]]:
-        with self._lock, self._connect() as connection:
+        with self._lock, closing(self._connect()) as connection, connection:
             return connection.execute("SELECT status, COUNT(*) FROM repos GROUP BY status").fetchall()

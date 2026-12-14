@@ -135,3 +135,58 @@ def test_the_emitted_proposal_carries_the_fingerprints(repo, tmp_path):
     assert payload["clean"] is True
     assert payload["fingerprints"], "the proposal must prove which file it reviewed"
     assert payload["edits"][0]["old_text"]
+
+
+def test_apply_refuses_edits_with_no_review_fingerprints(repo, tmp_path, capsys):
+    """A proposal that carries edits but no fingerprints was not produced by a
+    review, so there is nothing to check the file against. Without this guard
+    the writer trusts whatever text the file happens to contain."""
+    proposal = tmp_path / "proposal.json"
+    proposal.write_text(
+        json.dumps(
+            {
+                "clean": True,
+                "fingerprints": None,
+                "edits": [
+                    {
+                        "path": "billing.py",
+                        "old_text": "return amount - 1",
+                        "new_text": "return amount + 1",
+                        "reason": "unreviewed",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert cli.main(["apply", str(repo), str(proposal)]) == 1
+    assert "fingerprints" in capsys.readouterr().err
+    assert "return amount - 1" in (repo / "billing.py").read_text(encoding="utf-8")
+
+
+def test_apply_refuses_an_edit_entry_with_a_non_string_field(repo, tmp_path, capsys):
+    """`old_text` as a number would reach the writer as an int and blow up in the
+    middle of a write. The entry is refused before anything is touched."""
+    proposal = tmp_path / "proposal.json"
+    proposal.write_text(
+        json.dumps(
+            {
+                "clean": True,
+                "fingerprints": {},
+                "edits": [
+                    {
+                        "path": "billing.py",
+                        "old_text": 7,
+                        "new_text": "return amount",
+                        "reason": "wrong type",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    assert cli.main(["apply", str(repo), str(proposal)]) == 1
+    assert "invalid edit entry" in capsys.readouterr().err
+    assert "return amount - 1" in (repo / "billing.py").read_text(encoding="utf-8")

@@ -40,20 +40,7 @@ class StorageBackend(Protocol):
     # Batch / Transaction (Phase 2 hardened)
     def add_nodes(self, nodes: Sequence[IRNode]) -> None: ...
     def add_edges(self, edges: Sequence[IREdge]) -> None: ...
-    def transaction(self) -> _TransactionCtx: ...
-
-
-class _TransactionCtx:
-    """Context manager for atomic storage transactions."""
-
-    def __enter__(self) -> "_TransactionCtx":
-        return self
-
-    def __exit__(self, *args: Any) -> None:
-        return None
-
-    def rollback(self) -> None:
-        return None
+    def transaction(self) -> Any: ...
 
 
 class StorageProvider:

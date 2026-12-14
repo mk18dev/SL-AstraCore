@@ -2,12 +2,19 @@
 
 from __future__ import annotations
 
+import hashlib
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.smoke_production import check_docs, check_shell, check_status  # noqa: E402
+from scripts.smoke_production import (  # noqa: E402
+    SHELL_PATH,
+    check_docs,
+    check_shell,
+    check_status,
+    shell_digest,
+)
 
 GOOD_HEADERS = {
     "content-security-policy": "default-src 'self'",
@@ -23,23 +30,52 @@ GOOD_STATUS = {
     "repos_detail": [{"nodes": 3426, "edges": 3977, "files": 333, "status": "active"}],
 }
 
+# Stand-in for the built page: the probe only ever hashes the bytes it got.
+PAGE = b"x" * 383_870
+
 
 def test_a_good_deploy_passes():
-    assert check_shell(200, 383_870, GOOD_HEADERS) == []
+    assert check_shell(200, PAGE, GOOD_HEADERS, hashlib.sha256(PAGE).hexdigest()) == []
     assert check_status(GOOD_STATUS) == []
 
 
 def test_a_shell_without_its_headers_fails():
     headers = {key: value for key, value in GOOD_HEADERS.items() if key != "content-security-policy"}
 
-    problems = check_shell(200, 383_870, headers)
+    problems = check_shell(200, PAGE, headers, hashlib.sha256(PAGE).hexdigest())
 
     assert problems == ["shell is missing content-security-policy"]
 
 
 def test_a_placeholder_page_fails_even_though_it_is_a_200():
     """The old deploy returned 200 with an empty document; size is the guard."""
-    assert check_shell(200, 900, GOOD_HEADERS) == ["shell is 900 bytes, which is not the built page"]
+    assert check_shell(200, b"y" * 900, GOOD_HEADERS) == ["shell is 900 bytes, which is not the built page"]
+
+
+def test_the_previous_release_page_fails_the_digest_check():
+    """A deploy can go green while the alias still answers the page from before
+    it, and both documents are the same size: only the hash tells them apart."""
+    stale = b"y" * 383_870
+
+    problems = check_shell(200, stale, GOOD_HEADERS, hashlib.sha256(PAGE).hexdigest())
+
+    assert len(problems) == 1
+    assert "the alias serves page" in problems[0]
+    assert "did not replace the old release" in problems[0]
+
+
+def test_the_digest_is_skipped_outside_a_checkout():
+    """The probe also runs from a wheel-less deploy directory; there is nothing
+    to compare there, and a missing file must not fail the release."""
+    assert check_shell(200, PAGE, GOOD_HEADERS, None) == []
+    assert shell_digest(Path("no/such/page.html")) is None
+
+
+def test_the_committed_page_passes_its_own_digest():
+    digest = shell_digest()
+
+    assert digest is not None, f"{SHELL_PATH} should exist in the repository"
+    assert check_shell(200, SHELL_PATH.read_bytes(), GOOD_HEADERS, digest) == []
 
 
 def test_a_graph_that_never_became_active_fails():

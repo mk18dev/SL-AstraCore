@@ -11,6 +11,8 @@ Verifies:
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from astra.runtime.metrics import MetricsCollector
@@ -234,6 +236,37 @@ class TestTelemetryEngine:
         engine.metrics.increment("index")
         prom = engine.export_prometheus()
         assert "astra_counter_index 2" in prom
+
+    def test_export_prometheus_sanitises_dotted_names(self):
+        """A dotted name like `events.scan` is not a legal Prometheus name.
+
+        Left as-is it would make the whole scrape unparseable, not just that
+        series, so the exporter has to rewrite it.
+        """
+        engine = TelemetryEngine()
+        engine.emit_event("scan", {"repo": "x"})
+        engine.metrics.gauge("queue.depth", 3)
+        engine.metrics.record_error("scan.error")
+        prom = engine.export_prometheus()
+
+        legal = re.compile(r"^astra_[a-z]+_[a-zA-Z0-9_]+ -?[0-9.]+$")
+        for line in prom.splitlines():
+            assert legal.match(line), line
+        assert "astra_counter_events_scan 1" in prom
+        assert "astra_gauge_queue_depth 3" in prom
+        assert "astra_error_scan_error 1" in prom
+        assert "events.scan" not in prom
+
+    def test_export_prometheus_merges_names_that_sanitise_alike(self):
+        """`a.b` and `a_b` become one series; duplicates break the scraper."""
+        engine = TelemetryEngine()
+        engine.metrics.increment("a.b")
+        engine.metrics.increment("a_b")
+        lines = [line for line in engine.export_prometheus().splitlines() if "astra_counter_a_b" in line]
+        assert lines == ["astra_counter_a_b 2"]
+
+    def test_export_prometheus_is_empty_without_metrics(self):
+        assert TelemetryEngine().export_prometheus() == ""
 
     def test_emit_event(self):
         engine = TelemetryEngine()

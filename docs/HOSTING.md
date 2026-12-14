@@ -118,10 +118,12 @@ knowing before trusting it:
   `workflow_run` (09:22:51 after `2395d22`) and the one scheduled tick above.
 - **The deploy itself is a gate too.**
   `scripts/deploy_vercel.ps1` runs `scripts/smoke_production.py` after
-  `vercel deploy --prod` and fails the deploy when the shell is not the built
-  page, a security header is gone, `/docs` has no ETag (i.e. it is being served
-  by the function again), `/api/status` lists no active graph, or an anonymous
-  write is accepted. A READY build is not a working release.
+  `vercel deploy --prod` and fails the deploy when the shell is not the page
+  this checkout commits (compared by sha256, because the previous release's page
+  has the same size and would pass a floor), a security header is gone, `/docs`
+  has no ETag (i.e. it is being served by the function again), `/api/status`
+  lists no active graph, or an anonymous write is accepted. A READY build is not
+  a working release.
 
 Rollback is one command against the previous deployment, no rebuild:
 
@@ -151,7 +153,8 @@ the shell, not off the API. The same scan takes 41s on the Windows dev box for
 function from indexing its own dependency directory: with the file excluded from
 the upload, the live graph reported 18,096 nodes over 1,104 files — `_vendor/`
 holding duckdb, click and anyio. With the file shipped, the same host reported
-3,451 nodes over 3,946 edges and 337 files, which is the deployed tree itself.
+3,473 nodes over 4,032 edges and 341 files (measured 2026-12-13), which is the
+committed snapshot itself.
 
 ## Railway, Render, Fly.io
 
