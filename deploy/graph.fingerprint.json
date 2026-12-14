@@ -1,5 +1,5 @@
 {
- "count": 341,
+ "count": 351,
  "files": [
   [
    "AGENTS.md",
@@ -7,7 +7,7 @@
   ],
   [
    "CHANGELOG.md",
-   49597
+   55965
   ],
   [
    "CODE_OF_CONDUCT.md",
@@ -187,7 +187,7 @@
   ],
   [
    "astra/dashboard/routes/system.py",
-   9098
+   11432
   ],
   [
    "astra/dashboard/security.py",
@@ -435,7 +435,7 @@
   ],
   [
    "astra/runtime/reconstruction.py",
-   5090
+   5619
   ],
   [
    "astra/runtime/replay_engine.py",
@@ -447,7 +447,7 @@
   ],
   [
    "astra/runtime/repo_registry.py",
-   5271
+   5407
   ],
   [
    "astra/runtime/scanning.py",
@@ -455,7 +455,7 @@
   ],
   [
    "astra/runtime/snapshot.py",
-   21299
+   21548
   ],
   [
    "astra/runtime/support.py",
@@ -463,7 +463,7 @@
   ],
   [
    "astra/runtime/telemetry.py",
-   2618
+   3724
   ],
   [
    "astra/runtime/tracing.py",
@@ -527,7 +527,7 @@
   ],
   [
    "astra/storage/backend.py",
-   2612
+   2331
   ],
   [
    "astra/storage/duckdb_backend.py",
@@ -555,7 +555,7 @@
   ],
   [
    "dashboard_real.html",
-   384017
+   384015
   ],
   [
    "docker-compose.yml",
@@ -567,7 +567,7 @@
   ],
   [
    "docs/HOSTING.md",
-   7753
+   8670
   ],
   [
    "docs/PUBLISHING.md",
@@ -663,7 +663,7 @@
   ],
   [
    "scripts/smoke_production.py",
-   5378
+   7445
   ],
   [
    "static/icons/icon-128.png",
@@ -702,12 +702,20 @@
    3617
   ],
   [
+   "status.html",
+   7560
+  ],
+  [
    "tests/conftest.py",
    1495
   ],
   [
+   "tests/test_adopted_snapshot.py",
+   4857
+  ],
+  [
    "tests/test_agent_apply.py",
-   15534
+   18537
   ],
   [
    "tests/test_agent_endpoint.py",
@@ -719,7 +727,7 @@
   ],
   [
    "tests/test_agent_roundtrip.py",
-   4172
+   6158
   ],
   [
    "tests/test_api_docs_export.py",
@@ -747,7 +755,7 @@
   ],
   [
    "tests/test_cli_in_process.py",
-   5770
+   6557
   ],
   [
    "tests/test_cli_propose.py",
@@ -798,6 +806,10 @@
    4135
   ],
   [
+   "tests/test_dashboard_advisory_reads.py",
+   1303
+  ],
+  [
    "tests/test_dashboard_api.py",
    6267
   ],
@@ -838,12 +850,16 @@
    8716
   ],
   [
+   "tests/test_dashboard_shell_delivery.py",
+   4282
+  ],
+  [
    "tests/test_deploy_entry.py",
-   6579
+   7620
   ],
   [
    "tests/test_enrichment.py",
-   4128
+   5568
   ],
   [
    "tests/test_event_bus.py",
@@ -875,7 +891,7 @@
   ],
   [
    "tests/test_hardening.py",
-   16901
+   18853
   ],
   [
    "tests/test_ignore_checkpoint.py",
@@ -896,6 +912,14 @@
   [
    "tests/test_incremental_accuracy.py",
    4894
+  ],
+  [
+   "tests/test_incremental_manifest_recovery.py",
+   7851
+  ],
+  [
+   "tests/test_incremental_reconstruction.py",
+   6379
   ],
   [
    "tests/test_index_resilience.py",
@@ -962,8 +986,12 @@
    4911
   ],
   [
+   "tests/test_profiling_hooks.py",
+   2338
+  ],
+  [
    "tests/test_provider_dashboard.py",
-   6597
+   7927
   ],
   [
    "tests/test_provider_protocols.py",
@@ -1010,6 +1038,10 @@
    4801
   ],
   [
+   "tests/test_ranking_weights.py",
+   4077
+  ],
+  [
    "tests/test_release_consistency.py",
    1954
   ],
@@ -1047,11 +1079,15 @@
   ],
   [
    "tests/test_runtime_snapshot.py",
-   19702
+   26375
+  ],
+  [
+   "tests/test_runtime_support.py",
+   2823
   ],
   [
    "tests/test_scanner_parser_contracts.py",
-   6598
+   7340
   ],
   [
    "tests/test_scanner_streaming.py",
@@ -1059,11 +1095,15 @@
   ],
   [
    "tests/test_secret_protection.py",
-   9452
+   10606
+  ],
+  [
+   "tests/test_seed_engine_bounds.py",
+   1674
   ],
   [
    "tests/test_smoke_production.py",
-   2596
+   3878
   ],
   [
    "tests/test_snapshot_export.py",
@@ -1087,7 +1127,7 @@
   ],
   [
    "tests/test_telemetry.py",
-   8049
+   9453
   ],
   [
    "tests/test_token_budget_counter.py",
@@ -1103,7 +1143,7 @@
   ],
   [
    "tests/test_ui_browser.py",
-   56425
+   63043
   ],
   [
    "tests/test_universal_parser.py",
@@ -1151,7 +1191,7 @@
   ],
   [
    "web/src/Dock.jsx",
-   4485
+   4477
   ],
   [
    "web/src/ErrorBoundary.jsx",
@@ -1163,7 +1203,7 @@
   ],
   [
    "web/src/Explorer.jsx",
-   9223
+   9222
   ],
   [
    "web/src/Footer.jsx",
@@ -1366,8 +1406,8 @@
    1721
   ]
  ],
- "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\astra-vercel-stage",
+ "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\opencode\\astra-stage-2.1.5",
  "schema": 1,
- "sha256": "3e3687400fc6e92b0499469ff0cfcff775b5b2a5199c09d301fdf7ddff8652da",
+ "sha256": "8b7aa57c05e62f5a5565268eb1e5661a56e19be7997c948267f8386592110e1d",
  "tool": "2.1.4"
 }
