@@ -1,5 +1,5 @@
 {
- "count": 351,
+ "count": 355,
  "files": [
   [
    "AGENTS.md",
@@ -7,7 +7,7 @@
   ],
   [
    "CHANGELOG.md",
-   55965
+   57467
   ],
   [
    "CODE_OF_CONDUCT.md",
@@ -27,7 +27,7 @@
   ],
   [
    "IMPLEMENTATION_STATUS.md",
-   18444
+   18845
   ],
   [
    "ISSUES.md",
@@ -410,6 +410,14 @@
    2820
   ],
   [
+   "astra/runtime/file_manifest.py",
+   3720
+  ],
+  [
+   "astra/runtime/graph_reconcile.py",
+   5620
+  ],
+  [
    "astra/runtime/health.py",
    3070
   ],
@@ -427,7 +435,7 @@
   ],
   [
    "astra/runtime/orchestrator.py",
-   37170
+   31348
   ],
   [
    "astra/runtime/profiling.py",
@@ -455,7 +463,7 @@
   ],
   [
    "astra/runtime/snapshot.py",
-   21548
+   21563
   ],
   [
    "astra/runtime/support.py",
@@ -575,7 +583,7 @@
   ],
   [
    "docs/UI_AUDIT.md",
-   10914
+   11051
   ],
   [
    "docs/adr/ADR-001-domain-first-architecture.md",
@@ -866,6 +874,10 @@
    3477
   ],
   [
+   "tests/test_file_manifest.py",
+   2967
+  ],
+  [
    "tests/test_filesystem_walker.py",
    4538
   ],
@@ -880,6 +892,10 @@
   [
    "tests/test_graph_query_traversal.py",
    3131
+  ],
+  [
+   "tests/test_graph_reconcile.py",
+   6889
   ],
   [
    "tests/test_graph_sample.py",
@@ -1406,8 +1422,8 @@
    1721
   ]
  ],
- "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\opencode\\astra-stage-2.1.5",
+ "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\opencode\\astra-stage-f849e51",
  "schema": 1,
- "sha256": "8b7aa57c05e62f5a5565268eb1e5661a56e19be7997c948267f8386592110e1d",
+ "sha256": "a742da06f09ed2a221cd6f764e2a13d7688e2d420baa6557fb116b9b6d53b2fd",
  "tool": "2.1.4"
 }
