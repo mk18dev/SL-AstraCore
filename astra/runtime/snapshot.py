@@ -42,6 +42,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from astra.core.logger import get_logger
+from astra.runtime.file_manifest import manifest_path
 import contextlib
 
 logger = get_logger("astra.runtime.snapshot")
@@ -186,13 +187,13 @@ def build_snapshot(root: str | Path, out: str | Path, name: Optional[str] = None
         if record.status != RepoStatus.ACTIVE:
             raise RuntimeError(f"snapshot index failed: {record.error}")
         db_path = Path(record.db_path)
-        manifest_path = Path(RuntimeOrchestrator._manifest_path(record.db_path))
+        sidecar = Path(manifest_path(record.db_path))
         if not db_path.is_file():
             raise RuntimeError(f"snapshot index produced no database at {db_path}")
 
         shutil.copy2(db_path, out_dir / DB_NAME)
-        if manifest_path.is_file():
-            shutil.copy2(manifest_path, out_dir / MANIFEST_NAME)
+        if sidecar.is_file():
+            shutil.copy2(sidecar, out_dir / MANIFEST_NAME)
         nodes, edges, files = record.node_count, record.edge_count, record.file_count
 
     # The output lives inside the tree it describes. If `.astraignore` does not

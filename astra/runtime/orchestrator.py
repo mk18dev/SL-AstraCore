@@ -1,10 +1,7 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import os
-import tempfile
-import contextlib
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -22,6 +19,8 @@ from astra.ir.models import (
 )
 from astra.storage.backend import StorageBackend
 from astra.parser.registry import build_default_parser_registry, ParserRegistry
+from astra.runtime.file_manifest import load_stamps, save_stamps
+from astra.runtime.graph_reconcile import reconcile_edges, reconcile_nodes
 from astra.runtime.models import RepoRecord, RepoStatus
 from astra.runtime.reconstruction import reconstruct_parse_results
 from astra.runtime.repo_lock import file_lock
@@ -136,7 +135,7 @@ class RuntimeOrchestrator:
             db_path=db_path,
         )
         self._repos[root_path] = record
-        self._file_stamps[root_path] = self._load_file_manifest(db_path)
+        self._file_stamps[root_path] = load_stamps(db_path)
         self._persist(record)
         return record
 
@@ -193,7 +192,7 @@ class RuntimeOrchestrator:
             all_files = self._scan_repo_files(root_path, file_extensions)
             previous = self._file_stamps.get(record.root_path)
             if previous is None:
-                previous = self._load_file_manifest(record.db_path)
+                previous = load_stamps(record.db_path)
             contents, current, changed, unreadable_files = self._read_sources(all_files, previous, record)
             changed_set = set(changed)
             skipped_paths = [path for path in all_files if path in current and path not in changed_set]
@@ -334,78 +333,28 @@ class RuntimeOrchestrator:
             # that could not be read this run is preserved: a file that was
             # read is fully described by nodes_to_upsert, so anything left over
             # from its previous shape — a symbol at an old line number, an
-            # import that was deleted — has to go.
-            fresh_ids = {n.id for n in nodes_to_upsert}
+            # import that was deleted — has to go. Which nodes that covers is
+            # `graph_reconcile`'s job, and it is unit-tested without a database.
             existing_ids = storage.get_node_ids()
-            # Two kinds of file keep their nodes: one this run could not read, and one
-            # it deliberately did not re-parse. Without the second an
-            # incremental run deleted the whole repository, because the write
-            # is a full replacement rather than a merge.
-            preserved_file_ids = {f"file:{path}" for path in unreadable_files} | {
-                f"file:{path}" for path in skipped_paths
-            }
-            preserved_ids = {nid for nid in existing_ids if nid in preserved_file_ids}
-            preserved_ids |= {
-                nid for nid in existing_ids if any(nid.startswith(f"{fid}::") for fid in preserved_file_ids)
-            }
-            # Concepts are named by file and heading, not by a file:... prefix,
-            # so a skipped markdown file needs its own prefix rule or its
-            # concepts would vanish on the first incremental run.
-            preserved_vault_prefixes = tuple(f"vault:{path}:" for path in (*unreadable_files, *skipped_paths))
-            if preserved_vault_prefixes:
-                preserved_ids |= {nid for nid in existing_ids if nid.startswith(preserved_vault_prefixes)}
-            # Analytic nodes describe the repository rather than one file, so
-            # they are not covered by the per-file skip. They are rebuilt on
-            # every run that could enrich, from every file the run can see.
-            preserved_ids |= (
-                {nid for nid in existing_ids if nid.startswith("pattern:") or nid.startswith("conflict:")}
-                if analytic_preserved
-                else set()
+            reconciliation = reconcile_nodes(
+                existing_ids=existing_ids,
+                fresh_ids=(n.id for n in nodes_to_upsert),
+                unreadable_files=unreadable_files,
+                skipped_paths=skipped_paths,
+                analytic_preserved=analytic_preserved,
             )
-            stale_ids = sorted(existing_ids - fresh_ids - preserved_ids)
+            stale_ids = reconciliation.stale_node_ids
 
-            # 5d. Edges between surviving nodes also go stale: remove an import
+            # 6b. Edges between surviving nodes also go stale: remove an import
             # from a file and the graph kept reporting the dependency forever.
-            # Node deletion cascades, so only edges whose endpoints both survive
-            # need an explicit delete. An edge touching a file we could not read
-            # this run is kept: we have no fresh view of it, so it is not stale.
             upserted_keys = {(x.from_node, x.to_node, x.type.name) for x in edges_to_upsert}
-            surviving = fresh_ids | preserved_ids
-
-            # Only a file this run could NOT read blocks an edge from being
-            # stale. A file that was merely skipped still has its dependency
-            # list on record, so its edges are rebuilt like everyone else's —
-            # exempting it here is what kept a deleted import in the graph.
-            unreadable_file_ids = {f"file:{path}" for path in unreadable_files}
-            unreadable_prefixes = tuple(f"{fid}::" for fid in unreadable_file_ids)
-
-            def _touches_unreadable(node_id: str) -> bool:
-                if node_id in unreadable_file_ids:
-                    return True
-                # startswith(()) is always True, so only test when non-empty.
-                return bool(unreadable_prefixes) and node_id.startswith(unreadable_prefixes)
-
-            # An edge whose endpoints this run did not rebuild was not rebuilt — the
-            # resolver only produces import edges, so a skipped file has no
-            # fresh BELONGS_TO or IMPLEMENTS edges to re-assert. Deleting them
-            # strands the surviving nodes; they are not stale, they are simply
-            # untouched this run.
-            def _between_skipped(edge) -> bool:
-                return edge.from_node in preserved_ids and edge.to_node in preserved_ids
-
-            def _is_analytic(edge) -> bool:
-                return any(node_id.startswith(("pattern:", "conflict:")) for node_id in (edge.from_node, edge.to_node))
-
-            stale_edges = sorted(
-                (e.from_node, e.to_node, e.type)
-                for e in storage.get_all_edges()
-                if (e.from_node, e.to_node, e.type.name) not in upserted_keys
-                and e.from_node in surviving
-                and e.to_node in surviving
-                and not _touches_unreadable(e.from_node)
-                and not _touches_unreadable(e.to_node)
-                and not _between_skipped(e)
-                and not (analytic_preserved and _is_analytic(e))
+            stale_edges = reconcile_edges(
+                existing_edges=storage.get_all_edges(),
+                upserted_keys=upserted_keys,
+                preserved_ids=reconciliation.preserved_ids,
+                surviving=reconciliation.surviving,
+                unreadable_files=unreadable_files,
+                analytic_preserved=analytic_preserved,
             )
 
             mutator.apply_batch(
@@ -428,7 +377,7 @@ class RuntimeOrchestrator:
             # or an antivirus filter rather than anything about the file.
             for failed in unreadable_files:
                 current.pop(failed, None)
-            self._save_file_manifest(record.db_path, current)
+            save_stamps(record.db_path, current)
             self._file_stamps[record.root_path] = current
             record.file_count = len(current)
             record.node_count = storage.node_count()
@@ -588,77 +537,6 @@ class RuntimeOrchestrator:
             lock = self._repo_locks.setdefault(root_path, threading.Lock())
         return lock
 
-    @staticmethod
-    def _manifest_path(db_path: str) -> str:
-        return f"{db_path}.manifest.json"
-
-    def _load_file_manifest(self, db_path: str) -> dict[str, tuple[int, int, str]]:
-        """Load durable file fingerprints; a missing/corrupt manifest safely triggers a re-index."""
-        path = self._manifest_path(db_path)
-        try:
-            with open(path, "r", encoding="utf-8") as stream:
-                payload = json.load(stream)
-            if payload.get("version") != 1 or not isinstance(payload.get("files"), dict):
-                return {}
-            stamps = {}
-            for file_path, item in payload["files"].items():
-                if not isinstance(item, dict):
-                    continue
-                try:
-                    stamps[file_path] = (
-                        int(item["mtime_ns"]),
-                        int(item["size"]),
-                        str(item["sha256"]),
-                    )
-                except (KeyError, TypeError, ValueError):
-                    continue
-            return stamps
-        except FileNotFoundError:
-            return {}
-        except (OSError, ValueError, TypeError) as exc:
-            logger.warning("could not read incremental manifest %s: %s", path, exc)
-            return {}
-
-    def _save_file_manifest(
-        self,
-        db_path: str,
-        stamps: dict[str, tuple[int, int, str]],
-    ) -> None:
-        """Atomically persist fingerprints for the graph that was just committed."""
-        path = self._manifest_path(db_path)
-        directory = os.path.dirname(path) or "."
-        os.makedirs(directory, exist_ok=True)
-        fd, temporary = tempfile.mkstemp(
-            prefix=".astra-manifest-",
-            suffix=".tmp",
-            dir=directory,
-        )
-        try:
-            with os.fdopen(fd, "w", encoding="utf-8") as stream:
-                json.dump(
-                    {
-                        "version": 1,
-                        "files": {
-                            file_path: {
-                                "mtime_ns": stamp[0],
-                                "size": stamp[1],
-                                "sha256": stamp[2],
-                            }
-                            for file_path, stamp in sorted(stamps.items())
-                        },
-                    },
-                    stream,
-                    sort_keys=True,
-                    separators=(",", ":"),
-                )
-                stream.flush()
-                os.fsync(stream.fileno())
-            os.replace(temporary, path)
-        except Exception:
-            with contextlib.suppress(OSError):
-                os.unlink(temporary)
-            raise
-
     def refresh_repo(self, root_path: str) -> RepoRecord:
         """Full re-index of a registered repository. Idempotent."""
         return self.index_repo(root_path)
@@ -752,7 +630,7 @@ class RuntimeOrchestrator:
             # Whatever a previous run cached describes a different file set.
             self._document_frequency.pop(record.root_path, None)
             self._graph_cache.pop(record.root_path, None)
-            self._file_stamps[record.root_path] = self._load_file_manifest(record.db_path)
+            self._file_stamps[record.root_path] = load_stamps(record.db_path)
             record.file_count = file_count
             record.node_count = node_count
             record.edge_count = edge_count

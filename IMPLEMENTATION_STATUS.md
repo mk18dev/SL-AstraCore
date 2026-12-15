@@ -19,40 +19,42 @@ context retrieval.
 
 ## Verified baseline
 
-The numbers below come from a full run of the required checks on the commit
-that carries this file, and from the CI run on that commit.
+The numbers below come from a measured run of the required checks on the commit
+that carries this file. Where a row is older than the others it says so, because
+a baseline that mixes a fresh count with a stale one is how "943 passed" stayed
+in this table after the suite had doubled.
 
 | Gate | Verified result |
 |---|---|
-| Tests (local, Windows, non-UI) | 943 passed, 6 skipped (benchmark file run separately) |
+| Tests (local, Windows, non-UI) | 1,370 passed, 6 skipped in 174s (one run, 15 Dec 2026) |
 | Tests (local, real browser) | 24 passed - 8 Playwright tests on each of Chromium, Firefox and WebKit against a live uvicorn |
-| Tests (CI matrix job, `ui` deselected) | 943 passed, 6 skipped |
-| Tests (CI matrix) | 9/9 green — Ubuntu, macOS, Windows × Python 3.11, 3.12, 3.13 |
-| Ruff | Passed — all checks passed |
-| mypy | Passed — no issues in 108 source files (Windows and `--platform linux`) |
-| Coverage for astra/ | 94.8% statements (6,719 / 6,999), 90.4% branches (1,733 / 1,918) |
-| Coverage gate | 94% statements / 88% branches |
+| Ruff | Passed - all checks passed |
+| mypy | Passed - no issues in 123 source files |
+| Coverage for astra/ | 97.7% statements (8,100 / 8,219), 94.7% arcs (2,091 / 2,208) when the suite is run through `coverage.py` |
+| Coverage gate | 96% statements / 92% arcs |
+| Front-end (vitest, `web/`) | 96.3% statements (2,682 / 2,784), 86.5% branches (1,640 / 1,895) |
+| Graph on this tree | 3,649 nodes, 4,233 edges from 351 files - the counts the deployed snapshot reports |
 | Graph ground truth | 10 language corpora; symbols, lines, recorded imports, resolved `IMPORTS` edges and `BELONGS_TO` compared for equality |
 | Retrieval quality | MRR 0.94, top-1 0.89 on the gold-set corpus; gated at 0.80 / 0.70 |
-| Browser UI | 10 tests on each of Chromium, Firefox and WebKit (30 runs): live data, panel layout, shortcuts/tree filters, streamed AI review, model-settings round trip with the reported key backend, protocol switching, a 4-width × 2-theme render matrix, and a vendored axe-core audit with zero violations in six states |
-| Performance KPIs | Passed locally with `STRICT_KPI=1`: batch 100 writes 0.057s, 100 single upserts 1.08s, 50-file context 0.126s cold / 0.06s warm, 10-file pipeline 0.256s |
+| Browser UI | 10 tests on each of Chromium, Firefox and WebKit (30 runs): live data, panel layout, shortcuts/tree filters, streamed AI review, model-settings round trip with the reported key backend, protocol switching, a 4-width x 2-theme render matrix, and a vendored axe-core audit with zero violations in six states |
+| Performance KPIs | Last local run with `STRICT_KPI=1`: batch 100 writes 0.057s, 100 single upserts 1.08s, 50-file context 0.126s cold / 0.06s warm, 10-file pipeline 0.256s. Not re-measured on this commit |
 | Docker build and smoke | Passed in CI |
 | CodeQL and dependency audit | Passed in CI |
-| CI required gate | Passed in CI |
+| CI required gate | **Red on this commit, and the reason is not a test** - see below |
 
-The CI evidence is run
-[#46974725898](https://github.com/mk18dev/SL-AstraCore/actions/runs/46974725898)
-on commit `72f49f1`: 17/17 jobs, including the browser UI matrix (Chromium,
-Firefox and WebKit), the 9-cell test matrix (Ubuntu, macOS, Windows × Python
-3.11, 3.12, 3.13), the KPI benchmarks and the aggregate gate.
+The latest CI run on `main` ([#49299179377](https://github.com/mk18dev/SL-AstraCore/actions/runs/49299179377),
+commit `ff23917`) reported 20 jobs: 17 succeeded (eight of the nine test matrix
+cells, the browser UI matrix, the front-end job, CodeQL, the dependency audit,
+the Docker smoke, the KPI benchmarks and the deployed-alias probe), one was
+skipped, and one matrix cell - `test (macos-latest, Python 3.11)` - was
+**cancelled after 15 minutes queued with no runner assigned**, so it never ran a
+step. The aggregate gate then failed on that cell, which is the correct answer
+for a leg that did not execute; the fix is to re-run the job, not to exempt it.
 
-The dashboard is now exercised automatically: `tests/test_ui_browser.py`
-starts uvicorn, drives a real browser engine (the same eight tests run on
-Chromium, Firefox and WebKit), and fails if the star chart paints nothing, if
-the runtime panel stops matching `/api/status`, or if the page logs an error.
-The same session against this repository produced 2,751 nodes and 3,155 edges
-from 269 files, the live parser registry (11 languages / 22 extensions) and a
-5,841-token pack (12 nodes) against an 8,000-token budget.
+The dashboard is exercised automatically: `tests/test_ui_browser.py` starts
+uvicorn, drives a real browser engine (the same eight tests run on Chromium,
+Firefox and WebKit), and fails if the star chart paints nothing, if the runtime
+panel stops matching `/api/status`, or if the page logs an error.
 
 Coverage is measured with the `coverage` package in branch mode. The
 standard-library line tracer remains as a fallback when the package is absent,

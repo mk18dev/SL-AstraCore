@@ -6,6 +6,31 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### The rules that decide what a re-index deletes were untestable
+
+`RuntimeOrchestrator._index_locked` carried the whole pipeline in one 290-line
+method, and its last third - which nodes and edges a run may delete - is where
+six of this project's bugs lived: an incremental run that deleted the whole
+repository, a symbol left at an old line number, an import that survived being
+deleted from a skipped file, an enrichment failure that erased the analysis it
+could not rebuild. Every one of those rules was only reachable through a full
+index against a real tree, so none of them had a test that would fail if it were
+softened again.
+
+The derivation is now two pure functions in `astra/runtime/graph_reconcile.py`
+(ids and edges in, ids and edges out, no database), and the file fingerprint
+manifest - the other thing the pipeline could not be run without - moved to
+`astra/runtime/file_manifest.py`, which the snapshot builder now uses directly
+instead of reaching into a private static method. `orchestrator.py` is 635 lines
+instead of 749 and keeps only the sequencing.
+
+- `astra/runtime/graph_reconcile.py`: `reconcile_nodes`, `reconcile_edges`.
+- `astra/runtime/file_manifest.py`: `manifest_path`, `load_stamps`, `save_stamps`.
+- `tests/test_graph_reconcile.py`: 12 tests, one per historical bug plus the
+  ordering that keeps the delete batch stable.
+- `tests/test_file_manifest.py`: 7 tests, including a corrupt manifest and a
+  failed write that must leave the previous fingerprints in place.
+
 ### A keyboard user could not see where they were, and there was no navigation landmark
 
 The repo selector removed the outline and drew its ring on the wrapper with
