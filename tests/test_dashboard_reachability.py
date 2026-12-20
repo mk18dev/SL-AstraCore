@@ -21,7 +21,26 @@ import dashboard_app as da
 
 REPO = Path(__file__).resolve().parent.parent
 SRC = REPO / "web" / "src"
-HTML = (REPO / "dashboard_real.html").read_text(encoding="utf-8", errors="replace")
+ASSET_REF = re.compile(r'(?:src|href)="(?:\./)?(static/assets/[^"]+\.(?:js|css))"')
+
+
+def _bundle_sources() -> tuple[str, str]:
+    """The shell plus every local asset it references.
+
+    The shell is HTML; the component and controller code is in the hashed
+    JavaScript asset, so the string checks below must read both or they would
+    only ever see the mount point.
+    """
+    shell = (REPO / "dashboard_real.html").read_text(encoding="utf-8", errors="replace")
+    parts = [shell]
+    for relative in sorted(set(ASSET_REF.findall(shell))):
+        asset = REPO / relative
+        assert asset.is_file(), f"the shell references a missing asset: {relative}"
+        parts.append(asset.read_text(encoding="utf-8", errors="replace"))
+    return shell, "\n".join(parts)
+
+
+SHELL_HTML, HTML = _bundle_sources()
 
 
 def _route_sources() -> list[Path]:
@@ -65,7 +84,7 @@ def shape(path: str) -> str:
 
 def referenced_paths() -> set:
     """Every path the page can ask for, from api() calls and literals."""
-    javascript = "\n".join(re.findall(r"<script[^>]*>(.*?)</script>", HTML, re.DOTALL))
+    javascript = HTML
     found = set()
     for pattern in (
         r"api\(\s*'?(?:GET|POST|DELETE)'?\s*,\s*[`'\"]([^`'\"]+)",

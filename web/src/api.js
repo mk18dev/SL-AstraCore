@@ -146,6 +146,23 @@ export async function api(method, path, body) {
       throw new Error("dashboard access token was rejected; enter the current token");
     }
   }
-  if (!r.ok) throw new Error((await r.text()).slice(0, 180));
+  if (!r.ok) {
+    // The limiter answers 429 with Retry-After. Polling callers would otherwise
+    // treat a short burst as a hard error, show it to the operator, and keep
+    // asking inside the same window - which is how one busy tab turned into a
+    // page that stayed broken for the rest of the minute.
+    if (r.status === 429) {
+      const wait = Number(r.headers.get("Retry-After"));
+      const ms = Number.isFinite(wait) && wait > 0 ? Math.min(wait * 1000, 30_000) : 1_000;
+      await new Promise((resolve) => setTimeout(resolve, ms));
+      r = await fetch(path, opts);
+      if (r.status === 429) {
+        throw new Error(
+          `the dashboard is rate limited; it asked to retry in ${Math.round(ms / 1000)}s`,
+        );
+      }
+    }
+    if (!r.ok) throw new Error((await r.text()).slice(0, 180));
+  }
   return r.json();
 }

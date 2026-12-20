@@ -273,7 +273,9 @@ jobs:
       # the build reproducible-or-broken: a source change that was not rebuilt
       # would otherwise ship a stale page and no Python test would notice.
       - name: The committed page must match a fresh build
-        run: git diff --exit-code -- dashboard_real.html
+        run: |
+          git diff --exit-code -- dashboard_real.html static/assets
+          test -z "$(git ls-files --others --exclude-standard static/assets)"
       - name: Dependency audit
         working-directory: web
         run: npm audit --audit-level=high

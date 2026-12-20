@@ -6,6 +6,42 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### A burst of page loads could rate-limit the dashboard into a stuck error
+
+The per-address limiter answers 429 with Retry-After. A busy tab treated that as
+a hard error and kept polling inside the same window, and the UI test server
+shared one address for a dozen page loads, so the Chromium CI leg hit its own
+429. `api()` now waits for Retry-After (capped at 30 s) and retries once, then
+names the wait; the UI fixture disables the limiter for the test server; three
+vitest cases pin the retry, the give-up message and the no-header fallback.
+
+- `web/src/api.js`, `web/src/api.test.js`, `tests/test_ui_browser.py`.
+
+### The dashboard shipped 384 KB of HTML on every build
+
+The React bundle and styles were inlined into one HTML file, so the shell and
+the code could not be cached apart. The build now emits a 947-byte HTML shell
+(`dashboard_real.html`) that references content-hashed JS and CSS under
+`static/assets/`; the edge caches those files for a year as immutable, the shell
+revalidates with its ETag, and the first-load gzip total is unchanged (about
+117 KB). The deploy probe now verifies each asset against the committed file,
+and the snapshot exporter already copies `static/`, so the static snapshot keeps
+working.
+
+- `web/vite.config.js`, `web/build.mjs`, `static/assets/*`, `vercel.json`,
+  `scripts/smoke_production.py`, and the tests that read the built page.
+
+### Two browser tests and one timing test were load-dependent
+
+The exported snapshot test counted explorer rows immediately after the canvas
+lit, which read 0 rows on a loaded runner, and the splash test compared the stage
+label with strings that had lost their "در حال" prefix. Both now wait for or
+match what the component actually renders. The import resolver benchmark
+asserted a wall-clock second and read 2.283s while other projects were using
+the machine; it now measures process CPU time and takes the best of three runs.
+
+- `tests/test_ui_browser.py`, `tests/test_import_resolver_relative.py`.
+
 ### The rules that decide what a re-index deletes were untestable
 
 `RuntimeOrchestrator._index_locked` carried the whole pipeline in one 290-line

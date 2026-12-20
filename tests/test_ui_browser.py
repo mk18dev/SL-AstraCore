@@ -70,6 +70,11 @@ def live_server(tmp_path_factory):
     env.update(
         ASTRA_HOME=str(home),
         ASTRA_TOKEN=TOKEN,
+        # Twelve page loads from one address in about a minute is not the traffic
+        # the limiter is for: it 429'd the suite itself on a slow runner (the
+        # Chromium leg of the CI matrix, 15 Dec). The limiter has its own tests;
+        # this server is where the UI is exercised.
+        ASTRA_RATE_LIMIT_PER_MINUTE="0",
         PYTHONPATH=os.pathsep.join(filter(None, [str(ROOT), env.get("PYTHONPATH")])),
     )
     # The server logs one line per request. A pipe that nobody drains fills at
@@ -1031,6 +1036,13 @@ def test_the_exported_snapshot_needs_no_backend(live_server, tmp_path):
                     timeout=45000,
                 )
 
+                # The canvas can finish before the explorer request resolves on
+                # a loaded runner; sampling once here is what turned a slow
+                # response into "the explorer rendered 0 rows".
+                page.wait_for_function(
+                    "() => document.querySelectorAll(\"#explorerBody [role='treeitem']\").length > 3",
+                    timeout=30000,
+                )
                 rows = page.locator("#explorerBody [role='treeitem']").count()
                 assert rows > 3, f"the explorer rendered {rows} rows"
 
@@ -1147,9 +1159,13 @@ def test_the_first_screen_is_a_real_splash(live_server):
             stage = page.locator('[data-testid="boot-stage"]')
             assert stage.get_attribute("role") == "status"
             assert stage.get_attribute("aria-live") == "polite"
+            # The labels are the two stages BootScreen.jsx shows while it waits
+            # plus the ready label. Sampling once on a slow runner used to catch
+            # the in-progress stage and compare it with a list that had dropped
+            # the "در حال" prefix.
             assert stage.inner_text().strip() in {
-                "آماده‌سازی فونت",
-                "اتصال به رصدخانه",
+                "در حال آماده‌سازی فونت",
+                "در حال اتصال به رصدخانه",
                 "آماده",
             }, stage.inner_text()
 

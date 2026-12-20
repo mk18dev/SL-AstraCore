@@ -16,6 +16,7 @@ is a content hash, so both change with the file.
 from __future__ import annotations
 
 import gzip
+import re
 from pathlib import Path
 
 import pytest
@@ -23,6 +24,13 @@ import pytest
 from astra.dashboard.routes import system as system_routes
 
 SHELL = Path(__file__).resolve().parent.parent / "dashboard_real.html"
+ASSET_REF = re.compile(r'(?:src|href)="(?:\./)?(static/assets/[^"]+\.(?:js|css))"', re.IGNORECASE)
+
+
+def _payload_bytes() -> list[bytes]:
+    """The shell and every local asset it loads: the bytes a first visit pays."""
+    raw = SHELL.read_bytes()
+    return [raw, *((SHELL.parent / ref).read_bytes() for ref in sorted(set(ASSET_REF.findall(raw.decode("utf-8")))))]
 
 
 @pytest.fixture
@@ -37,10 +45,15 @@ def test_the_shell_is_sent_gzipped_to_a_client_that_accepts_it(client):
     assert response.headers["content-encoding"] == "gzip"
     assert response.headers["vary"] == "Accept-Encoding"
     # The body arrives decompressed by the test client, so compare against the
-    # file, then check the transfer size the header contract promises.
+    # file, then check the transfer size the header contract promises. Compression
+    # is judged on the whole first load (shell + hashed assets): a tiny shell can
+    # have a weak gzip ratio on its own while the payload still shrinks by 70%.
     raw = SHELL.read_bytes()
     assert response.content == raw
-    assert len(gzip.compress(raw, 9)) < len(raw) * 0.4, "gzip must earn its place"
+    payload = _payload_bytes()
+    assert len(payload) > 1, "the shell should reference at least one hashed asset"
+    packed = sum(len(gzip.compress(part, 9)) for part in payload)
+    assert packed < sum(len(part) for part in payload) * 0.4, "gzip must earn its place"
 
 
 def test_the_shell_is_sent_verbatim_when_gzip_is_not_accepted(client):

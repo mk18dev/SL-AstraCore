@@ -10,8 +10,10 @@ the same render matrix on Chromium, Firefox and WebKit.
 
 ## v2.0.0 rebuild (2026-12-04)
 
-The page is now built from `web/src` (React 19 + Vite) and committed as the
-same single-file `dashboard_real.html`. Ids, roles and data attributes are
+The page is now built from `web/src` (React 19 + Vite) and committed as a small
+`dashboard_real.html` shell plus content-hashed JS/CSS under `static/assets/`
+(split on 2026-12-20 from the earlier single file; the DOM, ids, roles and data
+attributes are unchanged). Ids, roles and data attributes are
 unchanged, so the rubric below still applies, and the browser suite that
 produced it was run again on all three engines after the port
 ([CI run 47259552181](https://github.com/mk18dev/SL-AstraCore/actions/runs/47259552181)):

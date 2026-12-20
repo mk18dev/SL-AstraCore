@@ -169,20 +169,17 @@ def test_the_dashboard_template_links_its_assets_relatively():
 
 def test_every_head_asset_link_resolves_inside_the_export(tmp_path: Path):
     """Whatever the head links must land in the snapshot, not on a 404."""
+    repo = Path(__file__).resolve().parent.parent
     template = tmp_path / "page.html"
     template.write_text(
-        (Path(__file__).resolve().parent.parent / "dashboard_real.html").read_text(encoding="utf-8"),
+        (repo / "dashboard_real.html").read_text(encoding="utf-8"),
         encoding="utf-8",
     )
     (tmp_path / "favicon.ico").write_bytes(b"ico")
     (tmp_path / "manifest.webmanifest").write_text("{}", encoding="utf-8")
-    icons = tmp_path / "static" / "icons"
-    icons.mkdir(parents=True)
-    for name in ("icon-16.png", "icon-32.png", "icon-180.png"):
-        (icons / name).write_bytes(b"png")
 
     out = tmp_path / "out"
-    export_snapshot(_fake_transport(), out, template, static_dir=tmp_path / "static")
+    export_snapshot(_fake_transport(), out, template, static_dir=repo / "static")
 
     head = (out / "index.html").read_text(encoding="utf-8").split("</head>", 1)[0]
     links = re.findall(r'href="([^"]+)"', head)

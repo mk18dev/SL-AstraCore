@@ -40,15 +40,18 @@ curl -s https://mk18dev.github.io/SL-AstraCore/ | grep -c ASTRA_SNAPSHOT
 The live dashboard runs here: <https://sl-astracore-eight.vercel.app/> (the
 production alias of the `sl-astracore` project; reads are public, writes need
 the token).
-Two layers, split on purpose: `/` is the committed `dashboard_real.html` served
-as a static asset with its own edge headers, and everything else is the single
-FastAPI function `api/index.py`. Vercel checks the filesystem before `rewrites`,
-so `/` never enters Python: measured 2026-12-11, the shell answers without
-loading the runtime at all, and the same commit before the split paid the full
-import on every first paint (7.9s TTFB through the same route). The function
-still registers the deployed tree at import and indexes it on the first data
-request, which is why the shell is instant but `/api/status` can be slow on a
-cold instance.
+Two layers, split on purpose: `/` is the committed `dashboard_real.html` - a
+~1 KB shell that references content-hashed JS and CSS under `static/assets/` -
+served as static assets with their own edge headers, and everything else is the
+single FastAPI function `api/index.py`. Vercel checks the filesystem before
+`rewrites`, so `/` and its assets never enter Python: measured 2026-12-11, the
+shell answers without loading the runtime at all, and the same commit before the
+split paid the full import on every first paint (7.9s TTFB through the same
+route). The shell revalidates with an ETag and the hashed assets are served with
+`Cache-Control: public, max-age=31536000, immutable`. The function still
+registers the deployed tree at import and indexes it on the first data request,
+which is why the shell is instant but `/api/status` can be slow on a cold
+instance.
 
 `prepare_vercel.py` builds the directory that is deployed, because two things
 about a function host differ from a checkout:
@@ -120,10 +123,11 @@ knowing before trusting it:
   `scripts/deploy_vercel.ps1` runs `scripts/smoke_production.py` after
   `vercel deploy --prod` and fails the deploy when the shell is not the page
   this checkout commits (compared by sha256, because the previous release's page
-  has the same size and would pass a floor), a security header is gone, `/docs`
-  has no ETag (i.e. it is being served by the function again), `/api/status`
-  lists no active graph, or an anonymous write is accepted. A READY build is not
-  a working release.
+  has the same size and would pass a floor), a referenced JS/CSS asset is
+  missing or differs from the committed file under `static/assets/`, a security
+  header is gone, `/docs` has no ETag (i.e. it is being served by the function
+  again), `/api/status` lists no active graph, or an anonymous write is accepted.
+  A READY build is not a working release.
 
 There is a second path that does not depend on GitHub's scheduler: the
 operator's OpenBot runs the same three requests every 30 minutes and stays silent

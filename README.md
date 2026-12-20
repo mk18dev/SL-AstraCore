@@ -39,7 +39,7 @@ every import a constellation line, patterns and conflicts are marked in the log.
   prompt; an admin token for writes, plus optional operator and read-only tokens;
   non-admin tokens get `403` on the actions they must not take
 - **Agent loop** — builds repository context, calls the configured model, reviews proposed edits against real files, and refuses unanchored or unparsable changes; applying is a separate, explicit step
-- **Live dashboard** - a React 19 app built into one self-contained HTML file: SSE event stream, interactive canvas star chart, file explorer, patch review, an AI review panel that paints the model reply as it streams, a custom inline icon set drawn for the console surface, execution monitor, telemetry sparklines, dark and light themes, keyboard navigation for the explorer, tab strip and chart, and an animation layer that honours `prefers-reduced-motion`
+- **Live dashboard** - a React 19 app built into a small HTML shell plus content-hashed JavaScript and CSS under `static/assets/`: SSE event stream, interactive canvas star chart, file explorer, patch review, an AI review panel that paints the model reply as it streams, a custom inline icon set drawn for the console surface, execution monitor, telemetry sparklines, dark and light themes, keyboard navigation for the explorer, tab strip and chart, and an animation layer that honours `prefers-reduced-motion`
 
 ## Install
 
@@ -70,22 +70,25 @@ docker compose up --build     # dashboard on http://localhost:8780
 The dashboard source lives in `web/` (React 19 + Vite, split by feature:
 `App` is a shell over `Topbar`, `Stats`, `Explorer`, `Workspace`, `Panes`,
 `Dock`, `Footer`, `Overlays`; `controllers.js` owns fetching and policy, and
-`dom.js` is the only module that names `document`). The build inlines
-everything into one file, which is committed as `dashboard_real.html` so a
-Python install never needs Node:
+`dom.js` is the only module that names `document`). The build writes a small
+HTML shell (`dashboard_real.html`, about 1 KB) and content-hashed JS/CSS under
+`static/assets/`; all of it is committed so a Python install never needs Node:
 
 ```bash
 cd web
 npm ci
 npm run check      # lint, format check, types, unit tests + coverage
-npm run build      # writes ../dashboard_real.html
+npm run build      # writes ../dashboard_real.html and ../static/assets/*
 ```
 
-`web/build.mjs` moves the inlined bundle to the end of `<body>` and fails the
-build if the `<!--ASTRA_SNAPSHOT-->` marker is missing - that marker is where
-snapshot export injects its data. Serving, snapshot export and the wheel all
-consume the built file, not the source tree. CI reproduces the build and fails
-on any diff, so a source change cannot ship a stale page.
+`web/build.mjs` moves the module script to the end of `<body>`, refreshes
+`static/assets/` (stale hashes are removed), and fails the build if the
+`<!--ASTRA_SNAPSHOT-->` marker or a referenced asset is missing - that marker is
+where snapshot export injects its data. Serving, snapshot export and the wheel
+all consume the built shell and its assets, not the source tree. CI reproduces
+the build and fails on any diff in `dashboard_real.html` or `static/assets/`, so
+a source change cannot ship a stale page. The shell revalidates with an ETag
+while the hashed assets are cached for a year (`immutable` on the edge).
 
 The first screen is a splash (`BootScreen`), mounted from `main.jsx` rather than
 `App` so the console stays mountable on its own: a ringed emblem, `MK18.DEV` in

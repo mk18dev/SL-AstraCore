@@ -154,6 +154,70 @@ describe("api", () => {
     await expect(api("GET", "/api/repos")).rejects.toThrow("x".repeat(180));
   });
 
+  it("honours Retry-After on a 429 and returns the data from the retry", async () => {
+    // A busy tab used to turn one 429 into a visible error and keep polling
+    // inside the same window, so the page stayed broken for the rest of it.
+    vi.useFakeTimers();
+    const limited = {
+      status: 429,
+      ok: false,
+      headers: { get: (name) => (name === "Retry-After" ? "2" : null) },
+      text: async () => "rate limit exceeded",
+    };
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(limited)
+      .mockResolvedValueOnce(jsonResponse({ repos: 1 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const pending = api("GET", "/api/repos");
+    await vi.advanceTimersByTimeAsync(2_000);
+
+    await expect(pending).resolves.toEqual({ repos: 1 });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it("gives up after one retry and names the wait when still limited", async () => {
+    vi.useFakeTimers();
+    const limited = {
+      status: 429,
+      ok: false,
+      headers: { get: (name) => (name === "Retry-After" ? "3" : null) },
+      text: async () => "rate limit exceeded",
+    };
+    const fetchMock = vi.fn(async () => limited);
+    vi.stubGlobal("fetch", fetchMock);
+
+    const pending = api("GET", "/api/repos");
+    const assertion = expect(pending).rejects.toThrow("rate limited");
+    await vi.advanceTimersByTimeAsync(3_000);
+    await assertion;
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    vi.useRealTimers();
+  });
+
+  it("still retries immediately when a 429 carries no usable Retry-After", async () => {
+    vi.useFakeTimers();
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        status: 429,
+        ok: false,
+        headers: { get: () => null },
+        text: async () => "",
+      })
+      .mockResolvedValueOnce(jsonResponse({ repos: 3 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const pending = api("GET", "/api/repos");
+    await vi.advanceTimersByTimeAsync(1_000);
+
+    await expect(pending).resolves.toEqual({ repos: 3 });
+    vi.useRealTimers();
+  });
+
   it("propagates a network failure", async () => {
     setToken("abc123");
     const failure = new TypeError("Failed to fetch");

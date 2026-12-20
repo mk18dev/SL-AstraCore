@@ -1,9 +1,11 @@
 # Dashboard source
 
-The dashboard is a React 19 application built by Vite into a single
-self-contained page, `../dashboard_real.html`. That built file is committed,
-because `astra serve`, the static snapshot exporter and the wheel all load it by
-path and none of them may require a Node toolchain at runtime.
+The dashboard is a React 19 application built by Vite into a small HTML shell,
+`../dashboard_real.html`, plus content-hashed JavaScript and CSS under
+`../static/assets/`. Those built files are committed, because `astra serve`, the
+static snapshot exporter and the wheel all load them by path and none of them
+may require a Node toolchain at runtime. The shell is ~1 KB and revalidates with
+an ETag; the hashed assets can be cached for a year.
 
 ```
 web/
@@ -23,8 +25,8 @@ web/
     api.js            bearer fetch wrapper (token in sessionStorage)
     chart.js          canvas engine, framework-agnostic
     format.js         pure presentation helpers
-  build.mjs           runs Vite, relocates the bundle, installs the page
-  vite.config.js      single-file plugin configuration
+  build.mjs           runs Vite, relocates the module script, syncs static/assets
+  vite.config.js      relative base and hashed static/assets output configuration
 ```
 
 ## Commands
@@ -37,10 +39,11 @@ npm run build      # writes ../dashboard_real.html
 ```
 
 `npm run build` refuses to write the page when the `<!--ASTRA_SNAPSHOT-->`
-marker is missing, and refuses to write a bundle above the size budget. CI runs
-`npm ci`, lint, formatting, type checking, the unit tests, then a fresh build
-and `git diff --exit-code dashboard_real.html`, so a source change that was not
-rebuilt cannot ship a stale page.
+marker is missing, when a referenced asset was not emitted, or when the total
+payload breaks the budget in `tests/test_bundle_budget.py`. CI runs `npm ci`,
+lint, formatting, type checking, the unit tests, then a fresh build and fails on
+any diff in `dashboard_real.html` or `static/assets/`, so a source change that
+was not rebuilt cannot ship a stale page.
 
 ## Boundaries
 

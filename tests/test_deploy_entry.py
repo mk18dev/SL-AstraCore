@@ -45,6 +45,29 @@ def test_the_hosted_repo_keeps_the_project_name():
     assert "name=_DISPLAY_NAME" in source
 
 
+def test_hashed_assets_are_cached_for_a_year_and_shipped_with_the_shell():
+    """The shell names content-hashed files; a stale cache must be impossible.
+
+    Without a long immutable cache every visit pays for the JS/CSS again, and
+    without the files in the tree the shell loads with no JavaScript at all.
+    """
+    import re
+
+    config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+    rules = []
+    for block in config.get("headers") or []:
+        if "static/assets" in str(block.get("source")):
+            rules += [header["value"] for header in block.get("headers") or [] if header["key"] == "Cache-Control"]
+    assert any("max-age=31536000" in value and "immutable" in value for value in rules), rules
+
+    shell = (ROOT / "dashboard_real.html").read_text(encoding="utf-8")
+    refs = sorted(set(re.findall(r'(?:src|href)="\./(static/assets/[^"]+\.(?:js|css))"', shell)))
+    assert any(ref.endswith(".js") for ref in refs)
+    assert any(ref.endswith(".css") for ref in refs)
+    for ref in refs:
+        assert (ROOT / ref).is_file(), ref
+
+
 def test_the_shell_is_a_static_file_and_only_the_api_hits_the_function():
     """The HTML used to be read inside the function, so every first paint paid
     the Python import (measured 7.9s TTFB, 2026-12-10) and the deferred index.

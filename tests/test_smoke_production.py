@@ -4,15 +4,19 @@ from __future__ import annotations
 
 import hashlib
 import sys
+import urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.smoke_production import (  # noqa: E402
+    MIN_SHELL_BYTES,
     SHELL_PATH,
+    check_assets,
     check_docs,
     check_shell,
     check_status,
+    shell_assets,
     shell_digest,
 )
 
@@ -30,8 +34,18 @@ GOOD_STATUS = {
     "repos_detail": [{"nodes": 3426, "edges": 3977, "files": 333, "status": "active"}],
 }
 
-# Stand-in for the built page: the probe only ever hashes the bytes it got.
-PAGE = b"x" * 383_870
+# Stand-in for the built shell: the probe reads the asset references out of it,
+# so the fixture must carry the same shape as the real `dashboard_real.html`.
+PAGE = (
+    b'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+    b'<meta name="description" content="' + b"x" * 160 + b'">'
+    b"<!--ASTRA_SNAPSHOT-->"
+    b'<link rel="stylesheet" crossorigin href="./static/assets/index-abc12345.css">'
+    b'</head><body><div id="root"></div>'
+    b'<script type="module" crossorigin src="./static/assets/index-abc12345.js"></script>'
+    b"</body></html>"
+)
+assert len(PAGE) >= MIN_SHELL_BYTES
 
 
 def test_a_good_deploy_passes():
@@ -48,14 +62,20 @@ def test_a_shell_without_its_headers_fails():
 
 
 def test_a_placeholder_page_fails_even_though_it_is_a_200():
-    """The old deploy returned 200 with an empty document; size is the guard."""
-    assert check_shell(200, b"y" * 900, GOOD_HEADERS) == ["shell is 900 bytes, which is not the built page"]
+    """A 200 with an empty or placeholder document must not pass the deploy."""
+    assert check_shell(200, b"y" * 900, GOOD_HEADERS) == ["shell is 900 bytes, which is not the built dashboard shell"]
+
+
+def test_a_shell_without_its_hashed_assets_fails():
+    shell = b"<!DOCTYPE html><html><head><!--" + b"x" * 300 + b'--></head><body><div id="root"></div></body></html>'
+
+    assert check_shell(200, shell, GOOD_HEADERS) == ["shell does not reference its hashed JavaScript and stylesheet"]
 
 
 def test_the_previous_release_page_fails_the_digest_check():
-    """A deploy can go green while the alias still answers the page from before
-    it, and both documents are the same size: only the hash tells them apart."""
-    stale = b"y" * 383_870
+    """A deploy can go green while the alias still answers the old shell."""
+    stale = PAGE.replace(b"abc12345", b"def67890")
+    assert len(stale) == len(PAGE)
 
     problems = check_shell(200, stale, GOOD_HEADERS, hashlib.sha256(PAGE).hexdigest())
 
@@ -76,6 +96,74 @@ def test_the_committed_page_passes_its_own_digest():
 
     assert digest is not None, f"{SHELL_PATH} should exist in the repository"
     assert check_shell(200, SHELL_PATH.read_bytes(), GOOD_HEADERS, digest) == []
+
+
+def _asset_opener(served: dict[str, bytes], missing: set[str] | None = None):
+    missing = missing or set()
+
+    class _Response:
+        def __init__(self, data: bytes):
+            self.status = 200
+            self._data = data
+
+        def read(self) -> bytes:
+            return self._data
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    class _Opener:
+        def open(self, url: str, timeout: float | None = None):
+            path = url.split("/", 3)[3]
+            if path in missing:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+            return _Response(served[path])
+
+    return _Opener()
+
+
+def test_assets_are_fetched_and_compared_with_the_committed_files(tmp_path: Path):
+    refs = shell_assets(PAGE)
+    assert len(refs) == 2
+    served: dict[str, bytes] = {}
+    for index, ref in enumerate(refs):
+        body = (f"/* astra asset {index} */" * 30).encode()
+        served[ref] = body
+        local = tmp_path / ref
+        local.parent.mkdir(parents=True, exist_ok=True)
+        local.write_bytes(body)
+
+    problems, notes = check_assets(_asset_opener(served), "https://example.test", PAGE, 10, tmp_path)
+
+    assert problems == []
+    assert notes and "match the committed files" in notes[0]
+
+
+def test_a_stale_asset_fails_even_when_the_shell_is_current(tmp_path: Path):
+    refs = shell_assets(PAGE)
+    served = dict.fromkeys(refs, b"new asset body " * 20)
+    for ref in refs:
+        local = tmp_path / ref
+        local.parent.mkdir(parents=True, exist_ok=True)
+        local.write_bytes(b"committed body " * 20)
+
+    problems, _notes = check_assets(_asset_opener(served), "https://example.test", PAGE, 10, tmp_path)
+
+    assert any("does not match the committed file" in problem for problem in problems), problems
+
+
+def test_a_missing_asset_fails(tmp_path: Path):
+    refs = shell_assets(PAGE)
+    served = dict.fromkeys(refs, b"body " * 40)
+
+    problems, _notes = check_assets(
+        _asset_opener(served, missing={refs[0]}), "https://example.test", PAGE, 10, tmp_path
+    )
+
+    assert any("answered 404" in problem for problem in problems), problems
 
 
 def test_a_graph_that_never_became_active_fails():

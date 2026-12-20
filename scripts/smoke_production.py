@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -25,9 +26,11 @@ DEFAULT_BASE = "https://sl-astracore-eight.vercel.app"
 PROXY = "http://127.0.0.1:10808"
 
 # The page this checkout commits. A deploy can answer 200 with the *previous*
-# release's page, and the size floor below cannot tell the two apart: both are
-# the same ~380 KB document.
+# release's shell; the digest below tells them apart, the asset hashes prove the
+# JS and CSS the shell names are the same ones this commit built.
 SHELL_PATH = Path(__file__).resolve().parents[1] / "dashboard_real.html"
+ASSET_REF = re.compile(r'(?:src|href)="(?:\./)?(static/[^"]+\.(?:js|css))"')
+MIN_SHELL_BYTES = 300
 
 # The edge config sets all of these on every response (vercel.json). If one
 # disappears the page is still served, which is exactly why nobody notices.
@@ -55,14 +58,23 @@ def shell_digest(path: Path = SHELL_PATH) -> str | None:
         return None
 
 
+def shell_assets(body: bytes) -> list[str]:
+    """The local JS/CSS asset paths a shell document names, in stable order."""
+    return sorted(set(ASSET_REF.findall(body.decode("utf-8", "replace"))))
+
+
 def check_shell(status: int, body: bytes, headers: dict[str, str], expected_digest: str | None = None) -> list[str]:
     """Problems with the static shell response. Empty means good."""
     problems = []
     if status != 200:
         problems.append(f"shell answered {status}")
-    size = len(body)
-    if size < 100_000:
-        problems.append(f"shell is {size} bytes, which is not the built page")
+    text = body.decode("utf-8", "replace")
+    if len(body) < MIN_SHELL_BYTES or 'id="root"' not in text or not text.lstrip().lower().startswith("<!doctype html"):
+        problems.append(f"shell is {len(body)} bytes, which is not the built dashboard shell")
+    else:
+        refs = shell_assets(body)
+        if not any(ref.endswith(".js") for ref in refs) or not any(ref.endswith(".css") for ref in refs):
+            problems.append("shell does not reference its hashed JavaScript and stylesheet")
     for name in REQUIRED_HEADERS:
         if not headers.get(name):
             problems.append(f"shell is missing {name}")
@@ -113,6 +125,57 @@ def check_status(payload: dict) -> list[str]:
     return problems
 
 
+def check_assets(
+    opener: urllib.request.OpenerDirector,
+    base: str,
+    body: bytes,
+    timeout: float,
+    root: Path | None = None,
+) -> tuple[list[str], list[str]]:
+    """Fetch every asset the served shell names and compare it to this commit.
+
+    A shell that points at a hashed file which 404s is an unstyled page with no
+    JavaScript, and an old deploy answers the same shell HTML while serving old
+    assets. The shell digest already catches the second case on its own, but the
+    assets are what the browser actually executes; check them directly.
+    """
+    problems: list[str] = []
+    notes: list[str] = []
+    refs = shell_assets(body)
+    if not refs:
+        return problems, notes
+    local_root = root if root is not None else SHELL_PATH.parent
+    compared = 0
+    for ref in refs:
+        url = base.rstrip("/") + "/" + ref
+        try:
+            with opener.open(url, timeout=timeout) as response:
+                status = response.status
+                data = response.read()
+        except urllib.error.HTTPError as error:
+            problems.append(f"asset {ref} answered {error.code}")
+            continue
+        except Exception as error:  # noqa: BLE001 - a failed probe is data, not a crash
+            problems.append(f"asset {ref} failed: {type(error).__name__}")
+            continue
+        if status != 200:
+            problems.append(f"asset {ref} answered {status}")
+            continue
+        if len(data) < 100:
+            problems.append(f"asset {ref} is {len(data)} bytes, too small to be the built file")
+            continue
+        local = local_root / ref
+        if local.is_file():
+            compared += 1
+            if hashlib.sha256(data).hexdigest() != hashlib.sha256(local.read_bytes()).hexdigest():
+                problems.append(f"asset {ref} does not match the committed file: the deploy is stale")
+    if compared:
+        notes.append(f"{len(refs)} shell asset(s) served; {compared} match the committed files")
+    else:
+        notes.append(f"{len(refs)} shell asset(s) served; no local copy to compare")
+    return problems, notes
+
+
 def _shell_path_note(headers: dict[str, str]) -> str:
     """Which of the two delivery paths answered.
 
@@ -141,6 +204,9 @@ def probe(
         body = response.read()
         problems += check_shell(response.status, body, headers, expected_digest)
         notes.append(_shell_path_note(headers))
+        asset_problems, asset_notes = check_assets(opener, base, body, timeout)
+        problems += asset_problems
+        notes += asset_notes
 
     with opener.open(base + "/api/status", timeout=timeout) as response:
         problems += check_status(json.loads(response.read().decode("utf-8")))
