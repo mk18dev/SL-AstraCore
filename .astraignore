@@ -3,6 +3,10 @@
 node_modules/
 dist/
 build/
+# The compiled dashboard bundle lives under static/assets and duplicates the
+# source under web/src; the previous single-file page was HTML and never
+# indexed. Indexing the minified bundle added ~800 synthetic graph nodes.
+static/assets/
 __pycache__/
 *.pyc
 .venv/
