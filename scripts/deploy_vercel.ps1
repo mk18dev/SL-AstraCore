@@ -18,6 +18,7 @@
 param(
     [string]$Stage = (Join-Path $env:TEMP "astra-vercel-stage"),
     [string]$Python = ".venv\Scripts\python.exe",
+    [string]$Project = "sl-astracore",
     [switch]$StageOnly
 )
 
@@ -35,7 +36,16 @@ try {
         Write-Output "stage ready: $Stage"
         return
     }
-    vercel deploy --prod $Stage
+
+    # Pin the deployment to the real project. Passing a directory makes the CLI
+    # look for .vercel inside the stage; with none there it used to derive a new
+    # project from the folder name (astra-vercel-stage) and leave the production
+    # alias untouched. The explicit -p flag targets the project the smoke probe
+    # checks, and the stale link is removed so a bare `vercel` in the stage
+    # cannot recreate the same mistake.
+    $stageLink = Join-Path $Stage ".vercel"
+    if (Test-Path $stageLink) { Remove-Item -Recurse -Force $stageLink }
+    vercel deploy --prod -p $Project $Stage
     if ($LASTEXITCODE -ne 0) { throw "vercel deploy failed" }
 
     # A READY build is not a working release: verify the alias the user opens.
