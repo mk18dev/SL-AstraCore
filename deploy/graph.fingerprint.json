@@ -647,7 +647,7 @@
   ],
   [
    "scripts/deploy_vercel.ps1",
-   1764
+   2371
   ],
   [
    "scripts/enable_branch_protection.ps1",
@@ -1424,6 +1424,6 @@
  ],
  "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\astra-vercel-stage",
  "schema": 1,
- "sha256": "25c8120a8ec235ffd5096f9841a572e50fe07c80675af0b6487b8e69b4e4de28",
+ "sha256": "32743699d1a320d21eb5d33f136f46d443ceb250332e48c4b4b7626b382255fd",
  "tool": "2.1.4"
 }
