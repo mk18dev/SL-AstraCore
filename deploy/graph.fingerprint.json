@@ -7,7 +7,7 @@
   ],
   [
    "CHANGELOG.md",
-   57467
+   59457
   ],
   [
    "CODE_OF_CONDUCT.md",
@@ -27,7 +27,7 @@
   ],
   [
    "IMPLEMENTATION_STATUS.md",
-   18845
+   18813
   ],
   [
    "ISSUES.md",
@@ -39,7 +39,7 @@
   ],
   [
    "README.md",
-   23182
+   23861
   ],
   [
    "SECURITY.md",
@@ -563,7 +563,7 @@
   ],
   [
    "dashboard_real.html",
-   384015
+   947
   ],
   [
    "docker-compose.yml",
@@ -575,7 +575,7 @@
   ],
   [
    "docs/HOSTING.md",
-   8670
+   9290
   ],
   [
    "docs/PUBLISHING.md",
@@ -583,7 +583,7 @@
   ],
   [
    "docs/UI_AUDIT.md",
-   11051
+   11200
   ],
   [
    "docs/adr/ADR-001-domain-first-architecture.md",
@@ -671,7 +671,7 @@
   ],
   [
    "scripts/smoke_production.py",
-   7445
+   10433
   ],
   [
    "static/icons/icon-128.png",
@@ -755,7 +755,7 @@
   ],
   [
    "tests/test_bundle_budget.py",
-   2025
+   3365
   ],
   [
    "tests/test_cli.py",
@@ -831,7 +831,7 @@
   ],
   [
    "tests/test_dashboard_reachability.py",
-   7271
+   7932
   ],
   [
    "tests/test_dashboard_routes_agent.py",
@@ -859,11 +859,11 @@
   ],
   [
    "tests/test_dashboard_shell_delivery.py",
-   4282
+   5020
   ],
   [
    "tests/test_deploy_entry.py",
-   7620
+   8698
   ],
   [
    "tests/test_enrichment.py",
@@ -923,7 +923,7 @@
   ],
   [
    "tests/test_import_resolver_relative.py",
-   6603
+   7113
   ],
   [
    "tests/test_incremental_accuracy.py",
@@ -1119,11 +1119,11 @@
   ],
   [
    "tests/test_smoke_production.py",
-   3878
+   6929
   ],
   [
    "tests/test_snapshot_export.py",
-   8112
+   7945
   ],
   [
    "tests/test_snapshot_transport.py",
@@ -1159,7 +1159,7 @@
   ],
   [
    "tests/test_ui_browser.py",
-   63043
+   64098
   ],
   [
    "tests/test_universal_parser.py",
@@ -1179,11 +1179,11 @@
   ],
   [
    "web/README.md",
-   2654
+   2930
   ],
   [
    "web/build.mjs",
-   1841
+   3097
   ],
   [
    "web/eslint.config.js",
@@ -1195,7 +1195,7 @@
   ],
   [
    "web/package.json",
-   1407
+   1367
   ],
   [
    "web/src/App.jsx",
@@ -1251,11 +1251,11 @@
   ],
   [
    "web/src/api.js",
-   4223
+   4987
   ],
   [
    "web/src/api.test.js",
-   8411
+   10490
   ],
   [
    "web/src/app.test.jsx",
@@ -1415,15 +1415,15 @@
   ],
   [
    "web/vite.config.js",
-   353
+   659
   ],
   [
    "web/vitest.config.js",
    1721
   ]
  ],
- "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\opencode\\astra-stage-f849e51",
+ "root": "C:\\Users\\Notebook\\AppData\\Local\\Temp\\astra-vercel-stage",
  "schema": 1,
- "sha256": "a742da06f09ed2a221cd6f764e2a13d7688e2d420baa6557fb116b9b6d53b2fd",
+ "sha256": "25c8120a8ec235ffd5096f9841a572e50fe07c80675af0b6487b8e69b4e4de28",
  "tool": "2.1.4"
 }
