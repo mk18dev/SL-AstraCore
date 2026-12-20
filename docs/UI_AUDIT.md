@@ -3,8 +3,8 @@
 Scope: `dashboard_real.html` and the endpoints it calls. The review is based on
 the rendered page at 1440×900, 1024×768, 768×1024 and 390×844, in
 both themes, with a real indexed repository (269 files, 2,751 nodes / 3,155
-edges at the time of this review; the same tree now indexes 351 files, 3,649
-nodes / 4,233 edges, and this document was not re-shot against it), plus a
+edges at the time of this review; the same tree now indexes 355 files, 3,699
+nodes / 4,292 edges, and this document was not re-shot against it), plus a
 source audit of every state and handler. The automated suite runs
 the same render matrix on Chromium, Firefox and WebKit.
 

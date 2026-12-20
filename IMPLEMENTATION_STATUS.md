@@ -1,7 +1,8 @@
 # SL-AstraCore — implementation status
 
-Last local verification: 2026-12-03
-(green CI for the code: run 46974725898 on commit `72f49f1`)
+Last local verification: 2026-12-20
+(CI runs the same gates on every push to main; the alias is probed after a green
+run by the Uptime workflow)
 
 This file replaces the October 1 status snapshot. Historical performance
 numbers from that snapshot are not treated as current measurements.
@@ -26,35 +27,28 @@ in this table after the suite had doubled.
 
 | Gate | Verified result |
 |---|---|
-| Tests (local, Windows, non-UI) | 1,370 passed, 6 skipped in 174s (one run, 15 Dec 2026) |
-| Tests (local, real browser) | 24 passed - 8 Playwright tests on each of Chromium, Firefox and WebKit against a live uvicorn |
-| Ruff | Passed - all checks passed |
+| Tests (local, Windows, non-UI) | 1,375 passed, 6 skipped in 195s (one run, 20 Dec 2026) |
+| Tests (local, real browser) | 12 passed on Chromium in 461s (20 Dec 2026); CI runs the same 12 on Chromium, Firefox and WebKit |
+| Ruff and formatting | Passed - all checks passed, all files formatted |
 | mypy | Passed - no issues in 123 source files |
-| Coverage for astra/ | 97.7% statements (8,100 / 8,219), 94.7% arcs (2,091 / 2,208) when the suite is run through `coverage.py` |
+| Coverage for astra/ | 97.7% statements (8,099 / 8,217), 94.7% arcs (2,091 / 2,208) when the suite is run through `coverage.py` |
 | Coverage gate | 96% statements / 92% arcs |
-| Front-end (vitest, `web/`) | 96.3% statements (2,682 / 2,784), 86.5% branches (1,640 / 1,895) |
-| Graph on this tree | 3,649 nodes, 4,233 edges from 351 files - the counts the deployed snapshot reports |
+| Front-end (vitest, `web/`) | 393 tests in 24 files; 96.34% statements (2,691 / 2,793), 86.61% branches (1,650 / 1,905), 97.55% functions, 98.45% lines |
+| Graph on this tree | 3,699 nodes, 4,292 edges from 355 files - the counts the deployed snapshot reports |
 | Graph ground truth | 10 language corpora; symbols, lines, recorded imports, resolved `IMPORTS` edges and `BELONGS_TO` compared for equality |
 | Retrieval quality | MRR 0.94, top-1 0.89 on the gold-set corpus; gated at 0.80 / 0.70 |
-| Browser UI | 10 tests on each of Chromium, Firefox and WebKit (30 runs): live data, panel layout, shortcuts/tree filters, streamed AI review, model-settings round trip with the reported key backend, protocol switching, a 4-width x 2-theme render matrix, and a vendored axe-core audit with zero violations in six states |
+| Browser UI | 12 tests on each of Chromium, Firefox and WebKit (36 CI runs): live data, panel layout, shortcuts/tree filters, streamed AI review, model-settings round trip, protocol switching, a 4-width x 2-theme render matrix, the exported static snapshot, the splash screen, keyboard/focus/heading/reflow, and a vendored axe-core audit with zero violations |
+| Performance and delivery | Shell is 947 bytes; JS 330.7 KB (102.2 KB gzip) and CSS 52.8 KB (14.2 KB gzip) are content-hashed under `static/assets/` and cached immutable for one year on the edge |
 | Performance KPIs | Last local run with `STRICT_KPI=1`: batch 100 writes 0.057s, 100 single upserts 1.08s, 50-file context 0.126s cold / 0.06s warm, 10-file pipeline 0.256s. Not re-measured on this commit |
 | Docker build and smoke | Passed in CI |
 | CodeQL and dependency audit | Passed in CI |
-| CI required gate | **Red on this commit, and the reason is not a test** - see below |
-
-The latest CI run on `main` ([#49299179377](https://github.com/mk18dev/SL-AstraCore/actions/runs/49299179377),
-commit `ff23917`) reported 20 jobs: 17 succeeded (eight of the nine test matrix
-cells, the browser UI matrix, the front-end job, CodeQL, the dependency audit,
-the Docker smoke, the KPI benchmarks and the deployed-alias probe), one was
-skipped, and one matrix cell - `test (macos-latest, Python 3.11)` - was
-**cancelled after 15 minutes queued with no runner assigned**, so it never ran a
-step. The aggregate gate then failed on that cell, which is the correct answer
-for a leg that did not execute; the fix is to re-run the job, not to exempt it.
+| CI required gate | Runs on every push to main: 9 test cells, security audit, Docker smoke, CodeQL, performance KPIs, 3-engine browser UI, front-end, and the aggregate gate; the Uptime workflow probes the alias after a green run |
 
 The dashboard is exercised automatically: `tests/test_ui_browser.py` starts
-uvicorn, drives a real browser engine (the same eight tests run on Chromium,
-Firefox and WebKit), and fails if the star chart paints nothing, if the runtime
-panel stops matching `/api/status`, or if the page logs an error.
+uvicorn, drives a real browser engine (12 tests on each of Chromium, Firefox
+and WebKit), and fails if the star chart paints nothing, if the runtime panel
+stops matching `/api/status`, if the exported snapshot loses its explorer, or
+if the page logs an error.
 
 Coverage is measured with the `coverage` package in branch mode. The
 standard-library line tracer remains as a fallback when the package is absent,
@@ -100,7 +94,7 @@ the three-engine browser matrix.
 | One DOM adapter | `web/src/dom.js`; `controllers.js` contains no `document` or `window` reference | `test_imperative_dom_access_lives_in_one_adapter` fails if one returns |
 | Error boundary | `ErrorBoundary.jsx` renders a readable fallback and logs the fault | 3 unit tests render a throwing child and assert the fallback |
 | Reduced motion, measured | Browser test reads computed `animation-name`/`transition-duration` with and without `reduced_motion="reduce"` | `test_ui_browser.py` on Chromium, Firefox and WebKit |
-| Bundle budget | `tests/test_bundle_budget.py`: 420 KB raw / 130 KB gzip ceiling, single-file audit | 355,808 bytes raw / 104.75 KB gzip |
+| Bundle budget | `tests/test_bundle_budget.py`: 420 KB raw / 130 KB gzip ceiling over the shell plus its hashed assets | 947-byte shell + 330.7 KB JS + 52.8 KB CSS; 117 KB gzip for the whole first load |
 | Version single source | `web/package.json` must equal `astra.__version__` | `test_hardening.py` |
 | Supply chain | job runs `npm audit --audit-level=high`; Dependabot covers npm | 0 vulnerabilities on the locked tree |
 

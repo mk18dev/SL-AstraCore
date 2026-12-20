@@ -92,6 +92,11 @@ function host the path does not exist and the route answers 400.
 `main`, and on a `*/15` schedule that GitHub actually fires far less often, and
 fails the job - so GitHub mails the owner - when any of these breaks:
 
+The reader-facing status page is `/status` (`status.html`, a static file outside
+the Python function). It runs the same shell, API and anonymous-write checks
+from the reader's browser, so an outage report is never behind the function
+that is down.
+
 | Probe | Passes when | Budget |
 |---|---|---|
 | `GET /` | 200, `<!DOCTYPE html`, `id="root"`, `ETag` present, CSP has `frame-ancestors` | 3 s TTFB |
@@ -162,9 +167,9 @@ the shell, not off the API. The same scan takes 41s on the Windows dev box for
 `.astraignore` has to be inside the bundle. It is the only thing that keeps the
 function from indexing its own dependency directory: with the file excluded from
 the upload, the live graph reported 18,096 nodes over 1,104 files — `_vendor/`
-holding duckdb, click and anyio. With the file shipped, the same host reported
-3,473 nodes over 4,032 edges and 341 files (measured 2026-12-13), which is the
-committed snapshot itself.
+holding duckdb, click and anyio. The pipeline holds 3,699 nodes over 4,292 edges and 355 files on this tree
+(measured 2026-12-20; 355 files match the commit after the build bundle is
+ignored), which is the committed snapshot itself.
 
 ## Railway, Render, Fly.io
 

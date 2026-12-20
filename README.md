@@ -284,27 +284,27 @@ RepositoryScanner → ParserRegistry → ImportResolver → DuckDB/SQLite
 | `astra/runtime` | orchestrator, event bus, replayable execution journal |
 | `astra/patch` | semantic diff and risk scoring for a proposed edit |
 | `astra/agent` | the loop: pack → model → reviewed edit → explicit apply |
-| `web/src` | React 19 dashboard source; `web/build.mjs` compiles it into `dashboard_real.html` |
+| `web/src` | React 19 dashboard source; `web/build.mjs` compiles it into `dashboard_real.html` plus `static/assets/` |
 
 ## Quality
 
 ```bash
 python -m pytest tests/ -q
-python -m mypy astra/ dashboard_app.py          # Success: no issues in 120 files
+python -m mypy astra/ dashboard_app.py          # Success: no issues found in 123 source files
 python -m ruff check astra/ tests/ dashboard_app.py   # All checks passed
 python coverage.py                              # branch coverage + gate
 ```
 
-The codebase is type-clean under mypy (120 source files) and lint-clean under
+The codebase is type-clean under mypy (123 source files) and lint-clean under
 the project Ruff ruleset, which also fails a pull request when a function
 climbs above a cyclomatic complexity of 20 (the worst is 17 today). The
 dashboard has its own checks under `web/`: ESLint including `jsx-a11y`,
-Stylelint, Prettier, `tsc --checkJs` over the pure modules, 372 Vitest tests in
-22 files at **96.06% statements / 85.95% branches / 97.47% functions / 98.42%
+Stylelint, Prettier, `tsc --checkJs` over the pure modules, 393 Vitest tests in
+24 files at **96.34% statements / 86.61% branches / 97.55% functions / 98.45%
 lines**, and an axe-core accessibility suite over the shipped surfaces with a
 negative control, so a clean run means something. The required workflow gate
 includes a job that re-runs all of it, rebuilds the page and fails on any diff
-against the committed `dashboard_real.html`.
+against the committed `dashboard_real.html` or `static/assets/`.
 
 The 2.0.0 hardening run
 [47416600500](https://github.com/mk18dev/SL-AstraCore/actions/runs/47416600500)
@@ -315,16 +315,17 @@ could: `opentelemetry-api` 1.46.0 deprecates the module FastAPI 0.165.0 calls,
 so a fresh install answered 500 on every route until the version was pinned in
 `requirements.txt`.
 
-Measured on the current tree: **1,036 passing tests** (6 skipped on Windows;
-1,025 of them run without a browser) at **94.3% statement coverage** (7,456 / 7,802)
-and **89.6% branch coverage** (1,877 / 2,094) over the `astra/` package.
+Measured on the current tree: **1,375 passing tests** in the non-browser suite
+(6 skipped on Windows) at **97.7% statement coverage** (8,099 / 8,217) and
+**94.7% branch coverage** (2,091 / 2,208) over the `astra/` package; 12 browser
+tests on each of the three engines run in their own job.
 
 The required workflow gate includes tests on Python 3.11, 3.12 and 3.13 across
 Linux, macOS and Windows, lint, type checking, wheel build/install smoke tests,
 real-browser dashboard tests on Chromium, Firefox and WebKit, the front-end
 checks above, Docker smoke tests, CodeQL, and dependency audit. Coverage is
-measured with `branch=True` on Python 3.12 (Linux) and gated at **94%
-statements / 88% branches**, a little below the measured numbers so an unrelated
+measured with `branch=True` on Python 3.12 (Linux) and gated at **96%
+statements / 92% branches**, a little below the measured numbers so an unrelated
 refactor does not fail CI for noise.
 
 The benchmark suite (`tests/test_benchmarks_kpi.py`) runs in its own CI job
@@ -350,18 +351,20 @@ fabricated edge fails as loudly as a missing one, and a test asserts that no
 `IMPORTS` edge points at a file the corpus does not contain.
 
 The dashboard is exercised in a real browser, not only through `TestClient`:
-`tests/test_ui_browser.py` starts uvicorn and drives a real engine — Chromium,
+`tests/test_ui_browser.py` runs 12 tests and drives a real engine - Chromium,
 Firefox and WebKit, one CI `ui` matrix leg each.
-Against this repository it indexed 313 files into 3,077 nodes (3,585 edges)
-and drew the star chart, read the parser registry from `/api/status` (11
-languages, 22 extensions) and returned a context pack against an 8,000-token budget with
-no console errors. Its assertions also cover every dock panel:
-exactly one is visible and unclipped, the page does not scroll sideways at
-1440, 1280 or 390px, no rendered text is below 11px, and the theme choice
+Against this repository it indexes the tree into its graph and draws the star
+chart, reads the parser registry from `/api/status` (11 languages, 22
+extensions) and returns a context pack against an 8,000-token budget with no
+console errors. Its assertions also cover the splash screen, the keyboard walk,
+landmarks, focus ring, 320px reflow and 200% text. They also cover every dock
+panel: exactly one is visible and unclipped, the page does not scroll sideways
+at several widths, no rendered text is below 11px, and the theme choice
 survives a reload; screenshots are written to `ui-artifacts/`. The suite also
 injects a vendored axe-core 4.10.2 and fails on any violation across both
-themes, both dialogs, the command palette and a phone-width viewport — currently
-zero violations.
+themes, both dialogs, the command palette, a phone-width viewport and the
+splash - currently zero violations. The exported static snapshot and the
+keyboard/focus/reflow path are covered by the last two tests.
 `tests/test_graph_sample.py` pins the chart sample itself: every edge references
 two sampled nodes, the neighbourhood grows from the hub, a graph smaller than
 the limit is returned whole, the result is stable between calls, and a graph
