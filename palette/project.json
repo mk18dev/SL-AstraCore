@@ -1,0 +1,25 @@
+{
+  "name": "SL-AstraCore",
+  "wordmark": {
+    "lead": "SL",
+    "accent": "AstraCore"
+  },
+  "emblem": {
+    "mode": "monogram"
+  },
+  "voice": {
+    "subtitle_fa": "رصدخانهٔ مخزن",
+    "tagline_fa": "هر فایل یک ستاره",
+    "motto_fa": "نقشهٔ کد، نه حدس",
+    "definition_en": "A repository observatory: it indexes a codebase into a knowledge graph and answers questions with ranked, token-budgeted context packs for AI coding agents.",
+    "banner_en": "Repository observatory · star-chart dashboard",
+    "definition_fa": "رصدخانهٔ مخزن: کدبیس را به گراف دانش تبدیل می‌کند و به پرسش‌ها بستهٔ زمینهٔ بودجه‌بندی‌شده می‌دهد.",
+    "maker": {
+      "lead": "Cooked Up By",
+      "name": "MK18.Dev"
+    }
+  },
+  "home": "https://github.com/mk18dev/SL-AstraCore",
+  "live": "https://sl-astracore-eight.vercel.app",
+  "live_label": "Live"
+}

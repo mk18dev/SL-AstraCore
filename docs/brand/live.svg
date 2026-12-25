@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="124" viewBox="0 0 560 124" role="img" aria-labelledby="title desc">
+  <title id="title">Live: sl-astracore-eight.vercel.app</title>
+  <desc id="desc">https://sl-astracore-eight.vercel.app</desc>
+  <path d="M 32 4 H 528 Q 556 4 556 32 V 76 Q 556 104 528 104 H 68 L 38 122 L 46 104 H 32 Q 4 104 4 76 V 32 Q 4 4 32 4 Z" fill="#F2F0FF" stroke="#DCD6FF" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="34" cy="34" r="5" fill="#5A49D6"/>
+  <text x="50" y="39" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" letter-spacing="2.6" fill="#5A49D6">LIVE</text>
+  <text x="34" y="70" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="600" fill="#211C3A">sl-astracore-eight.vercel.app</text>
+  <text x="34" y="92" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#6E678A">checked by hand · v2.1.4</text>
+  <text x="522" y="70" text-anchor="end" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" fill="#5A49D6">✓✓</text>
+</svg>

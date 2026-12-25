@@ -49,6 +49,9 @@ jobs:
           code="${PIPESTATUS[0]}"
           echo "pytest exit code: $code"
           exit "$code"
+      - name: README contract
+        run: python palette/contract.py --root .
+
       - name: Lint
         run: python -m ruff check astra/ tests/ dashboard_app.py coverage.py
       - name: Formatting

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" role="img" aria-labelledby="t">
+  <title id="t">Replace this picture with the project's own</title>
+  <rect width="880" height="420" rx="18" fill="#02080A"/>
+  <rect x="1" y="1" width="878" height="418" rx="18" fill="none" stroke="#23D4D4" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="12 10"/>
+  <text x="440" y="196" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="34" font-weight="700" fill="#F7F7F7">YOUR PICTURE HERE</text>
+  <text x="440" y="236" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" fill="#8C9B9F">docs/brand/about.svg is a placeholder — pass --about to put the project's own image in</text>
+</svg>
