@@ -1,0 +1,122 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py",
+ "name": "backend.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py",
+  "language": "python",
+  "line_count": 73,
+  "byte_size": 2629,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "typing",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "astra.storage.duckdb_backend",
+    "kind": "import",
+    "line": 65,
+    "level": 0
+   },
+   {
+    "target_module": "astra.storage.sqlite_backend",
+    "kind": "import",
+    "line": 69,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\duckdb_backend.py",
+   "name": "duckdb_backend.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sqlite_backend.py",
+   "name": "sqlite_backend.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:StorageBackend:7",
+   "name": "StorageBackend"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:_TransactionCtx:46",
+   "name": "_TransactionCtx"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:StorageProvider:56",
+   "name": "StorageProvider"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:connect:10",
+   "name": "connect"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:close:11",
+   "name": "close"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:add_node:14",
+   "name": "add_node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:get_node:15",
+   "name": "get_node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:delete_node:16",
+   "name": "delete_node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:get_all_nodes:17",
+   "name": "get_all_nodes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:add_edge:20",
+   "name": "add_edge"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:get_edges:21",
+   "name": "get_edges"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:delete_edge:24",
+   "name": "delete_edge"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:get_all_edges:25",
+   "name": "get_all_edges"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:get_nodes_by_type:28",
+   "name": "get_nodes_by_type"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py::symbol:get_nodes_by_source:29",
+   "name": "get_nodes_by_source"
+  }
+ ],
+ "dependency_count": 3,
+ "dependent_count": 45
+}

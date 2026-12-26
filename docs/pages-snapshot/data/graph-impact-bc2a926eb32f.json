@@ -1,0 +1,359 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:StrategyEngine:8",
+   "name": "StrategyEngine",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:get_strategy:9",
+   "name": "get_strategy",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_bug_fix_strategy:21",
+   "name": "_bug_fix_strategy",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_feature_strategy:35",
+   "name": "_feature_strategy",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_refactor_strategy:49",
+   "name": "_refactor_strategy",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_debug_trace_strategy:63",
+   "name": "_debug_trace_strategy",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_optimization_strategy:77",
+   "name": "_optimization_strategy",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_architecture_strategy:91",
+   "name": "_architecture_strategy",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_analysis_strategy:105",
+   "name": "_analysis_strategy",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "name": "context_engine.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "name": "test_core_contracts.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:ContextEngine:15",
+   "name": "ContextEngine",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:__init__:16",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:set_budget:36",
+   "name": "set_budget",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:counter_name:41",
+   "name": "counter_name",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:token_counter:46",
+   "name": "token_counter",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:carried_over_frequencies:50",
+   "name": "carried_over_frequencies",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:build_pack:54",
+   "name": "build_pack",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:_enforce_token_budget:106",
+   "name": "_enforce_token_budget",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:_estimate_tokens:145",
+   "name": "_estimate_tokens",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:_validate:156",
+   "name": "_validate",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\context_builder.py",
+   "name": "context_builder.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py",
+   "name": "test_context_optimization.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_language_detector_handles_case_unknown_and_supported_filter:18",
+   "name": "test_language_detector_handles_case_unknown_and_supported_filter",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_lifecycle_transitions_and_stats_are_isolated:31",
+   "name": "test_lifecycle_transitions_and_stats_are_isolated",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_strategy_engine_has_task_specific_strategies_and_fallback:54",
+   "name": "test_strategy_engine_has_task_specific_strategies_and_fallback",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_node_ir_mapping_and_safe_fallback:72",
+   "name": "test_graph_node_ir_mapping_and_safe_fallback",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_file_terms_split_identifiers_filter_stopwords_and_bound_reads:84",
+   "name": "test_file_terms_split_identifiers_filter_stopwords_and_bound_reads",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_v2_persistence_and_incremental_operations:102",
+   "name": "test_checkpoint_engine_v2_persistence_and_incremental_operations",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_reads_legacy_v1_and_normalizes_paths:147",
+   "name": "test_checkpoint_engine_reads_legacy_v1_and_normalizes_paths",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_without_path_is_a_noop:155",
+   "name": "test_checkpoint_engine_without_path_is_a_noop",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:_graph_fixture:164",
+   "name": "_graph_fixture",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_query_indexes_search_path_and_traversal:205",
+   "name": "test_graph_query_indexes_search_path_and_traversal",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_query_related_concepts_conflicts_patterns_and_stemming:219",
+   "name": "test_graph_query_related_concepts_conflicts_patterns_and_stemming",
+   "type": "FUNCTION"
+  }
+ ],
+ "affected_count": 35,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:StrategyEngine:8",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:get_strategy:9",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_bug_fix_strategy:21",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_feature_strategy:35",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_refactor_strategy:49",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_debug_trace_strategy:63",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_optimization_strategy:77",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_architecture_strategy:91",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_analysis_strategy:105",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:ContextEngine:15",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:__init__:16",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:set_budget:36",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:counter_name:41",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:token_counter:46",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:carried_over_frequencies:50",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:build_pack:54",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:_enforce_token_budget:106",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:_estimate_tokens:145",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py::symbol:_validate:156",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\context_builder.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_language_detector_handles_case_unknown_and_supported_filter:18",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_lifecycle_transitions_and_stats_are_isolated:31",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_strategy_engine_has_task_specific_strategies_and_fallback:54",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_node_ir_mapping_and_safe_fallback:72",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_file_terms_split_identifiers_filter_stopwords_and_bound_reads:84",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_v2_persistence_and_incremental_operations:102",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_reads_legacy_v1_and_normalizes_paths:147",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_checkpoint_engine_without_path_is_a_noop:155",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:_graph_fixture:164",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_query_indexes_search_path_and_traversal:205",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py::symbol:test_graph_query_related_concepts_conflicts_patterns_and_stemming:219",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "type": "BELONGS_TO"
+  }
+ ]
+}

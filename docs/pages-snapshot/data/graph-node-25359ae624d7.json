@@ -1,0 +1,228 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+ "name": "repository_scanner.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+  "language": "python",
+  "line_count": 292,
+  "byte_size": 11714,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "collections",
+    "kind": "import",
+    "line": 2,
+    "level": 0
+   },
+   {
+    "target_module": "concurrent.futures",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "astra.core.constants",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "astra.core.logger",
+    "kind": "import",
+    "line": 6,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.file_node",
+    "kind": "import",
+    "line": 7,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.repository",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "astra.scanner.binary_detector",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   },
+   {
+    "target_module": "astra.scanner.checkpoint_engine",
+    "kind": "import",
+    "line": 17,
+    "level": 0
+   },
+   {
+    "target_module": "astra.scanner.export_engine",
+    "kind": "import",
+    "line": 18,
+    "level": 0
+   },
+   {
+    "target_module": "astra.scanner.filesystem_walker",
+    "kind": "import",
+    "line": 19,
+    "level": 0
+   },
+   {
+    "target_module": "astra.scanner.hash_engine",
+    "kind": "import",
+    "line": 20,
+    "level": 0
+   },
+   {
+    "target_module": "astra.scanner.ignore_engine",
+    "kind": "import",
+    "line": 21,
+    "level": 0
+   },
+   {
+    "target_module": "astra.scanner.language_detector",
+    "kind": "import",
+    "line": 22,
+    "level": 0
+   },
+   {
+    "target_module": "astra.scanner.metadata_extractor",
+    "kind": "import",
+    "line": 23,
+    "level": 0
+   },
+   {
+    "target_module": "astra.scanner.statistics_engine",
+    "kind": "import",
+    "line": 24,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\constants.py",
+   "name": "constants.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\logger.py",
+   "name": "logger.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\file_node.py",
+   "name": "file_node.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py",
+   "name": "repository.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\binary_detector.py",
+   "name": "binary_detector.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\checkpoint_engine.py",
+   "name": "checkpoint_engine.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\export_engine.py",
+   "name": "export_engine.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\filesystem_walker.py",
+   "name": "filesystem_walker.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\hash_engine.py",
+   "name": "hash_engine.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\ignore_engine.py",
+   "name": "ignore_engine.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\language_detector.py",
+   "name": "language_detector.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py",
+   "name": "metadata_extractor.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\statistics_engine.py",
+   "name": "statistics_engine.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:RepositoryScanner:29",
+   "name": "RepositoryScanner"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:__init__:30",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:scan_iter:69",
+   "name": "scan_iter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:scan_repository:105",
+   "name": "scan_repository"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_record_scan_item:187",
+   "name": "_record_scan_item"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:scan:211",
+   "name": "scan"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:export_json:214",
+   "name": "export_json"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:export_jsonl:219",
+   "name": "export_jsonl"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_build_file_metadata:223",
+   "name": "_build_file_metadata"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_consume_pending:234",
+   "name": "_consume_pending"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_classify:241",
+   "name": "_classify"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_record_tree_dir:260",
+   "name": "_record_tree_dir"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_record_tree_file:265",
+   "name": "_record_tree_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_normalize_rel:283",
+   "name": "_normalize_rel"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py::symbol:_cfg:288",
+   "name": "_cfg"
+  }
+ ],
+ "dependency_count": 13,
+ "dependent_count": 17
+}

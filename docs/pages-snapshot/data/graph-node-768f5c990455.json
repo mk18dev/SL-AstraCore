@@ -1,0 +1,92 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+ "name": "test_ranking_uses_query.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+  "language": "python",
+  "line_count": 122,
+  "byte_size": 4815,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "logging",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.ranking",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_node",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 119,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "name": "ranking.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_node.py",
+   "name": "graph_node.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:_node:14",
+   "name": "_node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:_ranking:26",
+   "name": "_ranking"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:_edge:39",
+   "name": "_edge"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_degree_grows_logarithmically_not_linearly:43",
+   "name": "test_degree_grows_logarithmically_not_linearly"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_a_hub_file_cannot_beat_the_file_the_query_names:50",
+   "name": "test_a_hub_file_cannot_beat_the_file_the_query_names"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_test_files_are_demoted_below_what_they_test:60",
+   "name": "test_test_files_are_demoted_below_what_they_test"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_test_detection_covers_the_usual_spellings:70",
+   "name": "test_test_detection_covers_the_usual_spellings"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_a_file_outranks_a_symbol_that_shares_only_one_word:84",
+   "name": "test_a_file_outranks_a_symbol_that_shares_only_one_word"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py::symbol:test_analytic_labels_stay_demoted:109",
+   "name": "test_analytic_labels_stay_demoted"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 10
+}

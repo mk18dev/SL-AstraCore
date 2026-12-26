@@ -1,0 +1,113 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py",
+ "name": "health.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py",
+  "language": "python",
+  "line_count": 85,
+  "byte_size": 2670,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "dataclasses",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "typing",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "enum",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "time",
+    "kind": "import",
+    "line": 6,
+    "level": 0
+   },
+   {
+    "target_module": "psutil",
+    "kind": "import",
+    "line": 7,
+    "level": 0
+   },
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py::symbol:HealthStatus:11",
+   "name": "HealthStatus"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py::symbol:ComponentHealth:18",
+   "name": "ComponentHealth"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py::symbol:HealthDiagnostics:26",
+   "name": "HealthDiagnostics"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py::symbol:__init__:29",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py::symbol:register_check:33",
+   "name": "register_check"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py::symbol:run_checks:36",
+   "name": "run_checks"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py::symbol:overall_status:54",
+   "name": "overall_status"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py::symbol:system_metrics:62",
+   "name": "system_metrics"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py::symbol:export_health:73",
+   "name": "export_health"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\telemetry.py",
+   "name": "telemetry.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "name": "dashboard_app.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py",
+   "name": "test_telemetry.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 13
+}

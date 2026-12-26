@@ -1,0 +1,84 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py",
+ "name": "test_import_resolver.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py",
+  "language": "python",
+  "line_count": 162,
+  "byte_size": 4475,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "astra.resolver.import_resolver",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 2,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "name": "import_resolver.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py::symbol:_make_result:12",
+   "name": "_make_result"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py::symbol:test_safe_module_convention:32",
+   "name": "test_safe_module_convention"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py::symbol:test_resolve_local_module_import:38",
+   "name": "test_resolve_local_module_import"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py::symbol:test_resolve_absolute_module:61",
+   "name": "test_resolve_absolute_module"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py::symbol:test_unresolvable_import_produces_no_edge:83",
+   "name": "test_unresolvable_import_produces_no_edge"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py::symbol:test_idempotent_resolution:101",
+   "name": "test_idempotent_resolution"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py::symbol:test_duplicate_basenames_resolve_using_source_directory:122",
+   "name": "test_duplicate_basenames_resolve_using_source_directory"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py::symbol:test_ambiguous_bare_import_is_not_resolved_to_arbitrary_package:136",
+   "name": "test_ambiguous_bare_import_is_not_resolved_to_arbitrary_package"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py::symbol:test_package_import_resolves_to_its_init_file:150",
+   "name": "test_package_import_resolves_to_its_init_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+   "name": "test_import_resolver_edges.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 11
+}

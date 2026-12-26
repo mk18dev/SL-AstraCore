@@ -1,0 +1,91 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+ "name": "language_paths.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+  "language": "python",
+  "line_count": 201,
+  "byte_size": 7409,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "posixpath",
+    "kind": "import",
+    "line": 17,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_unique:28",
+   "name": "_unique"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_relative_to_source:33",
+   "name": "_relative_to_source"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_suffix_by_directory:37",
+   "name": "_suffix_by_directory"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_suffix_by_path:64",
+   "name": "_suffix_by_path"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_go:80",
+   "name": "_resolve_go"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_rust:84",
+   "name": "_resolve_rust"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_java:109",
+   "name": "_resolve_java"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_csharp:117",
+   "name": "_resolve_csharp"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_c_family:131",
+   "name": "_resolve_c_family"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_ruby:151",
+   "name": "_resolve_ruby"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_php:162",
+   "name": "_resolve_php"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:resolve_language_import:170",
+   "name": "resolve_language_import"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "name": "import_resolver.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "name": "test_language_import_resolution.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 15
+}

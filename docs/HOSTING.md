@@ -9,31 +9,44 @@ Live snapshot: <https://mk18dev.github.io/SL-AstraCore/>
 
 ## GitHub Pages (used here)
 
-Pages serves the repository's `gh-pages` branch (`build_type: legacy`, path
-`/`). The branch holds generated output only; it is rebuilt, not edited.
+Pages deploys the repository's generated snapshot through GitHub Actions
+(`build_type: workflow`), not from a branch. The snapshot is committed under
+`docs/pages-snapshot/` on `main`; `.github/workflows/pages.yml` uploads that
+directory as the Pages artifact and deploys it on every push to `main` that
+touches the snapshot or the workflow, and on manual `workflow_dispatch`. The
+folder holds generated output only; it is rebuilt, not edited.
 
 ```bash
 astra serve --port 8765                  # copy the printed token
 python -m astra.snapshot --token <token> --out /tmp/pages-snap
 ```
 
-Then publish the directory:
+Then replace the snapshot directory on `main` and push:
 
 ```bash
-cd /tmp/pages-snap
-printf '' > .nojekyll                    # keep files starting with _ (none today)
-git init -b gh-pages
-git add -A
-git commit -m "docs: publish the dashboard snapshot"
-git push --force <repo> gh-pages
+rm -rf docs/pages-snapshot
+cp -R /tmp/pages-snap docs/pages-snapshot
+printf '' > docs/pages-snapshot/.nojekyll   # keep files starting with _ (none today)
+git add -A docs/pages-snapshot
+git commit -m "docs: refresh the Pages snapshot"
+git push origin main
 ```
 
-The repository's Pages source is already set to `gh-pages:/`, so a push is the
-whole deploy. Verify with:
+The push runs `.github/workflows/pages.yml`: `actions/configure-pages`, then
+`actions/upload-pages-artifact` with `path: docs/pages-snapshot` (hidden files
+included, so `.nojekyll` ships too), then `actions/deploy-pages` in the
+`github-pages` environment. The workflow needs `contents: read`, `pages: write`
+and `id-token: write`; the repository's Pages source must be **GitHub Actions**
+and the `github-pages` environment must allow deployments from `main`. Verify
+with:
 
 ```bash
 curl -s https://mk18dev.github.io/SL-AstraCore/ | grep -c ASTRA_SNAPSHOT
 ```
+
+Rollback: re-run the Pages workflow on an earlier commit, or restore the previous
+`docs/pages-snapshot/` on `main`. Before the migration from branch-based Pages,
+the old `gh-pages` branch was archived as tag `archive/gh-pages-70ab8bfdf8`.
 
 ## Vercel
 

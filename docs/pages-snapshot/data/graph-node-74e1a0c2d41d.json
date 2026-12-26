@@ -1,0 +1,104 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\journal.py",
+ "name": "journal.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\journal.py",
+  "language": "python",
+  "line_count": 100,
+  "byte_size": 3607,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "tempfile",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "datetime",
+    "kind": "import",
+    "line": 6,
+    "level": 0
+   },
+   {
+    "target_module": "typing",
+    "kind": "import",
+    "line": 7,
+    "level": 0
+   },
+   {
+    "target_module": "astra.core.logger",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "contextlib",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\logger.py",
+   "name": "logger.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\journal.py::symbol:ExecutionJournal:15",
+   "name": "ExecutionJournal"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\journal.py::symbol:__init__:23",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\journal.py::symbol:log_event:28",
+   "name": "log_event"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\journal.py::symbol:read_events:45",
+   "name": "read_events"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\journal.py::symbol:repair:76",
+   "name": "repair"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "name": "dashboard_app.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py",
+   "name": "test_hardening.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 8
+}

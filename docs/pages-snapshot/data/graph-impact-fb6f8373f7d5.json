@@ -1,0 +1,89 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:_build_test_graph:10",
+   "name": "_build_test_graph",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_find_dependents:41",
+   "name": "test_find_dependents",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_find_imports:56",
+   "name": "test_find_imports",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_bfs_traversal:72",
+   "name": "test_bfs_traversal",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_language_summary:88",
+   "name": "test_language_summary",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_edge_type_summary:101",
+   "name": "test_edge_type_summary",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_find_by_type:114",
+   "name": "test_find_by_type",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 8,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:_build_test_graph:10",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_find_dependents:41",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_find_imports:56",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_bfs_traversal:72",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_language_summary:88",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_edge_type_summary:101",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py::symbol:test_find_by_type:114",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_engine.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

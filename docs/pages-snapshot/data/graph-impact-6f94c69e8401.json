@@ -1,0 +1,639 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py::symbol:build_vault_code_edges:27",
+   "name": "build_vault_code_edges",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py::symbol:build_vault_concept_edges:47",
+   "name": "build_vault_concept_edges",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py::symbol:detect_orphan_vault_concepts:67",
+   "name": "detect_orphan_vault_concepts",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py::symbol:deduplicate_edges:88",
+   "name": "deduplicate_edges",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py::symbol:resolve_vault_edges:99",
+   "name": "resolve_vault_edges",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "name": "test_vault_enricher.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:RuntimeOrchestrator:45",
+   "name": "RuntimeOrchestrator",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:__init__:52",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_restore_registry:86",
+   "name": "_restore_registry",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_persist:97",
+   "name": "_persist",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:parser_registry:106",
+   "name": "parser_registry",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:register_repo:110",
+   "name": "register_repo",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:index_repo:142",
+   "name": "index_repo",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_index_locked:163",
+   "name": "_index_locked",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_lock_for:583",
+   "name": "_lock_for",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_manifest_path:592",
+   "name": "_manifest_path",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_load_file_manifest:595",
+   "name": "_load_file_manifest",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_save_file_manifest:622",
+   "name": "_save_file_manifest",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:refresh_repo:662",
+   "name": "refresh_repo",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:query_context:666",
+   "name": "query_context",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_build_task_context_pack:719",
+   "name": "_build_task_context_pack",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:get_repo:739",
+   "name": "get_repo",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:remove_repo:742",
+   "name": "remove_repo",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:list_repos:756",
+   "name": "list_repos",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_reconstruct_for_resolution:759",
+   "name": "_reconstruct_for_resolution",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_scan_repo_files:772",
+   "name": "_scan_repo_files",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_get_record:785",
+   "name": "_get_record",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_get_active_record:791",
+   "name": "_get_active_record",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_touches_unreadable:508",
+   "name": "_touches_unreadable",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_between_skipped:519",
+   "name": "_between_skipped",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_is_analytic:524",
+   "name": "_is_analytic",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\__init__.py",
+   "name": "__init__.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\cli\\__init__.py",
+   "name": "__init__.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\__init__.py",
+   "name": "__init__.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "name": "dashboard_app.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "name": "test_agent_loop.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py",
+   "name": "test_audit_regressions.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_benchmarks_kpi.py",
+   "name": "test_benchmarks_kpi.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_propose.py",
+   "name": "test_cli_propose.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py",
+   "name": "test_concurrent_access.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py",
+   "name": "test_context_snippet.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cross_process_lock.py",
+   "name": "test_cross_process_lock.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "name": "test_enrichment.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_ground_truth.py",
+   "name": "test_graph_ground_truth.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "name": "test_incremental_accuracy.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py",
+   "name": "test_index_resilience.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator.py",
+   "name": "test_orchestrator.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py",
+   "name": "test_orchestrator_lifecycle.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_before_first_index.py",
+   "name": "test_query_before_first_index.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_relevance.py",
+   "name": "test_query_relevance.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py",
+   "name": "test_ranking_by_file_kind.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "name": "test_ranking_end_to_end.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py",
+   "name": "test_repo_path_normalisation.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py",
+   "name": "test_retrieval_quality.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:_make_concept:16",
+   "name": "_make_concept",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:_make_file_node:34",
+   "name": "_make_file_node",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:test_vault_code_edges_are_built:44",
+   "name": "test_vault_code_edges_are_built",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:test_vault_code_edges_ignore_unresolved_links:56",
+   "name": "test_vault_code_edges_ignore_unresolved_links",
+   "type": "FUNCTION"
+  }
+ ],
+ "affected_count": 66,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py::symbol:build_vault_code_edges:27",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py::symbol:build_vault_concept_edges:47",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py::symbol:detect_orphan_vault_concepts:67",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py::symbol:deduplicate_edges:88",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py::symbol:resolve_vault_edges:99",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\vault_enricher.py",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:RuntimeOrchestrator:45",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:__init__:52",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_restore_registry:86",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_persist:97",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:parser_registry:106",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:register_repo:110",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:index_repo:142",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_index_locked:163",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_lock_for:583",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_manifest_path:592",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_load_file_manifest:595",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_save_file_manifest:622",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:refresh_repo:662",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:query_context:666",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_build_task_context_pack:719",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:get_repo:739",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:remove_repo:742",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:list_repos:756",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_reconstruct_for_resolution:759",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_scan_repo_files:772",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_get_record:785",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_get_active_record:791",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_touches_unreadable:508",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_between_skipped:519",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py::symbol:_is_analytic:524",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\__init__.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\cli\\__init__.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\__init__.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_benchmarks_kpi.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_propose.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_concurrent_access.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cross_process_lock.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_enrichment.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_ground_truth.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_incremental_accuracy.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_index_resilience.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_before_first_index.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_query_relevance.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_end_to_end.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_path_normalisation.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:_make_concept:16",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:_make_file_node:34",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:test_vault_code_edges_are_built:44",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:test_vault_code_edges_ignore_unresolved_links:56",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:test_vault_concept_edges_are_built:63",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:test_vault_concept_edges_ignore_unknown_targets:75",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:test_orphan_concepts_detected:81",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:test_no_orphans_when_all_connected:93",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:test_deduplication_removes_exact_duplicates:103",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py::symbol:test_deduplication_preserves_different_edge_types:118",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_vault_enricher.py",
+   "type": "BELONGS_TO"
+  }
+ ]
+}

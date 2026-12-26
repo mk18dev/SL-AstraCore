@@ -1,0 +1,138 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py",
+ "name": "test_orchestrator_lifecycle.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py",
+  "language": "python",
+  "line_count": 147,
+  "byte_size": 5443,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.models",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.repo_registry",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "shutil",
+    "kind": "import",
+    "line": 81,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\__init__.py",
+   "name": "__init__.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\models.py",
+   "name": "models.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\repo_registry.py",
+   "name": "repo_registry.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:db_path:18",
+   "name": "db_path"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:a_repo:22",
+   "name": "a_repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:record_for:28",
+   "name": "record_for"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:test_a_broken_registry_does_not_stop_the_orchestrator:37",
+   "name": "test_a_broken_registry_does_not_stop_the_orchestrator"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:test_a_failing_upsert_is_only_a_warning:50",
+   "name": "test_a_failing_upsert_is_only_a_warning"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:test_records_are_restored_in_a_new_process:63",
+   "name": "test_records_are_restored_in_a_new_process"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:test_a_record_whose_directory_is_gone_is_not_restored:74",
+   "name": "test_a_record_whose_directory_is_gone_is_not_restored"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:test_an_active_record_without_its_database_becomes_registered:89",
+   "name": "test_an_active_record_without_its_database_becomes_registered"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:test_an_unknown_repository_is_a_value_error:102",
+   "name": "test_an_unknown_repository_is_a_value_error"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:test_a_repository_that_never_became_active_is_refused:108",
+   "name": "test_a_repository_that_never_became_active_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:test_a_failed_index_is_recorded_not_raised:118",
+   "name": "test_a_failed_index_is_recorded_not_raised"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:test_a_repository_can_be_removed:134",
+   "name": "test_a_repository_can_be_removed"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:test_the_parser_registry_is_visible_for_status_reports:144",
+   "name": "test_the_parser_registry_is_visible_for_status_reports"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:broken:38",
+   "name": "broken"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_orchestrator_lifecycle.py::symbol:fail:53",
+   "name": "fail"
+  }
+ ],
+ "dependency_count": 4,
+ "dependent_count": 17
+}

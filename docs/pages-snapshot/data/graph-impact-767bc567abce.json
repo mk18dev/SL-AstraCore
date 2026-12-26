@@ -1,0 +1,59 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py::symbol:indexed:127",
+   "name": "indexed",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py::symbol:_ranked_files:142",
+   "name": "_ranked_files",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py::symbol:test_each_question_finds_its_file:162",
+   "name": "test_each_question_finds_its_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py::symbol:test_aggregate_retrieval_quality:172",
+   "name": "test_aggregate_retrieval_quality",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 5,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py::symbol:indexed:127",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py::symbol:_ranked_files:142",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py::symbol:test_each_question_finds_its_file:162",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py::symbol:test_aggregate_retrieval_quality:172",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_retrieval_quality.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

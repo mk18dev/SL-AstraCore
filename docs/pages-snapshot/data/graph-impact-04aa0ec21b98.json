@@ -1,0 +1,129 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:_p:33",
+   "name": "_p",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:_base:38",
+   "name": "_base",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:_mk:43",
+   "name": "_mk",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_python_relative_same_dir:60",
+   "name": "test_python_relative_same_dir",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_python_relative_parent_dir_via_dots_and_level:71",
+   "name": "test_python_relative_parent_dir_via_dots_and_level",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_python_relative_package_init:85",
+   "name": "test_python_relative_package_init",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_single_dir_repo_intra_package_import_yields_edge:95",
+   "name": "test_single_dir_repo_intra_package_import_yields_edge",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_single_dir_repo_flat_stem_import_still_resolves:107",
+   "name": "test_single_dir_repo_flat_stem_import_still_resolves",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_js_relative_import_extensions:117",
+   "name": "test_js_relative_import_extensions",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_js_relative_index_resolution:132",
+   "name": "test_js_relative_index_resolution",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_perf_full_resolve_under_1s:142",
+   "name": "test_perf_full_resolve_under_1s",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 12,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:_p:33",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:_base:38",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:_mk:43",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_python_relative_same_dir:60",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_python_relative_parent_dir_via_dots_and_level:71",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_python_relative_package_init:85",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_single_dir_repo_intra_package_import_yields_edge:95",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_single_dir_repo_flat_stem_import_still_resolves:107",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_js_relative_import_extensions:117",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_js_relative_index_resolution:132",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py::symbol:test_perf_full_resolve_under_1s:142",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

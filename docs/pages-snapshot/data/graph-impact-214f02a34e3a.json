@@ -1,0 +1,509 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:canonical_key:57",
+   "name": "canonical_key",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:_file_for:71",
+   "name": "_file_for",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:_write_json:78",
+   "name": "_write_json",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:_collect:83",
+   "name": "_collect",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:_node_ids:94",
+   "name": "_node_ids",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:_inject:106",
+   "name": "_inject",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:export_snapshot:122",
+   "name": "export_snapshot",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:http_transport:193",
+   "name": "http_transport",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:main:214",
+   "name": "main",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:call:200",
+   "name": "call",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "name": "test_snapshot_export.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "name": "test_ui_browser.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:_fake_transport:34",
+   "name": "_fake_transport",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_canonical_key_sorts_and_reencodes_like_the_page:52",
+   "name": "test_canonical_key_sorts_and_reencodes_like_the_page",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_canonical_key_is_stable_for_a_windows_path:61",
+   "name": "test_canonical_key_is_stable_for_a_windows_path",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_file_for_is_stable_and_unique:66",
+   "name": "test_file_for_is_stable_and_unique",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_export_writes_every_global_response_and_a_manifest:74",
+   "name": "test_export_writes_every_global_response_and_a_manifest",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_export_captures_repo_scoped_and_node_scoped_answers:100",
+   "name": "test_export_captures_repo_scoped_and_node_scoped_answers",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_export_replaces_an_older_snapshot:121",
+   "name": "test_export_replaces_an_older_snapshot",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_export_refuses_a_template_without_a_head:133",
+   "name": "test_export_refuses_a_template_without_a_head",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_export_copies_the_root_assets_the_page_links_to:141",
+   "name": "test_export_copies_the_root_assets_the_page_links_to",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_the_dashboard_template_links_its_assets_relatively:154",
+   "name": "test_the_dashboard_template_links_its_assets_relatively",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_every_head_asset_link_resolves_inside_the_export:169",
+   "name": "test_every_head_asset_link_resolves_inside_the_export",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:call:38",
+   "name": "call",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_free_port:42",
+   "name": "_free_port",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_wait_for_health:48",
+   "name": "_wait_for_health",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:live_server:62",
+   "name": "live_server",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_engine:97",
+   "name": "_engine",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_launch:114",
+   "name": "_launch",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_register_and_wait:121",
+   "name": "_register_and_wait",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_dashboard_renders_live_data_in_a_real_browser:139",
+   "name": "test_the_dashboard_renders_live_data_in_a_real_browser",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_open_dashboard:254",
+   "name": "_open_dashboard",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_reduced_motion_switches_the_animation_layer_off:264",
+   "name": "test_reduced_motion_switches_the_animation_layer_off",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_workspace_switches_panels_without_clipping:321",
+   "name": "test_the_workspace_switches_panels_without_clipping",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_shortcuts_palette_and_tree_filters_work:424",
+   "name": "test_the_shortcuts_palette_and_tree_filters_work",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_FakeChatProvider:539",
+   "name": "_FakeChatProvider",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_ai_panel_streams_the_reply_before_the_review:578",
+   "name": "test_the_ai_panel_streams_the_reply_before_the_review",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_four_widths_and_both_themes_render_without_spilling:670",
+   "name": "test_four_widths_and_both_themes_render_without_spilling",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_model_settings_save_and_report_where_the_key_lives:739",
+   "name": "test_model_settings_save_and_report_where_the_key_lives",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_switching_protocol_fills_the_right_endpoint:809",
+   "name": "test_switching_protocol_fills_the_right_endpoint",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_dashboard_passes_an_axe_audit:875",
+   "name": "test_the_dashboard_passes_an_axe_audit",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_QuietHandler:979",
+   "name": "_QuietHandler",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_serve_static:986",
+   "name": "_serve_static",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_exported_snapshot_needs_no_backend:995",
+   "name": "test_the_exported_snapshot_needs_no_backend",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:measure:274",
+   "name": "measure",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:log_message:555",
+   "name": "log_message",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:do_POST:558",
+   "name": "do_POST",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:log_message:982",
+   "name": "log_message",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:audit:900",
+   "name": "audit",
+   "type": "FUNCTION"
+  }
+ ],
+ "affected_count": 50,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:canonical_key:57",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:_file_for:71",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:_write_json:78",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:_collect:83",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:_node_ids:94",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:_inject:106",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:export_snapshot:122",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:http_transport:193",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:main:214",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py::symbol:call:200",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\snapshot.py",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:_fake_transport:34",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_canonical_key_sorts_and_reencodes_like_the_page:52",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_canonical_key_is_stable_for_a_windows_path:61",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_file_for_is_stable_and_unique:66",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_export_writes_every_global_response_and_a_manifest:74",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_export_captures_repo_scoped_and_node_scoped_answers:100",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_export_replaces_an_older_snapshot:121",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_export_refuses_a_template_without_a_head:133",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_export_copies_the_root_assets_the_page_links_to:141",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_the_dashboard_template_links_its_assets_relatively:154",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:test_every_head_asset_link_resolves_inside_the_export:169",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py::symbol:call:38",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_snapshot_export.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_free_port:42",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_wait_for_health:48",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:live_server:62",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_engine:97",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_launch:114",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_register_and_wait:121",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_dashboard_renders_live_data_in_a_real_browser:139",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_open_dashboard:254",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_reduced_motion_switches_the_animation_layer_off:264",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_workspace_switches_panels_without_clipping:321",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_shortcuts_palette_and_tree_filters_work:424",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_FakeChatProvider:539",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_ai_panel_streams_the_reply_before_the_review:578",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_four_widths_and_both_themes_render_without_spilling:670",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_model_settings_save_and_report_where_the_key_lives:739",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_switching_protocol_fills_the_right_endpoint:809",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_dashboard_passes_an_axe_audit:875",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_QuietHandler:979",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:_serve_static:986",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:test_the_exported_snapshot_needs_no_backend:995",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:measure:274",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:log_message:555",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:do_POST:558",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:log_message:982",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py::symbol:audit:900",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ui_browser.py",
+   "type": "BELONGS_TO"
+  }
+ ]
+}

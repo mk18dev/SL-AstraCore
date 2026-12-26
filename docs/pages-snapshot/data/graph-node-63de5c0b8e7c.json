@@ -1,0 +1,45 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\constants.py",
+ "name": "constants.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\constants.py",
+  "language": "python",
+  "line_count": 112,
+  "byte_size": 2643,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\config.py",
+   "name": "config.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\ignore_engine.py",
+   "name": "ignore_engine.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\language_detector.py",
+   "name": "language_detector.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "name": "repository_scanner.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 5
+}

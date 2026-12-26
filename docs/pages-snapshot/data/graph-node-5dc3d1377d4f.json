@@ -1,0 +1,80 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py",
+ "name": "metadata_extractor.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py",
+  "language": "python",
+  "line_count": 81,
+  "byte_size": 2979,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.repository",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\repository.py",
+   "name": "repository.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py::symbol:_strip_leading_dot_slash:6",
+   "name": "_strip_leading_dot_slash"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py::symbol:MetadataExtractor:18",
+   "name": "MetadataExtractor"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py::symbol:__init__:19",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py::symbol:extract:27",
+   "name": "extract"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py::symbol:deterministic_id:62",
+   "name": "deterministic_id"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py::symbol:_text_profile:66",
+   "name": "_text_profile"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py::symbol:_is_hidden:79",
+   "name": "_is_hidden"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "name": "repository_scanner.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py",
+   "name": "test_audit_regressions.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_scanner_parser_contracts.py",
+   "name": "test_scanner_parser_contracts.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 11
+}

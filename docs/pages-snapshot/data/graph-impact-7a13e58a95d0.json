@@ -1,0 +1,389 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py::symbol:stem:43",
+   "name": "stem",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py::symbol:stem_set:65",
+   "name": "stem_set",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py::symbol:name_stems:81",
+   "name": "name_stems",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py",
+   "name": "file_terms.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "name": "ranking.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py::symbol:_tokens:39",
+   "name": "_tokens",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py::symbol:file_terms:56",
+   "name": "file_terms",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py",
+   "name": "graph_query.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "name": "test_core_contracts.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:invalidate_file_caches:33",
+   "name": "invalidate_file_caches",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_degree:51",
+   "name": "_degree",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_is_test_file:58",
+   "name": "_is_test_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_is_prose:78",
+   "name": "_is_prose",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:Ranking:92",
+   "name": "Ranking",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:__init__:99",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_count_files:112",
+   "name": "_count_files",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_compute_document_frequency:117",
+   "name": "_compute_document_frequency",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:carried_over:135",
+   "name": "carried_over",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_idf:144",
+   "name": "_idf",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_build:151",
+   "name": "_build",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:score:159",
+   "name": "score",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_type_weights:262",
+   "name": "_type_weights",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_build_type_weights:272",
+   "name": "_build_type_weights",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_text_match:320",
+   "name": "_text_match",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_embedding_similarity:386",
+   "name": "_embedding_similarity",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_query_vector_of:413",
+   "name": "_query_vector_of",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_name_answers:420",
+   "name": "_name_answers",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_compute_exact_symbol_names:454",
+   "name": "_compute_exact_symbol_names",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_symbol_answers_exactly:468",
+   "name": "_symbol_answers_exactly",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_source_terms_of:477",
+   "name": "_source_terms_of",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:rank:494",
+   "name": "rank",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "name": "context_engine.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py",
+   "name": "test_context_optimization.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py",
+   "name": "test_ranking_by_file_kind.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_relevance.py",
+   "name": "test_ranking_relevance.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "name": "test_ranking_uses_query.py",
+   "type": "FILE"
+  }
+ ],
+ "affected_count": 38,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py::symbol:stem:43",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py::symbol:stem_set:65",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py::symbol:name_stems:81",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\stemming.py",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py::symbol:_tokens:39",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py::symbol:file_terms:56",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\graph_query.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\file_terms.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:invalidate_file_caches:33",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_degree:51",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_is_test_file:58",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_is_prose:78",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:Ranking:92",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:__init__:99",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_count_files:112",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_compute_document_frequency:117",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:carried_over:135",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_idf:144",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_build:151",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:score:159",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_type_weights:262",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_build_type_weights:272",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_text_match:320",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_embedding_similarity:386",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_query_vector_of:413",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_name_answers:420",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_compute_exact_symbol_names:454",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_symbol_answers_exactly:468",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:_source_terms_of:477",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py::symbol:rank:494",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_by_file_kind.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_relevance.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ranking_uses_query.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "type": "IMPORTS"
+  }
+ ]
+}

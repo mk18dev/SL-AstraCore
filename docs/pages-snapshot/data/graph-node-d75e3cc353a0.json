@@ -1,0 +1,122 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py",
+ "name": "test_context_builder.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py",
+  "language": "python",
+  "line_count": 218,
+  "byte_size": 7512,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.context_builder",
+    "kind": "import",
+    "line": 18,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.models",
+    "kind": "import",
+    "line": 24,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\context_builder.py",
+   "name": "context_builder.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\models.py",
+   "name": "models.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:FakeStorage:27",
+   "name": "FakeStorage"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:make_node:39",
+   "name": "make_node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:record:54",
+   "name": "record"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:build:61",
+   "name": "build"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:test_a_zero_token_limit_truncates_to_nothing:75",
+   "name": "test_a_zero_token_limit_truncates_to_nothing"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:test_truncation_keeps_what_fits:79",
+   "name": "test_truncation_keeps_what_fits"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:test_text_items_stop_at_the_limit:86",
+   "name": "test_text_items_stop_at_the_limit"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:test_the_graph_is_built_once_and_reused:93",
+   "name": "test_the_graph_is_built_once_and_reused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:test_a_file_node_without_a_path_takes_it_from_the_id:106",
+   "name": "test_a_file_node_without_a_path_takes_it_from_the_id"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:repo_with_file:117",
+   "name": "repo_with_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:test_the_pack_maps_nodes_and_edges:125",
+   "name": "test_the_pack_maps_nodes_and_edges"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:test_a_snippet_is_read_from_disk:140",
+   "name": "test_a_snippet_is_read_from_disk"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:test_a_relative_path_is_resolved_against_the_repository:147",
+   "name": "test_a_relative_path_is_resolved_against_the_repository"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:test_an_empty_file_yields_no_snippet:154",
+   "name": "test_an_empty_file_yields_no_snippet"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_builder.py::symbol:test_a_tiny_budget_drops_snippets_rather_than_overshooting:161",
+   "name": "test_a_tiny_budget_drops_snippets_rather_than_overshooting"
+  }
+ ],
+ "dependency_count": 3,
+ "dependent_count": 24
+}

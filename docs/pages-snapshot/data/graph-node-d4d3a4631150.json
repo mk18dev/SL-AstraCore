@@ -1,0 +1,94 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_persistent_storage.py",
+ "name": "test_persistent_storage.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_persistent_storage.py",
+  "language": "python",
+  "line_count": 166,
+  "byte_size": 4787,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 7,
+    "level": 0
+   },
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "tempfile",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.storage.backend",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py",
+   "name": "backend.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_persistent_storage.py::symbol:_make_nodes:16",
+   "name": "_make_nodes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_persistent_storage.py::symbol:_make_edges:24",
+   "name": "_make_edges"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_persistent_storage.py::symbol:_run_backend_tests:31",
+   "name": "_run_backend_tests"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_persistent_storage.py::symbol:test_duckdb_backend:93",
+   "name": "test_duckdb_backend"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_persistent_storage.py::symbol:test_sqlite_backend:106",
+   "name": "test_sqlite_backend"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_persistent_storage.py::symbol:test_duckdb_persistence_across_sessions:116",
+   "name": "test_duckdb_persistence_across_sessions"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_persistent_storage.py::symbol:test_sqlite_persistence_across_sessions:140",
+   "name": "test_sqlite_persistence_across_sessions"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_persistent_storage.py::symbol:test_unknown_backend_raises:160",
+   "name": "test_unknown_backend_raises"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 9
+}

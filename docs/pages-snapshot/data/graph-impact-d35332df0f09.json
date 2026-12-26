@@ -1,0 +1,29 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\scripts\\release_version.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\scripts\\release_version.py::symbol:project_version:19",
+   "name": "project_version",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 2,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\scripts\\release_version.py::symbol:project_version:19",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\scripts\\release_version.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\scripts\\release_version.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

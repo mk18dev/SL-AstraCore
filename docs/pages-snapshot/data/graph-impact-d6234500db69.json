@@ -1,0 +1,59 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py::symbol:ConflictSeverity:5",
+   "name": "ConflictSeverity",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py::symbol:ConflictType:11",
+   "name": "ConflictType",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py::symbol:Conflict:20",
+   "name": "Conflict",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "name": "__init__.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 5,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py::symbol:ConflictSeverity:5",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py::symbol:ConflictType:11",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py::symbol:Conflict:20",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

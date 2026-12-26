@@ -1,0 +1,82 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py",
+ "name": "test_agent_endpoint.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py",
+  "language": "python",
+  "line_count": 107,
+  "byte_size": 3492,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "dashboard_app",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "name": "dashboard_app.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py::symbol:repo:16",
+   "name": "repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py::symbol:client:24",
+   "name": "client"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py::symbol:test_a_well_formed_edit_is_reviewed:28",
+   "name": "test_a_well_formed_edit_is_reviewed"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py::symbol:test_proposing_writes_nothing:47",
+   "name": "test_proposing_writes_nothing"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py::symbol:test_an_unanchored_edit_is_rejected:62",
+   "name": "test_an_unanchored_edit_is_rejected"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py::symbol:test_a_reply_that_is_not_json_is_rejected:75",
+   "name": "test_a_reply_that_is_not_json_is_rejected"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py::symbol:test_a_path_outside_a_registered_repo_is_refused:84",
+   "name": "test_a_path_outside_a_registered_repo_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py::symbol:test_the_endpoint_requires_a_token:94",
+   "name": "test_the_endpoint_requires_a_token"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_endpoint.py::symbol:test_it_appears_in_the_route_list:104",
+   "name": "test_it_appears_in_the_route_list"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 10
+}

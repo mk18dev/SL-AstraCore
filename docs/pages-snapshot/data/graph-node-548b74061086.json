@@ -1,0 +1,134 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+ "name": "test_agent_loop.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py",
+  "language": "python",
+  "line_count": 278,
+  "byte_size": 9008,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent.loop",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 184,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 209,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 234,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 262,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\agent\\loop.py",
+   "name": "loop.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:repo:23",
+   "name": "repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:a_reply:32",
+   "name": "a_reply"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_plain_json_object_is_read:38",
+   "name": "test_a_plain_json_object_is_read"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_fenced_reply_is_read:48",
+   "name": "test_a_fenced_reply_is_read"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_prose_with_no_json_warns_rather_than_raises:57",
+   "name": "test_prose_with_no_json_warns_rather_than_raises"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_reply_with_no_edits_warns:63",
+   "name": "test_a_reply_with_no_edits_warns"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_missing_a_field_is_dropped_and_reported:69",
+   "name": "test_an_edit_missing_a_field_is_dropped_and_reported"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_malformed_json_warns:78",
+   "name": "test_malformed_json_warns"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_a_well_anchored_edit_is_accepted:86",
+   "name": "test_a_well_anchored_edit_is_accepted"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_whose_anchor_is_absent_is_rejected:100",
+   "name": "test_an_edit_whose_anchor_is_absent_is_rejected"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_that_does_not_parse_is_rejected:113",
+   "name": "test_an_edit_that_does_not_parse_is_rejected"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_to_a_missing_file_is_reported:125",
+   "name": "test_an_edit_to_a_missing_file_is_reported"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_an_edit_that_changes_nothing_is_reported:132",
+   "name": "test_an_edit_that_changes_nothing_is_reported"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_apply_to_is_a_no_op_when_the_anchor_is_missing:141",
+   "name": "test_apply_to_is_a_no_op_when_the_anchor_is_missing"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_agent_loop.py::symbol:test_apply_to_replaces_a_unique_occurrence:146",
+   "name": "test_apply_to_replaces_a_unique_occurrence"
+  }
+ ],
+ "dependency_count": 3,
+ "dependent_count": 26
+}

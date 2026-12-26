@@ -1,0 +1,158 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py",
+ "name": "test_audit_regressions.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py",
+  "language": "python",
+  "line_count": 259,
+  "byte_size": 10675,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "dashboard_app",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_node",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "astra.scanner.hash_engine",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   },
+   {
+    "target_module": "astra.scanner.metadata_extractor",
+    "kind": "import",
+    "line": 17,
+    "level": 0
+   },
+   {
+    "target_module": "astra.storage.backend",
+    "kind": "import",
+    "line": 18,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "name": "dashboard_app.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\__init__.py",
+   "name": "__init__.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_node.py",
+   "name": "graph_node.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\hash_engine.py",
+   "name": "hash_engine.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\metadata_extractor.py",
+   "name": "metadata_extractor.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py",
+   "name": "backend.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:_edge_names:21",
+   "name": "_edge_names"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:_node_ids:37",
+   "name": "_node_ids"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:test_relative_imports_resolve_to_the_module_they_name:49",
+   "name": "test_relative_imports_resolve_to_the_module_they_name"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:analysed_repo:96",
+   "name": "analysed_repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:test_incremental_reindex_keeps_patterns_from_unchanged_files:119",
+   "name": "test_incremental_reindex_keeps_patterns_from_unchanged_files"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:test_context_pack_returns_the_patterns_and_conflicts_it_detected:149",
+   "name": "test_context_pack_returns_the_patterns_and_conflicts_it_detected"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:test_invalidate_file_caches_drops_only_the_changed_file:174",
+   "name": "test_invalidate_file_caches_drops_only_the_changed_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:test_a_reindex_invalidates_the_ranking_cache:191",
+   "name": "test_a_reindex_invalidates_the_ranking_cache"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:test_replay_rejects_a_non_integer_sequence:208",
+   "name": "test_replay_rejects_a_non_integer_sequence"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:test_replay_rejects_a_negative_sequence:216",
+   "name": "test_replay_rejects_a_negative_sequence"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:test_a_declared_oversized_body_is_refused:221",
+   "name": "test_a_declared_oversized_body_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:test_a_patch_larger_than_the_cap_is_refused:228",
+   "name": "test_a_patch_larger_than_the_cap_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_audit_regressions.py::symbol:test_a_dotfile_and_a_dotless_name_get_different_ids:249",
+   "name": "test_a_dotfile_and_a_dotless_name_get_different_ids"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 7,
+ "dependent_count": 14
+}

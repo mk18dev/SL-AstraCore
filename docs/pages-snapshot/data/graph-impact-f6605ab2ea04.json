@@ -1,0 +1,189 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:repo:16",
+   "name": "repo",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_help_exits_zero:23",
+   "name": "test_help_exits_zero",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_index_reports_the_graph:32",
+   "name": "test_index_reports_the_graph",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_index_of_a_missing_path_fails:40",
+   "name": "test_index_of_a_missing_path_fails",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_context_prints_the_pack:46",
+   "name": "test_context_prints_the_pack",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_context_indexes_when_the_repo_was_never_indexed:56",
+   "name": "test_context_indexes_when_the_repo_was_never_indexed",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_context_reports_more_nodes_than_it_prints:63",
+   "name": "test_context_reports_more_nodes_than_it_prints",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_serve_starts_uvicorn:74",
+   "name": "test_serve_starts_uvicorn",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:_cert_pair:92",
+   "name": "_cert_pair",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_serve_with_a_certificate_pair_serves_https:100",
+   "name": "test_serve_with_a_certificate_pair_serves_https",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_serve_refuses_half_a_certificate_pair:112",
+   "name": "test_serve_refuses_half_a_certificate_pair",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_serve_refuses_a_certificate_file_that_does_not_exist:121",
+   "name": "test_serve_refuses_a_certificate_file_that_does_not_exist",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_serve_defaults_to_a_port_that_does_not_collide:132",
+   "name": "test_serve_defaults_to_a_port_that_does_not_collide",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_console_main_raises_system_exit_with_the_code:140",
+   "name": "test_console_main_raises_system_exit_with_the_code",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_a_path_with_a_trailing_separator_is_the_same_repo:148",
+   "name": "test_a_path_with_a_trailing_separator_is_the_same_repo",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_query_requires_both_arguments:155",
+   "name": "test_query_requires_both_arguments",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:fake_run:77",
+   "name": "fake_run",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 18,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:repo:16",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_help_exits_zero:23",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_index_reports_the_graph:32",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_index_of_a_missing_path_fails:40",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_context_prints_the_pack:46",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_context_indexes_when_the_repo_was_never_indexed:56",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_context_reports_more_nodes_than_it_prints:63",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_serve_starts_uvicorn:74",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:_cert_pair:92",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_serve_with_a_certificate_pair_serves_https:100",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_serve_refuses_half_a_certificate_pair:112",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_serve_refuses_a_certificate_file_that_does_not_exist:121",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_serve_defaults_to_a_port_that_does_not_collide:132",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_console_main_raises_system_exit_with_the_code:140",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_a_path_with_a_trailing_separator_is_the_same_repo:148",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:test_query_requires_both_arguments:155",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py::symbol:fake_run:77",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_cli_in_process.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

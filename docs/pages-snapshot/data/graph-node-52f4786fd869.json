@@ -1,0 +1,218 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py",
+ "name": "test_hardening.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py",
+  "language": "python",
+  "line_count": 422,
+  "byte_size": 16332,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "pathlib",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "dashboard_app",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent.apply",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   },
+   {
+    "target_module": "astra.agent.loop",
+    "kind": "import",
+    "line": 17,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.embeddings",
+    "kind": "import",
+    "line": 18,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.registry",
+    "kind": "import",
+    "line": 19,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.journal",
+    "kind": "import",
+    "line": 20,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.models",
+    "kind": "import",
+    "line": 21,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.repo_registry",
+    "kind": "import",
+    "line": 22,
+    "level": 0
+   },
+   {
+    "target_module": "tomllib",
+    "kind": "import",
+    "line": 55,
+    "level": 0
+   },
+   {
+    "target_module": "astra",
+    "kind": "import",
+    "line": 57,
+    "level": 0
+   },
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 75,
+    "level": 0
+   },
+   {
+    "target_module": "astra",
+    "kind": "import",
+    "line": 77,
+    "level": 0
+   },
+   {
+    "target_module": "tomllib",
+    "kind": "import",
+    "line": 90,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "name": "dashboard_app.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\agent\\apply.py",
+   "name": "apply.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\agent\\loop.py",
+   "name": "loop.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\embeddings.py",
+   "name": "embeddings.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\registry.py",
+   "name": "registry.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\journal.py",
+   "name": "journal.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\models.py",
+   "name": "models.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\repo_registry.py",
+   "name": "repo_registry.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\__init__.py",
+   "name": "__init__.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_a_broken_python_edit_is_refused:27",
+   "name": "test_a_broken_python_edit_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_markdown_has_no_grammar_to_violate:32",
+   "name": "test_markdown_has_no_grammar_to_violate"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_an_unknown_extension_is_reported_as_unknown_not_invalid:36",
+   "name": "test_an_unknown_extension_is_reported_as_unknown_not_invalid"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_a_c_header_is_reviewed_as_cpp_first:41",
+   "name": "test_a_c_header_is_reviewed_as_cpp_first"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_the_registry_lists_its_adapters:46",
+   "name": "test_the_registry_lists_its_adapters"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_the_package_version_has_one_source_of_truth:54",
+   "name": "test_the_package_version_has_one_source_of_truth"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_the_dashboard_package_declares_the_same_version:69",
+   "name": "test_the_dashboard_package_declares_the_same_version"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_the_distribution_name_is_the_free_one_on_pypi:84",
+   "name": "test_the_distribution_name_is_the_free_one_on_pypi"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_apply_writes_a_recovery_copy_that_outlives_the_call:102",
+   "name": "test_apply_writes_a_recovery_copy_that_outlives_the_call"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_apply_refuses_a_file_that_changed_after_review:118",
+   "name": "test_apply_refuses_a_file_that_changed_after_review"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_apply_refuses_an_ambiguous_anchor_without_writing:128",
+   "name": "test_apply_refuses_an_ambiguous_anchor_without_writing"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_only_the_most_recent_backups_are_kept:138",
+   "name": "test_only_the_most_recent_backups_are_kept"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:endpoint_repo:152",
+   "name": "endpoint_repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_patch_apply_writes_through_the_safe_path:160",
+   "name": "test_patch_apply_writes_through_the_safe_path"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_hardening.py::symbol:test_patch_apply_refuses_an_empty_anchor:173",
+   "name": "test_patch_apply_refuses_an_empty_anchor"
+  }
+ ],
+ "dependency_count": 9,
+ "dependent_count": 38
+}

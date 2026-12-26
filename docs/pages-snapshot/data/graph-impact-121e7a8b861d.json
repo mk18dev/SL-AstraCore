@@ -1,0 +1,119 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:ArchitectureOverview:5",
+   "name": "ArchitectureOverview",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:ModuleBlueprint:14",
+   "name": "ModuleBlueprint",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:FileBlueprint:26",
+   "name": "FileBlueprint",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:TechnologyStack:37",
+   "name": "TechnologyStack",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:BuildStep:49",
+   "name": "BuildStep",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:MvpSpec:58",
+   "name": "MvpSpec",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:RiskReport:65",
+   "name": "RiskReport",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:DependencyMap:74",
+   "name": "DependencyMap",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:ImplementationBlueprint:82",
+   "name": "ImplementationBlueprint",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "name": "__init__.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 11,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:ArchitectureOverview:5",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:ModuleBlueprint:14",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:FileBlueprint:26",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:TechnologyStack:37",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:BuildStep:49",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:MvpSpec:58",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:RiskReport:65",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:DependencyMap:74",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py::symbol:ImplementationBlueprint:82",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\blueprint.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

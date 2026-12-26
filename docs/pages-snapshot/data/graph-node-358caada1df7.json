@@ -1,0 +1,72 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+ "name": "test_pattern_enricher.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py",
+  "language": "python",
+  "line_count": 88,
+  "byte_size": 2163,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "astra.graph.pattern_enricher",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\pattern_enricher.py",
+   "name": "pattern_enricher.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:_make_file:8",
+   "name": "_make_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_design_patterns_found_when_multiple_matches:18",
+   "name": "test_design_patterns_found_when_multiple_matches"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_design_patterns_not_found_when_single_match:33",
+   "name": "test_design_patterns_not_found_when_single_match"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_naming_convention_detected:41",
+   "name": "test_naming_convention_detected"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_naming_convention_not_detected_when_rare:56",
+   "name": "test_naming_convention_not_detected_when_rare"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_idempotent_pattern_detection:67",
+   "name": "test_idempotent_pattern_detection"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_pattern_enricher.py::symbol:test_deterministic_ordering:79",
+   "name": "test_deterministic_ordering"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 8
+}

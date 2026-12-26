@@ -1,0 +1,88 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py",
+ "name": "test_repo_lock_platform.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py",
+  "language": "python",
+  "line_count": 73,
+  "byte_size": 2293,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime",
+    "kind": "import",
+    "line": 7,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\__init__.py",
+   "name": "__init__.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py::symbol:_Completed:10",
+   "name": "_Completed"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py::symbol:test_windows_process_probe_distinguishes_running_and_missing:17",
+   "name": "test_windows_process_probe_distinguishes_running_and_missing"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py::symbol:test_windows_process_probe_fails_safe_on_empty_or_command_error:35",
+   "name": "test_windows_process_probe_fails_safe_on_empty_or_command_error"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py::symbol:test_stale_posix_lock_is_removed_before_acquiring:49",
+   "name": "test_stale_posix_lock_is_removed_before_acquiring"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py::symbol:test_permission_denied_means_lock_owner_is_still_live:64",
+   "name": "test_permission_denied_means_lock_owner_is_still_live"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py::symbol:__init__:11",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py::symbol:unavailable:41",
+   "name": "unavailable"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py::symbol:process_missing:54",
+   "name": "process_missing"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_repo_lock_platform.py::symbol:permission_denied:68",
+   "name": "permission_denied"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 10
+}

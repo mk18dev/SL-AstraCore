@@ -1,0 +1,45 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\dependency_snapshot.py",
+ "name": "dependency_snapshot.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\dependency_snapshot.py",
+  "language": "python",
+  "line_count": 20,
+  "byte_size": 609,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "dataclasses",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\dependency_snapshot.py::symbol:DependencySnapshot:5",
+   "name": "DependencySnapshot"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\dependency_snapshot.py::symbol:RiskSummary:14",
+   "name": "RiskSummary"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_selector.py",
+   "name": "context_selector.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+   "name": "__init__.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 5
+}

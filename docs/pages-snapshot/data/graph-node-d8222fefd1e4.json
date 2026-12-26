@@ -1,0 +1,42 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\binary_detector.py",
+ "name": "binary_detector.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\binary_detector.py",
+  "language": "python",
+  "line_count": 18,
+  "byte_size": 585,
+  "role": "UNKNOWN",
+  "dependencies": []
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\binary_detector.py::symbol:BinaryDetector:1",
+   "name": "BinaryDetector"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\binary_detector.py::symbol:__init__:2",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\binary_detector.py::symbol:is_binary:5",
+   "name": "is_binary"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\scanner\\repository_scanner.py",
+   "name": "repository_scanner.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_scanner_parser_contracts.py",
+   "name": "test_scanner_parser_contracts.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 6
+}

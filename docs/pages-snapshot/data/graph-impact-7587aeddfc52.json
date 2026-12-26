@@ -1,0 +1,169 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:node_from_row:20",
+   "name": "node_from_row",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:edge_from_row:31",
+   "name": "edge_from_row",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:like_pattern:42",
+   "name": "like_pattern",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:SqlBackendBase:52",
+   "name": "SqlBackendBase",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:_rows:59",
+   "name": "_rows",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_all_nodes:70",
+   "name": "get_all_nodes",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_all_edges:74",
+   "name": "get_all_edges",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_node_ids:78",
+   "name": "get_node_ids",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_edge_keys:82",
+   "name": "get_edge_keys",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:node_count:89",
+   "name": "node_count",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:edge_count:94",
+   "name": "edge_count",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:search_nodes_by_name:99",
+   "name": "search_nodes_by_name",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_nodes_by_type:108",
+   "name": "get_nodes_by_type",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_nodes_by_source:114",
+   "name": "get_nodes_by_source",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:conn:56",
+   "name": "conn",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 16,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:node_from_row:20",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:edge_from_row:31",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:like_pattern:42",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:SqlBackendBase:52",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:_rows:59",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_all_nodes:70",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_all_edges:74",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_node_ids:78",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_edge_keys:82",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:node_count:89",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:edge_count:94",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:search_nodes_by_name:99",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_nodes_by_type:108",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:get_nodes_by_source:114",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py::symbol:conn:56",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\sql_base.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

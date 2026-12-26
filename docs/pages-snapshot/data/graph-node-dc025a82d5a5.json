@@ -1,0 +1,152 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py",
+ "name": "test_telemetry.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py",
+  "language": "python",
+  "line_count": 245,
+  "byte_size": 8047,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.metrics",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.event_bus",
+    "kind": "import",
+    "line": 17,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.tracing",
+    "kind": "import",
+    "line": 18,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.health",
+    "kind": "import",
+    "line": 19,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.profiling",
+    "kind": "import",
+    "line": 20,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.telemetry",
+    "kind": "import",
+    "line": 21,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\metrics.py",
+   "name": "metrics.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\event_bus.py",
+   "name": "event_bus.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\tracing.py",
+   "name": "tracing.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\health.py",
+   "name": "health.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\profiling.py",
+   "name": "profiling.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\telemetry.py",
+   "name": "telemetry.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:TestMetricsCollector:24",
+   "name": "TestMetricsCollector"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:TestEventBus:99",
+   "name": "TestEventBus"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:TestTracer:130",
+   "name": "TestTracer"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:TestHealthDiagnostics:168",
+   "name": "TestHealthDiagnostics"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:TestProfiler:204",
+   "name": "TestProfiler"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:TestTelemetryEngine:220",
+   "name": "TestTelemetryEngine"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:test_increment_counter:25",
+   "name": "test_increment_counter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:test_gauge_set:31",
+   "name": "test_gauge_set"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:test_record_latency:36",
+   "name": "test_record_latency"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:test_record_error:43",
+   "name": "test_record_error"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:test_latency_p99:49",
+   "name": "test_latency_p99"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:test_export_snapshots:56",
+   "name": "test_export_snapshots"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:test_reset:62",
+   "name": "test_reset"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:test_latency_samples_are_capped:69",
+   "name": "test_latency_samples_are_capped"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_telemetry.py::symbol:test_percentiles_of_an_unseen_latency_are_zero:76",
+   "name": "test_percentiles_of_an_unseen_latency_are_zero"
+  }
+ ],
+ "dependency_count": 6,
+ "dependent_count": 41
+}

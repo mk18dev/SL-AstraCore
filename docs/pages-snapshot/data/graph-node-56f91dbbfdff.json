@@ -1,0 +1,138 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py",
+ "name": "test_providers.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py",
+  "language": "python",
+  "line_count": 324,
+  "byte_size": 10546,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "io",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "urllib.error",
+    "kind": "import",
+    "line": 6,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "astra.providers",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "urllib.error",
+    "kind": "import",
+    "line": 251,
+    "level": 0
+   },
+   {
+    "target_module": "astra.providers",
+    "kind": "import",
+    "line": 275,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "name": "providers.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_validate_base_url_requires_https_except_loopback:20",
+   "name": "test_validate_base_url_requires_https_except_loopback"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_config_store_masks_secret_and_preserves_blank_key:29",
+   "name": "test_config_store_masks_secret_and_preserves_blank_key"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_config_store_rejects_unsupported_provider:69",
+   "name": "test_config_store_rejects_unsupported_provider"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_provider_sends_bearer_key_and_extracts_completion:80",
+   "name": "test_provider_sends_bearer_key_and_extracts_completion"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_provider_does_not_leak_http_error_body_or_key:119",
+   "name": "test_provider_does_not_leak_http_error_body_or_key"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_config_store_defaults_and_environment_overrides:140",
+   "name": "test_config_store_defaults_and_environment_overrides"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_config_store_rejects_corrupt_or_unsupported_files:161",
+   "name": "test_config_store_rejects_corrupt_or_unsupported_files"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_config_store_rejects_invalid_api_keys:169",
+   "name": "test_config_store_rejects_invalid_api_keys"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_provider_rejects_unconfigured_model:180",
+   "name": "test_provider_rejects_unconfigured_model"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_provider_omits_authorization_when_key_is_not_required:186",
+   "name": "test_provider_omits_authorization_when_key_is_not_required"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_provider_rejects_invalid_completion_payloads:216",
+   "name": "test_provider_rejects_invalid_completion_payloads"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_provider_rejects_oversized_response:234",
+   "name": "test_provider_rejects_oversized_response"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_provider_sanitizes_connection_errors:250",
+   "name": "test_provider_sanitizes_connection_errors"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_a_redirect_is_refused_rather_than_followed:263",
+   "name": "test_a_redirect_is_refused_rather_than_followed"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_providers.py::symbol:test_the_redirect_handler_drops_every_redirect:274",
+   "name": "test_the_redirect_handler_drops_every_redirect"
+  }
+ ],
+ "dependency_count": 1,
+ "dependent_count": 41
+}

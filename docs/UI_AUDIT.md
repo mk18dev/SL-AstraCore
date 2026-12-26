@@ -47,7 +47,8 @@ The page is also published without its backend at
 <https://mk18dev.github.io/SL-AstraCore/> (see `docs/HOSTING.md`). Measured on
 2026-12-03 against the exported directory, whose `index.html` is byte-identical
 to the deployed file (244,808 bytes, `sha256 7169e7fdaa03…`, fetched from the
-live URL and compared with `git cat-file` of the `gh-pages` blob):
+live URL and compared with `git cat-file` of the then-published `gh-pages` blob,
+kept today at `docs/pages-snapshot/index.html` on `main`):
 
 | Check | Result |
 |---|---|

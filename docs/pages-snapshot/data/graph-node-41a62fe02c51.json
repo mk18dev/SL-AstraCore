@@ -1,0 +1,76 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_conflict_enricher.py",
+ "name": "test_conflict_enricher.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_conflict_enricher.py",
+  "language": "python",
+  "line_count": 104,
+  "byte_size": 2472,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "astra.graph.conflict_enricher",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 6,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\conflict_enricher.py",
+   "name": "conflict_enricher.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_conflict_enricher.py::symbol:_make_file:9",
+   "name": "_make_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_conflict_enricher.py::symbol:test_naming_conflict_detected_across_modules:19",
+   "name": "test_naming_conflict_detected_across_modules"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_conflict_enricher.py::symbol:test_naming_conflict_not_detected_in_same_module:34",
+   "name": "test_naming_conflict_not_detected_in_same_module"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_conflict_enricher.py::symbol:test_naming_conflict_not_detected_on_unique_names:45",
+   "name": "test_naming_conflict_not_detected_on_unique_names"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_conflict_enricher.py::symbol:test_different_modules_detection:56",
+   "name": "test_different_modules_detection"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_conflict_enricher.py::symbol:test_circular_dependency_detected:61",
+   "name": "test_circular_dependency_detected"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_conflict_enricher.py::symbol:test_no_circular_dependency:82",
+   "name": "test_no_circular_dependency"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_conflict_enricher.py::symbol:test_idempotent_conflict_detection:94",
+   "name": "test_idempotent_conflict_detection"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 9
+}

@@ -1,0 +1,114 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py",
+ "name": "test_auth_roles.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py",
+  "language": "python",
+  "line_count": 139,
+  "byte_size": 4802,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "fastapi.testclient",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "dashboard_app",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.auth",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "name": "dashboard_app.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\auth.py",
+   "name": "auth.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:test_required_role_maps_paths_to_the_least_privilege:24",
+   "name": "test_required_role_maps_paths_to_the_least_privilege"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:test_identity_rank_is_inclusive:36",
+   "name": "test_identity_rank_is_inclusive"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:test_registry_ignores_empty_and_unknown_roles:42",
+   "name": "test_registry_ignores_empty_and_unknown_roles"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:test_registry_never_downgrades_a_duplicate_token:49",
+   "name": "test_registry_never_downgrades_a_duplicate_token"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:test_registry_returns_no_identity_for_a_wrong_token:55",
+   "name": "test_registry_returns_no_identity_for_a_wrong_token"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:test_registry_from_environment_reads_the_optional_tokens:61",
+   "name": "test_registry_from_environment_reads_the_optional_tokens"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:roles:72",
+   "name": "roles"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:_client:83",
+   "name": "_client"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:test_missing_token_is_401:87",
+   "name": "test_missing_token_is_401"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:test_viewer_can_read_status_but_not_provider_config:92",
+   "name": "test_viewer_can_read_status_but_not_provider_config"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:test_viewer_cannot_write:99",
+   "name": "test_viewer_cannot_write"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:test_operator_can_act_but_not_administer:108",
+   "name": "test_operator_can_act_but_not_administer"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_auth_roles.py::symbol:test_admin_keeps_every_role:133",
+   "name": "test_admin_keeps_every_role"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 14
+}

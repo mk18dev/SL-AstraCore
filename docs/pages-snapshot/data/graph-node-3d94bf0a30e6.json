@@ -1,0 +1,98 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+ "name": "strategy_engine.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py",
+  "language": "python",
+  "line_count": 118,
+  "byte_size": 3930,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "astra.core.logger",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.task_analysis",
+    "kind": "import",
+    "line": 2,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_node",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\core\\logger.py",
+   "name": "logger.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\task_analysis.py",
+   "name": "task_analysis.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_node.py",
+   "name": "graph_node.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:StrategyEngine:8",
+   "name": "StrategyEngine"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:get_strategy:9",
+   "name": "get_strategy"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_bug_fix_strategy:21",
+   "name": "_bug_fix_strategy"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_feature_strategy:35",
+   "name": "_feature_strategy"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_refactor_strategy:49",
+   "name": "_refactor_strategy"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_debug_trace_strategy:63",
+   "name": "_debug_trace_strategy"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_optimization_strategy:77",
+   "name": "_optimization_strategy"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_architecture_strategy:91",
+   "name": "_architecture_strategy"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\strategy_engine.py::symbol:_analysis_strategy:105",
+   "name": "_analysis_strategy"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "name": "context_engine.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_core_contracts.py",
+   "name": "test_core_contracts.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 3,
+ "dependent_count": 12
+}

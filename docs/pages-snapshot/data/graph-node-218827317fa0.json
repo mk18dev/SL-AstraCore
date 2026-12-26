@@ -1,0 +1,235 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+ "name": "__init__.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\__init__.py",
+  "language": "python",
+  "line_count": 140,
+  "byte_size": 4103,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "astra.models.file_node",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.symbol",
+    "kind": "import",
+    "line": 2,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.dependency",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.semantic_tag",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.ast_node",
+    "kind": "import",
+    "line": 5,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.vault_node",
+    "kind": "import",
+    "line": 6,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.project_index",
+    "kind": "import",
+    "line": 7,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.file_semantic",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.vault_concept",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.relation",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.pattern",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.conflict",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.semantic_index",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_node",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_edge",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.knowledge_graph",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.task_analysis",
+    "kind": "import",
+    "line": 20,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.context_pack",
+    "kind": "import",
+    "line": 21,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.dependency_snapshot",
+    "kind": "import",
+    "line": 22,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.runtime",
+    "kind": "import",
+    "line": 23,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.blueprint",
+    "kind": "import",
+    "line": 27,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.execution",
+    "kind": "import",
+    "line": 31,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.repository",
+    "kind": "import",
+    "line": 35,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.parser",
+    "kind": "import",
+    "line": 39,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.dashboard",
+    "kind": "import",
+    "line": 43,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.agent",
+    "kind": "import",
+    "line": 44,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\file_node.py",
+   "name": "file_node.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\symbol.py",
+   "name": "symbol.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\dependency.py",
+   "name": "dependency.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\semantic_tag.py",
+   "name": "semantic_tag.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\ast_node.py",
+   "name": "ast_node.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\vault_node.py",
+   "name": "vault_node.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\project_index.py",
+   "name": "project_index.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\file_semantic.py",
+   "name": "file_semantic.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\vault_concept.py",
+   "name": "vault_concept.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\relation.py",
+   "name": "relation.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\pattern.py",
+   "name": "pattern.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\conflict.py",
+   "name": "conflict.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\semantic_index.py",
+   "name": "semantic_index.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_node.py",
+   "name": "graph_node.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_edge.py",
+   "name": "graph_edge.py"
+  }
+ ],
+ "dependents": [],
+ "dependency_count": 26,
+ "dependent_count": 0
+}

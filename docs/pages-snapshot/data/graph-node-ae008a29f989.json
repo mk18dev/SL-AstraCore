@@ -1,0 +1,124 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py",
+ "name": "test_context_optimization.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py",
+  "language": "python",
+  "line_count": 185,
+  "byte_size": 5903,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 8,
+    "level": 0
+   },
+   {
+    "target_module": "types",
+    "kind": "import",
+    "line": 10,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.token_budget",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.ranking",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.context.context_engine",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   },
+   {
+    "target_module": "astra.models.graph_node",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\token_budget.py",
+   "name": "token_budget.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\ranking.py",
+   "name": "ranking.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\context\\context_engine.py",
+   "name": "context_engine.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\models\\graph_node.py",
+   "name": "graph_node.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:MockKnowledgeGraph:18",
+   "name": "MockKnowledgeGraph"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:test_token_budget_enforcement:28",
+   "name": "test_token_budget_enforcement"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:test_token_budget_reset:42",
+   "name": "test_token_budget_reset"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:test_token_budget_can_fit:50",
+   "name": "test_token_budget_can_fit"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:test_ranking_order:58",
+   "name": "test_ranking_order"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:test_ranking_task_type_weights:71",
+   "name": "test_ranking_task_type_weights"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:test_context_engine_runs:87",
+   "name": "test_context_engine_runs"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:test_token_estimate_handles_non_ascii_text_conservatively:100",
+   "name": "test_token_estimate_handles_non_ascii_text_conservatively"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:test_hard_budget_drops_oversized_seed_and_keeps_later_fitting_nodes:106",
+   "name": "test_hard_budget_drops_oversized_seed_and_keeps_later_fitting_nodes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:test_the_hard_budget_keeps_the_most_relevant_non_seed_nodes:142",
+   "name": "test_the_hard_budget_keeps_the_most_relevant_non_seed_nodes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:test_context_engine_estimates_and_validates_pack_contracts:164",
+   "name": "test_context_engine_estimates_and_validates_pack_contracts"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_optimization.py::symbol:__init__:20",
+   "name": "__init__"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 4,
+ "dependent_count": 13
+}

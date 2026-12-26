@@ -1,0 +1,149 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:FakeFile:16",
+   "name": "FakeFile",
+   "type": "CLASS"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_default_directories_and_extensions_are_ignored:28",
+   "name": "test_default_directories_and_extensions_are_ignored",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_custom_pattern_matches_a_path_component:36",
+   "name": "test_a_custom_pattern_matches_a_path_component",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_custom_pattern_matches_a_whole_path:44",
+   "name": "test_a_custom_pattern_matches_a_whole_path",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_blank_and_negated_lines_are_skipped:50",
+   "name": "test_blank_and_negated_lines_are_skipped",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_an_unreadable_ignore_file_is_a_warning_not_a_crash:58",
+   "name": "test_an_unreadable_ignore_file_is_a_warning_not_a_crash",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_missing_ignore_file_leaves_the_defaults:65",
+   "name": "test_a_missing_ignore_file_leaves_the_defaults",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_marking_a_path_writes_a_checkpoint_on_its_interval:72",
+   "name": "test_marking_a_path_writes_a_checkpoint_on_its_interval",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_marking_without_a_path_is_a_no_op:81",
+   "name": "test_marking_without_a_path_is_a_no_op",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_mark_file_records_the_hash_and_saves:88",
+   "name": "test_mark_file_records_the_hash_and_saves",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_an_unchanged_file_is_recognised_after_a_reload:98",
+   "name": "test_an_unchanged_file_is_recognised_after_a_reload",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_deleted_and_retained_paths:108",
+   "name": "test_deleted_and_retained_paths",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:__init__:17",
+   "name": "__init__",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  }
+ ],
+ "affected_count": 14,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:FakeFile:16",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_default_directories_and_extensions_are_ignored:28",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_custom_pattern_matches_a_path_component:36",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_custom_pattern_matches_a_whole_path:44",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_blank_and_negated_lines_are_skipped:50",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_an_unreadable_ignore_file_is_a_warning_not_a_crash:58",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_a_missing_ignore_file_leaves_the_defaults:65",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_marking_a_path_writes_a_checkpoint_on_its_interval:72",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_marking_without_a_path_is_a_no_op:81",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_mark_file_records_the_hash_and_saves:88",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_an_unchanged_file_is_recognised_after_a_reload:98",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:test_deleted_and_retained_paths:108",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py::symbol:__init__:17",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_ignore_checkpoint.py",
+   "type": "IMPLEMENTS"
+  }
+ ]
+}

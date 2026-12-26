@@ -1,0 +1,559 @@
+{
+ "node_id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+ "depth": 2,
+ "affected": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_unique:28",
+   "name": "_unique",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_relative_to_source:33",
+   "name": "_relative_to_source",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_suffix_by_directory:37",
+   "name": "_suffix_by_directory",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_suffix_by_path:64",
+   "name": "_suffix_by_path",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_go:80",
+   "name": "_resolve_go",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_rust:84",
+   "name": "_resolve_rust",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_java:109",
+   "name": "_resolve_java",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_csharp:117",
+   "name": "_resolve_csharp",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_c_family:131",
+   "name": "_resolve_c_family",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_ruby:151",
+   "name": "_resolve_ruby",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_php:162",
+   "name": "_resolve_php",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:resolve_language_import:170",
+   "name": "resolve_language_import",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "name": "import_resolver.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "name": "test_language_import_resolution.py",
+   "type": "FILE"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case",
+   "type": "PATTERN"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:resolve_imports_into_edges:19",
+   "name": "resolve_imports_into_edges",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:safe_module:99",
+   "name": "safe_module",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_common_root:106",
+   "name": "_common_root",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_relativize:129",
+   "name": "_relativize",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_unique_module_candidate:141",
+   "name": "_unique_module_candidate",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_resolve_one_import:151",
+   "name": "_resolve_one_import",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_resolve_python_relative:195",
+   "name": "_resolve_python_relative",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_resolve_js_relative:225",
+   "name": "_resolve_js_relative",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py",
+   "name": "test_import_resolver.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "name": "test_import_resolver_relative.py",
+   "type": "FILE"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:_files:17",
+   "name": "_files",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_package_path_matches_its_directory:24",
+   "name": "test_go_package_path_matches_its_directory",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_prefers_the_longest_matching_directory:32",
+   "name": "test_go_prefers_the_longest_matching_directory",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_standard_library_import_stays_unresolved:40",
+   "name": "test_go_standard_library_import_stays_unresolved",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_two_files_in_one_package_stay_unresolved:45",
+   "name": "test_go_two_files_in_one_package_stay_unresolved",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_crate_path_matches_a_module_file:53",
+   "name": "test_rust_crate_path_matches_a_module_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_nested_module_path:58",
+   "name": "test_rust_nested_module_path",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_module_directory_with_mod_file:66",
+   "name": "test_rust_module_directory_with_mod_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_alias_is_stripped:71",
+   "name": "test_rust_alias_is_stripped",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_standard_library_stays_unresolved:79",
+   "name": "test_rust_standard_library_stays_unresolved",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_java_fully_qualified_import_matches_the_package_path:87",
+   "name": "test_java_fully_qualified_import_matches_the_package_path",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_java_import_with_a_source_root_prefix:97",
+   "name": "test_java_import_with_a_source_root_prefix",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_java_unknown_class_stays_unresolved:108",
+   "name": "test_java_unknown_class_stays_unresolved",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_csharp_namespace_matches_a_file_in_that_directory:116",
+   "name": "test_csharp_namespace_matches_a_file_in_that_directory",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_csharp_namespace_matches_a_same_named_file:124",
+   "name": "test_csharp_namespace_matches_a_same_named_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_csharp_unknown_namespace_stays_unresolved:132",
+   "name": "test_csharp_unknown_namespace_stays_unresolved",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_c_include_next_to_the_source_file:140",
+   "name": "test_c_include_next_to_the_source_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_c_include_from_another_directory:145",
+   "name": "test_c_include_from_another_directory",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_c_system_header_stays_unresolved:152",
+   "name": "test_c_system_header_stays_unresolved",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_c_include_with_two_matches_stays_unresolved:157",
+   "name": "test_c_include_with_two_matches_stays_unresolved",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_cpp_include_uses_the_cpp_extensions:162",
+   "name": "test_cpp_include_uses_the_cpp_extensions",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_ruby_require_relative_resolves_against_the_source_directory:172",
+   "name": "test_ruby_require_relative_resolves_against_the_source_directory",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_ruby_require_relative_from_a_nested_file:177",
+   "name": "test_ruby_require_relative_from_a_nested_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_ruby_missing_file_stays_unresolved:184",
+   "name": "test_ruby_missing_file_stays_unresolved",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_php_namespace_import_matches_the_class_file:192",
+   "name": "test_php_namespace_import_matches_the_class_file",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_php_import_with_a_psr4_root:200",
+   "name": "test_php_import_with_a_psr4_root",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_php_unknown_class_stays_unresolved:208",
+   "name": "test_php_unknown_class_stays_unresolved",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_empty_target_resolves_to_nothing:217",
+   "name": "test_empty_target_resolves_to_nothing",
+   "type": "FUNCTION"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_an_unsupported_source_extension_resolves_nothing:221",
+   "name": "test_an_unsupported_source_extension_resolves_nothing",
+   "type": "FUNCTION"
+  }
+ ],
+ "affected_count": 55,
+ "edges": [
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_unique:28",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_relative_to_source:33",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_suffix_by_directory:37",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_suffix_by_path:64",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_go:80",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_rust:84",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_java:109",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_csharp:117",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_c_family:131",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_ruby:151",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:_resolve_php:162",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py::symbol:resolve_language_import:170",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "pattern:naming:snake_case",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\language_paths.py",
+   "type": "IMPLEMENTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:resolve_imports_into_edges:19",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:safe_module:99",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_common_root:106",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_relativize:129",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_unique_module_candidate:141",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_resolve_one_import:151",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_resolve_python_relative:195",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py::symbol:_resolve_js_relative:225",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_relative.py",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\resolver\\import_resolver.py",
+   "type": "IMPORTS"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:_files:17",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_package_path_matches_its_directory:24",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_prefers_the_longest_matching_directory:32",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_standard_library_import_stays_unresolved:40",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_go_two_files_in_one_package_stay_unresolved:45",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_crate_path_matches_a_module_file:53",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_nested_module_path:58",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_module_directory_with_mod_file:66",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_alias_is_stripped:71",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_rust_standard_library_stays_unresolved:79",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_java_fully_qualified_import_matches_the_package_path:87",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_java_import_with_a_source_root_prefix:97",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_java_unknown_class_stays_unresolved:108",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_csharp_namespace_matches_a_file_in_that_directory:116",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_csharp_namespace_matches_a_same_named_file:124",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_csharp_unknown_namespace_stays_unresolved:132",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_c_include_next_to_the_source_file:140",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_c_include_from_another_directory:145",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_c_system_header_stays_unresolved:152",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_c_include_with_two_matches_stays_unresolved:157",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_cpp_include_uses_the_cpp_extensions:162",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_ruby_require_relative_resolves_against_the_source_directory:172",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_ruby_require_relative_from_a_nested_file:177",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_ruby_missing_file_stays_unresolved:184",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_php_namespace_import_matches_the_class_file:192",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_php_import_with_a_psr4_root:200",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_php_unknown_class_stays_unresolved:208",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_empty_target_resolves_to_nothing:217",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  },
+  {
+   "from": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py::symbol:test_an_unsupported_source_extension_resolves_nothing:221",
+   "to": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_language_import_resolution.py",
+   "type": "BELONGS_TO"
+  }
+ ]
+}

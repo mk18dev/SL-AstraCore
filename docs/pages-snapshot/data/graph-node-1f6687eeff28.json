@@ -1,0 +1,112 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+ "name": "test_tree_sitter_helpers.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py",
+  "language": "python",
+  "line_count": 172,
+  "byte_size": 6185,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "builtins",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.parser.tree_sitter_adapter",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\__init__.py",
+   "name": "__init__.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\parser\\tree_sitter_adapter.py",
+   "name": "tree_sitter_adapter.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:FakeNode:17",
+   "name": "FakeNode"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:FakeTree:37",
+   "name": "FakeTree"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:FakeParser:42",
+   "name": "FakeParser"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:_adapter:53",
+   "name": "_adapter"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_clean_tree_has_no_syntax_error:61",
+   "name": "test_a_clean_tree_has_no_syntax_error"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_an_error_node_reports_its_line:67",
+   "name": "test_an_error_node_reports_its_line"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_missing_token_also_counts_as_an_error:75",
+   "name": "test_a_missing_token_also_counts_as_an_error"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_an_error_tree_without_a_marked_node_still_reports_an_error:83",
+   "name": "test_an_error_tree_without_a_marked_node_still_reports_an_error"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_parser_crash_is_reported_not_raised:90",
+   "name": "test_a_parser_crash_is_reported_not_raised"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_without_a_parser_the_verdict_is_unknown:96",
+   "name": "test_without_a_parser_the_verdict_is_unknown"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_parse_without_a_parser_reports_a_recoverable_failure:101",
+   "name": "test_parse_without_a_parser_reports_a_recoverable_failure"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_missing_language_pack_returns_no_parser:108",
+   "name": "test_a_missing_language_pack_returns_no_parser"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_javascript_string_fragment_is_the_module:123",
+   "name": "test_a_javascript_string_fragment_is_the_module"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_quoted_literal_with_a_fragment_is_unwrapped:130",
+   "name": "test_a_quoted_literal_with_a_fragment_is_unwrapped"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_tree_sitter_helpers.py::symbol:test_a_quoted_literal_without_a_fragment_is_stripped:138",
+   "name": "test_a_quoted_literal_without_a_fragment_is_stripped"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 25
+}

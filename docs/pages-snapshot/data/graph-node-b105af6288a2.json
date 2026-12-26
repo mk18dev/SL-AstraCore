@@ -1,0 +1,130 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py",
+ "name": "test_secret_protection.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py",
+  "language": "python",
+  "line_count": 271,
+  "byte_size": 9452,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "json",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "sys",
+    "kind": "import",
+    "line": 12,
+    "level": 0
+   },
+   {
+    "target_module": "types",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "astra",
+    "kind": "import",
+    "line": 17,
+    "level": 0
+   },
+   {
+    "target_module": "astra.providers",
+    "kind": "import",
+    "line": 18,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\__init__.py",
+   "name": "__init__.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "name": "providers.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:FakeKeyring:21",
+   "name": "FakeKeyring"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:_use_keyring:47",
+   "name": "_use_keyring"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_keyring_is_preferred_and_the_file_stores_no_secret:52",
+   "name": "test_keyring_is_preferred_and_the_file_stores_no_secret"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_broken_keyring_falls_back_to_plain_and_says_so:73",
+   "name": "test_broken_keyring_falls_back_to_plain_and_says_so"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_dpapi_round_trip_binds_the_ciphertext_to_this_user:91",
+   "name": "test_dpapi_round_trip_binds_the_ciphertext_to_this_user"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_dpapi_ciphertext_is_rejected_off_windows:97",
+   "name": "test_dpapi_ciphertext_is_rejected_off_windows"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_keyring_secret_is_readable_only_with_keyring_installed:103",
+   "name": "test_keyring_secret_is_readable_only_with_keyring_installed"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_unknown_scheme_is_reported_not_ignored:109",
+   "name": "test_unknown_scheme_is_reported_not_ignored"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_legacy_plain_text_file_is_upgraded_on_first_read:114",
+   "name": "test_legacy_plain_text_file_is_upgraded_on_first_read"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_legacy_file_is_left_alone_when_no_backend_exists:140",
+   "name": "test_legacy_file_is_left_alone_when_no_backend_exists"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_a_secret_that_cannot_be_read_is_an_error_not_an_empty_key:159",
+   "name": "test_a_secret_that_cannot_be_read_is_an_error_not_an_empty_key"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_environment_key_reports_the_environment_scheme:178",
+   "name": "test_environment_key_reports_the_environment_scheme"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:_unreadable_file:187",
+   "name": "_unreadable_file"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_an_unreadable_key_can_be_replaced_from_the_settings_panel:204",
+   "name": "test_an_unreadable_key_can_be_replaced_from_the_settings_panel"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_secret_protection.py::symbol:test_saving_without_a_new_key_does_not_erase_an_unreadable_one:227",
+   "name": "test_saving_without_a_new_key_does_not_erase_an_unreadable_one"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 21
+}

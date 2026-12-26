@@ -1,0 +1,124 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+ "name": "test_import_resolver_edges.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py",
+  "language": "python",
+  "line_count": 165,
+  "byte_size": 6427,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 9,
+    "level": 0
+   },
+   {
+    "target_module": "os",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 15,
+    "level": 0
+   },
+   {
+    "target_module": "astra.resolver",
+    "kind": "import",
+    "line": 16,
+    "level": 0
+   },
+   {
+    "target_module": "tests.test_import_resolver",
+    "kind": "import",
+    "line": 25,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver.py",
+   "name": "test_import_resolver.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:_dep:19",
+   "name": "_dep"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:_result:24",
+   "name": "_result"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_result_without_a_file_node_is_skipped:32",
+   "name": "test_a_result_without_a_file_node_is_skipped"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_result_without_a_file_node_contributes_no_imports:41",
+   "name": "test_a_result_without_a_file_node_contributes_no_imports"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_common_path_that_cannot_be_computed_is_not_a_root:50",
+   "name": "test_a_common_path_that_cannot_be_computed_is_not_a_root"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_root_on_the_filesystem_anchor_is_refused:59",
+   "name": "test_a_root_on_the_filesystem_anchor_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_root_inside_a_dependency_directory_is_refused:65",
+   "name": "test_a_root_inside_a_dependency_directory_is_refused"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_single_directory_repository_is_rooted_one_level_up:74",
+   "name": "test_a_single_directory_repository_is_rooted_one_level_up"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_one_absolute_path_is_not_enough_for_a_root:84",
+   "name": "test_one_absolute_path_is_not_enough_for_a_root"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_path_outside_the_prefix_is_returned_unchanged:90",
+   "name": "test_a_path_outside_the_prefix_is_returned_unchanged"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_relative_path_passes_through:96",
+   "name": "test_a_relative_path_passes_through"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_an_import_that_names_a_parsed_file_resolves_to_it:102",
+   "name": "test_an_import_that_names_a_parsed_file_resolves_to_it"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_relative_import_cannot_climb_above_the_repository:110",
+   "name": "test_a_relative_import_cannot_climb_above_the_repository"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_bare_dot_import_resolves_to_the_package_init:115",
+   "name": "test_a_bare_dot_import_resolves_to_the_package_init"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_import_resolver_edges.py::symbol:test_a_relative_module_falls_back_to_a_unique_module_name:121",
+   "name": "test_a_relative_module_falls_back_to_a_unique_module_name"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 22
+}

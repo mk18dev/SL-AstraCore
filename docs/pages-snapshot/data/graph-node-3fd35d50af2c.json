@@ -1,0 +1,106 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py",
+ "name": "test_graph_query_engine_contracts.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py",
+  "language": "python",
+  "line_count": 108,
+  "byte_size": 4254,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 1,
+    "level": 0
+   },
+   {
+    "target_module": "astra.graph.query_engine",
+    "kind": "import",
+    "line": 3,
+    "level": 0
+   },
+   {
+    "target_module": "astra.ir.models",
+    "kind": "import",
+    "line": 4,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\graph\\query_engine.py",
+   "name": "query_engine.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\ir\\models.py",
+   "name": "models.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:MemoryGraphStorage:7",
+   "name": "MemoryGraphStorage"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:test_graph_query_engine_file_symbol_and_dependency_queries:66",
+   "name": "test_graph_query_engine_file_symbol_and_dependency_queries"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:test_graph_query_engine_bfs_paths_and_induced_subgraph:79",
+   "name": "test_graph_query_engine_bfs_paths_and_induced_subgraph"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:test_graph_query_engine_impact_and_aggregations:98",
+   "name": "test_graph_query_engine_impact_and_aggregations"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:__init__:8",
+   "name": "__init__"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:get_node:33",
+   "name": "get_node"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:search_nodes_by_name:36",
+   "name": "search_nodes_by_name"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:get_nodes_by_type:39",
+   "name": "get_nodes_by_type"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:get_nodes_by_source:42",
+   "name": "get_nodes_by_source"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:get_edges:45",
+   "name": "get_edges"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:get_all_nodes:53",
+   "name": "get_all_nodes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:get_all_edges:56",
+   "name": "get_all_edges"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:node_count:59",
+   "name": "node_count"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_graph_query_engine_contracts.py::symbol:edge_count:62",
+   "name": "edge_count"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 15
+}

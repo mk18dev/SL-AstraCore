@@ -1,0 +1,90 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py",
+ "name": "test_context_snippet.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py",
+  "language": "python",
+  "line_count": 152,
+  "byte_size": 6027,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "pytest",
+    "kind": "import",
+    "line": 11,
+    "level": 0
+   },
+   {
+    "target_module": "astra.runtime.orchestrator",
+    "kind": "import",
+    "line": 13,
+    "level": 0
+   },
+   {
+    "target_module": "astra.storage.backend",
+    "kind": "import",
+    "line": 14,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\runtime\\orchestrator.py",
+   "name": "orchestrator.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\storage\\backend.py",
+   "name": "backend.py"
+  }
+ ],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py::symbol:repo:18",
+   "name": "repo"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py::symbol:_node_types:35",
+   "name": "_node_types"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py::symbol:test_symbols_become_graph_nodes:44",
+   "name": "test_symbols_become_graph_nodes"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py::symbol:test_symbol_nodes_have_belongs_to_edges:53",
+   "name": "test_symbol_nodes_have_belongs_to_edges"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py::symbol:test_context_pack_carries_real_source:71",
+   "name": "test_context_pack_carries_real_source"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py::symbol:test_symbol_snippet_is_scoped_to_that_symbol:84",
+   "name": "test_symbol_snippet_is_scoped_to_that_symbol"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py::symbol:test_snippets_respect_the_token_budget:96",
+   "name": "test_snippets_respect_the_token_budget"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py::symbol:orch_pack:106",
+   "name": "orch_pack"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py::symbol:test_zero_and_negative_budgets_are_clamped:113",
+   "name": "test_zero_and_negative_budgets_are_clamped"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\test_context_snippet.py::symbol:test_snippet_is_empty_for_deleted_file:143",
+   "name": "test_snippet_is_empty_for_deleted_file"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 2,
+ "dependent_count": 11
+}

@@ -1,0 +1,21 @@
+{
+ "status": "healthy",
+ "checks": {
+  "status": "healthy",
+  "components": {},
+  "system": {
+   "memory_rss_mb": 58.44921875,
+   "memory_vms_mb": 45.28515625,
+   "cpu_percent": 0.0,
+   "threads": 5,
+   "pid": 6132
+  }
+ },
+ "system": {
+  "memory_rss_mb": 58.01953125,
+  "memory_vms_mb": 44.84375,
+  "cpu_percent": 0.0,
+  "threads": 5,
+  "pid": 6132
+ }
+}

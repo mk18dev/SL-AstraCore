@@ -1,0 +1,123 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py",
+ "name": "secrets.py",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py",
+  "language": "python",
+  "line_count": 192,
+  "byte_size": 6719,
+  "role": "UNKNOWN",
+  "dependencies": [
+   {
+    "target_module": "__future__",
+    "kind": "import",
+    "line": 20,
+    "level": 0
+   },
+   {
+    "target_module": "base64",
+    "kind": "import",
+    "line": 22,
+    "level": 0
+   },
+   {
+    "target_module": "contextlib",
+    "kind": "import",
+    "line": 23,
+    "level": 0
+   },
+   {
+    "target_module": "ctypes",
+    "kind": "import",
+    "line": 24,
+    "level": 0
+   },
+   {
+    "target_module": "sys",
+    "kind": "import",
+    "line": 25,
+    "level": 0
+   },
+   {
+    "target_module": "typing",
+    "kind": "import",
+    "line": 26,
+    "level": 0
+   },
+   {
+    "target_module": "ctypes",
+    "kind": "import",
+    "line": 61,
+    "level": 0
+   },
+   {
+    "target_module": "keyring",
+    "kind": "import",
+    "line": 47,
+    "level": 0
+   }
+  ]
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py::symbol:SecretError:40",
+   "name": "SecretError"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py::symbol:_keyring_module:44",
+   "name": "_keyring_module"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py::symbol:dpapi_available:53",
+   "name": "dpapi_available"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py::symbol:_dpapi_transform:58",
+   "name": "_dpapi_transform"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py::symbol:_dpapi_protect:102",
+   "name": "_dpapi_protect"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py::symbol:_dpapi_unprotect:108",
+   "name": "_dpapi_unprotect"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py::symbol:_keyring_seal:113",
+   "name": "_keyring_seal"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py::symbol:seal:127",
+   "name": "seal"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py::symbol:forget:141",
+   "name": "forget"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py::symbol:unseal:155",
+   "name": "unseal"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\secrets.py::symbol:DataBlob:78",
+   "name": "DataBlob"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\astra\\providers.py",
+   "name": "providers.py"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\dashboard_app.py",
+   "name": "dashboard_app.py"
+  },
+  {
+   "id": "pattern:naming:snake_case",
+   "name": "naming:snake_case"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 14
+}

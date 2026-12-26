@@ -1,0 +1,78 @@
+{
+ "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+ "name": "axe.min.js",
+ "type": "FILE",
+ "metadata": {
+  "file_path": "F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js",
+  "language": "javascript",
+  "line_count": 12,
+  "byte_size": 553290,
+  "role": "UNKNOWN",
+  "dependencies": []
+ },
+ "dependencies": [],
+ "dependents": [
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:te:12",
+   "name": "te"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:_:12",
+   "name": "_"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ee:12",
+   "name": "ee"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ne:12",
+   "name": "ne"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:re:12",
+   "name": "re"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ae:12",
+   "name": "ae"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:oe:12",
+   "name": "oe"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ie:12",
+   "name": "ie"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:le:12",
+   "name": "le"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ue:12",
+   "name": "ue"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:se:12",
+   "name": "se"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:ce:12",
+   "name": "ce"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:de:12",
+   "name": "de"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:pe:12",
+   "name": "pe"
+  },
+  {
+   "id": "file:F:\\KCIV-Hub\\Projects\\SL-AstraCore\\tests\\vendor\\axe.min.js::symbol:b:12",
+   "name": "b"
+  }
+ ],
+ "dependency_count": 0,
+ "dependent_count": 93
+}
